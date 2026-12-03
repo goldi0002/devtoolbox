@@ -1,63 +1,63 @@
 /* ── Light (default) ───────────────────────────── */
 :root {
-    --color-bg-rgb: 255 255 255;
+    --color-bg-rgb: 245 245 247;
     --color-bg:     rgb(var(--color-bg-rgb));
-    --color-surface-rgb: 247 247 248;
+    --color-surface-rgb: 255 255 255;
     --color-surface: rgb(var(--color-surface-rgb));
-    --color-border-rgb: 228 228 231;
+    --color-border-rgb: 224 224 229;
     --color-border: rgb(var(--color-border-rgb));
-    --color-muted-rgb: 200 200 206;
+    --color-muted-rgb: 209 209 214;
     --color-muted:  rgb(var(--color-muted-rgb));
-    --color-subtle-rgb: 148 148 158;
+    --color-subtle-rgb: 142 142 147;
     --color-subtle: rgb(var(--color-subtle-rgb));
-    --color-dim-rgb: 98 98 108;
+    --color-dim-rgb: 110 110 115;
     --color-dim:    rgb(var(--color-dim-rgb));
-    --color-light-rgb: 51 51 56;
+    --color-light-rgb: 60 60 67;
     --color-light:  rgb(var(--color-light-rgb));
-    --color-bright-rgb: 10 10 11;
+    --color-bright-rgb: 29 29 31;
     --color-bright: rgb(var(--color-bright-rgb));
 
-    --color-accent-rgb: 79 70 229;
+    --color-accent-rgb: 0 122 255;
     --color-accent: rgb(var(--color-accent-rgb));
     --color-accent-fg-rgb: 255 255 255;
     --color-accent-fg: rgb(var(--color-accent-fg-rgb));
     --color-accent-soft: rgb(var(--color-accent-rgb) / 0.10);
 
     --radius-sm: 0.375rem;
-    --radius-md: 0.625rem;
-    --radius-lg: 1rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
 
-    --shadow-soft: 0 1px 2px rgba(9, 9, 11, 0.04), 0 8px 24px -12px rgba(9, 9, 11, 0.12);
-    --shadow-lift: 0 2px 4px rgba(9, 9, 11, 0.06), 0 18px 40px -20px rgba(9, 9, 11, 0.28);
+    --shadow-soft: 0 0 0 0.5px rgba(0, 0, 0, 0.10), 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-lift: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 10px 40px rgba(0, 0, 0, 0.14);
   }
   
   /* ── Dark ──────────────────────────────────────── */
   [data-theme="dark"] {
-    --color-bg-rgb: 10 10 10;
+    --color-bg-rgb: 30 30 30;
     --color-bg:     rgb(var(--color-bg-rgb));
-    --color-surface-rgb: 20 20 20;
+    --color-surface-rgb: 44 44 46;
     --color-surface: rgb(var(--color-surface-rgb));
-    --color-border-rgb: 38 38 38;
+    --color-border-rgb: 62 62 66;
     --color-border: rgb(var(--color-border-rgb));
-    --color-muted-rgb: 64 64 64;
+    --color-muted-rgb: 72 72 74;
     --color-muted:  rgb(var(--color-muted-rgb));
-    --color-subtle-rgb: 82 82 82;
+    --color-subtle-rgb: 118 118 122;
     --color-subtle: rgb(var(--color-subtle-rgb));
-    --color-dim-rgb: 115 115 115;
+    --color-dim-rgb: 152 152 157;
     --color-dim:    rgb(var(--color-dim-rgb));
-    --color-light-rgb: 163 163 163;
+    --color-light-rgb: 200 200 205;
     --color-light:  rgb(var(--color-light-rgb));
-    --color-bright-rgb: 245 245 245;
+    --color-bright-rgb: 245 245 247;
     --color-bright: rgb(var(--color-bright-rgb));
 
-    --color-accent-rgb: 129 140 248;
+    --color-accent-rgb: 10 132 255;
     --color-accent: rgb(var(--color-accent-rgb));
-    --color-accent-fg-rgb: 10 10 15;
+    --color-accent-fg-rgb: 255 255 255;
     --color-accent-fg: rgb(var(--color-accent-fg-rgb));
-    --color-accent-soft: rgb(var(--color-accent-rgb) / 0.14);
+    --color-accent-soft: rgb(var(--color-accent-rgb) / 0.18);
 
-    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
-    --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.5), 0 20px 44px -22px rgba(0, 0, 0, 0.8);
+    --shadow-soft: 0 0 0 0.5px rgba(255, 255, 255, 0.10), 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow-lift: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 12px 40px rgba(0, 0, 0, 0.6);
   }
   
   /* ── Sepia ─────────────────────────────────────── */

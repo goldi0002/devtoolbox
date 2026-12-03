@@ -8,9 +8,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        mono: ['var(--font-mono, "JetBrains Mono")', '"Fira Code"', 'Consolas', 'monospace'],
-        sans: ['var(--font-sans, "DM Sans")', 'system-ui', 'sans-serif'],
-        display: ['"Bebas Neue"', 'Impact', 'sans-serif'],
+        mono: ['var(--font-mono, ui-monospace)', '"SF Mono"', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+        sans: ['var(--font-sans, -apple-system)', 'BlinkMacSystemFont', '"SF Pro Text"', '"Segoe UI"', 'system-ui', 'Roboto', 'sans-serif'],
+        display: ['var(--font-sans, -apple-system)', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI"', 'system-ui', 'Roboto', 'sans-serif'],
       },
       colors: {
         bg:      'rgb(var(--color-bg-rgb) / <alpha-value>)',

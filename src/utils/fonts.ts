@@ -15,10 +15,17 @@ export interface FontOption<T extends string = string> {
 
 export const SANS_FONTS: FontOption<SansFontId>[] = [
   {
+    id: 'system',
+    label: 'System (SF Pro on Mac)',
+    sample: 'Native OS system font',
+    family: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif'
+  },
+  {
     id: 'dm-sans',
     label: 'DM Sans',
     sample: 'Clean geometric modern',
-    family: '"DM Sans", system-ui, -apple-system, sans-serif'
+    family: '"DM Sans", system-ui, -apple-system, sans-serif',
+    googleFamily: 'DM+Sans:wght@400;500;700'
   },
   {
     id: 'inter',
@@ -47,21 +54,22 @@ export const SANS_FONTS: FontOption<SansFontId>[] = [
     sample: 'Expressive tech monospace feel',
     family: '"Space Grotesk", system-ui, sans-serif',
     googleFamily: 'Space+Grotesk:wght@400;500;600'
-  },
-  {
-    id: 'system',
-    label: 'System Native',
-    sample: 'Native OS system font',
-    family: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   }
 ]
 
 export const MONO_FONTS: FontOption<MonoFontId>[] = [
   {
+    id: 'monospace',
+    label: 'System Monospace (SF Mono on Mac)',
+    sample: 'printf("hello\\n");',
+    family: 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace'
+  },
+  {
     id: 'jetbrains-mono',
     label: 'JetBrains Mono',
     sample: 'const code = 0x4F;',
-    family: '"JetBrains Mono", "Fira Code", monospace'
+    family: '"JetBrains Mono", "Fira Code", monospace',
+    googleFamily: 'JetBrains+Mono:wght@400;500;600'
   },
   {
     id: 'fira-code',
@@ -76,19 +84,14 @@ export const MONO_FONTS: FontOption<MonoFontId>[] = [
     sample: 'import { hash } from "crypto"',
     family: '"Geist Mono", monospace',
     googleFamily: 'Geist+Mono:wght@400;500'
-  },
-  {
-    id: 'monospace',
-    label: 'System Monospace',
-    sample: 'printf("hello\\n");',
-    family: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
   }
 ]
 
 /**
- * index.html only loads the default fonts (DM Sans, JetBrains Mono, Bebas Neue).
- * The optional ones are fetched the first time they are needed, so visitors who
- * never change the font do not pay for six extra families.
+ * The default fonts are the operating system's (SF Pro / SF Mono on Apple
+ * devices), so a first visit makes no font requests at all. Every other family
+ * is fetched the first time it is chosen, so visitors who never change the font
+ * download nothing extra.
  */
 export function loadFontStylesheet(font: FontOption) {
   if (!font.googleFamily || typeof document === 'undefined') return
@@ -102,17 +105,17 @@ export function loadFontStylesheet(font: FontOption) {
 }
 
 export function getInitialSansFont(): SansFontId {
-  if (typeof window === 'undefined') return 'dm-sans'
+  if (typeof window === 'undefined') return 'system'
   const stored = readStorage('localStorage', 'font_sans') as SansFontId | null
   if (stored && SANS_FONTS.some(f => f.id === stored)) return stored
-  return 'dm-sans'
+  return 'system'
 }
 
 export function getInitialMonoFont(): MonoFontId {
-  if (typeof window === 'undefined') return 'jetbrains-mono'
+  if (typeof window === 'undefined') return 'monospace'
   const stored = readStorage('localStorage', 'font_mono') as MonoFontId | null
   if (stored && MONO_FONTS.some(f => f.id === stored)) return stored
-  return 'jetbrains-mono'
+  return 'monospace'
 }
 
 export function applySansFont(fontId: SansFontId) {

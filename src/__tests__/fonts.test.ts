@@ -15,8 +15,16 @@ describe('Font Switcher & Custom Typography utilities', () => {
   })
 
   it('initializes with default fonts if in node/non-browser environment', () => {
-    expect(getInitialSansFont()).toBe('dm-sans')
-    expect(getInitialMonoFont()).toBe('jetbrains-mono')
+    expect(getInitialSansFont()).toBe('system')
+    expect(getInitialMonoFont()).toBe('monospace')
+  })
+
+  it('defaults to system fonts so a first visit makes no font requests', () => {
+    const defaults = [SANS_FONTS.find(f => f.id === getInitialSansFont()), MONO_FONTS.find(f => f.id === getInitialMonoFont())]
+    for (const font of defaults) {
+      expect(font).toBeDefined()
+      expect(font?.googleFamily).toBeUndefined()
+    }
   })
 
   it('contains valid CSS font families for every choice', () => {
