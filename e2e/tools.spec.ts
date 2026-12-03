@@ -88,7 +88,7 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
   test('tools index page categorizes and filters utilities', async ({ page }) => {
     const dataFilter = page.getByRole('button', { name: /Data/i }).first();
     await gotoHydrated(page, '/tools', dataFilter);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('ALL');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/all/i);
 
     // Filter by Data Tools
     await expect(dataFilter).toBeVisible();

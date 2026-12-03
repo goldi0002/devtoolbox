@@ -5,8 +5,9 @@ import { tools, categoryLabels } from '../tools/registry'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
 import { useToolPreferences } from '../hooks/useToolPreferences'
-import ToolIcon from '../components/ui/ToolIcon'
-import { Search, Star, ArrowRight, Sparkles, LayoutGrid } from 'lucide-react'
+import ToolTile from '../components/ui/ToolTile'
+import ToolCard from '../components/ToolCard'
+import { Search } from 'lucide-react'
 
 const categories = ['all', ...Array.from(new Set(tools.map(t => t.category)))] as const
 
@@ -25,7 +26,7 @@ export default function ToolsIndex() {
     : 'all'
 
   const [search, setSearch] = useState(urlQuery)
-  const { favoriteSet, favorites, recentTools, toggleFavorite } = useToolPreferences()
+  const { favorites, recentTools } = useToolPreferences()
 
   // Sync state if URL search query changes (e.g. from OpenSearch or browser history navigation)
   useEffect(() => {
@@ -124,7 +125,7 @@ export default function ToolsIndex() {
   }, [activeCategory])
 
   return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-10">
       <SEO
         title={pageTitle}
         description={categoryDescriptions[activeCategory] || `Explore free, client-side ${categoryLabels[activeCategory as ToolMeta['category']]} utilities. Run entirely in your browser memory with zero tracking.`}
@@ -141,59 +142,33 @@ export default function ToolsIndex() {
       />
 
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <section className="relative mb-12 pt-4 pb-8 text-center sm:text-left animate-fade-in">
-        {/* Ambient glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[550px] h-[280px] bg-gradient-to-tr from-indigo-500/10 via-violet-500/10 to-cyan-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />
-
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 text-xs font-mono font-medium mb-5 shadow-xs">
-              <Sparkles size={13} className="animate-pulse" />
-              <span>{tools.length} Browser Utilities • Zero Server Calls</span>
-            </div>
-
-            <h1 className="font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-[0.9] tracking-tight">
-              <span className="text-bright">ALL</span>{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-400">
-                TOOLS
-              </span>
-            </h1>
-
-            <p className="mt-4 max-w-lg font-sans text-sm leading-relaxed text-dim">
-              Search {tools.length} browser-based utilities, filter by category, and star the ones you
-              reach for daily.
-            </p>
-          </div>
-
-          <div className="flex items-end gap-8 pb-1">
-            <div className="text-right">
-              <div className="font-display text-3xl text-bright leading-none tabular-nums font-bold">
-                {String(tools.length).padStart(2, '0')}
-              </div>
-              <div className="text-[10px] font-mono text-subtle mt-1 uppercase tracking-wider">total tools</div>
-            </div>
-            <div className="text-right">
-              <div className="font-display text-3xl text-bright leading-none tabular-nums font-bold">
-                {String(categories.length - 1).padStart(2, '0')}
-              </div>
-              <div className="text-[10px] font-mono text-subtle mt-1 uppercase tracking-wider">categories</div>
-            </div>
-          </div>
+      <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-display text-3xl text-bright sm:text-4xl">
+            {activeCategory === 'all' ? 'All tools' : categoryLabels[activeCategory as ToolMeta["category"]]}
+          </h1>
+          <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-dim">
+            Search {tools.length} browser-based utilities, filter by category, and star the ones you reach for daily.
+          </p>
         </div>
-      </section>
+        <p className="text-xs text-subtle tabular-nums">
+          {tools.length} tools · {categories.length - 1} categories · runs on your device
+        </p>
+      </header>
 
       {activeCategory === 'all' && !search && (favoriteTools.length > 0 || recentToolCards.length > 0) && (
-        <section className="mb-10 grid grid-cols-1 gap-5 lg:grid-cols-2 animate-slide-up stagger-1" aria-label="Personal tool shortcuts">
+        <section className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-2" aria-label="Personal tool shortcuts">
           {[{ title: 'Favorites', items: favoriteTools, empty: 'Star tools to pin them here.' }, { title: 'Recently used', items: recentToolCards, empty: 'Open a tool to build your recent list.' }].map(group => (
-            <div key={group.title} className="p-5 rounded-2xl bg-surface/85 backdrop-blur-xl border border-border/80 shadow-md">
-              <div className="mb-3.5 flex items-center justify-between">
-                <h2 className="eyebrow text-indigo-400 font-bold">{group.title}</h2>
-                <span className="text-[10px] font-mono text-muted px-2 py-0.5 rounded bg-muted/40">Local</span>
+            <div key={group.title} className="rounded-xl bg-surface p-4 shadow-soft">
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="text-xs font-semibold text-subtle">{group.title}</h2>
+                <span className="rounded-full bg-border/60 px-2 py-0.5 text-[11px] font-medium text-subtle">On this device</span>
               </div>
               {group.items.length > 0 ? (
                 <div className="flex flex-wrap gap-2">
                   {group.items.slice(0, 6).map(tool => (
-                    <Link key={tool.slug} to={`/${tool.slug}`} className="px-3.5 py-1.5 rounded-xl border border-border/80 bg-surface/90 hover:bg-indigo-500/10 hover:border-indigo-500/50 text-xs font-mono text-bright transition-all shadow-xs">
+                    <Link key={tool.slug} to={`/${tool.slug}`} className="inline-flex items-center gap-2 rounded-lg bg-bg py-1 pl-1 pr-3 text-[13px] font-medium text-bright transition-colors hover:bg-border/60">
+                      <ToolTile slug={tool.slug} category={tool.category} icon={tool.icon} size="sm" />
                       {tool.name}
                     </Link>
                   ))}
@@ -207,57 +182,53 @@ export default function ToolsIndex() {
       )}
 
       {/* ── Search + Filter ────────────────────────────────────────────────── */}
-      <div className="sticky top-20 z-30 mb-10 border border-border/80 rounded-2xl bg-surface/90 px-5 py-4 backdrop-blur-2xl shadow-lg">
-        <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-
-          {/* Search */}
+      <div className="sticky top-[52px] z-30 -mx-4 mb-8 border-b border-border/70 bg-bg/80 px-4 py-3 backdrop-blur-xl sm:-mx-8 sm:px-8">
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
           <div className="relative w-full sm:max-w-xs">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-subtle" size={16} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-subtle" size={15} />
             <input
               type="text"
               value={search}
               onChange={e => handleSearchChange(e.target.value)}
               placeholder="Search tools..."
               aria-label="Search tools"
-              className="w-full pl-10 pr-10 py-2.5 bg-bg/80 border border-border/80 rounded-xl text-sm text-bright placeholder:text-subtle focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all font-mono"
+              className="w-full rounded-lg bg-border/50 py-2 pl-9 pr-9 text-sm text-bright placeholder:text-subtle transition-shadow focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent"
             />
             {search && (
               <button
                 onClick={clearSearch}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-subtle hover:text-bright font-mono text-xs transition-colors p-1"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-xs text-subtle transition-colors hover:text-bright"
               >
                 ✕
               </button>
             )}
           </div>
 
-          {/* Category filters */}
-          <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar max-w-full py-2">
+          {/* Category segmented filter */}
+          <div className="no-scrollbar flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-[10px] bg-border/50 p-0.5">
             {categories.map(cat => {
               const count = cat === 'all' ? tools.length : tools.filter(t => t.category === cat).length
               const label = cat === 'all' ? 'All' : categoryLabels[cat as ToolMeta['category']]
+              const active = activeCategory === cat && !search
               return (
                 <button
                   key={cat}
                   onClick={() => handleCategoryChange(cat)}
-                  aria-pressed={activeCategory === cat && !search}
-                  className={`px-3.5 py-2.5 rounded-xl text-xs font-mono font-medium transition-all duration-200 whitespace-nowrap shrink-0 inline-flex items-center gap-2 border ${
-                    activeCategory === cat && !search
-                      ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-transparent shadow-md shadow-indigo-500/20'
-                      : 'bg-surface/80 hover:bg-surface text-dim hover:text-bright border-border/80'
+                  aria-pressed={active}
+                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                    active ? 'bg-surface text-bright shadow-soft' : 'text-dim hover:text-bright'
                   }`}
                 >
-                  <span className="leading-none">{label}</span>
-                  <span className="text-[10px] opacity-80 px-1.5 py-0.5 rounded-full bg-black/20 inline-flex items-center justify-center leading-none">({count})</span>
+                  <span>{label}</span>
+                  <span className="text-[11px] text-subtle tabular-nums">{count}</span>
                 </button>
               )
             })}
           </div>
 
-          {/* Result count */}
           {!showingAll && (
-            <span className="text-xs font-mono text-indigo-400 font-semibold sm:ml-auto whitespace-nowrap px-3 py-1 rounded-full bg-indigo-500/10">
+            <span className="whitespace-nowrap text-xs font-medium text-accent sm:ml-auto">
               {filtered.length} result{filtered.length !== 1 ? 's' : ''}
             </span>
           )}
@@ -266,136 +237,65 @@ export default function ToolsIndex() {
 
       {/* ── Tools grid ─────────────────────────────────────────────────────── */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-border/80 bg-surface/60 backdrop-blur-xl py-24 text-center shadow-xl">
-          <p className="text-sm font-mono text-dim mb-2">No tools found</p>
-          <p className="text-xs font-mono text-subtle mb-6">No results for "{search}"</p>
+        <div className="rounded-xl bg-surface py-20 text-center shadow-soft">
+          <p className="mb-1 text-sm font-semibold text-bright">No tools found</p>
+          <p className="mb-5 text-xs text-dim">No results for "{search}"</p>
           <button
             onClick={() => { clearSearch(); handleCategoryChange('all') }}
-            className="text-xs font-mono text-indigo-400 hover:underline font-semibold"
+            className="text-xs font-semibold text-accent hover:underline"
           >
             Clear search
           </button>
         </div>
+      ) : activeCategory === 'all' && !search ? (
+        <div className="space-y-10">
+          {(categories.filter(c => c !== 'all') as string[]).map(cat => {
+            const catTools = tools.filter(t => t.category === cat)
+            if (!catTools.length) return null
+            return (
+              <section key={cat}>
+                <div className="mb-3 flex items-baseline gap-2 px-1">
+                  <h2 className="text-[13px] font-semibold text-subtle">{categoryLabels[cat as ToolMeta['category']]}</h2>
+                  <span className="text-xs text-muted tabular-nums">{catTools.length}</span>
+                </div>
+                <ToolGrid items={catTools} />
+              </section>
+            )
+          })}
+        </div>
       ) : (
-        <>
-          {activeCategory === 'all' && !search ? (
-            // Grouped by category
-            <div className="space-y-14">
-              {(categories.filter(c => c !== 'all') as string[]).map(cat => {
-                const catTools = tools.filter(t => t.category === cat)
-                if (!catTools.length) return null
-                return (
-                  <div key={cat}>
-                    <div className="flex items-center gap-3 mb-5">
-                      <span className="eyebrow text-indigo-400 font-bold tracking-widest uppercase">
-                        {categoryLabels[cat as ToolMeta['category']]}
-                      </span>
-                      <div className="h-px flex-1 bg-border/80" />
-                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-muted/60 text-subtle font-semibold">{catTools.length}</span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                      {catTools.map((tool, i) => (
-                        <ToolGridCard key={tool.slug} tool={tool} index={i} isFavorite={favoriteSet.has(tool.slug)} onToggleFavorite={toggleFavorite} />
-                      ))}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          ) : (
-            // Flat grid when filtered or searching
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-              {filtered.map((tool, i) => (
-                <ToolGridCard key={tool.slug} tool={tool} index={i} isFavorite={favoriteSet.has(tool.slug)} onToggleFavorite={toggleFavorite} />
-              ))}
-            </div>
-          )}
-        </>
+        <ToolGrid items={filtered} />
       )}
 
-      {/* ── Footer note ────────────────────────────────────────────────────── */}
-      <p className="mt-20 pt-8 border-t border-border/80 text-xs font-mono text-subtle flex items-center justify-between flex-wrap gap-2">
+      <p className="mt-14 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-6 text-xs text-subtle">
         <span>More tools coming soon</span>
-        <span className="text-indigo-400 font-semibold">100% client-side memory, zero data leaves your browser.</span>
+        <span>100% client-side. Nothing leaves your browser.</span>
       </p>
     </main>
   )
 }
 
-// ─── Tool Card ───────────────────────────────────────────────────────────────
+// ─── Grid ────────────────────────────────────────────────────────────────────
 
-function ToolGridCard({ tool, index, isFavorite, onToggleFavorite }: { tool: ToolMeta; index: number; isFavorite: boolean; onToggleFavorite: (slug: string) => void }) {
-  const delays = ['stagger-1', 'stagger-2', 'stagger-3', 'stagger-4', 'stagger-5', 'stagger-6']
-  const delay = delays[index % delays.length]
-  if (tool.status === 'coming-soon') {
-    return (
-      <div
-        className={`card flex flex-col gap-3 opacity-50 cursor-not-allowed animate-slide-up rounded-2xl p-5 bg-surface/40 border-border/60 ${delay}`}
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <ToolIcon slug={tool.slug} category={tool.category} name={tool.icon} withBadge={false} size={16} />
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-muted/60 text-subtle">{tool.tag}</span>
-          </div>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-subtle shrink-0">soon</span>
-        </div>
-        <div className="flex-1">
-          <h3 className="text-bright font-sans font-bold text-sm mb-1">{tool.name}</h3>
-          <p className="text-dim text-xs leading-relaxed font-sans">{tool.description}</p>
-        </div>
-
-        <div className="pt-3 border-t border-border/60">
-          <span className="text-[11px] font-mono text-subtle">
-            /{tool.slug}
-          </span>
-        </div>
-      </div>
-    )
-  }
+function ToolGrid({ items }: { items: ToolMeta[] }) {
   return (
-    <Link
-      to={`/${tool.slug}`}
-      className={`group relative flex flex-col gap-3.5 overflow-hidden rounded-2xl border border-border/80
-                  bg-surface/85 backdrop-blur-xl p-5 transition-all duration-300
-                  hover:-translate-y-1.5 hover:border-indigo-500/60 hover:shadow-xl hover:shadow-indigo-500/10
-                  animate-slide-up ${delay}`}
-    >
-      {/* Top gradient glow bar */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-500/30 group-hover:scale-110 transition-transform">
-            <ToolIcon slug={tool.slug} category={tool.category} name={tool.icon} withBadge={false} size={15} />
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {items.map(tool =>
+        tool.status === 'coming-soon' ? (
+          <div key={tool.slug} className="flex h-full cursor-not-allowed gap-3.5 rounded-xl bg-surface/60 p-4 opacity-60 shadow-soft">
+            <ToolTile slug={tool.slug} category={tool.category} icon={tool.icon} size="md" />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="text-[14px] font-semibold text-bright">{tool.name}</h3>
+                <span className="text-[11px] font-medium text-subtle">Soon</span>
+              </div>
+              <p className="mt-0.5 line-clamp-2 text-[12.5px] leading-relaxed text-dim">{tool.description}</p>
+            </div>
           </div>
-          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-muted/60 text-indigo-400 border border-border/60 truncate">
-            {tool.tag}
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={event => { event.preventDefault(); onToggleFavorite(tool.slug) }}
-          className={`p-1.5 rounded-lg transition-all ${isFavorite ? 'text-amber-400 bg-amber-400/10 border border-amber-400/20' : 'text-subtle/50 opacity-0 group-hover:opacity-100 hover:text-amber-400 hover:bg-muted'}`}
-          aria-label={isFavorite ? `Remove ${tool.name} from favorites` : `Add ${tool.name} to favorites`}
-          aria-pressed={isFavorite}
-          title={isFavorite ? 'Unpin tool' : 'Pin tool'}
-        >
-          <Star className={`w-3.5 h-3.5 ${isFavorite ? 'fill-amber-400' : ''}`} />
-        </button>
-      </div>
-      <div className="flex-1">
-        <h3 className="mb-1.5 font-sans text-sm font-bold text-bright transition-colors group-hover:text-indigo-400">{tool.name}</h3>
-        <p className="text-dim text-xs leading-relaxed font-sans">{tool.description}</p>
-      </div>
-
-      <div className="flex items-center justify-between border-t border-border/60 pt-3 mt-auto">
-        <span className="text-[11px] font-mono text-muted group-hover:text-subtle transition-colors">
-          /{tool.slug}
-        </span>
-        <span className="text-subtle transition-all duration-300 group-hover:translate-x-1 group-hover:text-indigo-400">→</span>
-      </div>
-    </Link>
+        ) : (
+          <ToolCard key={tool.slug} slug={tool.slug} title={tool.name} description={tool.description} tag={tool.tag} category={tool.category} icon={tool.icon} />
+        ),
+      )}
+    </div>
   )
 }
