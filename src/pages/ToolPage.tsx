@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useMemo } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { tools, categoryLabels } from '../tools/registry'
 import ErrorBoundary from '../components/ErrorBoundary'
-import ToolIcon from '../components/ui/ToolIcon'
+import ToolTile from '../components/ui/ToolTile'
 import FaqAccordion from '../components/ui/FaqAccordion'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO, FAQItem, HowToStep } from '../hooks/useSEO'
@@ -135,7 +135,7 @@ export default function ToolPage() {
   ].slice(0, 6)
 
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <main className="max-w-6xl mx-auto px-4 sm:px-8 py-8">
       <SEO
         title={meta.seo?.title || `${meta.name} — Free Online Client-Side Tool`}
         description={meta.seo?.description || meta.description}
@@ -150,28 +150,28 @@ export default function ToolPage() {
       />
 
       {/* ── Breadcrumb ───────────────────────────────────────────────────── */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 mb-8 text-xs font-mono animate-fade-in">
-        <Link to="/" className="text-subtle hover:text-accent transition-colors">home</Link>
-        <span className="text-muted">/</span>
-        <Link to="/tools" className="text-subtle hover:text-accent transition-colors">tools</Link>
-        <span className="text-muted">/</span>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 mb-5 text-xs">
+        <Link to="/" className="text-subtle hover:text-accent transition-colors">Home</Link>
+        <span className="text-muted">›</span>
+        <Link to="/tools" className="text-subtle hover:text-accent transition-colors">Tools</Link>
+        <span className="text-muted">›</span>
         <Link to={`/tools/${meta.category}`} className="text-subtle hover:text-accent transition-colors">
-          {meta.category.replace('-tools', '')}
+          {categoryLabels[meta.category]}
         </Link>
-        <span className="text-muted">/</span>
-        <span className="text-dim font-medium">{slug}</span>
+        <span className="text-muted">›</span>
+        <span className="text-dim font-medium">{meta.name}</span>
       </nav>
 
       {/* ── Workspace Header ─────────────────────────────────────────────── */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 surface-panel px-4 py-3 animate-fade-in">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <ToolIcon slug={meta.slug} category={meta.category} name={meta.icon} withBadge badgeSize="md" size={18} />
+          <ToolTile slug={meta.slug} category={meta.category} icon={meta.icon} size="lg" />
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base sm:text-lg font-sans font-semibold text-bright">{meta.name}</h1>
+              <h1 className="text-xl sm:text-2xl font-display text-bright">{meta.name}</h1>
               <span className="tag text-[10px]">{meta.tag}</span>
             </div>
-            <p className="text-xs text-dim">100% In-Browser Execution · Zero External Calls · Private & Secure</p>
+            <p className="mt-0.5 text-xs text-dim">Runs in your browser · No server calls · Private by design</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -187,7 +187,7 @@ export default function ToolPage() {
       </div>
 
       {/* ── Tool Interactive Workspace ──────────────────────────────────── */}
-      <div className="animate-slide-up">
+      <div>
         <ErrorBoundary key={slug} label={meta.name}>
           <Suspense fallback={<ToolFallback />}>
             <ToolComponent />
@@ -196,22 +196,22 @@ export default function ToolPage() {
       </div>
 
       {/* ── How to Use Guide (Optimized for HowTo Schema & SERP Guide) ───── */}
-      <section aria-labelledby="guide-heading" className="mt-14 pt-10 border-t border-border">
+      <section aria-labelledby="guide-heading" className="mt-14 pt-10 border-t border-border/70">
         <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
           <div>
             <p className="eyebrow mb-1">Quick Guide</p>
-            <h2 id="guide-heading" className="font-display text-2xl text-bright leading-none mb-3">
-              HOW TO USE<br />{meta.name.toUpperCase()}
+            <h2 id="guide-heading" className="font-display text-xl text-bright leading-tight mb-3">
+              How to use {meta.name}
             </h2>
-            <p className="text-xs text-subtle font-mono">
+            <p className="text-xs text-subtle">
               {steps.length}-step workflow
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {steps.map((step, idx) => (
-              <div key={idx} className="p-4 rounded-lg bg-surface/50 border border-border flex gap-3.5">
-                <span className="w-6 h-6 rounded-full bg-accent-soft text-accent text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+              <div key={idx} className="p-4 rounded-xl bg-surface shadow-soft flex gap-3.5">
+                <span className="w-6 h-6 rounded-full bg-accent text-accent-fg text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
                   {idx + 1}
                 </span>
                 <div>
@@ -226,12 +226,12 @@ export default function ToolPage() {
 
       {/* ── Worked example ──────────────────────────────────────────────── */}
       {meta.guide?.example && (
-        <section aria-labelledby="example-heading" className="mt-14 pt-10 border-t border-border">
+        <section aria-labelledby="example-heading" className="mt-14 pt-10 border-t border-border/70">
           <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
             <div>
               <p className="eyebrow mb-1">Example</p>
-              <h2 id="example-heading" className="font-display text-2xl text-bright leading-none mb-3">
-                {meta.name.toUpperCase()}<br />EXAMPLE
+              <h2 id="example-heading" className="font-display text-xl text-bright leading-tight mb-3">
+                {meta.name} example
               </h2>
               <p className="text-xs text-subtle font-sans leading-relaxed">{meta.guide.example.title}</p>
             </div>
@@ -242,8 +242,8 @@ export default function ToolPage() {
                 { label: meta.guide.example.outputLabel || 'Output', value: meta.guide.example.output },
               ].map(block => (
                 <div key={block.label} className="min-w-0">
-                  <p className="text-[10px] font-mono text-subtle tracking-[0.2em] uppercase mb-2">{block.label}</p>
-                  <pre className="p-4 rounded-lg bg-surface/50 border border-border text-xs font-mono text-dim leading-relaxed overflow-x-auto whitespace-pre-wrap break-words">
+                  <p className="text-xs font-semibold text-subtle mb-2">{block.label}</p>
+                  <pre className="p-4 rounded-xl bg-surface shadow-soft text-xs font-mono text-dim leading-relaxed overflow-x-auto whitespace-pre-wrap break-words">
                     {block.value}
                   </pre>
                 </div>
@@ -255,27 +255,27 @@ export default function ToolPage() {
 
       {/* ── About this tool & Specifications ────────────────────────────── */}
       {meta.about && (
-        <section aria-labelledby="about-heading" className="mt-14 pt-10 border-t border-border">
+        <section aria-labelledby="about-heading" className="mt-14 pt-10 border-t border-border/70">
           <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
 
             {/* ── Left label ─────────────────────────────────────────────── */}
             <div>
               <p className="eyebrow mb-1">Specification</p>
-              <h2 id="about-heading" className="font-display text-2xl text-bright leading-none mb-4">
-                WHAT IS<br />{meta.name.toUpperCase()}?
+              <h2 id="about-heading" className="font-display text-xl text-bright leading-tight mb-4">
+                What is {meta.name}?
               </h2>
 
               {/* Security Badges */}
               <div className="space-y-2 mt-4">
-                <div className="flex items-center gap-2 text-xs font-mono text-dim">
+                <div className="flex items-center gap-2 text-xs text-dim">
                   <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
                   <span>100% Client-Side</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-mono text-dim">
+                <div className="flex items-center gap-2 text-xs text-dim">
                   <Zap size={14} className="text-amber-400 shrink-0" />
                   <span>Zero Latency</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-mono text-dim">
+                <div className="flex items-center gap-2 text-xs text-dim">
                   <Lock size={14} className="text-indigo-400 shrink-0" />
                   <span>Zero Data Logs</span>
                 </div>
@@ -327,7 +327,7 @@ export default function ToolPage() {
 
               {/* Notes */}
               {meta.about?.notes && meta.about.notes?.length > 0 && (
-                <div className="rounded-lg border border-border divide-y divide-border overflow-hidden bg-surface/30">
+                <div className="rounded-xl bg-surface shadow-soft divide-y divide-border/70 overflow-hidden">
                   <div className="px-4 py-2.5">
                     <span className="eyebrow">Technical Notes</span>
                   </div>
@@ -344,7 +344,7 @@ export default function ToolPage() {
 
               {/* Tip */}
               {meta.about.tip && (
-                <div className="rounded-lg border border-border bg-accent-soft px-4 py-3">
+                <div className="rounded-xl bg-accent-soft px-4 py-3">
                   <span className="eyebrow mr-2">Developer Tip</span>
                   <span className="text-xs font-sans text-dim">{meta.about.tip}</span>
                 </div>
@@ -356,20 +356,20 @@ export default function ToolPage() {
       )}
 
       {/* ── Privacy & Security Comparison Box ───────────────────────────── */}
-      <section className="mt-14 pt-10 border-t border-border">
-        <div className="rounded-xl border border-border bg-surface/40 p-6 sm:p-8">
+      <section className="mt-14 pt-10 border-t border-border/70">
+        <div className="rounded-xl bg-surface shadow-soft p-6 sm:p-8">
           <div className="max-w-3xl">
             <div className="flex items-center gap-2 mb-2">
               <ShieldCheck size={18} className="text-accent" />
               <p className="eyebrow">Privacy & Security Guarantee</p>
             </div>
-            <h2 className="font-display text-2xl text-bright leading-tight mb-3">
-              WHY IN-BROWSER PROCESSING MATTERS FOR DEVELOPERS
+            <h2 className="font-display text-xl text-bright leading-tight mb-3">
+              Why in-browser processing matters
             </h2>
             <p className="text-xs sm:text-sm font-sans text-dim leading-relaxed mb-4">
               Many online formatters and decoders send your code, JSON payloads, auth tokens, and database schemas to backend servers where they can be cached, logged, or intercepted. ToolBox4Devs guarantees that all processing for <strong>{meta.name}</strong> runs entirely in your browser's JavaScript V8 engine.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono text-subtle">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-subtle">
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={14} className="text-emerald-400" />
                 <span>Zero Server Roundtrips</span>
@@ -388,15 +388,15 @@ export default function ToolPage() {
       </section>
 
       {/* ── FAQ & Answer Engine Optimization (AEO) Section ──────────────── */}
-      <section aria-labelledby="faq-heading" className="mt-14 pt-10 border-t border-border">
+      <section aria-labelledby="faq-heading" className="mt-14 pt-10 border-t border-border/70">
         <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <HelpCircle size={14} className="text-accent" />
               <p className="eyebrow">Frequently Asked</p>
             </div>
-            <h2 id="faq-heading" className="font-display text-2xl text-bright leading-none">
-              QUESTIONS &<br />ANSWERS
+            <h2 id="faq-heading" className="font-display text-xl text-bright leading-tight">
+              Questions & answers
             </h2>
             <p className="text-xs text-subtle mt-3 font-mono">
               Indexed for search engines and AI assistants
@@ -409,31 +409,26 @@ export default function ToolPage() {
 
       {/* ── Other Related Tools ─────────────────────────────────────────── */}
       {others.length > 0 && (
-        <section className="mt-16 pt-8 border-t border-border">
+        <section className="mt-16 pt-8 border-t border-border/70">
           <div className="flex items-center justify-between mb-5">
             <p className="eyebrow">Other Developer Utilities</p>
             <Link
               to="/tools"
-              className="text-[10px] font-mono text-muted hover:text-subtle transition-colors flex items-center gap-1"
+              className="text-xs text-accent hover:underline transition-colors flex items-center gap-1"
             >
               View all {tools.length} <ArrowRight size={11} />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {others.map(tool => (
               <Link
                 key={tool.slug}
                 to={`/${tool.slug}`}
-                className="card group flex flex-col gap-1.5 p-4 hover:-translate-y-0.5 hover:border-accent hover:shadow-soft"
+                className="group flex flex-col gap-2.5 rounded-xl bg-surface p-3.5 shadow-soft transition-shadow hover:shadow-lift"
               >
-                <span className="tag self-start">{tool.tag}</span>
-                <span className="text-bright text-xs font-sans font-medium mt-1 group-hover:text-accent transition-colors leading-tight">
-                  {tool.name}
-                </span>
-                <span className="text-[10px] font-mono text-muted group-hover:text-subtle transition-colors">
-                  /{tool.slug}
-                </span>
+                <ToolTile slug={tool.slug} category={tool.category} icon={tool.icon} size="sm" />
+                <span className="text-[13px] font-semibold leading-tight text-bright">{tool.name}</span>
               </Link>
             ))}
           </div>

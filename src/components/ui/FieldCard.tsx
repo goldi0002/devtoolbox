@@ -16,7 +16,7 @@ export default function FieldCard({
   font = 'mono',
   emphasis = 'bright',
   copyable = false,
-  className = 'border border-border rounded p-4 bg-surface',
+  className = 'rounded-lg p-4 bg-surface shadow-soft',
 }: FieldCardProps) {
   const valueClasses = [
     'text-sm flex-1',
@@ -26,7 +26,7 @@ export default function FieldCard({
 
   return (
     <div className={className}>
-      <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle mb-2">{label}</div>
+      <div className="text-xs font-semibold text-subtle mb-2">{label}</div>
       <div className="flex items-start gap-3">
         <p className={valueClasses}>{value}</p>
         {copyable && value && <CopyButton text={value} />}

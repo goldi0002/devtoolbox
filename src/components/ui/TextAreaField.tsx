@@ -73,7 +73,7 @@ export default function TextAreaField({
 
   return (
     <div className="relative">
-      <label htmlFor={fieldId} className={`block text-xs text-dim font-mono mb-1.5${canClear ? ' pr-12' : ''}`}>{label}</label>
+      <label htmlFor={fieldId} className={`block text-xs font-medium text-dim mb-1.5${canClear ? ' pr-12' : ''}`}>{label}</label>
       <textarea
         id={fieldId}
         ref={fieldRef}

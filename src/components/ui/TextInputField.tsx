@@ -36,7 +36,7 @@ export default function TextInputField({
 
   return (
     <div className={containerClassName ? `relative ${containerClassName}` : 'relative'}>
-      <label className={`block text-xs text-dim font-mono mb-1.5${canClear ? ' pr-12' : ''}`}>{label}</label>
+      <label className={`block text-xs font-medium text-dim mb-1.5${canClear ? ' pr-12' : ''}`}>{label}</label>
       <input
         ref={fieldRef}
         value={value}
