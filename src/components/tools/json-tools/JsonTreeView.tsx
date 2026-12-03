@@ -20,12 +20,12 @@ export default function JsonTreeView({ data, maxInitialDepth = 2 }: JsonTreeView
   const isPrimitive = data === null || typeof data !== 'object'
 
   return (
-    <div className="flex flex-col h-full bg-[#1e1e1e] text-[#d4d4d4] rounded-xl border border-border overflow-hidden font-mono text-xs shadow-lg">
+    <div className="flex flex-col h-full bg-surface text-bright rounded-xl border border-border overflow-hidden font-mono text-xs shadow-lg">
       {/* Tree Topbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-[#252526] border-b border-[#3c3c3c]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-bg border-b border-border">
         {/* Left: Quick level expanders */}
         <div className="flex items-center gap-1.5">
-          <span className="text-[11px] text-[#858585] mr-1 flex items-center gap-1">
+          <span className="text-[11px] text-subtle mr-1 flex items-center gap-1">
             <Layers size={13} className="text-indigo-400" />
             Expand:
           </span>
@@ -42,7 +42,7 @@ export default function JsonTreeView({ data, maxInitialDepth = 2 }: JsonTreeView
               className={`px-2 py-0.5 rounded text-[11px] transition-colors ${
                 expandDepth === btn.depth
                   ? 'bg-indigo-600 text-white font-medium shadow-xs'
-                  : 'bg-[#2d2d2d] hover:bg-[#383838] text-[#cccccc]'
+                  : 'bg-border/50 hover:bg-border text-bright'
               }`}
             >
               {btn.label}
@@ -53,19 +53,19 @@ export default function JsonTreeView({ data, maxInitialDepth = 2 }: JsonTreeView
         {/* Right: Search in tree */}
         <div className="flex items-center gap-2">
           <div className="relative flex items-center">
-            <Search size={12} className="absolute left-2 text-[#707070]" />
+            <Search size={12} className="absolute left-2 text-subtle" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search keys / values..."
-              className="pl-6 pr-2 py-1 bg-[#1e1e1e] border border-[#3c3c3c] rounded text-[11px] text-[#e0e0e0] placeholder-[#606060] focus:outline-none focus:border-indigo-500 w-44 sm:w-56"
+              className="pl-6 pr-2 py-1 bg-surface border border-border rounded text-[11px] text-bright placeholder-[#606060] focus:outline-none focus:border-indigo-500 w-44 sm:w-56"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute right-1.5 text-[10px] text-[#808080] hover:text-white px-1"
+                className="absolute right-1.5 text-[10px] text-subtle hover:text-white px-1"
               >
                 ✕
               </button>
@@ -95,7 +95,7 @@ export default function JsonTreeView({ data, maxInitialDepth = 2 }: JsonTreeView
       </div>
 
       {/* Tree Footer Status */}
-      <div className="px-3.5 py-1.5 bg-[#252526] border-t border-[#3c3c3c] text-[11px] text-[#808080] flex items-center justify-between">
+      <div className="px-3.5 py-1.5 bg-bg border-t border-border text-[11px] text-subtle flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="flex items-center gap-1">
             <Braces size={12} className="text-sky-400" />
@@ -175,8 +175,8 @@ function TreeNode({
 
   if (!isObject) {
     return (
-      <div className="flex items-center gap-1.5 py-0.5 px-1 hover:bg-[#2a2d2e] rounded group transition-colors">
-        <span className="text-[#9cdcfe] font-medium">{name}:</span>
+      <div className="flex items-center gap-1.5 py-0.5 px-1 hover:bg-border/40 rounded group transition-colors">
+        <span className="text-sky-600 dark:text-sky-300 font-medium">{name}:</span>
         <PrimitiveValue value={value} />
         <NodeActions path={path} value={value} onCopy={onCopy} copiedPath={copiedPath} />
       </div>
@@ -186,13 +186,13 @@ function TreeNode({
   return (
     <div className="py-0.5 select-text">
       {/* Header Row */}
-      <div className="flex items-center gap-1 py-0.5 px-1 hover:bg-[#2a2d2e] rounded cursor-pointer group transition-colors">
+      <div className="flex items-center gap-1 py-0.5 px-1 hover:bg-border/40 rounded cursor-pointer group transition-colors">
         <button
           onClick={(e) => {
             e.stopPropagation()
             toggle()
           }}
-          className="p-0.5 text-[#858585] hover:text-white rounded"
+          className="p-0.5 text-subtle hover:text-white rounded"
           aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${name}`}
           aria-expanded={isExpanded}
         >
@@ -201,7 +201,7 @@ function TreeNode({
 
         <span
           onClick={toggle}
-          className="font-medium text-[#9cdcfe] hover:underline"
+          className="font-medium text-sky-600 dark:text-sky-300 hover:underline"
         >
           {name}
         </span>
@@ -220,7 +220,7 @@ function TreeNode({
 
       {/* Children Rows */}
       {isExpanded && (
-        <div className="pl-4 border-l border-[#3c3c3c]/60 ml-2 space-y-0.5 mt-0.5">
+        <div className="pl-4 border-l border-border/60 ml-2 space-y-0.5 mt-0.5">
           {visibleKeys.map(k => {
             const childValue = value[k]
             const childPath = isArray ? `${path}[${k}]` : `${path}.${k}`
@@ -243,7 +243,7 @@ function TreeNode({
           {hasMore && (
             <button
               onClick={() => setPage(p => p + 1)}
-              className="mt-1 px-2 py-1 bg-[#2d2d2d] hover:bg-[#383838] text-indigo-400 hover:text-indigo-300 rounded text-[11px] flex items-center gap-1.5 transition-colors"
+              className="mt-1 px-2 py-1 bg-border/50 hover:bg-border text-indigo-400 hover:text-indigo-300 rounded text-[11px] flex items-center gap-1.5 transition-colors"
             >
               <ListFilter size={12} />
               Show more (+{Math.min(PAGE_SIZE, filteredKeys.length - visibleKeys.length)} of {filteredKeys.length} items)
@@ -251,7 +251,7 @@ function TreeNode({
           )}
 
           {filteredKeys.length === 0 && searchQuery && (
-            <div className="text-[#707070] text-[11px] py-1 italic">
+            <div className="text-subtle text-[11px] py-1 italic">
               No matching properties in this node
             </div>
           )}
@@ -263,19 +263,19 @@ function TreeNode({
 
 function PrimitiveValue({ value }: { value: any }) {
   if (value === null) {
-    return <span className="text-[#808080] italic">null</span>
+    return <span className="text-subtle italic">null</span>
   }
   if (value === undefined) {
-    return <span className="text-[#808080] italic">undefined</span>
+    return <span className="text-subtle italic">undefined</span>
   }
   if (typeof value === 'boolean') {
-    return <span className="text-[#569cd6] font-semibold">{value ? 'true' : 'false'}</span>
+    return <span className="text-blue-600 dark:text-blue-300 font-semibold">{value ? 'true' : 'false'}</span>
   }
   if (typeof value === 'number') {
-    return <span className="text-[#b5cea8]">{value}</span>
+    return <span className="text-emerald-600 dark:text-emerald-300">{value}</span>
   }
   if (typeof value === 'string') {
-    return <span className="text-[#ce9178] break-all">"{value}"</span>
+    return <span className="text-orange-600 dark:text-orange-300 break-all">"{value}"</span>
   }
   return <span>{String(value)}</span>
 }
@@ -301,7 +301,7 @@ function NodeActions({
           onCopy(path, path)
         }}
         title={`Copy JSONPath: ${path}`}
-        className="px-1.5 py-0.5 rounded bg-[#333333] hover:bg-[#444444] text-[10px] text-[#cccccc] flex items-center gap-1 transition-colors"
+        className="px-1.5 py-0.5 rounded bg-[#333333] hover:bg-border/50 text-[10px] text-bright flex items-center gap-1 transition-colors"
       >
         {isCopied ? <Check size={10} className="text-emerald-400" /> : <Copy size={10} />}
         <span>Path</span>
@@ -314,7 +314,7 @@ function NodeActions({
           onCopy(text, `${path}_val`)
         }}
         title="Copy Raw Value"
-        className="px-1.5 py-0.5 rounded bg-[#333333] hover:bg-[#444444] text-[10px] text-[#cccccc] flex items-center gap-1 transition-colors"
+        className="px-1.5 py-0.5 rounded bg-[#333333] hover:bg-border/50 text-[10px] text-bright flex items-center gap-1 transition-colors"
       >
         {copiedPath === `${path}_val` ? <Check size={10} className="text-emerald-400" /> : <Copy size={10} />}
         <span>Value</span>

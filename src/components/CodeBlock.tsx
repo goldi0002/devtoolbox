@@ -7,6 +7,7 @@ import { ToolDataShare } from '../types/share'
 import { useState, useCallback, useMemo } from 'react'
 import type { Statistics } from '@uiw/react-codemirror'
 import { foldGutter, codeFolding } from '@codemirror/language'
+import { appEditorTheme } from '../lib/editorTheme'
 
 type StatusType = 'ready' | 'editing' | 'saved' | 'error' | 'loading' | 'copied'
 
@@ -44,7 +45,7 @@ export default function CodeBlock({
   readOnly = true,
   shareTool,
   onChange,
-  theme = 'dark',
+  theme = 'none',
   isForInput = false,
   status: externalStatus,
 }: CodeBlockProps) {
@@ -54,6 +55,7 @@ export default function CodeBlock({
   const languageExtensions = useEditorLanguage(language)
   const extensions = useMemo(() => [
     ...languageExtensions,
+    ...appEditorTheme,
     codeFolding(),
     foldGutter(),
   ], [languageExtensions])
@@ -86,26 +88,10 @@ export default function CodeBlock({
   if (!isForInput && !code) return null
 
   return (
-    <div className="rounded-xl border border-border overflow-hidden bg-[#1e1e1e] shadow-lg">
-      {/* Header with macOS-style traffic lights */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#252526] border-b border-[#3c3c3c]">
-        <div className="flex items-center gap-4">
-          <div className="flex gap-2">
-            <div className="w-3 h-3 rounded-full bg-[#ff5f56] hover:brightness-110 transition-all cursor-default" />
-            <div className="w-3 h-3 rounded-full bg-[#ffbd2e] hover:brightness-110 transition-all cursor-default" />
-            <div className="w-3 h-3 rounded-full bg-[#27c93f] hover:brightness-110 transition-all cursor-default" />
-          </div>
-          {label && (
-            <>
-              <div className="w-px h-4 bg-[#3c3c3c]" />
-              <span className="text-xs font-mono text-[#cccccc]">{label}</span>
-            </>
-          )}
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-mono text-[#6e7681] px-2 py-1 bg-[#2d2d2d] rounded-md">
-            {language}
-          </span>
+    <div className="rounded-xl bg-surface overflow-hidden shadow-soft">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-border/70">
+        <span className="text-[13px] text-dim">{label ?? language}</span>
+        <div className="flex items-center gap-2">
           <CopyButton text={code} />
           {shareTool && (
             <ShareButton data={shareTool} size="sm" disabled={false} />
@@ -119,15 +105,14 @@ export default function CodeBlock({
         style={{ 
           maxHeight,
           minHeight,
-          scrollbarWidth: 'thin',                    // Firefox
-          scrollbarColor: '#4e4e4e #1e1e1e',         // Firefox: thumb track
+          scrollbarWidth: 'thin',
         }}
         onFocus={handleFocus}
         onBlur={handleBlur}
       >
         <ClientOnly
           fallback={
-            <pre className="p-4 text-xs font-mono text-[#d4d4d4] leading-relaxed whitespace-pre-wrap break-all overflow-x-auto bg-[#1e1e1e]">
+            <pre className="p-4 text-xs font-mono text-bright leading-relaxed whitespace-pre-wrap break-all overflow-x-auto">
               {code}
             </pre>
           }
@@ -148,7 +133,7 @@ export default function CodeBlock({
             }}
             style={{
               fontSize: '13px',
-              fontFamily: 'JetBrains Mono, Fira Code, Consolas, monospace',
+              fontFamily: 'var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace)',
             }}
             onChange={handleChange}
             onStatistics={handleStatistics}
@@ -156,15 +141,11 @@ export default function CodeBlock({
         </ClientOnly>
       </div>
 
-      {/* Status bar */}
-      <div className="flex items-center justify-between px-4 py-1.5 bg-[#252526] border-t border-[#3c3c3c] text-[#6e7681] text-xs font-mono">
-        <div className="flex items-center gap-3">
-          <span>Ln {cursorPos.line}, Col {cursorPos.col}</span>
-          <span>UTF-8</span>
-        </div>
+      <div className="flex items-center justify-between px-4 py-1.5 border-t border-border/70 text-subtle text-xs">
+        <span>Ln {cursorPos.line}, Col {cursorPos.col}</span>
         <div className="flex items-center gap-2">
           <span className={`w-2 h-2 rounded-full transition-colors duration-300 ${statusColor}`} />
-          <span className="transition-all duration-300">{statusLabel}</span>
+          <span>{statusLabel}</span>
         </div>
       </div>
     </div>

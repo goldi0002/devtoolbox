@@ -112,26 +112,26 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
 
   if (items.length === 0 || headers.length === 0) {
     return (
-      <div className="p-8 text-center bg-[#1e1e1e] rounded-xl border border-border text-[#808080] font-mono text-xs">
+      <div className="p-8 text-center bg-surface rounded-xl border border-border text-subtle font-mono text-xs">
         <Table size={28} className="mx-auto mb-2 text-[#505050]" />
         <p>No array of objects detected to display in table mode.</p>
-        <p className="text-[11px] text-[#606060] mt-1">Switch to Code or Tree view to inspect the structure.</p>
+        <p className="text-[11px] text-subtle mt-1">Switch to Code or Tree view to inspect the structure.</p>
       </div>
     )
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#1e1e1e] rounded-xl border border-border overflow-hidden font-mono text-xs shadow-lg">
+    <div className="flex flex-col h-full bg-surface rounded-xl border border-border overflow-hidden font-mono text-xs shadow-lg">
       {/* Table Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-[#252526] border-b border-[#3c3c3c]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-bg border-b border-border">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 text-xs text-[#d4d4d4] font-medium">
+          <div className="flex items-center gap-1.5 text-xs text-bright font-medium">
             <Table size={14} className="text-indigo-400" />
             <span>Table View ({items.length} records)</span>
           </div>
 
           <div className="relative">
-            <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#707070]" />
+            <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-subtle" />
             <input
               type="text"
               value={searchTerm}
@@ -140,7 +140,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
                 setCurrentPage(1)
               }}
               placeholder="Filter table rows..."
-              className="pl-7 pr-3 py-1 bg-[#1e1e1e] border border-[#3c3c3c] rounded text-[11px] text-[#e0e0e0] placeholder-[#606060] focus:outline-none focus:border-indigo-500 w-44 sm:w-60"
+              className="pl-7 pr-3 py-1 bg-surface border border-border rounded text-[11px] text-bright placeholder-[#606060] focus:outline-none focus:border-indigo-500 w-44 sm:w-60"
             />
           </div>
         </div>
@@ -149,7 +149,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
           {/* Export CSV Button */}
           <button
             onClick={handleExportCsv}
-            className="px-2.5 py-1 bg-[#2d2d2d] hover:bg-[#383838] text-[#cccccc] hover:text-white rounded text-[11px] flex items-center gap-1.5 transition-colors"
+            className="px-2.5 py-1 bg-border/50 hover:bg-border text-bright hover:text-white rounded text-[11px] flex items-center gap-1.5 transition-colors"
             title="Download table data as CSV"
           >
             <Download size={12} className="text-emerald-400" />
@@ -163,7 +163,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
               setPageSize(Number(e.target.value))
               setCurrentPage(1)
             }}
-            className="bg-[#2d2d2d] border border-[#3c3c3c] rounded px-2 py-1 text-[11px] text-[#cccccc] focus:outline-none"
+            className="bg-border/50 border border-border rounded px-2 py-1 text-[11px] text-bright focus:outline-none"
           >
             <option value="10">10 / page</option>
             <option value="15">15 / page</option>
@@ -177,36 +177,36 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
       <div className="overflow-x-auto overflow-y-auto max-h-[560px]">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#2a2a2b] text-[#cccccc] sticky top-0 z-10 border-b border-[#3c3c3c] text-[11px]">
-              <th className="p-2.5 w-12 text-center text-[#707070]">#</th>
+            <tr className="bg-[#2a2a2b] text-bright sticky top-0 z-10 border-b border-border text-[11px]">
+              <th className="p-2.5 w-12 text-center text-subtle">#</th>
               {headers.map(header => (
                 <th
                   key={header}
                   onClick={() => handleSort(header)}
-                  className="p-2.5 cursor-pointer hover:bg-[#333334] transition-colors whitespace-nowrap"
+                  className="p-2.5 cursor-pointer hover:bg-border/50 transition-colors whitespace-nowrap"
                 >
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[#9cdcfe]">{header}</span>
+                    <span className="text-sky-600 dark:text-sky-300">{header}</span>
                     <ArrowUpDown
                       size={11}
-                      className={sortColumn === header ? 'text-indigo-400' : 'text-[#606060]'}
+                      className={sortColumn === header ? 'text-indigo-400' : 'text-subtle'}
                     />
                   </div>
                 </th>
               ))}
-              <th className="p-2.5 w-16 text-center text-[#707070]">Action</th>
+              <th className="p-2.5 w-16 text-center text-subtle">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#2d2d2d] text-[#d4d4d4]">
+          <tbody className="divide-y divide-[#2d2d2d] text-bright">
             {paginatedItems.map((row, idx) => {
               const globalIndex = (currentPage - 1) * pageSize + idx + 1
               return (
                 <tr
                   key={idx}
-                  className="hover:bg-[#25282a] transition-colors group cursor-pointer"
+                  className="hover:bg-border/50 transition-colors group cursor-pointer"
                   onClick={() => setInspectRow(row)}
                 >
-                  <td className="p-2 text-center text-[#606060] text-[10px]">{globalIndex}</td>
+                  <td className="p-2 text-center text-subtle text-[10px]">{globalIndex}</td>
                   {headers.map(header => {
                     const cellVal = row ? row[header] : undefined
                     return (
@@ -221,7 +221,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
                         e.stopPropagation()
                         setInspectRow(row)
                       }}
-                      className="p-1 rounded bg-[#2d2d2d] hover:bg-indigo-600 text-[#a0a0a0] hover:text-white transition-colors"
+                      className="p-1 rounded bg-border/50 hover:bg-indigo-600 text-bright hover:text-white transition-colors"
                       title="Inspect record JSON"
                       aria-label={`Inspect record ${(currentPage - 1) * pageSize + idx + 1}`}
                     >
@@ -233,7 +233,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
             })}
             {paginatedItems.length === 0 && (
               <tr>
-                <td colSpan={headers.length + 2} className="p-8 text-center text-[#707070] italic">
+                <td colSpan={headers.length + 2} className="p-8 text-center text-subtle italic">
                   No matching records found
                 </td>
               </tr>
@@ -243,7 +243,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
       </div>
 
       {/* Pagination Footer */}
-      <div className="flex items-center justify-between px-3.5 py-2 bg-[#252526] border-t border-[#3c3c3c] text-[11px] text-[#808080]">
+      <div className="flex items-center justify-between px-3.5 py-2 bg-bg border-t border-border text-[11px] text-subtle">
         <div>
           Showing {sortedItems.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} to {Math.min(currentPage * pageSize, sortedItems.length)} of {sortedItems.length} entries
         </div>
@@ -253,18 +253,18 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
             onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
             aria-label="Previous page"
             disabled={currentPage <= 1}
-            className="p-1 rounded bg-[#2d2d2d] hover:bg-[#383838] disabled:opacity-40 disabled:hover:bg-[#2d2d2d] text-[#cccccc]"
+            className="p-1 rounded bg-border/50 hover:bg-border disabled:opacity-40 disabled:hover:bg-border/50 text-bright"
           >
             <ChevronLeft size={14} />
           </button>
-          <span className="px-2 text-[#cccccc]">
+          <span className="px-2 text-bright">
             Page {currentPage} of {totalPages}
           </span>
           <button
             onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
             aria-label="Next page"
             disabled={currentPage >= totalPages}
-            className="p-1 rounded bg-[#2d2d2d] hover:bg-[#383838] disabled:opacity-40 disabled:hover:bg-[#2d2d2d] text-[#cccccc]"
+            className="p-1 rounded bg-border/50 hover:bg-border disabled:opacity-40 disabled:hover:bg-border/50 text-bright"
           >
             <ChevronRight size={14} />
           </button>
@@ -274,24 +274,24 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
       {/* Row Detail Inspection Modal */}
       {inspectRow && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-          <div className="w-full max-w-2xl bg-[#1e1e1e] border border-[#3c3c3c] rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between px-4 py-3 bg-[#252526] border-b border-[#3c3c3c]">
-              <span className="font-mono text-xs text-[#cccccc] font-medium flex items-center gap-1.5">
+          <div className="w-full max-w-2xl bg-surface border border-border rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between px-4 py-3 bg-bg border-b border-border">
+              <span className="font-mono text-xs text-bright font-medium flex items-center gap-1.5">
                 <Eye size={13} className="text-indigo-400" />
                 Row JSON Inspection
               </span>
               <button
                 onClick={() => setInspectRow(null)}
                 aria-label="Close row JSON inspection"
-                className="p-1 text-[#808080] hover:text-white rounded hover:bg-[#383838]"
+                className="p-1 text-subtle hover:text-white rounded hover:bg-border"
               >
                 <X size={14} />
               </button>
             </div>
-            <pre className="p-4 max-h-96 overflow-auto font-mono text-xs text-[#d4d4d4] bg-[#141414] leading-relaxed select-text whitespace-pre-wrap">
+            <pre className="p-4 max-h-96 overflow-auto font-mono text-xs text-bright bg-[#141414] leading-relaxed select-text whitespace-pre-wrap">
               {JSON.stringify(inspectRow, null, 2)}
             </pre>
-            <div className="flex justify-end p-3 bg-[#252526] border-t border-[#3c3c3c]">
+            <div className="flex justify-end p-3 bg-bg border-t border-border">
               <button
                 onClick={() => {
                   navigator.clipboard.writeText(JSON.stringify(inspectRow, null, 2))
@@ -321,11 +321,11 @@ function CellFormatter({ value }: { value: any }) {
     )
   }
   if (typeof value === 'number') {
-    return <span className="text-[#b5cea8]">{value}</span>
+    return <span className="text-emerald-600 dark:text-emerald-300">{value}</span>
   }
   if (typeof value === 'object') {
     return (
-      <span className="text-[#9cdcfe] text-[10px] bg-[#2a2a2b] px-1.5 py-0.5 rounded">
+      <span className="text-sky-600 dark:text-sky-300 text-[10px] bg-[#2a2a2b] px-1.5 py-0.5 rounded">
         {Array.isArray(value) ? `[${value.length} items]` : '{...}'}
       </span>
     )

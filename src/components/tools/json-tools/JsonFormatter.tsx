@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
-import ToolLayout from '../../ToolLayout'
+import { useNavigate } from 'react-router-dom'
+import { serializePipelineToHash } from '../../../utils/pipelineEngine'
 import CodeInput from '../../CodeInput'
 import CodeBlock from '../../CodeBlock'
 import ErrorBanner from '../../ui/ErrorBanner'
@@ -291,160 +292,143 @@ export default function JsonFormatter() {
     },
   })
 
+  const navigate = useNavigate()
+  const sendToPipeline = () => {
+    const hash = serializePipelineToHash({
+      input: output || input,
+      steps: [{ id: 'step-1', operationId: 'json-prettify', enabled: true, options: { indent: 2, sortKeys: false } }],
+    })
+    navigate(`/pipeline-studio#recipe=${hash}`)
+  }
+  const handleCopyOutput = async () => {
+    if (!output) return
+    try {
+      await navigator.clipboard.writeText(output)
+      setCopiedAction('output')
+      setTimeout(() => setCopiedAction(null), 1800)
+    } catch {
+      /* clipboard unavailable */
+    }
+  }
+  const [showQuery, setShowQuery] = useState(false)
+  const formatBytes = (n: number) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} KB`)
+  const views: Array<{ id: ViewMode; label: string }> = [
+    { id: 'split', label: 'Split' },
+    { id: 'tree', label: 'Tree' },
+    { id: 'table', label: 'Table' },
+    { id: 'stats', label: 'Schema' },
+  ]
+  const segBtn = (on: boolean) =>
+    `rounded-lg px-3 py-1 text-[13px] font-medium transition-colors ${on ? 'bg-surface text-bright shadow-soft' : 'text-dim hover:text-bright'}`
+  const outBtn = 'rounded-lg bg-surface px-3 py-1.5 text-[13px] font-medium text-bright shadow-soft transition-colors hover:bg-border/40 disabled:opacity-40'
+  const docRows: Array<[string, string]> = [
+    ['Size', stats ? formatBytes(stats.rawSizeBytes) : '—'],
+    ['Lines', stats ? String(stats.lineCount) : '—'],
+    ['Depth', stats ? String(stats.depth) : '—'],
+    ['Keys', stats ? String(stats.totalKeys) : '—'],
+  ]
+  const setIndentAndRun = (v: IndentOption) => {
+    setIndent(v)
+    handleProcess(input, { ...formatOptions, indent: v })
+  }
+
   return (
-    <ToolLayout
-      title={meta?.name || 'JSON Formatter & Validator'}
-      description={meta?.description || 'High-performance non-blocking JSON beautifier, validator, query filter, tree explorer, and repair tool.'}
-      tag="json"
-    >
-      <div className="space-y-4">
-        {/* ── Main Toolbar ────────────────────────────────────────── */}
-        <div className="p-3 bg-surface border border-border rounded-xl shadow-xs space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
-            {/* Primary Action Buttons */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {/* Beautify (2 spaces) */}
-              <button
-                onClick={() => {
-                  setIndent(2)
-                  handleProcess(input, { ...formatOptions, indent: 2 })
-                }}
-                className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-all flex items-center gap-1.5 ${
-                  indent === 2
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'bg-muted/40 hover:bg-muted text-bright'
-                }`}
-                title="Format with 2 space indentation"
-              >
-                <Braces size={14} />
-                <span>2 Spaces</span>
-              </button>
+    <div className="space-y-4">
+      {/* ── View switcher + export actions ─────────────────────── */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex gap-0.5 rounded-[10px] bg-border/50 p-0.5" role="tablist" aria-label="View mode">
+          {views.map(v => (
+            <button key={v.id} role="tab" aria-selected={viewMode === v.id} onClick={() => setViewMode(v.id)} className={segBtn(viewMode === v.id)}>
+              {v.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button onClick={handleCopyTypeScript} disabled={!isValid || !parsedJson} className={outBtn}>
+            {copiedAction === 'typescript' ? 'Copied' : 'Copy as TypeScript'}
+          </button>
+          <button onClick={handleCopyYaml} disabled={!isValid || !parsedJson} className={outBtn}>
+            {copiedAction === 'yaml' ? 'Copied' : 'Copy YAML'}
+          </button>
+          <button onClick={handleDownloadJson} disabled={!output} className={outBtn}>Download</button>
+          <button onClick={handleCopyOutput} disabled={!output} className="btn-primary !py-1.5 !text-[13px] disabled:opacity-40">
+            {copiedAction === 'output' ? 'Copied' : 'Copy output'}
+          </button>
+        </div>
+      </div>
 
-              {/* Beautify (4 spaces) */}
-              <button
-                onClick={() => {
-                  setIndent(4)
-                  handleProcess(input, { ...formatOptions, indent: 4 })
-                }}
-                className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-all flex items-center gap-1.5 ${
-                  indent === 4
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'bg-muted/40 hover:bg-muted text-bright'
-                }`}
-                title="Format with 4 space indentation"
-              >
-                <Braces size={14} />
-                <span>4 Spaces</span>
-              </button>
+      {/* ── Options row ────────────────────────────────────────── */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="flex gap-0.5 rounded-[10px] bg-border/50 p-0.5">
+          <button onClick={() => setIndentAndRun(2)} aria-pressed={indent === 2} className={segBtn(indent === 2)}>2 spaces</button>
+          <button onClick={() => setIndentAndRun(4)} aria-pressed={indent === 4} className={segBtn(indent === 4)}>4 spaces</button>
+          <button onClick={() => setIndentAndRun('minified')} aria-pressed={indent === 'minified'} className={segBtn(indent === 'minified')}>Minify</button>
+        </div>
 
-              {/* Minify */}
-              <button
-                onClick={() => {
-                  setIndent('minified')
-                  handleProcess(input, { ...formatOptions, indent: 'minified' })
-                }}
-                className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-all flex items-center gap-1.5 ${
-                  indent === 'minified'
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'bg-muted/40 hover:bg-muted text-bright'
-                }`}
-                title="Minify JSON into single compact line"
-              >
-                <Minimize2 size={14} />
-                <span>Minify</span>
-              </button>
+        <label className="flex cursor-pointer items-center gap-2 text-[13px] text-bright">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={sortKeys !== 'none'}
+            aria-label="Sort keys"
+            onClick={() => setSortKeys(sortKeys === 'none' ? 'asc' : 'none')}
+            className={`relative h-[22px] w-[38px] rounded-full transition-colors ${sortKeys !== 'none' ? 'bg-emerald-500' : 'bg-muted'}`}
+          >
+            <span className={`absolute top-0.5 h-[18px] w-[18px] rounded-full bg-white shadow transition-all ${sortKeys !== 'none' ? 'left-[18px]' : 'left-0.5'}`} />
+          </button>
+          Sort keys
+        </label>
 
-              {/* Auto Repair if invalid */}
-              {!isValid && (
-                <button
-                  onClick={handleAutoRepair}
-                  className="px-3 py-1.5 text-xs font-mono font-medium rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 border border-amber-500/30 transition-all flex items-center gap-1.5 animate-pulse"
-                  title="Auto-repair unquoted keys, single quotes, trailing commas, comments, and Python literals"
-                >
-                  <Wrench size={14} />
-                  <span>Auto-Repair JSON</span>
-                </button>
-              )}
+        <button onClick={handleAutoRepair} className="flex items-center gap-1.5 text-[13px] text-bright hover:text-accent" title="Auto-repair unquoted keys, single quotes, trailing commas, comments and Python literals">
+          <Wrench size={13} /> Repair
+        </button>
 
-              {/* Sort Keys Toggle */}
-              <div className="relative inline-block">
-                <select
-                  value={sortKeys}
-                  onChange={(e) => setSortKeys(e.target.value as SortKeyMode)}
-                  className={`px-2.5 py-1.5 text-xs font-mono rounded-lg transition-all appearance-none cursor-pointer pr-7 ${
-                    sortKeys !== 'none'
-                      ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
-                      : 'bg-muted/40 hover:bg-muted text-bright border border-border'
-                  }`}
-                  title="Sort object keys recursively"
-                >
-                  <option value="none">Sort: Off</option>
-                  <option value="asc">Sort: A → Z</option>
-                  <option value="desc">Sort: Z → A</option>
-                  <option value="natural">Sort: Natural</option>
-                  <option value="length">Sort: Length</option>
-                </select>
-                <ArrowDownAZ size={12} className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-dim" />
-              </div>
+        <span
+          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${isValid ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}`}
+        >
+          {isProcessing ? 'Working…' : isValid ? `✓ Valid${execTime > 0 ? ` · ${execTime} ms` : ''}` : 'Invalid JSON'}
+        </span>
 
-              {/* Advanced Options Toggle */}
-              <button
-                onClick={() => setShowAdvancedOptions(!showAdvancedOptions)}
-                className={`px-2.5 py-1.5 text-xs font-mono rounded-lg transition-all flex items-center gap-1 border ${
-                  showAdvancedOptions || caseMode !== 'none' || removeNulls || removeEmptyStrings
-                    ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30'
-                    : 'bg-muted/40 hover:bg-muted text-dim border-border'
-                }`}
-                title="Toggle case conversion and cleaning options"
-              >
-                <SlidersHorizontal size={13} />
-                <span>Transforms</span>
-              </button>
-            </div>
+        <div className="ml-auto flex items-center gap-2">
+          <button onClick={() => setShowAdvancedOptions(!showAdvancedOptions)} className={`text-[13px] ${showAdvancedOptions ? 'text-accent' : 'text-dim hover:text-bright'}`}>
+            Transforms
+          </button>
+          <button onClick={() => setShowQuery(!showQuery)} className={`text-[13px] ${showQuery || filterQuery ? 'text-accent' : 'text-dim hover:text-bright'}`}>
+            Query
+          </button>
+          <select
+            aria-label="Load sample JSON"
+            onChange={(e) => {
+              if (e.target.value) {
+                handleLoadSample(e.target.value as any)
+                e.target.value = ''
+              }
+            }}
+            defaultValue=""
+            className="rounded-lg bg-border/50 px-2.5 py-1 text-[13px] text-bright focus:outline-none focus:ring-2 focus:ring-accent"
+          >
+            <option value="" disabled>Load sample…</option>
+            <option value="ecommerce">E-Commerce API Payload</option>
+            <option value="github">GitHub Repository API</option>
+            <option value="large_benchmark">1,000 Records Benchmark</option>
+            <option value="broken">Broken JSON (Test Auto-Repair)</option>
+            <option value="weather">Weather Forecast GeoJSON</option>
+          </select>
+        </div>
+      </div>
 
-            {/* Right: Sample Presets & Status Benchmark */}
-            <div className="flex items-center gap-2">
-              {/* Execution time pill */}
-              {execTime > 0 && isValid && (
-                <div className="hidden sm:flex items-center gap-1 text-[11px] font-mono px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  <Zap size={11} />
-                  <span>{execTime}ms</span>
-                </div>
-              )}
-
-              {/* Sample Generator Dropdown */}
-              <div className="relative inline-block">
-                <select
-                  onChange={(e) => {
-                    if (e.target.value) {
-                      handleLoadSample(e.target.value as any)
-                      e.target.value = ''
-                    }
-                  }}
-                  defaultValue=""
-                  className="bg-muted/50 border border-border rounded-lg px-2.5 py-1.5 text-xs font-mono text-bright hover:bg-muted focus:outline-none focus:border-indigo-500 cursor-pointer"
-                >
-                  <option value="" disabled>Load Sample JSON...</option>
-                  <option value="ecommerce">E-Commerce API Payload</option>
-                  <option value="github">GitHub Repository API</option>
-                  <option value="large_benchmark">1,000 Records Benchmark</option>
-                  <option value="broken">Broken JSON (Test Auto-Repair)</option>
-                  <option value="weather">Weather Forecast GeoJSON</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
+      {(showAdvancedOptions || showQuery) && (
+        <div className="space-y-2.5 rounded-xl bg-surface p-3 shadow-soft">
           {/* Advanced Transformations Collapsible Bar */}
           {showAdvancedOptions && (
-            <div className="pt-2.5 border-t border-border flex flex-wrap items-center gap-4 text-xs font-mono text-dim animate-in fade-in duration-150">
+            <div className="pt-2.5 border-t border-border/70 flex flex-wrap items-center gap-4 text-xs  text-dim animate-in fade-in duration-150">
               {/* Case Conversion */}
               <div className="flex items-center gap-1.5">
                 <span>Key Case:</span>
                 <select
                   value={caseMode}
                   onChange={(e) => setCaseMode(e.target.value as CaseMode)}
-                  className="bg-muted/50 border border-border rounded px-2 py-1 text-bright text-xs focus:outline-none focus:border-indigo-500"
+                  className="bg-border/50 rounded-md px-2 py-1 text-bright text-xs focus:outline-none focus:ring-2 focus:ring-accent"
                 >
                   <option value="none">Original</option>
                   <option value="camel">camelCase</option>
@@ -464,7 +448,7 @@ export default function JsonFormatter() {
                     const val = e.target.value
                     setIndent(val === '\t' ? '\t' : (val === 'minified' ? 'minified' : Number(val) as IndentOption))
                   }}
-                  className="bg-muted/50 border border-border rounded px-2 py-1 text-bright text-xs focus:outline-none focus:border-indigo-500"
+                  className="bg-border/50 rounded-md px-2 py-1 text-bright text-xs focus:outline-none focus:ring-2 focus:ring-accent"
                 >
                   <option value="2">2 Spaces</option>
                   <option value="3">3 Spaces</option>
@@ -498,18 +482,19 @@ export default function JsonFormatter() {
               {/* Quick Escape / Unescape */}
               <button
                 onClick={handleEscapeToggle}
-                className="px-2 py-1 rounded bg-muted/40 hover:bg-muted text-bright border border-border transition-colors text-xs"
+                className="px-2 py-1 rounded bg-border/50 hover:bg-border text-bright transition-colors text-xs"
                 title="Escape quotes and newlines for embedding in strings or unescape JSON string"
               >
                 Escape / Unescape String
               </button>
             </div>
           )}
-
+          {showQuery && (
+            <div className="pt-0">
           {/* ── Filter & Query Bar ─────────────────────────────────── */}
-          <div className="pt-2.5 border-t border-border flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 text-xs font-mono text-dim">
-              <Filter size={13} className="text-indigo-400" />
+          <div className="pt-2.5 border-t border-border/70 flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1 text-xs  text-dim">
+              <Filter size={13} className="text-accent" />
               <span>Query:</span>
             </div>
 
@@ -517,7 +502,7 @@ export default function JsonFormatter() {
             <select
               value={queryEngine}
               onChange={(e) => setQueryEngine(e.target.value as QueryEngine)}
-              className="bg-muted/50 border border-border rounded px-2 py-1 text-bright text-xs font-mono focus:outline-none"
+              className="bg-border/50 rounded-md px-2 py-1 text-bright text-xs  focus:outline-none"
             >
               <option value="path">JSONPath / Dot Path (e.g. $.data.products[*].name)</option>
               <option value="jsexpr">JavaScript Expression (e.g. x =&gt; x.price &gt; 100)</option>
@@ -537,7 +522,7 @@ export default function JsonFormatter() {
                     ? 'Enter filter expression (e.g. x => x.score > 4)...'
                     : 'Search keys and values across entire JSON tree...'
                 }
-                className="w-full px-3 py-1 bg-muted/30 border border-border rounded text-xs font-mono text-bright placeholder-dim/50 focus:outline-none focus:border-indigo-500"
+                className="w-full px-3 py-1 bg-border/50 rounded-md text-xs  text-bright placeholder-dim/50 focus:outline-none focus:ring-2 focus:ring-accent"
               />
               {filterQuery && (
                 <button
@@ -552,21 +537,24 @@ export default function JsonFormatter() {
 
             {/* Query Result Count or Error Badge */}
             {queryMatchCount !== null && !queryError && filterQuery && (
-              <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[11px] font-mono">
+              <span className="px-2 py-0.5 rounded bg-accent-soft text-accent text-[11px] ">
                 {queryMatchCount} {queryMatchCount === 1 ? 'match' : 'matches'}
               </span>
             )}
             {queryError && (
-              <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[11px] font-mono truncate max-w-xs">
+              <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[11px]  truncate max-w-xs">
                 Query error: {queryError}
               </span>
             )}
           </div>
+            </div>
+          )}
         </div>
+      )}
 
         {/* ── Error Banner With Precise Location & Repair ────────── */}
         {!isValid && errorDetail && (
-          <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl font-mono text-xs text-rose-200 shadow-sm space-y-2.5">
+          <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl  text-xs text-rose-200 shadow-sm space-y-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 font-semibold text-rose-400">
                 <span>Syntax Error at Line {errorDetail.line}, Column {errorDetail.column}</span>
@@ -597,97 +585,10 @@ export default function JsonFormatter() {
           </div>
         )}
 
-        {/* ── View Mode Selector Tabs & Export Actions ───────────── */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          {/* View Mode Buttons */}
-          <div className="flex items-center gap-1 p-1 bg-surface border border-border rounded-xl">
-            <button
-              onClick={() => setViewMode('split')}
-              className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-all flex items-center gap-1.5 ${
-                viewMode === 'split'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-dim hover:text-bright hover:bg-muted/40'
-              }`}
-            >
-              <Split size={13} />
-              <span>Split Editor</span>
-            </button>
 
-            <button
-              onClick={() => setViewMode('tree')}
-              className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-all flex items-center gap-1.5 ${
-                viewMode === 'tree'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-dim hover:text-bright hover:bg-muted/40'
-              }`}
-            >
-              <Layers size={13} />
-              <span>Tree Explorer</span>
-            </button>
-
-            <button
-              onClick={() => setViewMode('table')}
-              className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-all flex items-center gap-1.5 ${
-                viewMode === 'table'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-dim hover:text-bright hover:bg-muted/40'
-              }`}
-            >
-              <Table size={13} />
-              <span>Table Grid</span>
-            </button>
-
-            <button
-              onClick={() => setViewMode('stats')}
-              className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-all flex items-center gap-1.5 ${
-                viewMode === 'stats'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-dim hover:text-bright hover:bg-muted/40'
-              }`}
-            >
-              <BarChart3 size={13} />
-              <span>Schema & Stats</span>
-            </button>
-          </div>
-
-          {/* Quick Export Actions */}
-          <div className="flex items-center gap-2">
-            {/* TypeScript Interface */}
-            <button
-              onClick={handleCopyTypeScript}
-              disabled={!isValid || !parsedJson}
-              className="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-surface hover:bg-muted text-dim hover:text-bright border border-border transition-colors flex items-center gap-1.5 disabled:opacity-40"
-              title="Generate & copy TypeScript interfaces"
-            >
-              {copiedAction === 'typescript' ? <Check size={13} className="text-emerald-400" /> : <FileCode size={13} className="text-sky-400" />}
-              <span>{copiedAction === 'typescript' ? 'TS Copied!' : 'Copy TS'}</span>
-            </button>
-
-            {/* YAML Export */}
-            <button
-              onClick={handleCopyYaml}
-              disabled={!isValid || !parsedJson}
-              className="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-surface hover:bg-muted text-dim hover:text-bright border border-border transition-colors flex items-center gap-1.5 disabled:opacity-40"
-              title="Convert & copy as YAML"
-            >
-              {copiedAction === 'yaml' ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} className="text-amber-400" />}
-              <span>{copiedAction === 'yaml' ? 'YAML Copied!' : 'Copy YAML'}</span>
-            </button>
-
-            {/* Download JSON */}
-            <button
-              onClick={handleDownloadJson}
-              disabled={!output}
-              className="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-surface hover:bg-muted text-dim hover:text-bright border border-border transition-colors flex items-center gap-1.5 disabled:opacity-40"
-              title="Download formatted JSON file"
-            >
-              <FileDown size={13} className="text-emerald-400" />
-              <span>Download</span>
-            </button>
-          </div>
-        </div>
-
-        {/* ── Active View Rendering ───────────────────────────────── */}
+      {/* ── Workspace ──────────────────────────────────────────── */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_240px]">
+        <div className="min-w-0">
         {viewMode === 'split' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
             {/* Input Editor */}
@@ -696,12 +597,12 @@ export default function JsonFormatter() {
                 value={input}
                 onChange={setInput}
                 language="json"
-                label="Raw JSON Input"
+                label="input.json"
                 placeholder="Paste or drop JSON here..."
                 minHeight="420px"
                 maxHeight="650px"
                 sampleValue={INITIAL_SAMPLE}
-                sampleLabel="Load Sample"
+                sampleLabel="Sample"
               />
             </div>
 
@@ -714,8 +615,8 @@ export default function JsonFormatter() {
                   filterQuery
                     ? `filtered.json (${queryMatchCount ?? 0} matches)`
                     : indent === 'minified'
-                    ? 'minified.json'
-                    : 'formatted.json'
+                    ? 'output.min.json'
+                    : 'output.json'
                 }
                 status={isProcessing ? 'loading' : isValid ? 'ready' : 'error'}
                 minHeight="420px"
@@ -731,7 +632,7 @@ export default function JsonFormatter() {
             {isValid && parsedJson ? (
               <JsonTreeView data={parsedJson} maxInitialDepth={2} />
             ) : (
-              <div className="p-8 text-center bg-[#1e1e1e] rounded-xl border border-border text-[#808080] font-mono text-xs">
+              <div className="p-8 text-center bg-surface rounded-xl border border-border text-subtle font-mono text-xs">
                 <p>Enter valid JSON in the editor to inspect the interactive tree hierarchy.</p>
               </div>
             )}
@@ -743,7 +644,7 @@ export default function JsonFormatter() {
             {isValid && parsedJson ? (
               <JsonTableView data={parsedJson} />
             ) : (
-              <div className="p-8 text-center bg-[#1e1e1e] rounded-xl border border-border text-[#808080] font-mono text-xs">
+              <div className="p-8 text-center bg-surface rounded-xl border border-border text-subtle font-mono text-xs">
                 <p>Enter valid JSON in the editor to inspect tabular data.</p>
               </div>
             )}
@@ -755,13 +656,49 @@ export default function JsonFormatter() {
             {stats ? (
               <JsonStatsPanel stats={stats} />
             ) : (
-              <div className="p-8 text-center bg-[#1e1e1e] rounded-xl border border-border text-[#808080] font-mono text-xs">
+              <div className="p-8 text-center bg-surface rounded-xl border border-border text-subtle font-mono text-xs">
                 <p>Provide valid JSON to view structure metrics and memory footprint analytics.</p>
               </div>
             )}
           </div>
         )}
+        </div>
+
+        <aside className="space-y-5" aria-label="Inspector">
+          <div>
+            <h2 className="mb-1.5 px-1 text-xs font-semibold text-subtle">Document</h2>
+            <div className="divide-y divide-border/70 rounded-xl bg-surface shadow-soft">
+              {docRows.map(([k, v]) => (
+                <div key={k} className="flex items-center justify-between px-3.5 py-2 text-[13px]">
+                  <span className="text-dim">{k}</span>
+                  <b className="font-semibold text-bright tabular-nums">{v}</b>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h2 className="mb-1.5 px-1 text-xs font-semibold text-subtle">Send to</h2>
+            <div className="divide-y divide-border/70 overflow-hidden rounded-xl bg-surface shadow-soft">
+              {[
+                ['JSON → TypeScript', handleCopyTypeScript],
+                ['JSON → YAML', handleCopyYaml],
+                ['JSON Schema', () => setViewMode('stats')],
+                ['Add to pipeline', sendToPipeline],
+              ].map(([label, fn]) => (
+                <button key={label as string} onClick={fn as () => void} disabled={!isValid} className="flex w-full items-center justify-between px-3.5 py-2 text-left text-[13px] text-bright transition-colors hover:bg-border/40 disabled:opacity-40">
+                  {label as string}
+                  <span className="text-subtle">›</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </aside>
       </div>
-    </ToolLayout>
+
+      <div className="flex items-center justify-between rounded-lg bg-border/40 px-3.5 py-1.5 text-xs text-subtle">
+        <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Runs locally · Web Worker · UTF-8</span>
+        <span>{stats ? `${formatBytes(stats.rawSizeBytes)} · ${stats.lineCount} lines` : ''}</span>
+      </div>
+    </div>
   )
 }

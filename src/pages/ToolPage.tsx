@@ -149,41 +149,27 @@ export default function ToolPage() {
         toolName={meta.name}
       />
 
-      {/* ── Breadcrumb ───────────────────────────────────────────────────── */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 mb-5 text-xs">
-        <Link to="/" className="text-subtle hover:text-accent transition-colors">Home</Link>
-        <span className="text-muted">›</span>
-        <Link to="/tools" className="text-subtle hover:text-accent transition-colors">Tools</Link>
-        <span className="text-muted">›</span>
-        <Link to={`/tools/${meta.category}`} className="text-subtle hover:text-accent transition-colors">
-          {categoryLabels[meta.category]}
-        </Link>
-        <span className="text-muted">›</span>
-        <span className="text-dim font-medium">{meta.name}</span>
-      </nav>
-
       {/* ── Workspace Header ─────────────────────────────────────────────── */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <ToolTile slug={meta.slug} category={meta.category} icon={meta.icon} size="lg" />
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-display text-bright">{meta.name}</h1>
-              <span className="tag text-[10px]">{meta.tag}</span>
-            </div>
-            <p className="mt-0.5 text-xs text-dim">Runs in your browser · No server calls · Private by design</p>
+        <div className="flex min-w-0 items-center gap-3">
+          <ToolTile slug={meta.slug} category={meta.category} icon={meta.icon} size="md" />
+          <div className="min-w-0">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-subtle">
+              <Link to="/tools" className="hover:text-accent">Tools</Link>
+              <span className="text-muted">›</span>
+              <Link to={`/tools/${meta.category}`} className="hover:text-accent">{categoryLabels[meta.category]}</Link>
+            </nav>
+            <h1 className="truncate text-xl font-display text-bright">{meta.name}</h1>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => toggleFavorite(meta.slug)}
-            className={`chip ${favoriteSet.has(meta.slug) ? 'chip-active' : ''}`}
-            aria-pressed={favoriteSet.has(meta.slug)}
-          >
-            {favoriteSet.has(meta.slug) ? '★ Favorited' : '☆ Add favorite'}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => toggleFavorite(meta.slug)}
+          className="rounded-lg bg-surface px-3 py-1.5 text-[13px] font-medium text-bright shadow-soft transition-colors hover:bg-border/40"
+          aria-pressed={favoriteSet.has(meta.slug)}
+        >
+          {favoriteSet.has(meta.slug) ? '★ Pinned' : '☆ Pin'}
+        </button>
       </div>
 
       {/* ── Tool Interactive Workspace ──────────────────────────────────── */}

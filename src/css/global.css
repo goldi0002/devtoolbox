@@ -280,3 +280,21 @@
 .cm-scroller::-webkit-scrollbar-thumb:hover {
   background: var(--color-subtle);
 }
+
+/* Code editor syntax colours (see src/lib/editorTheme.ts) */
+:root {
+  --syn-key: #0033b3;
+  --syn-string: #c41a16;
+  --syn-number: #1c00cf;
+  --syn-keyword: #aa0d91;
+  --syn-comment: #6e7681;
+  --syn-fn: #326d74;
+}
+.dark {
+  --syn-key: #79b8ff;
+  --syn-string: #ff8a80;
+  --syn-number: #b4a7ff;
+  --syn-keyword: #e08fff;
+  --syn-comment: #8b949e;
+  --syn-fn: #7fd1c4;
+}
