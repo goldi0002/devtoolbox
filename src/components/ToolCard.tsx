@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Star } from 'lucide-react'
 import { useToolPreferences } from '../hooks/useToolPreferences'
-import ToolIcon from './ui/ToolIcon'
+import ToolTile from './ui/ToolTile'
 import type { ToolCategory } from '../tools/tool-meta'
 
 interface ToolCardProps {
@@ -11,15 +11,13 @@ interface ToolCardProps {
   tag: string
   category?: ToolCategory | string
   icon?: string
+  /** Kept for call-site compatibility; cards no longer animate in. */
   index?: number
 }
 
-export default function ToolCard({ slug, title, description, tag, category, icon, index = 0 }: ToolCardProps) {
+export default function ToolCard({ slug, title, description, tag, category, icon }: ToolCardProps) {
   const { favoriteSet, toggleFavorite } = useToolPreferences()
   const isFavorited = favoriteSet.has(slug)
-
-  const delays = ['stagger-1', 'stagger-2', 'stagger-3', 'stagger-4', 'stagger-5']
-  const delay = delays[index % delays.length]
 
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -30,57 +28,30 @@ export default function ToolCard({ slug, title, description, tag, category, icon
   return (
     <Link
       to={`/${slug}`}
-      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/80
-                  bg-surface/85 backdrop-blur-xl p-5 transition-all duration-300
-                  hover:-translate-y-1.5 hover:border-indigo-500/60 hover:shadow-xl hover:shadow-indigo-500/10
-                  animate-slide-up ${delay}`}
+      className="group flex h-full gap-3.5 rounded-xl bg-surface p-4 shadow-soft transition-shadow duration-200 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
-      {/* Top gradient glow bar */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
+      <ToolTile slug={slug} category={category} icon={icon} size="md" />
 
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-500/20 group-hover:scale-110 transition-transform">
-            <ToolIcon slug={slug} category={category} name={icon} withBadge={false} size={18} />
-          </div>
-          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-muted/60 text-indigo-400 border border-border/60 truncate">
-            {tag}
-          </span>
-        </div>
-        <div className="flex items-center gap-1.5 shrink-0">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-[14px] font-semibold leading-snug text-bright">{title}</h3>
           <button
             type="button"
             onClick={handleFavoriteClick}
-            className={`p-1.5 rounded-lg transition-all ${
+            className={`-mr-1 -mt-0.5 shrink-0 rounded-md p-1 transition-all ${
               isFavorited
-                ? 'text-amber-400 bg-amber-400/10 border border-amber-400/20'
-                : 'text-subtle/50 opacity-0 group-hover:opacity-100 hover:text-amber-400 hover:bg-muted'
+                ? 'text-amber-400'
+                : 'text-subtle opacity-0 hover:text-amber-400 focus-visible:opacity-100 group-hover:opacity-100'
             }`}
             title={isFavorited ? 'Unpin tool' : 'Pin tool'}
             aria-label={`${isFavorited ? 'Unpin' : 'Pin'} ${title}`}
           >
-            <Star className={`w-3.5 h-3.5 ${isFavorited ? 'fill-amber-400' : ''}`} />
+            <Star className={`h-3.5 w-3.5 ${isFavorited ? 'fill-amber-400' : ''}`} />
           </button>
-          <span className="text-subtle transition-all duration-300 group-hover:translate-x-1 group-hover:text-indigo-400">
-            →
-          </span>
         </div>
-      </div>
-
-      <h3 className="mb-2 font-sans text-base font-bold text-bright transition-colors group-hover:text-indigo-400">
-        {title}
-      </h3>
-      <p className="mb-5 font-sans text-xs leading-relaxed text-dim flex-1">{description}</p>
-
-      <div className="flex items-center justify-between pt-3 border-t border-border/60 mt-auto">
-        <span className="font-mono text-[11px] text-muted group-hover:text-subtle transition-colors">
-          /{slug}
-        </span>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-muted/40 text-subtle">
-          Client-side
+        <p className="mt-0.5 line-clamp-2 flex-1 text-[12.5px] leading-relaxed text-dim">{description}</p>
+        <span className="mt-2.5 inline-flex w-fit items-center rounded-full bg-border/60 px-2 py-0.5 text-[11px] font-medium text-dim">
+          {tag}
         </span>
       </div>
     </Link>

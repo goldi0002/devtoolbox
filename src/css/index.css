@@ -74,9 +74,9 @@
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 bg-transparent border border-border text-dim
-           px-4 py-2 rounded-md text-sm font-medium font-sans transition-all duration-200
-           hover:border-accent hover:text-bright hover:bg-accent-soft;
+    @apply inline-flex items-center justify-center gap-2 bg-surface text-bright shadow-soft
+           px-4 py-2 rounded-md text-sm font-medium font-sans transition-all duration-150
+           hover:bg-border/40 active:bg-border/70;
   }
 
   .input-base {

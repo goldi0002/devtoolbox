@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import ToolCard from '../components/ToolCard'
-import ToolIcon from '../components/ui/ToolIcon'
+import ToolTile from '../components/ui/ToolTile'
 import ErrorBoundary from '../components/ErrorBoundary'
 import { tools, categoryLabels } from '../tools/registry'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
 import { useToolPreferences } from '../hooks/useToolPreferences'
-import { Search, ShieldCheck, Zap, Lock, Sparkles, ArrowRight, Clock, LayoutGrid, Workflow, Copy, Check, Hash, Terminal, Cpu } from 'lucide-react'
+import { Search, ShieldCheck, Zap, Lock, Sparkles, ArrowRight, Workflow, Copy, Check, Hash, Terminal } from 'lucide-react'
 
 // Category counts for the stats strip
 const categoryCounts = tools.reduce<Record<string, number>>((acc, t) => {
@@ -17,13 +17,6 @@ const categoryCounts = tools.reduce<Record<string, number>>((acc, t) => {
 
 const topCategories = Object.entries(categoryCounts)
   .sort((a, b) => b[1] - a[1])
-
-const PERKS = [
-  { icon: ShieldCheck, label: 'No Ads & No Tracking' },
-  { icon: Zap, label: '100% In-Browser Memory' },
-  { icon: Lock, label: 'Zero Server Roundtrips' },
-  { icon: Sparkles, label: 'Free & Open Source' },
-]
 
 export default function Home() {
   usePageTitle('Home')
@@ -64,8 +57,84 @@ export default function Home() {
     }
   ]
 
+  const quickActions = [
+    {
+      key: 'uuid',
+      label: 'Generate UUID v4',
+      done: 'Copied to clipboard!',
+      hint: 'Copy random v4',
+      copied: copiedUuid,
+      Icon: Terminal,
+      color: '#5e5ce6',
+      run: () => {
+        navigator.clipboard.writeText(crypto.randomUUID())
+        setCopiedUuid(true)
+        setTimeout(() => setCopiedUuid(false), 2000)
+      },
+    },
+    {
+      key: 'hash',
+      label: 'Generate SHA-256',
+      done: 'Hash copied!',
+      hint: 'Copy sample hash',
+      copied: copiedHash,
+      Icon: Hash,
+      color: '#ff9f0a',
+      run: async () => {
+        const text = 'dev-toolbox-sample-' + Date.now()
+        const hashBuffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+        const hashHex = Array.from(new Uint8Array(hashBuffer))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('')
+        navigator.clipboard.writeText(hashHex)
+        setCopiedHash(true)
+        setTimeout(() => setCopiedHash(false), 2000)
+      },
+    },
+    {
+      key: 'base64',
+      label: 'Sample Base64',
+      done: 'Base64 copied!',
+      hint: 'Encode & copy',
+      copied: copiedBase64,
+      Icon: Sparkles,
+      color: '#ff375f',
+      run: () => {
+        navigator.clipboard.writeText(btoa('ToolBox4Devs-' + new Date().toISOString()))
+        setCopiedBase64(true)
+        setTimeout(() => setCopiedBase64(false), 2000)
+      },
+    },
+  ]
+
+  const trust = [
+    {
+      Icon: ShieldCheck,
+      color: '#30d158',
+      title: '100% client-side privacy',
+      text: 'Your code, API keys, JSON strings and secrets never leave your device. All parsing, hashing and encoding happens inside your browser.',
+    },
+    {
+      Icon: Zap,
+      color: '#ff9f0a',
+      title: 'Zero latency, offline ready',
+      text: 'No network round-trips or server bottlenecks. Every transformation runs locally at native JavaScript and WebAssembly speed.',
+    },
+    {
+      Icon: Lock,
+      color: '#5e5ce6',
+      title: 'No ads, trackers or bloat',
+      text: 'No telemetry, popups or cookie banners. Just clean, developer-focused utilities designed for high productivity.',
+    },
+  ]
+
+  const segment = (active: boolean) =>
+    `shrink-0 whitespace-nowrap rounded-md px-3 py-1 text-[13px] font-medium transition-all ${
+      active ? 'bg-surface text-bright shadow-soft' : 'text-dim hover:text-bright'
+    }`
+
   return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-10">
       <SEO
         title="ToolBox4Devs — Free Online Developer Tools & Client-Side Utilities"
         description={`Access ${tools.length}+ fast, private client-side developer tools running 100% in your browser. JSON formatters, JWT decoders, Base64 encoders, UUID generators, and regex testers with zero tracking.`}
@@ -95,268 +164,155 @@ export default function Home() {
         }))}
       />
 
-      {/* ── Modern Glassmorphic Hero Section ───────────────────────────────── */}
-      <section className="relative pt-4 pb-8 sm:pt-8 sm:pb-12 text-center">
-        {/* Refined subtle gradient backdrop */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[34rem] bg-gradient-to-tr from-indigo-500/10 via-violet-500/10 to-cyan-500/10 rounded-full blur-[100px] pointer-events-none -z-10" />
-
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 backdrop-blur-md text-indigo-500 dark:text-indigo-400 text-xs font-mono font-medium mb-6 shadow-xs">
-          <Cpu size={14} className="animate-spin" style={{ animationDuration: '8s' }} />
-          <span>{tools.length} High-Performance Utilities • 100% Local V8 Memory</span>
-        </div>
-
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-bright mb-4 font-sans leading-[1.15]">
+      {/* ── Hero: headline, live search and quick actions ─────────────────── */}
+      <section className="mb-10">
+        <h1 className="mb-2 text-3xl font-bold leading-[1.1] tracking-tight text-bright sm:text-4xl lg:text-[2.75rem]">
           The Private Toolkit for <br className="hidden sm:inline" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 dark:from-indigo-400 dark:via-violet-400 dark:to-cyan-400">
-            Modern Engineers
-          </span>
+          <span className="text-accent">Modern Engineers</span>
         </h1>
-
-        <p className="max-w-2xl mx-auto text-dim text-sm sm:text-base leading-relaxed mb-8">
-          Lightning-fast formatters, encoders, cryptographic generators, and inspectors running directly in your browser memory. Zero tracking, zero server calls.
+        <p className="mb-6 max-w-2xl text-[15px] leading-relaxed text-dim">
+          {tools.length} formatters, encoders, cryptographic generators and inspectors that run directly in your
+          browser memory. Zero tracking, zero server calls.
         </p>
 
-        {/* Live Command Palette & Search Bar */}
-        <div className="max-w-2xl mx-auto relative mb-6">
-          <div className="relative flex items-center shadow-lg hover:shadow-xl rounded-2xl bg-surface/90 backdrop-blur-xl border border-border hover:border-indigo-500/50 focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/15 transition-all">
-            <Search className="absolute left-4 text-indigo-500 dark:text-indigo-400" size={20} />
+        <div className="overflow-hidden rounded-xl bg-surface shadow-soft focus-within:ring-2 focus-within:ring-accent">
+          <div className="relative flex items-center">
+            <Search className="absolute left-4 text-accent" size={19} aria-hidden="true" />
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search tools instantly (e.g. JSON, Base64, JWT, Hash, Regex)..."
-              className="w-full pl-12 pr-28 py-3.5 sm:py-4 bg-transparent text-bright placeholder:text-subtle text-sm font-medium focus:outline-none"
+              className="w-full bg-transparent py-3.5 pl-11 pr-24 text-[15px] text-bright placeholder:text-subtle focus:outline-none sm:py-4"
             />
-            <div className="absolute right-3 flex items-center gap-1.5">
+            <div className="absolute right-3 flex items-center">
               {searchQuery ? (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="text-xs font-mono text-subtle hover:text-bright px-3 py-1 rounded-xl bg-muted/60 hover:bg-muted transition-colors"
+                  className="rounded-md bg-border/60 px-2.5 py-1 text-xs font-medium text-dim transition-colors hover:bg-border"
                 >
                   Clear
                 </button>
               ) : (
-                <kbd className="hidden sm:inline-block px-2.5 py-1 text-[11px] font-mono text-indigo-500 dark:text-indigo-300 bg-indigo-500/10 border border-indigo-500/25 rounded-xl">
+                <kbd className="hidden rounded-md bg-border/60 px-2 py-0.5 text-[11px] font-medium text-subtle sm:inline-block">
                   ⌘K
                 </kbd>
               )}
             </div>
           </div>
-        </div>
 
-        {/* Interactive Quick Utilities Dock */}
-        <div className="max-w-3xl mx-auto mb-7 p-4 sm:p-5 bg-surface/80 backdrop-blur-2xl border border-border/80 rounded-2xl shadow-md">
-          <div className="text-xs font-mono text-subtle mb-3 text-left px-1 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-indigo-500 dark:text-indigo-400 font-bold uppercase tracking-wider text-[11px]">
-              <Sparkles size={14} className="animate-bounce" />
-              Instant Client Quick Dock
-            </span>
-            <span className="text-[11px] text-subtle">Click to execute instantly in browser</span>
+          <div className="flex flex-col gap-2 border-t border-border px-3 py-2.5 sm:flex-row sm:items-center">
+            <span className="px-1 text-xs font-medium text-subtle sm:mr-1">Quick actions</span>
+            {quickActions.map(({ key, label, done, hint, copied, Icon, color, run }) => (
+              <button
+                key={key}
+                onClick={run}
+                className="group flex items-center gap-2.5 rounded-lg bg-border/40 px-2.5 py-1.5 text-left transition-colors hover:bg-border/70"
+              >
+                <span
+                  className="grid h-6 w-6 shrink-0 place-items-center rounded-[6px] text-white"
+                  style={{ backgroundColor: color }}
+                  aria-hidden="true"
+                >
+                  <Icon size={13} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-[13px] font-medium leading-tight text-bright">{label}</span>
+                  <span className="block truncate text-[11px] leading-tight text-subtle">{copied ? done : hint}</span>
+                </span>
+                {copied ? (
+                  <Check size={14} className="ml-1 shrink-0 text-[#30d158]" />
+                ) : (
+                  <Copy size={14} className="ml-1 shrink-0 text-subtle transition-colors group-hover:text-bright" />
+                )}
+              </button>
+            ))}
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {/* Quick UUID v4 */}
-            <button
-              onClick={() => {
-                const uuid = crypto.randomUUID()
-                navigator.clipboard.writeText(uuid)
-                setCopiedUuid(true)
-                setTimeout(() => setCopiedUuid(false), 2000)
-              }}
-              className="p-3 text-xs font-mono bg-bg/80 hover:bg-indigo-500/10 hover:border-indigo-500/50 border border-border/80 rounded-xl text-bright transition-all text-left flex items-center justify-between group shadow-2xs"
-            >
-              <div className="flex items-center gap-2.5 truncate">
-                <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-500/20 group-hover:scale-105 transition-transform">
-                  <Terminal size={15} />
-                </div>
-                <div className="truncate">
-                  <div className="font-bold truncate text-bright">Generate UUID v4</div>
-                  <div className="text-[10px] text-subtle truncate">{copiedUuid ? 'Copied to clipboard!' : 'Copy random v4'}</div>
-                </div>
-              </div>
-              {copiedUuid ? <Check size={15} className="text-emerald-500 shrink-0" /> : <Copy size={15} className="text-subtle group-hover:text-indigo-500 transition-colors shrink-0" />}
-            </button>
-
-            {/* Quick SHA-256 Hash */}
-            <button
-              onClick={async () => {
-                const text = "dev-toolbox-sample-" + Date.now()
-                const msgBuffer = new TextEncoder().encode(text)
-                const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer)
-                const hashArray = Array.from(new Uint8Array(hashBuffer))
-                const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
-                navigator.clipboard.writeText(hashHex)
-                setCopiedHash(true)
-                setTimeout(() => setCopiedHash(false), 2000)
-              }}
-              className="p-3 text-xs font-mono bg-bg/80 hover:bg-purple-500/10 hover:border-purple-500/50 border border-border/80 rounded-xl text-bright transition-all text-left flex items-center justify-between group shadow-2xs"
-            >
-              <div className="flex items-center gap-2.5 truncate">
-                <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-500 dark:text-purple-400 flex items-center justify-center shrink-0 border border-purple-500/20 group-hover:scale-105 transition-transform">
-                  <Hash size={15} />
-                </div>
-                <div className="truncate">
-                  <div className="font-bold truncate text-bright">Generate SHA-256</div>
-                  <div className="text-[10px] text-subtle truncate">{copiedHash ? 'Hash copied!' : 'Copy sample hash'}</div>
-                </div>
-              </div>
-              {copiedHash ? <Check size={15} className="text-emerald-500 shrink-0" /> : <Copy size={15} className="text-subtle group-hover:text-purple-500 transition-colors shrink-0" />}
-            </button>
-
-            {/* Quick Base64 Encode */}
-            <button
-              onClick={() => {
-                const sample = "ToolBox4Devs-" + new Date().toISOString()
-                const encoded = btoa(sample)
-                navigator.clipboard.writeText(encoded)
-                setCopiedBase64(true)
-                setTimeout(() => setCopiedBase64(false), 2000)
-              }}
-              className="p-3 text-xs font-mono bg-bg/80 hover:bg-pink-500/10 hover:border-pink-500/50 border border-border/80 rounded-xl text-bright transition-all text-left flex items-center justify-between group shadow-2xs"
-            >
-              <div className="flex items-center gap-2.5 truncate">
-                <div className="w-8 h-8 rounded-xl bg-pink-500/10 text-pink-500 dark:text-pink-400 flex items-center justify-center shrink-0 border border-pink-500/20 group-hover:scale-105 transition-transform">
-                  <Sparkles size={15} />
-                </div>
-                <div className="truncate">
-                  <div className="font-bold truncate text-bright">Sample Base64</div>
-                  <div className="text-[10px] text-subtle truncate">{copiedBase64 ? 'Base64 copied!' : 'Encode & copy'}</div>
-                </div>
-              </div>
-              {copiedBase64 ? <Check size={15} className="text-emerald-500 shrink-0" /> : <Copy size={15} className="text-subtle group-hover:text-pink-500 transition-colors shrink-0" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Perks Badges */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs font-mono text-dim mb-2">
-          {PERKS.map(p => {
-            const Icon = p.icon
-            return (
-              <div key={p.label} className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/90 backdrop-blur-md border border-border text-dim shadow-2xs">
-                <Icon size={14} className="text-indigo-500 dark:text-indigo-400" />
-                <span className="font-medium text-xs text-bright/80">{p.label}</span>
-              </div>
-            )
-          })}
         </div>
       </section>
 
-      {/* ── DevFlow Pipeline Studio Spotlight Banner ───────────────────────── */}
-      <section className="mb-10 sm:mb-12 p-6 sm:p-8 rounded-3xl border border-indigo-500/30 bg-gradient-to-r from-indigo-500/10 via-surface/90 to-purple-500/10 backdrop-blur-2xl shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
-          <div className="flex flex-col gap-2.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-indigo-400 font-bold tracking-wider">
-              <Workflow size={15} />
-              <span>THE KILLER DIFFERENTIATOR</span>
-              <span aria-hidden="true">·</span>
-              <span className="text-emerald-400">100% In-Browser Memory</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-bright tracking-tight">
-              DevFlow Pipeline Studio — Chain Developer Tools Together
+      {/* ── Jump back in ──────────────────────────────────────────────────── */}
+      {recentToolsList.length > 0 && !searchQuery && selectedCategory === 'all' && (
+        <ErrorBoundary label="Recent tools">
+          <section className="mb-10" aria-labelledby="recent-heading">
+            <h2 id="recent-heading" className="mb-2.5 text-[13px] font-semibold text-dim">
+              Jump back in
             </h2>
-            <p className="text-xs sm:text-sm text-dim leading-relaxed font-sans">
-              Tired of copying and pasting across multiple browser tabs? Connect Base64 decoding, JSON formatting, JWT inspection, regex filtering, and SHA-256 hashing into a seamless zero-latency workflow.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <Link
-              to="/recipes"
-              className="px-5 py-3 text-xs font-mono font-semibold rounded-2xl border border-border bg-surface hover:bg-muted text-bright transition-all shadow-sm"
-            >
-              Explore Recipes
-            </Link>
-            <Link
-              to="/pipeline-studio"
-              className="flex items-center gap-2 px-5 py-3 text-xs font-mono font-bold rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-500/25 transition-all"
-            >
-              <Sparkles size={14} />
-              <span>Launch Studio</span>
-            </Link>
-          </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {recentToolsList.map(t => (
+                <Link
+                  key={t.slug}
+                  to={`/${t.slug}`}
+                  className="flex flex-col items-center gap-2 rounded-xl bg-surface px-3 pb-3 pt-4 text-center shadow-soft transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <ToolTile slug={t.slug} category={t.category} icon={t.icon} size="lg" />
+                  <span className="line-clamp-2 text-[12.5px] font-semibold leading-tight text-bright">{t.name}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </ErrorBoundary>
+      )}
+
+      {/* ── Pipeline Studio spotlight ─────────────────────────────────────── */}
+      <section className="mb-10 flex flex-col gap-5 rounded-xl bg-surface p-5 shadow-soft sm:p-6 md:flex-row md:items-center">
+        <span
+          className="grid h-14 w-14 shrink-0 place-items-center rounded-[14px] text-white shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.18),0_1px_2px_rgba(0,0,0,0.18)]"
+          style={{ background: 'linear-gradient(160deg, #ffb340, #ff9f0a)' }}
+          aria-hidden="true"
+        >
+          <Workflow size={26} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="mb-0.5 text-xs font-semibold text-accent">DevFlow Pipeline Studio</p>
+          <h2 className="mb-1 text-xl font-semibold tracking-tight text-bright">Chain developer tools together</h2>
+          <p className="text-[13px] leading-relaxed text-dim">
+            Tired of copying and pasting across browser tabs? Connect Base64 decoding, JSON formatting, JWT
+            inspection, regex filtering and SHA-256 hashing into one zero-latency workflow.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+          <Link to="/recipes" className="btn-ghost">
+            Explore recipes
+          </Link>
+          <Link to="/pipeline-studio" className="btn-primary">
+            <Sparkles size={14} />
+            <span>Launch Studio</span>
+          </Link>
         </div>
       </section>
 
-      {/* ── Category Filter Bar ────────────────────────────────────────────── */}
-      <section className="mb-12">
-        <div className="flex items-center justify-between mb-5">
-          <div className="flex items-center gap-2.5">
-            <h2 className="eyebrow text-indigo-400 font-bold">Browse by Category</h2>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-semibold">({tools.length} total)</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <Link to="/dashboard" className="text-xs font-mono px-3.5 py-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500 hover:text-white transition-all flex items-center gap-1.5 font-semibold shadow-xs">
-              <LayoutGrid size={14} /> Dashboard
+      {/* ── All tools ─────────────────────────────────────────────────────── */}
+      <section className="mb-12" aria-labelledby="all-tools-heading">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h2 id="all-tools-heading" className="text-[13px] font-semibold text-dim">
+            Browse by category <span className="ml-1 font-normal text-subtle">{tools.length} tools</span>
+          </h2>
+          <div className="flex items-center gap-4 text-[13px] font-medium">
+            <Link to="/dashboard" className="text-accent transition-opacity hover:opacity-80">
+              Dashboard
             </Link>
-            <Link to="/tools" className="text-xs font-mono text-indigo-400 hover:underline flex items-center gap-1 font-semibold transition-colors">
-              Full Tool Index <ArrowRight size={14} />
+            <Link to="/tools" className="inline-flex items-center gap-1 text-accent transition-opacity hover:opacity-80">
+              Full tool index <ArrowRight size={13} />
             </Link>
           </div>
         </div>
 
-        <div className="relative pb-4 border-b border-border/80">
-          <div className="flex items-center gap-2.5 overflow-x-auto py-3 flex-nowrap no-scrollbar scroll-smooth">
-            <button
-              type="button"
-              onClick={() => setSelectedCategory('all')}
-              className={`px-4 py-2.5 text-xs font-mono font-bold rounded-2xl transition-all duration-300 whitespace-nowrap shrink-0 inline-flex items-center gap-2 shadow-xs ${
-                selectedCategory === 'all'
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-indigo-500/25 scale-105'
-                  : 'bg-surface/80 hover:bg-surface text-dim hover:text-bright border border-border/80'
-              }`}
-            >
-              <span className="leading-none">All Tools</span>
-              <span className="text-[10px] opacity-80 px-2 py-0.5 rounded-full bg-black/20 inline-flex items-center justify-center leading-none">({tools.length})</span>
+        <div className="no-scrollbar -mx-1 mb-5 overflow-x-auto px-1">
+          <div className="inline-flex gap-0.5 rounded-lg bg-border/50 p-0.5" role="group" aria-label="Filter by category">
+            <button type="button" onClick={() => setSelectedCategory('all')} className={segment(selectedCategory === 'all')}>
+              All <span className="ml-0.5 text-subtle">{tools.length}</span>
             </button>
             {topCategories.map(([cat, count]) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2.5 text-xs font-mono font-semibold rounded-2xl transition-all duration-300 whitespace-nowrap shrink-0 inline-flex items-center gap-2 shadow-xs ${
-                  selectedCategory === cat
-                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-indigo-500/25 scale-105'
-                    : 'bg-surface/80 hover:bg-surface text-dim hover:text-bright border border-border/80'
-                }`}
-              >
-                <span className="leading-none">{categoryLabels[cat as keyof typeof categoryLabels] ?? cat}</span>
-                <span className="text-[10px] opacity-80 px-2 py-0.5 rounded-full bg-black/20 inline-flex items-center justify-center leading-none">({count})</span>
+              <button key={cat} type="button" onClick={() => setSelectedCategory(cat)} className={segment(selectedCategory === cat)}>
+                {categoryLabels[cat as keyof typeof categoryLabels] ?? cat} <span className="ml-0.5 text-subtle">{count}</span>
               </button>
             ))}
           </div>
         </div>
 
-        {/* Recent Tools Bar (if available) */}
-        {recentToolsList.length > 0 && !searchQuery && selectedCategory === 'all' && (
-          <ErrorBoundary label="Recent tools">
-          <div className="mb-10 mt-8 p-5 bg-surface/85 backdrop-blur-xl border border-border/80 rounded-2xl shadow-md">
-            <div className="flex items-center gap-2 mb-3.5 text-xs font-mono text-dim font-bold">
-              <Clock size={15} className="text-indigo-500 dark:text-indigo-400" />
-              <span>Recently Used Tools</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-              {recentToolsList.map(t => (
-                <Link
-                  key={t.slug}
-                  to={`/${t.slug}`}
-                  className="p-3.5 rounded-xl bg-bg/80 border border-border/80 hover:border-indigo-500/60 hover:bg-indigo-500/10 transition-all flex items-center justify-between group gap-2 shadow-2xs"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <ToolIcon slug={t.slug} category={t.category} name={t.icon} size={16} className="text-indigo-500 dark:text-indigo-400 shrink-0" />
-                    <span className="text-xs font-bold text-bright truncate">{t.name}</span>
-                  </div>
-                  <ArrowRight size={13} className="text-subtle group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors shrink-0" />
-                </Link>
-              ))}
-            </div>
-          </div>
-          </ErrorBoundary>
-        )}
-
-        {/* Tool Cards Grid */}
         <ErrorBoundary label="Tool listing">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
             {filteredTools.map((tool, i) => (
               <ToolCard
                 key={tool.slug}
@@ -373,11 +329,14 @@ export default function Home() {
         </ErrorBoundary>
 
         {filteredTools.length === 0 && (
-          <div className="text-center py-20 bg-surface/85 backdrop-blur-xl border border-border rounded-3xl shadow-lg mt-8">
-            <p className="text-sm font-sans font-medium text-dim mb-2">No tools match your filter "{searchQuery}"</p>
+          <div className="mt-6 rounded-xl bg-surface py-16 text-center shadow-soft">
+            <p className="mb-2 text-sm font-medium text-dim">No tools match your filter "{searchQuery}"</p>
             <button
-              onClick={() => { setSearchQuery(''); setSelectedCategory('all'); }}
-              className="text-xs font-mono text-indigo-500 dark:text-indigo-400 hover:underline font-semibold"
+              onClick={() => {
+                setSearchQuery('')
+                setSelectedCategory('all')
+              }}
+              className="text-[13px] font-medium text-accent hover:underline"
             >
               Reset filters
             </button>
@@ -385,44 +344,22 @@ export default function Home() {
         )}
       </section>
 
-      {/* ── Security & Client-Side Proof ──────────────────────────────────── */}
-      <section className="border-t border-border/80 pt-12 pb-10 mb-10">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="p-6 sm:p-7 bg-surface/85 backdrop-blur-xl border border-border/80 rounded-2xl flex flex-col justify-between shadow-md hover:border-indigo-500/40 transition-colors">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 flex items-center justify-center mb-5 border border-indigo-500/20">
-                <ShieldCheck size={24} />
-              </div>
-              <h3 className="text-lg font-extrabold text-bright mb-2">100% Client-Side Privacy</h3>
-              <p className="text-xs text-dim leading-relaxed font-sans">
-                Your code, API keys, JSON strings, and secrets never leave your device. All parsing, hashing, and encoding happens entirely inside your browser JS runtime.
-              </p>
+      {/* ── Privacy proof ─────────────────────────────────────────────────── */}
+      <section className="overflow-hidden rounded-xl bg-surface shadow-soft">
+        <div className="grid grid-cols-1 divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+          {trust.map(({ Icon, color, title, text }) => (
+            <div key={title} className="p-5 sm:p-6">
+              <span
+                className="mb-3 grid h-9 w-9 place-items-center rounded-[9px] text-white"
+                style={{ backgroundColor: color }}
+                aria-hidden="true"
+              >
+                <Icon size={18} />
+              </span>
+              <h3 className="mb-1 text-[15px] font-semibold text-bright">{title}</h3>
+              <p className="text-[13px] leading-relaxed text-dim">{text}</p>
             </div>
-          </div>
-
-          <div className="p-6 sm:p-7 bg-surface/85 backdrop-blur-xl border border-border/80 rounded-2xl flex flex-col justify-between shadow-md hover:border-purple-500/40 transition-colors">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-500 dark:text-purple-400 flex items-center justify-center mb-5 border border-purple-500/20">
-                <Zap size={24} />
-              </div>
-              <h3 className="text-lg font-extrabold text-bright mb-2">Zero Latency & Offline Ready</h3>
-              <p className="text-xs text-dim leading-relaxed font-sans">
-                No network latency or server bottlenecks. Every transformation executes synchronously at native WebAssembly and JS V8 speeds.
-              </p>
-            </div>
-          </div>
-
-          <div className="p-6 sm:p-7 bg-surface/85 backdrop-blur-xl border border-border/80 rounded-2xl flex flex-col justify-between shadow-md hover:border-pink-500/40 transition-colors">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-pink-500/10 text-pink-500 dark:text-pink-400 flex items-center justify-center mb-5 border border-pink-500/20">
-                <Lock size={24} />
-              </div>
-              <h3 className="text-lg font-extrabold text-bright mb-2">No Ads, Trackers, or Bloat</h3>
-              <p className="text-xs text-dim leading-relaxed font-sans">
-                Zero telemetry, no popups, no cookie banners, and no clutter. Just clean, developer-focused utilities designed for high productivity.
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
     </main>
