@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><style>
+*{box-sizing:border-box;margin:0;padding:0}body{width:1440px;height:900px;background:#101216;color:#e8eaee;font:13px Inter,system-ui,sans-serif;overflow:hidden;position:relative;background-image:radial-gradient(#242932 1px,transparent 1px);background-size:22px 22px}
+.top{height:48px;background:#14171c;border-bottom:1px solid #262b34;display:flex;align-items:center;padding:0 16px;gap:14px;position:relative;z-index:3}.top b{font-size:14px}.top .m{margin-left:auto;display:flex;gap:8px}
+.btn{border:1px solid #2a303a;border-radius:6px;padding:5px 11px;background:#1a1e25}.btn.p{background:#6e8bff;color:#0b0d12;border-color:#6e8bff;font-weight:600}
+.lib{position:absolute;left:0;top:48px;bottom:0;width:230px;background:#14171c;border-right:1px solid #262b34;padding:14px;z-index:2}
+.lib h4{font-size:11px;color:#5f6773;text-transform:uppercase;letter-spacing:.06em;margin:4px 0 8px}.lib .s{border:1px solid #2a303a;border-radius:6px;padding:6px 9px;color:#5f6773;margin-bottom:12px}
+.lib .i{display:flex;gap:9px;align-items:center;padding:6px 8px;border-radius:6px;color:#aab0bb}.lib .i:hover{background:#1c2029}.ic{width:20px;height:20px;border-radius:5px;background:#1b2030;color:#7f98ff;display:grid;place-items:center;font:600 9px monospace}
+.node{position:absolute;width:250px;background:#171b22;border:1px solid #2c323d;border-radius:10px;box-shadow:0 12px 30px #0008}.nh{display:flex;align-items:center;gap:9px;padding:9px 12px;border-bottom:1px solid #262b34;font-weight:550}
+.nb{padding:10px 12px;font:11.5px/17px "JetBrains Mono",monospace;color:#8b93a0;white-space:pre;overflow:hidden}.ok{margin-left:auto;font:10.5px monospace;color:#4ade80}
+.k{color:#8fb0ff}.s2{color:#9fe0a8}.n{color:#f5b454}
+.port{position:absolute;width:10px;height:10px;border-radius:50%;background:#6e8bff;border:2px solid #101216;top:50%;margin-top:-5px}
+svg{position:absolute;left:0;top:0;pointer-events:none}
+.run{position:absolute;left:50%;bottom:26px;transform:translateX(-30%);background:#14171c;border:1px solid #2a303a;border-radius:12px;padding:10px 14px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px #0008}
+</style>
+<div class=top><b>◼ ToolBox4Devs</b><span style="color:#5f6773">/ Pipelines /</span><span>Decode webhook payload</span><div class=m><span class=btn>Save recipe</span><span class=btn>Share link</span><span class="btn p">▶ Run</span></div></div>
+<div class=lib><div class=s>Add a tool…  ⌘K</div><h4>Inputs</h4><div class=i><div class=ic>T</div>Text / paste</div><div class=i><div class=ic>F</div>File</div><h4 style="margin-top:14px">Transform</h4><div class=i><div class=ic>64</div>Base64 decode</div><div class=i><div class=ic>JWT</div>JWT decode</div><div class=i><div class=ic>{}</div>JSON format</div><div class=i><div class=ic>Jq</div>JSON query</div><div class=i><div class=ic>#</div>Hash</div><h4 style="margin-top:14px">Recipes</h4><div class=i><div class=ic>★</div>Decode webhook</div><div class=i><div class=ic>★</div>Minify &amp; encode</div></div>
+<svg width=1440 height=900><path d="M540 250 C600 250 600 250 660 250" stroke="#6e8bff" stroke-width="2" fill="none"/><path d="M910 250 C970 250 970 330 1030 330" stroke="#6e8bff" stroke-width="2" fill="none"/><path d="M785 355 C785 390 785 390 785 420" stroke="#3a4152" stroke-width="2" fill="none" stroke-dasharray="4 4"/></svg>
+<div class=node style="left:290px;top:190px"><div class=nh><div class=ic>T</div>Paste input<span class=ok>●</span></div><div class=nb>eyJ1c2VyIjoiYWRhIiwicm9sZSI6
+ImFkbWluIiwiZXhwIjoxNzY3fQ==</div><div class=port style="right:-5px"></div></div>
+<div class=node style="left:660px;top:190px"><div class=nh><div class=ic>64</div>Base64 decode<span class=ok>✓ 0.2ms</span></div><div class=nb>{"user":"ada","role":"admin",
+"exp":1767}</div><div class=port style="left:-5px"></div><div class=port style="right:-5px"></div></div>
+<div class=node style="left:1030px;top:190px;width:330px"><div class=nh><div class=ic>{}</div>JSON format<span class=ok>✓ 0.1ms</span></div><div class=nb>{
+  <i class=k>"user"</i>: <i class=s2>"ada"</i>,
+  <i class=k>"role"</i>: <i class=s2>"admin"</i>,
+  <i class=k>"exp"</i>: <i class=n>1767</i>
+}</div><div class=port style="left:-5px;top:70px"></div></div>
+<div class=node style="left:660px;top:420px;width:300px;border-style:dashed;background:#13161b"><div class=nh style="color:#8b93a0"><div class=ic>+</div>Add next step</div><div class=nb style="font-family:Inter">Suggested: JSON → TypeScript, Hash, JSON query</div></div>
+<div class=run><span style="color:#4ade80">● All steps ran locally</span><span style="color:#5f6773">3 steps · 0.4 ms</span><span class=btn>Export as code</span></div>
