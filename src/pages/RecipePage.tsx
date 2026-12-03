@@ -69,7 +69,7 @@ export default function RecipePage() {
 
       {/* Header */}
       <div className="flex flex-col gap-3 mb-8">
-        <div className="flex items-center gap-2 text-xs font-mono uppercase text-accent tracking-wider font-semibold">
+        <div className="flex items-center gap-2 text-xs text-accent font-semibold">
           <Workflow className="w-4 h-4" />
           <span>{recipe.category} Pipeline Recipe</span>
         </div>
@@ -106,14 +106,14 @@ export default function RecipePage() {
       {/* Problem & Solution Technical Deep-Dive */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
         <div className="p-6 rounded-xl border border-border bg-surface flex flex-col gap-2">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-bright">The Developer Challenge</h2>
+          <h2 className="text-sm font-semibold text-bright">The Developer Challenge</h2>
           <p className="text-xs text-muted leading-relaxed">
             {recipe.problemSummary}
           </p>
         </div>
 
         <div className="p-6 rounded-xl border border-border bg-surface flex flex-col gap-2">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">The DevFlow Solution</h2>
+          <h2 className="text-sm font-semibold text-accent">The DevFlow Solution</h2>
           <p className="text-xs text-muted leading-relaxed">
             {recipe.solutionSummary}
           </p>

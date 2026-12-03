@@ -32,15 +32,15 @@ function formatDate(iso: string): string {
 const TAG_COLORS: Record<string, string> = {
   Privacy: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
   Security: 'bg-red-500/10 text-red-400 border-red-500/20',
-  Architecture: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+  Architecture: 'bg-accent-soft text-accent border-transparent',
   WebCrypto: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
   JWT: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
   Auth: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
   RFC7519: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20',
   Regex: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
   Productivity: 'bg-teal-500/10 text-teal-400 border-teal-500/20',
-  Performance: 'bg-violet-500/10 text-violet-400 border-violet-500/20',
-  Streams: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
+  Performance: 'bg-accent-soft text-accent border-transparent',
+  Streams: 'bg-accent-soft text-accent border-transparent',
   Data: 'bg-pink-500/10 text-pink-400 border-pink-500/20',
   WebAPIs: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
   Encoding: 'bg-lime-500/10 text-lime-400 border-lime-500/20',
@@ -48,8 +48,8 @@ const TAG_COLORS: Record<string, string> = {
   Binary: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
   PWA: 'bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/20',
   Offline: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-  Tooling: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
-  ServiceWorker: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+  Tooling: 'bg-accent-soft text-accent border-transparent',
+  ServiceWorker: 'bg-accent-soft text-accent border-transparent',
 }
 
 function tagColor(tag: string): string {
@@ -85,7 +85,7 @@ function SharePostButton({ slug, title }: { slug: string; title: string }) {
       {state === 'copied' ? (
         <>
           <Check className="w-3.5 h-3.5 text-emerald-400" />
-          <span className="text-[10px] font-mono text-emerald-400">Copied</span>
+          <span className="text-[10px] text-emerald-400">Copied</span>
         </>
       ) : (
         <Share2 className="w-3.5 h-3.5" />
@@ -96,20 +96,19 @@ function SharePostButton({ slug, title }: { slug: string; title: string }) {
 
 function FeaturedCard({ post, onSelectTag }: { post: BlogPost; onSelectTag?: (tag: string) => void }) {
   return (
-    <div className="relative rounded-2xl border border-border bg-gradient-to-b from-surface/80 to-surface/40 overflow-hidden shadow-2xl transition-all duration-300 hover:border-accent/50 group">
+    <div className="relative rounded-xl bg-surface shadow-soft overflow-hidden  transition-all duration-300 group">
       {/* Top Gradient accent bar */}
-      <div className="h-1 bg-gradient-to-r from-accent via-purple-500 to-pink-500" />
-
+      
       <div className="p-6 sm:p-8 lg:p-10">
         {/* Badges & Meta Row */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-accent text-xs font-mono font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-accent text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5 text-accent animate-pulse" />
               Featured Guide
             </span>
             {post.author && (
-              <span className="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-subtle">
+              <span className="hidden sm:inline-flex items-center gap-1 text-xs text-subtle">
                 <User className="w-3 h-3 text-dim" />
                 {post.author.name}
               </span>
@@ -139,10 +138,10 @@ function FeaturedCard({ post, onSelectTag }: { post: BlogPost; onSelectTag?: (ta
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-bright font-mono">
+                  <span className="text-xs font-semibold text-bright">
                     {post.featuredTool.toolName}
                   </span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface border border-border text-accent font-mono">
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface border border-border text-accent">
                     {post.featuredTool.badgeText || 'Interactive Tool'}
                   </span>
                 </div>
@@ -151,7 +150,7 @@ function FeaturedCard({ post, onSelectTag }: { post: BlogPost; onSelectTag?: (ta
             </div>
             <Link
               to={`/${post.featuredTool.toolSlug}`}
-              className="text-xs font-mono text-accent hover:text-bright hover:underline inline-flex items-center gap-1 shrink-0 self-end sm:self-center"
+              className="text-xs text-accent hover:text-bright hover:underline inline-flex items-center gap-1 shrink-0 self-end sm:self-center"
             >
               Open Tool <ArrowRight className="w-3 h-3" />
             </Link>
@@ -161,11 +160,11 @@ function FeaturedCard({ post, onSelectTag }: { post: BlogPost; onSelectTag?: (ta
         {/* Footer Meta & Tags */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-border/60">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-subtle">
+            <span className="inline-flex items-center gap-1.5 text-xs text-subtle">
               <CalendarDays className="w-3.5 h-3.5 text-dim" />
               {formatDate(post.date)}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-subtle">
+            <span className="inline-flex items-center gap-1.5 text-xs text-subtle">
               <Clock className="w-3.5 h-3.5 text-dim" />
               {post.readingTime}
             </span>
@@ -179,7 +178,7 @@ function FeaturedCard({ post, onSelectTag }: { post: BlogPost; onSelectTag?: (ta
                   e.preventDefault()
                   onSelectTag?.(tag)
                 }}
-                className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono transition-all hover:scale-105 ${tagColor(tag)}`}
+                className={`px-2.5 py-0.5 rounded-full border text-[11px] transition-all hover:scale-105 ${tagColor(tag)}`}
                 title={`Filter by tag #${tag}`}
               >
                 #{tag}
@@ -191,7 +190,7 @@ function FeaturedCard({ post, onSelectTag }: { post: BlogPost; onSelectTag?: (ta
         <div className="mt-6 flex justify-end">
           <Link
             to={`/blog/${post.slug}`}
-            className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-accent hover:text-bright group-hover:gap-3 transition-all"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-accent hover:text-bright group-hover:gap-3 transition-all"
           >
             <span>Read full guide</span>
             <ArrowRight className="w-4 h-4" />
@@ -209,11 +208,11 @@ function PostCard({ post, onSelectTag }: { post: BlogPost; onSelectTag?: (tag: s
         {/* Header meta */}
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-subtle">
+            <span className="inline-flex items-center gap-1.5 text-[11px] text-subtle">
               <CalendarDays className="w-3 h-3 text-dim" />
               {formatDate(post.date)}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-subtle">
+            <span className="inline-flex items-center gap-1.5 text-[11px] text-subtle">
               <Clock className="w-3 h-3 text-dim" />
               {post.readingTime}
             </span>
@@ -235,7 +234,7 @@ function PostCard({ post, onSelectTag }: { post: BlogPost; onSelectTag?: (tag: s
 
         {/* Mini Tool Link if present */}
         {post.featuredTool && (
-          <div className="mb-4 inline-flex items-center gap-1.5 text-[11px] font-mono text-accent bg-accent/5 border border-accent/20 px-2.5 py-1 rounded-md">
+          <div className="mb-4 inline-flex items-center gap-1.5 text-[11px] text-accent bg-accent/5 border border-accent/20 px-2.5 py-1 rounded-md">
             <Wrench className="w-3 h-3" />
             <span className="truncate">{post.featuredTool.toolName}</span>
           </div>
@@ -252,7 +251,7 @@ function PostCard({ post, onSelectTag }: { post: BlogPost; onSelectTag?: (tag: s
                 e.preventDefault()
                 onSelectTag?.(tag)
               }}
-              className={`px-2 py-0.5 rounded-full border text-[10px] font-mono transition-all hover:scale-105 ${tagColor(tag)}`}
+              className={`px-2 py-0.5 rounded-full border text-[10px] transition-all hover:scale-105 ${tagColor(tag)}`}
             >
               #{tag}
             </button>
@@ -261,7 +260,7 @@ function PostCard({ post, onSelectTag }: { post: BlogPost; onSelectTag?: (tag: s
 
         <Link
           to={`/blog/${post.slug}`}
-          className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-dim group-hover:text-accent group-hover:gap-2 transition-all"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-dim group-hover:text-accent group-hover:gap-2 transition-all"
         >
           <span>Read article</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -361,18 +360,17 @@ export default function BlogIndex() {
 
       {/* ── Header & Banner ─────────────────────────────────────────────────── */}
       <section className="relative mb-12">
-        <div className="absolute -top-10 left-1/3 w-[500px] h-[250px] bg-accent/8 rounded-full blur-[120px] pointer-events-none -z-10" />
 
         <div className="flex flex-wrap items-center gap-2 mb-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent/30 bg-accent/10 text-accent text-xs font-mono font-medium">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent/30 bg-accent/10 text-accent text-xs font-medium">
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
             Field Notes & Technical Guides
           </div>
-          <span className="text-xs font-mono text-subtle">• 100% In-Browser Engineering</span>
+          <span className="text-xs text-subtle">• 100% In-Browser Engineering</span>
         </div>
 
         <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tight text-bright mb-4 leading-[1.05]">
-          ENGINEERING <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-purple-400 to-pink-400">BLOG</span>.
+          Engineering <span className="text-accent">blog</span>
         </h1>
         <p className="text-dim font-sans text-base sm:text-lg leading-relaxed max-w-2xl">
           Deep dives on client-side cryptography, high-performance web streams, auth inspection, and the browser-native architecture powering{' '}
@@ -381,20 +379,20 @@ export default function BlogIndex() {
 
         {/* Trust Badges Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t border-border">
-          <div className="flex items-center gap-2.5 text-xs font-mono text-dim">
+          <div className="flex items-center gap-2.5 text-xs text-dim">
             <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>0% Data Exfiltration</span>
           </div>
-          <div className="flex items-center gap-2.5 text-xs font-mono text-dim">
+          <div className="flex items-center gap-2.5 text-xs text-dim">
             <Zap className="w-4 h-4 text-amber-400 shrink-0" />
             <span>Microsecond Execution</span>
           </div>
-          <div className="flex items-center gap-2.5 text-xs font-mono text-dim">
+          <div className="flex items-center gap-2.5 text-xs text-dim">
             <HardDrive className="w-4 h-4 text-cyan-400 shrink-0" />
             <span>100% Offline Capable</span>
           </div>
-          <div className="flex items-center gap-2.5 text-xs font-mono text-dim">
-            <Wrench className="w-4 h-4 text-purple-400 shrink-0" />
+          <div className="flex items-center gap-2.5 text-xs text-dim">
+            <Wrench className="w-4 h-4 text-accent shrink-0" />
             <span>{tools.length}+ Free Developer Tools</span>
           </div>
         </div>
@@ -412,7 +410,7 @@ export default function BlogIndex() {
               placeholder="Search guides by title, tag, or keyword..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full text-xs font-mono bg-surface border border-border rounded-xl pl-10 pr-9 py-2.5 text-bright focus:outline-none focus:border-accent transition-colors placeholder:text-subtle"
+              className="w-full text-xs bg-surface border border-border rounded-xl pl-10 pr-9 py-2.5 text-bright focus:outline-none focus:border-accent transition-colors placeholder:text-subtle"
             />
             {searchQuery && (
               <button
@@ -426,7 +424,7 @@ export default function BlogIndex() {
           </div>
 
           {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full text-xs font-mono">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full text-xs">
             {[
               { id: 'all', label: 'All Articles' },
               { id: 'privacy', label: 'Privacy & Security' },
@@ -455,7 +453,7 @@ export default function BlogIndex() {
 
         {/* Tag Cloud Filter */}
         <div className="flex flex-wrap items-center gap-1.5 pt-2">
-          <span className="text-[11px] font-mono text-subtle mr-1">Topics:</span>
+          <span className="text-[11px] text-subtle mr-1">Topics:</span>
           {allTags.map(tag => (
             <button
               key={tag}
@@ -463,7 +461,7 @@ export default function BlogIndex() {
                 setSelectedTag(selectedTag === tag ? null : tag)
                 if (selectedTag !== tag) setSelectedCategory('all')
               }}
-              className={`px-2 py-0.5 rounded-md border text-[10px] font-mono transition-all ${
+              className={`px-2 py-0.5 rounded-md border text-[10px] transition-all ${
                 selectedTag === tag
                   ? 'bg-accent text-background font-bold border-accent scale-105'
                   : `${tagColor(tag)} hover:scale-105`
@@ -475,7 +473,7 @@ export default function BlogIndex() {
           {hasActiveFilters && (
             <button
               onClick={clearFilters}
-              className="text-[11px] font-mono text-accent hover:underline ml-2 flex items-center gap-1"
+              className="text-[11px] text-accent hover:underline ml-2 flex items-center gap-1"
             >
               <X className="w-3 h-3" /> Clear filters
             </button>
@@ -503,10 +501,10 @@ export default function BlogIndex() {
           {otherPosts.length > 0 && (
             <section className="space-y-4 pt-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-mono text-xs text-subtle tracking-widest uppercase">
+                <h3 className="text-xs text-subtle">
                   {hasActiveFilters ? `Filtered Articles (${otherPosts.length})` : 'More Technical Guides'}
                 </h3>
-                <span className="text-xs font-mono text-dim">{otherPosts.length} posts</span>
+                <span className="text-xs text-dim">{otherPosts.length} posts</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {otherPosts.map(post => (
@@ -525,19 +523,19 @@ export default function BlogIndex() {
         </div>
       ) : (
         /* Empty State */
-        <section className="py-20 text-center rounded-2xl border border-dashed border-border bg-surface/20 flex flex-col items-center justify-center gap-4">
+        <section className="py-20 text-center rounded-xl border border-dashed border-border bg-surface/20 flex flex-col items-center justify-center gap-4">
           <div className="p-4 rounded-full bg-surface border border-border text-subtle">
             <Newspaper className="w-8 h-8 opacity-40" />
           </div>
           <div>
             <h3 className="font-semibold text-bright text-base mb-1">No articles found</h3>
-            <p className="text-xs font-mono text-subtle max-w-sm">
+            <p className="text-xs text-subtle max-w-sm">
               No technical guides matched your search or tag criteria.
             </p>
           </div>
           <button
             onClick={clearFilters}
-            className="btn-primary text-xs font-mono px-4 py-2"
+            className="btn-primary text-xs px-4 py-2"
           >
             Reset Filters
           </button>
@@ -546,14 +544,14 @@ export default function BlogIndex() {
 
       {/* ── Bottom Callout Banner ───────────────────────────────────────────── */}
       <section className="mt-20 pt-10 border-t border-border">
-        <div className="p-8 sm:p-10 rounded-2xl border border-border bg-gradient-to-br from-surface/80 via-surface/40 to-background flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-2xl">
+        <div className="p-8 sm:p-10 rounded-xl bg-surface shadow-soft flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 ">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-[11px] font-mono mb-3">
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-[11px] mb-3">
               <Wrench className="w-3.5 h-3.5" />
               100% Client-Side Suite
             </div>
             <h2 className="font-display text-2xl sm:text-3xl text-bright mb-2">
-              BUILD WITH ZERO PRIVACY COMPROMISE.
+              Build with zero privacy compromise.
             </h2>
             <p className="text-sm font-sans text-dim leading-relaxed">
               Experience all {tools.length}+ developer utilities: JSON formatters, JWT decoders, stream-based CSV viewers, and cryptography engines — completely private, fast, and offline.
@@ -562,7 +560,7 @@ export default function BlogIndex() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/tools"
-              className="btn-primary text-xs font-mono px-6 py-3 flex items-center gap-2"
+              className="btn-primary text-xs px-6 py-3 flex items-center gap-2"
             >
               Explore {tools.length}+ Tools
               <ArrowRight className="w-4 h-4" />

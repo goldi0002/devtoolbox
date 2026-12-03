@@ -30,7 +30,7 @@ export default function RecipesIndex() {
 
       {/* Hero */}
       <div className="flex flex-col gap-4 mb-10 text-center sm:text-left">
-        <div className="flex items-center gap-2 self-center sm:self-start text-xs font-semibold uppercase tracking-wider text-accent">
+        <div className="flex items-center gap-2 self-center sm:self-start text-xs font-semibold text-accent">
           <Workflow className="w-4 h-4" />
           <span>DevFlow Workflow Hub</span>
         </div>
@@ -69,10 +69,10 @@ export default function RecipesIndex() {
           >
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono uppercase tracking-wider text-accent font-semibold">
+                <span className="text-xs text-accent font-semibold">
                   {recipe.category} workflow
                 </span>
-                <span className="text-xs text-muted font-mono">
+                <span className="text-xs text-muted">
                   {recipe.steps.length} chained steps
                 </span>
               </div>
@@ -90,7 +90,7 @@ export default function RecipesIndex() {
                 {recipe.steps.map((st, i) => (
                   <span
                     key={st.id}
-                    className="text-[11px] font-mono px-2 py-0.5 rounded bg-muted/40 text-bright border border-border/60"
+                    className="text-[11px] px-2 py-0.5 rounded bg-muted/40 text-bright border border-border/60"
                   >
                     {i + 1}. {st.operationId}
                   </span>
@@ -103,14 +103,14 @@ export default function RecipesIndex() {
                 <span>Open live recipe canvas</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </span>
-              <span className="text-[11px] font-mono text-muted">Client-side runtime</span>
+              <span className="text-[11px] text-muted">Client-side runtime</span>
             </div>
           </Link>
         ))}
       </div>
 
       {/* Custom Pipeline CTA Banner */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 rounded-2xl border border-border bg-gradient-to-r from-surface to-muted/20">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 rounded-xl bg-surface shadow-soft">
         <div className="flex flex-col gap-2">
           <h3 className="text-lg font-bold text-bright">Build Your Own Multi-Tool Pipeline</h3>
           <p className="text-xs text-muted max-w-xl">
