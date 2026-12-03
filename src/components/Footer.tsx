@@ -34,38 +34,22 @@ const topCategories = Object.entries(
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-border">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.8fr_1.2fr_1fr_1fr] gap-10">
+    <footer className="mt-16 border-t border-border">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.2fr_1.5fr_1fr]">
         <div>
-          <div className="flex items-center gap-2.5 mb-3">
-            <div className="w-7 h-7 grid grid-cols-2 gap-0.5 p-1 rounded-md bg-accent-soft">
-              <div className="bg-accent rounded-[2px]" />
-              <div className="bg-accent/40 rounded-[2px]" />
-              <div className="bg-accent/40 rounded-[2px]" />
-              <div className="bg-accent rounded-[2px]" />
-            </div>
-            <span className="font-display text-lg tracking-wider text-bright">TOOLBOX4DEVS</span>
-          </div>
-          <p className="text-sm text-dim leading-relaxed max-w-sm mb-4">
+          <p className="mb-2 text-sm font-semibold tracking-tight text-bright">ToolBox4Devs</p>
+          <p className="max-w-xs text-[13px] leading-relaxed text-dim">
             {tools.length} developer utilities that run entirely in your browser. No accounts, no ads,
-            no data ever leaves your machine.
+            and your data never leaves your machine.
           </p>
-          <div className="flex items-center gap-3 text-xs font-mono text-subtle">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-accent-soft text-accent">
-              ● 100% In-Browser
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface border border-border text-dim">
-              Zero Telemetry
-            </span>
-          </div>
         </div>
 
         <nav aria-label="Popular Tools">
-          <p className="eyebrow mb-3">Popular Utilities</p>
-          <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
+          <p className="eyebrow mb-3">Popular tools</p>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
             {popularTools.map(tool => (
               <li key={tool.slug}>
-                <Link to={`/${tool.slug}`} className="text-xs text-dim hover:text-accent transition-colors">
+                <Link to={`/${tool.slug}`} className="text-[13px] text-dim transition-colors hover:text-accent">
                   {tool.name}
                 </Link>
               </li>
@@ -80,36 +64,11 @@ export default function Footer() {
               <li key={category}>
                 <Link
                   to={`/tools/${category}`}
-                  className="text-xs text-dim hover:text-accent transition-colors flex items-center justify-between"
+                  className="flex items-center justify-between text-[13px] text-dim transition-colors hover:text-accent"
                 >
                   <span>{categoryLabels[category as keyof typeof categoryLabels] ?? category}</span>
-                  <span className="text-[10px] font-mono text-muted tabular-nums">{count}</span>
+                  <span className="text-xs tabular-nums text-subtle">{count}</span>
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="Product">
-          <p className="eyebrow mb-3">Navigation</p>
-          <ul className="space-y-2">
-            {productLinks.map(link => (
-              <li key={link.path}>
-                {link.external ? (
-                  <a
-                    href={link.path}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-dim hover:text-accent transition-colors inline-flex items-center gap-1"
-                  >
-                    <span>{link.label}</span>
-                    <span className="text-[10px] text-muted">↗</span>
-                  </a>
-                ) : (
-                  <Link to={link.path} className="text-xs text-dim hover:text-accent transition-colors">
-                    {link.label}
-                  </Link>
-                )}
               </li>
             ))}
           </ul>
@@ -117,18 +76,29 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <p className="text-xs font-mono text-subtle">
-            toolbox4devs.com — Free, private developer utilities running 100% in your browser.
-          </p>
-          <p className="text-xs font-mono text-subtle flex items-center gap-2">
-            <span>Client-Side Only</span>
-            <span>·</span>
-            <span className="text-accent">PWA & Offline Ready</span>
-          </p>
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 py-4 text-xs text-subtle sm:flex-row sm:items-center sm:px-6">
+          <p>Free, private developer utilities running 100% in your browser.</p>
+          <nav aria-label="Product" className="flex items-center gap-4">
+            {productLinks.map(link =>
+              link.external ? (
+                <a
+                  key={link.path}
+                  href={link.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-accent"
+                >
+                  {link.label} ↗
+                </a>
+              ) : (
+                <Link key={link.path} to={link.path} className="transition-colors hover:text-accent">
+                  {link.label}
+                </Link>
+              ),
+            )}
+          </nav>
         </div>
       </div>
     </footer>
   )
 }
-
