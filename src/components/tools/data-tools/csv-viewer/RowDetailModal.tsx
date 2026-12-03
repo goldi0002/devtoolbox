@@ -254,7 +254,7 @@ export default function RowDetailModal({
                       <span className="font-mono text-xs font-semibold text-bright break-words">
                         {field.header}
                       </span>
-                      <span className="text-[9px] uppercase px-1.5 py-0.2 rounded bg-background text-subtle border border-border/60">
+                      <span className="text-[9px] px-1.5 py-0.2 rounded bg-background text-subtle border border-border/60">
                         {field.type}
                       </span>
                     </div>

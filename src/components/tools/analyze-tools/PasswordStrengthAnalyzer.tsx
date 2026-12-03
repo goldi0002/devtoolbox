@@ -101,7 +101,7 @@ function checkPatterns(password: string): string[] {
     feedback.push('Consider using 12+ characters for better security')
   }
   if (!/[A-Z]/.test(password)) {
-    feedback.push('Add uppercase letters')
+    feedback.push('Add letters')
   }
   if (!/[a-z]/.test(password)) {
     feedback.push('Add lowercase letters')
@@ -283,7 +283,7 @@ export default function PasswordStrengthAnalyzer() {
             {/* Character Set Breakdown */}
             {password.length > 0 && (
               <div className="card space-y-3 bg-surface/40 border border-border/80 animate-fade-in">
-                <h3 className="text-xs font-semibold font-mono text-dim tracking-wider uppercase border-b border-border/40 pb-2">
+                <h3 className="text-xs font-semibold font-mono text-dim border-b border-border/40 pb-2">
                   Character Analysis
                 </h3>
                 <div className="grid grid-cols-2 gap-2">
@@ -342,7 +342,7 @@ export default function PasswordStrengthAnalyzer() {
             {/* Feedback / Tips */}
             {password.length > 0 && result.feedback.length > 0 && (
               <div className="card space-y-3 bg-surface/40 border border-border/80 animate-fade-in">
-                <h3 className="text-xs font-semibold font-mono text-dim tracking-wider uppercase border-b border-border/40 pb-2">
+                <h3 className="text-xs font-semibold font-mono text-dim border-b border-border/40 pb-2">
                   Improvement Suggestions
                 </h3>
                 <ul className="space-y-2">

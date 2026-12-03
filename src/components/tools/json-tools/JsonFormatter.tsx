@@ -474,7 +474,7 @@ export default function JsonFormatter() {
                   type="checkbox"
                   checked={removeNulls}
                   onChange={(e) => setRemoveNulls(e.target.checked)}
-                  className="rounded border-border text-indigo-600 focus:ring-0"
+                  className="rounded border-border text-accent focus:ring-0"
                 />
                 <span>Remove Nulls</span>
               </label>
@@ -484,7 +484,7 @@ export default function JsonFormatter() {
                   type="checkbox"
                   checked={removeEmptyStrings}
                   onChange={(e) => setRemoveEmptyStrings(e.target.checked)}
-                  className="rounded border-border text-indigo-600 focus:ring-0"
+                  className="rounded border-border text-accent focus:ring-0"
                 />
                 <span>Remove Empty Strings</span>
               </label>

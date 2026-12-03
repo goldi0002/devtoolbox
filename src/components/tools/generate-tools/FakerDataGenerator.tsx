@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import ClientOnly from '../../ClientOnly'
 import ToolLayout from '../../ToolLayout'
 import OutputPanel from '../../ui/OutputPanel'
 import StatCard from '../../ui/StatCard'
@@ -277,7 +278,7 @@ function formatLines(records: Record<string, string>[], dataType: DataType): str
   }).join('\n')
 }
 
-export default function FakerDataGenerator() {
+function FakerDataGeneratorInner() {
   const [count, setCount] = useState(5)
   const [dataType, setDataType] = useState<DataType>('all')
   const [format, setFormat] = useState<OutputFormat>('json')
@@ -309,7 +310,7 @@ export default function FakerDataGenerator() {
         {/* Controls */}
         <div className="card space-y-4 bg-surface/40 border border-border/80">
           <div className="flex items-center justify-between border-b border-border/40 pb-2">
-            <h3 className="text-xs font-semibold font-mono text-dim tracking-wider uppercase">
+            <h3 className="text-xs font-semibold font-mono text-dim">
               Generation Settings
             </h3>
             <button
@@ -401,5 +402,14 @@ export default function FakerDataGenerator() {
         />
       </div>
     </ToolLayout>
+  )
+}
+
+/** Rendered on the client only: initial state depends on the current time or random values. */
+export default function FakerDataGenerator() {
+  return (
+    <ClientOnly>
+      <FakerDataGeneratorInner />
+    </ClientOnly>
   )
 }

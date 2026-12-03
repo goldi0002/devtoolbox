@@ -52,7 +52,7 @@ export default function Base32Tool() {
                 type="checkbox"
                 checked={pad}
                 onChange={(e) => setPad(e.target.checked)}
-                className="rounded border-border accent-indigo-500"
+                className="rounded border-border accent-accent"
               />
               Add = padding
             </label>

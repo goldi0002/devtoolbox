@@ -47,7 +47,7 @@ function Stat({ label, value, sub }: { label: string; value: string | number; su
       <div className="font-display text-2xl text-bright leading-none tabular-nums">
         {typeof value === 'number' ? numberFormatter.format(value) : value}
       </div>
-      <div className="text-[10px] font-mono text-subtle uppercase tracking-wider">{label}</div>
+      <div className="text-[10px] font-mono text-subtle">{label}</div>
       {sub && <div className="text-[10px] font-mono text-muted">{sub}</div>}
     </div>
   )
@@ -118,7 +118,7 @@ export default function WordCounter() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div className="border border-border p-4 flex items-center justify-between">
             <div>
-              <div className="text-xs font-mono text-subtle uppercase tracking-wider mb-0.5">
+              <div className="text-xs font-mono text-subtle mb-0.5">
                 Avg word length
               </div>
               <div className="text-sm font-mono text-dim">
@@ -130,7 +130,7 @@ export default function WordCounter() {
 
           <div className="border border-border p-4 flex items-center justify-between">
             <div>
-              <div className="text-xs font-mono text-subtle uppercase tracking-wider mb-0.5">
+              <div className="text-xs font-mono text-subtle mb-0.5">
                 Unique words
               </div>
               <div className="text-sm font-mono text-dim">

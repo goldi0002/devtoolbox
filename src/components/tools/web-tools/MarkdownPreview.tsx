@@ -53,7 +53,7 @@ export default function MarkdownPreview() {
         <div className="flex flex-wrap gap-2 items-center">
           <button onClick={() => setInput(SAMPLE_MARKDOWN)} className="btn-primary">Load sample</button>
           <button onClick={() => setInput('')} className="btn-ghost">Clear</button>
-          <div className="ml-auto flex flex-wrap gap-2 text-[10px] font-mono text-subtle uppercase tracking-[0.16em]">
+          <div className="ml-auto flex flex-wrap gap-2 text-[10px] font-mono text-subtle tracking-[0.16em]">
             <span>{stats.lines} lines</span>
             <span>{stats.words} words</span>
             <span>{stats.characters} chars</span>
@@ -77,7 +77,7 @@ export default function MarkdownPreview() {
             <div className="border border-border rounded-lg overflow-hidden bg-surface">
               <div className="flex items-center justify-between px-4 py-3 border-b border-border">
                 <div>
-                  <div className="text-[10px] font-mono text-subtle uppercase tracking-[0.16em]">Live preview</div>
+                  <div className="text-[10px] font-mono text-subtle tracking-[0.16em]">Live preview</div>
                   <div className="text-xs font-sans text-dim mt-1">Rendered client-side from your Markdown input.</div>
                 </div>
               </div>
@@ -93,7 +93,7 @@ export default function MarkdownPreview() {
             <div className="border border-border rounded-lg overflow-hidden bg-surface">
               <div className="flex items-center justify-between px-4 py-3 border-b border-border gap-3">
                 <div>
-                  <div className="text-[10px] font-mono text-subtle uppercase tracking-[0.16em]">Generated HTML</div>
+                  <div className="text-[10px] font-mono text-subtle tracking-[0.16em]">Generated HTML</div>
                   <div className="text-xs font-sans text-dim mt-1">Copy the rendered markup for docs, prototypes, or emails.</div>
                 </div>
                 <CopyButton text={renderedHtml} />

@@ -208,7 +208,7 @@ export default function TotpAuthenticator() {
                 )}
 
                 <div>
-                  <div className="font-mono text-3xl sm:text-4xl font-bold tracking-widest text-bright tabular-nums">
+                  <div className="font-mono text-3xl sm:text-4xl font-bold text-bright tabular-nums">
                     {formattedCode}
                   </div>
                   <div className="text-xs font-mono text-subtle mt-1">

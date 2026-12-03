@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ClientOnly from '../../ClientOnly'
 import { parseCronExpression } from '../../../utils/cronParser'
 import SectionPanel from '../../ui/SectionPanel'
 import ErrorBanner from '../../ui/ErrorBanner'
@@ -11,7 +12,7 @@ const PRESETS = [
   { label: 'At midnight on 1st of month', cron: '0 0 1 * *' },
 ]
 
-export default function CronParser() {
+function CronParserInner() {
   const [cron, setCron] = useState('*/15 * * * *')
   const result = parseCronExpression(cron)
 
@@ -71,5 +72,14 @@ export default function CronParser() {
         </div>
       </SectionPanel>
     </div>
+  )
+}
+
+/** Rendered on the client only: initial state depends on the current time or random values. */
+export default function CronParser() {
+  return (
+    <ClientOnly>
+      <CronParserInner />
+    </ClientOnly>
   )
 }

@@ -26,7 +26,7 @@ export default function JsonTreeView({ data, maxInitialDepth = 2 }: JsonTreeView
         {/* Left: Quick level expanders */}
         <div className="flex items-center gap-1.5">
           <span className="text-[11px] text-subtle mr-1 flex items-center gap-1">
-            <Layers size={13} className="text-indigo-400" />
+            <Layers size={13} className="text-accent" />
             Expand:
           </span>
           {[
@@ -41,7 +41,7 @@ export default function JsonTreeView({ data, maxInitialDepth = 2 }: JsonTreeView
               onClick={() => setExpandDepth(btn.depth)}
               className={`px-2 py-0.5 rounded text-[11px] transition-colors ${
                 expandDepth === btn.depth
-                  ? 'bg-indigo-600 text-white font-medium shadow-xs'
+                  ? 'bg-accent text-white font-medium shadow-xs'
                   : 'bg-border/50 hover:bg-border text-bright'
               }`}
             >
@@ -59,7 +59,7 @@ export default function JsonTreeView({ data, maxInitialDepth = 2 }: JsonTreeView
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search keys / values..."
-              className="pl-6 pr-2 py-1 bg-surface border border-border rounded text-[11px] text-bright placeholder-[#606060] focus:outline-none focus:border-indigo-500 w-44 sm:w-56"
+              className="pl-6 pr-2 py-1 bg-surface border border-border rounded text-[11px] text-bright placeholder-[#606060] focus:outline-none focus:border-accent w-44 sm:w-56"
             />
             {searchQuery && (
               <button
@@ -243,7 +243,7 @@ function TreeNode({
           {hasMore && (
             <button
               onClick={() => setPage(p => p + 1)}
-              className="mt-1 px-2 py-1 bg-border/50 hover:bg-border text-indigo-400 hover:text-indigo-300 rounded text-[11px] flex items-center gap-1.5 transition-colors"
+              className="mt-1 px-2 py-1 bg-border/50 hover:bg-border text-accent hover:text-accent rounded text-[11px] flex items-center gap-1.5 transition-colors"
             >
               <ListFilter size={12} />
               Show more (+{Math.min(PAGE_SIZE, filteredKeys.length - visibleKeys.length)} of {filteredKeys.length} items)

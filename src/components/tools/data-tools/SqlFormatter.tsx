@@ -48,7 +48,7 @@ export default function SqlFormatter() {
                 type="checkbox"
                 checked={uppercase}
                 onChange={e => setUppercase(e.target.checked)}
-                className="rounded border-border text-indigo-500 focus:ring-indigo-500/20"
+                className="rounded border-border text-accent focus:ring-accent-soft"
               />
               <span>UPPERCASE Keywords</span>
             </label>
@@ -58,7 +58,7 @@ export default function SqlFormatter() {
               <select
                 value={indentSize}
                 onChange={e => setIndentSize(Number(e.target.value))}
-                className="bg-surface border border-border text-bright rounded px-2 py-0.5 text-xs outline-none focus:border-indigo-500"
+                className="bg-surface border border-border text-bright rounded px-2 py-0.5 text-xs outline-none focus:border-accent"
               >
                 <option value={2}>2 Spaces</option>
                 <option value={4}>4 Spaces</option>
@@ -91,7 +91,7 @@ export default function SqlFormatter() {
         {/* Minified Preview */}
         <div className="p-4 bg-surface/60 border border-border rounded-xl">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-mono text-indigo-400 font-medium">Minified Single-Line SQL</span>
+            <span className="text-xs font-mono text-accent font-medium">Minified Single-Line SQL</span>
             <CopyButton text={minified} />
           </div>
           <p className="font-mono text-xs text-dim break-all bg-bg p-3 rounded-lg border border-border/80">

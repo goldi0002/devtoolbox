@@ -104,7 +104,7 @@ export default function Privacy() {
 
         <div className="mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-transparent bg-accent-soft text-accent text-[11px] font-medium mb-6 shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
             Privacy Architecture
           </div>
         </div>

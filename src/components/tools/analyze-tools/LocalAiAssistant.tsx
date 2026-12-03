@@ -99,15 +99,15 @@ export default function LocalAiAssistant() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div className="border border-border rounded p-4 bg-surface">
-            <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle mb-2">Sentences</div>
+            <div className="text-[10px] font-mono tracking-[0.16em] text-subtle mb-2">Sentences</div>
             <p className="text-2xl font-display text-bright">{result.sentenceCount}</p>
           </div>
           <div className="border border-border rounded p-4 bg-surface">
-            <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle mb-2">Keywords</div>
+            <div className="text-[10px] font-mono tracking-[0.16em] text-subtle mb-2">Keywords</div>
             <p className="text-2xl font-display text-bright">{result.keywordCount}</p>
           </div>
           <div className="border border-border rounded p-4 bg-surface md:col-span-2">
-            <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle mb-2">Sentiment hint</div>
+            <div className="text-[10px] font-mono tracking-[0.16em] text-subtle mb-2">Sentiment hint</div>
             <p className="text-sm font-sans text-bright">{result.sentiment}</p>
           </div>
         </div>
@@ -115,7 +115,7 @@ export default function LocalAiAssistant() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="border border-border rounded p-4 bg-surface">
             <div className="flex items-center justify-between gap-3 mb-3">
-              <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle">Summary</div>
+              <div className="text-[10px] font-mono tracking-[0.16em] text-subtle">Summary</div>
               <CopyButton text={result.summary.join('\n')} />
             </div>
             <ul className="space-y-2">
@@ -127,7 +127,7 @@ export default function LocalAiAssistant() {
 
           <div className="border border-border rounded p-4 bg-surface">
             <div className="flex items-center justify-between gap-3 mb-3">
-              <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle">Action items</div>
+              <div className="text-[10px] font-mono tracking-[0.16em] text-subtle">Action items</div>
               <CopyButton text={result.actionItems.join('\n')} />
             </div>
             <ul className="space-y-2">
@@ -140,7 +140,7 @@ export default function LocalAiAssistant() {
 
         <div className="border border-border rounded p-4 bg-surface">
           <div className="flex items-center justify-between gap-3 mb-3">
-            <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle">Top keywords</div>
+            <div className="text-[10px] font-mono tracking-[0.16em] text-subtle">Top keywords</div>
             <CopyButton text={result.keywords.join(', ')} />
           </div>
           <div className="flex flex-wrap gap-2">

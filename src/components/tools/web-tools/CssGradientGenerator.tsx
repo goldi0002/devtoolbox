@@ -40,7 +40,7 @@ const GRADIENT_TYPES = Object.keys(GRADIENT_TYPE_LABELS) as GradientType[]
 const RADIAL_SHAPES = Object.keys(RADIAL_SHAPE_LABELS) as RadialShape[]
 
 const INPUT_CLASS =
-  'w-full px-4 py-3 bg-muted/40 border border-border rounded-lg font-mono text-sm text-bright focus:outline-none focus:border-indigo-500'
+  'w-full px-4 py-3 bg-muted/40 border border-border rounded-lg font-mono text-sm text-bright focus:outline-none focus:border-accent'
 const LABEL_CLASS = 'block text-xs font-mono text-subtle mb-2 font-medium'
 
 /** Reads a number typed into a field. Returns null while the field holds text that is not a number. */
@@ -197,7 +197,7 @@ export default function CssGradientGenerator() {
                       step={1}
                       value={state.angle}
                       onChange={e => setAngle(e.target.value)}
-                      className="w-full accent-indigo-500"
+                      className="w-full accent-accent"
                     />
                   </div>
                 </div>

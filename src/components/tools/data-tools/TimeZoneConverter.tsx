@@ -131,7 +131,7 @@ export default function TimeZoneConverter() {
         <SectionPanel title="Conversion">
           <div className="space-y-4">
             {rows.length > 0 ? (
-              <div className="overflow-x-auto">
+              <div className="relative overflow-x-auto">
                 <table data-testid="conversion-table" className="w-full text-xs font-mono">
                   <thead>
                     <tr className="text-left text-dim">
@@ -248,7 +248,7 @@ export default function TimeZoneConverter() {
             </div>
 
             {grid && (
-              <div className="overflow-x-auto">
+              <div className="relative overflow-x-auto">
                 <table data-testid="planner-grid" className="min-w-[760px] w-full text-[10px] font-mono border-separate border-spacing-px">
                   <thead>
                     <tr>

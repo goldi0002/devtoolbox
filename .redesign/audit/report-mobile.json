@@ -1,0 +1,904 @@
+[
+ {
+  "slug": "robots-sitemap-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "robots.txt & sitemap.xml Generator",
+  "body": 6216,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "env-auditor",
+  "errs": [],
+  "ov": 0,
+  "h1": ".env File Auditor & Secret Detector",
+  "body": 5400,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "three-js-playground",
+  "errs": [],
+  "ov": 0,
+  "h1": "Three.js 3D Scene Studio & Code Playground",
+  "body": 7179,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "pipeline-studio",
+  "errs": [],
+  "ov": 0,
+  "h1": "DevFlow Pipeline Studio",
+  "body": 5230,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "csv-validator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Delimited File Data Validator (CSV / TSV / TXT)",
+  "body": 12823,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "markdown-table-to-json",
+  "errs": [],
+  "ov": 0,
+  "h1": "Markdown Table to JSON",
+  "body": 3083,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "json-formatter",
+  "errs": [],
+  "ov": 0,
+  "h1": "JSON Formatter & Validator",
+  "body": 6863,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "json-model",
+  "errs": [],
+  "ov": 0,
+  "h1": "JSON → Model",
+  "body": 3456,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "json-to-zod",
+  "errs": [],
+  "ov": 0,
+  "h1": "JSON to Zod Schema Generator",
+  "body": 3983,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "json-to-csv",
+  "errs": [],
+  "ov": 0,
+  "h1": "JSON to CSV & CSV to JSON Converter",
+  "body": 3752,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "json-to-sql",
+  "errs": [],
+  "ov": 0,
+  "h1": "JSON to SQL Schema & Query Converter",
+  "body": 5578,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "age-calculator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Age & Lifetime Milestone Calculator",
+  "body": 5765,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "wcag-contrast-checker",
+  "errs": [],
+  "ov": 0,
+  "h1": "WCAG 2.1 Color Contrast Checker",
+  "body": 4780,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "semver-calculator",
+  "errs": [],
+  "ov": 0,
+  "h1": "SemVer Calculator & Range Tester",
+  "body": 4872,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "yaml-json-converter",
+  "errs": [],
+  "ov": 0,
+  "h1": "YAML <-> JSON Converter",
+  "body": 5462,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "curl-converter",
+  "errs": [],
+  "ov": 0,
+  "h1": "cURL to Code Converter",
+  "body": 4930,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "sql-formatter",
+  "errs": [],
+  "ov": 0,
+  "h1": "SQL Formatter & Prettifier",
+  "body": 4879,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "graphql-formatter",
+  "errs": [],
+  "ov": 0,
+  "h1": "GraphQL Query Formatter",
+  "body": 4734,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "dockerfile-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Dockerfile & Container Generator",
+  "body": 5330,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "docker-run-to-compose",
+  "errs": [],
+  "ov": 0,
+  "h1": "Docker Run to Compose Converter",
+  "body": 4571,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "svg-to-jsx",
+  "errs": [],
+  "ov": 0,
+  "h1": "SVG to JSX / React Converter",
+  "body": 5088,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "qr-code-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "QR Code Generator",
+  "body": 6337,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "qr-code-scanner",
+  "errs": [],
+  "ov": 0,
+  "h1": "QR Code Scanner",
+  "body": 4320,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "gitignore-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": ".gitignore Generator",
+  "body": 4490,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "hmac-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "HMAC Generator & Calculator",
+  "body": 4597,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "bcrypt-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Bcrypt Hash Generator & Verifier",
+  "body": 3933,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "cidr-calculator",
+  "errs": [],
+  "ov": 0,
+  "h1": "CIDR & Subnet Calculator",
+  "body": 4125,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "string-escaper",
+  "errs": [],
+  "ov": 0,
+  "h1": "String Escape & Unescape",
+  "body": 3683,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "csv-txt-viewer",
+  "errs": [],
+  "ov": 0,
+  "h1": "Large CSV & TXT Table Viewer (Up to 1GB)",
+  "body": 4517,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "base-converter",
+  "errs": [],
+  "ov": 0,
+  "h1": "Number Base Converter",
+  "body": 3960,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "css-unit-converter",
+  "errs": [],
+  "ov": 0,
+  "h1": "CSS Unit & Fluid clamp() Converter",
+  "body": 4505,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "keycode-inspector",
+  "errs": [],
+  "ov": 0,
+  "h1": "Keycode & Keyboard Event Inspector",
+  "body": 5404,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "base64",
+  "errs": [],
+  "ov": 0,
+  "h1": "Base64",
+  "body": 3549,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "url-encoder",
+  "errs": [],
+  "ov": 0,
+  "h1": "URL Encoder / Decoder",
+  "body": 3774,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "html-entity",
+  "errs": [],
+  "ov": 0,
+  "h1": "HTML Entity Encoder",
+  "body": 3469,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "text-diff",
+  "errs": [],
+  "ov": 0,
+  "h1": "Text Diff",
+  "body": 3281,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "uuid",
+  "errs": [],
+  "ov": 0,
+  "h1": "UUID Generator",
+  "body": 3331,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "nanoid-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "NanoID Generator",
+  "body": 3764,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "jwt",
+  "errs": [],
+  "ov": 0,
+  "h1": "JWT Decoder",
+  "body": 3824,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "html-formatter",
+  "errs": [],
+  "ov": 0,
+  "h1": "HTML Formatter",
+  "body": 3322,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "password-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Password Generator",
+  "body": 3833,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "lorem-ipsum-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Lorem Ipsum Generator",
+  "body": 3233,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "regex",
+  "errs": [],
+  "ov": 0,
+  "h1": "Regex Tester & Checker",
+  "body": 3933,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "case-converter",
+  "errs": [],
+  "ov": 0,
+  "h1": "Case Converter",
+  "body": 3464,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "slug-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Slug Generator",
+  "body": 3457,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "markdown-preview",
+  "errs": [],
+  "ov": 0,
+  "h1": "Markdown Preview",
+  "body": 5278,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "sha256",
+  "errs": [],
+  "ov": 0,
+  "h1": "SHA-256 Hash Generator",
+  "body": 3541,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "word-counter",
+  "errs": [],
+  "ov": 0,
+  "h1": "Word Counter",
+  "body": 3332,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "word-frequency",
+  "errs": [],
+  "ov": 0,
+  "h1": "Word / Character Frequency",
+  "body": 4115,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "timestamp-converter",
+  "errs": [],
+  "ov": 0,
+  "h1": "Timestamp Converter",
+  "body": 3740,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "cron-parser",
+  "errs": [],
+  "ov": 0,
+  "h1": "Cron Expression Parser",
+  "body": 3718,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "query-string-parser",
+  "errs": [],
+  "ov": 0,
+  "h1": "Query String Parser",
+  "body": 3557,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "color-converter",
+  "errs": [],
+  "ov": 0,
+  "h1": "Color Converter",
+  "body": 3816,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "http-status-lookup",
+  "errs": [],
+  "ov": 0,
+  "h1": "HTTP Status Lookup",
+  "body": 5547,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "mime-type-lookup",
+  "errs": [],
+  "ov": 0,
+  "h1": "MIME Type Lookup",
+  "body": 3537,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "user-agent-parser",
+  "errs": [],
+  "ov": 0,
+  "h1": "User Agent Parser",
+  "body": 3525,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "ascii-table",
+  "errs": [],
+  "ov": 0,
+  "h1": "ASCII Table",
+  "body": 6678,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "hash-comparator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Hash Comparator",
+  "body": 3206,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "http-header-parser",
+  "errs": [],
+  "ov": 0,
+  "h1": "HTTP Header Parser",
+  "body": 3702,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "basic-auth-header",
+  "errs": [],
+  "ov": 0,
+  "h1": "Basic Auth Header",
+  "body": 3494,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "unix-permissions-calculator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Unix Permissions Calculator",
+  "body": 3214,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "local-ai-text-assistant",
+  "errs": [],
+  "ov": 0,
+  "h1": "Local AI Text Assistant",
+  "body": 4712,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "csv-to-markdown",
+  "errs": [],
+  "ov": 0,
+  "h1": "CSV to Markdown",
+  "body": 2609,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "hex-converter",
+  "errs": [],
+  "ov": 0,
+  "h1": "Hex Converter",
+  "body": 2505,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "base32",
+  "errs": [],
+  "ov": 0,
+  "h1": "Base32 Encoder / Decoder",
+  "body": 3542,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "mac-address-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "MAC Address Generator",
+  "body": 3516,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "rsa-key-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "RSA Key Generator",
+  "body": 2822,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "svg-placeholder-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "SVG Placeholder",
+  "body": 3222,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "url-parser",
+  "errs": [],
+  "ov": 0,
+  "h1": "URL Parser",
+  "body": 3067,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "xml-formatter",
+  "errs": [],
+  "ov": 0,
+  "h1": "XML Formatter",
+  "body": 2661,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "line-sorter",
+  "errs": [],
+  "ov": 0,
+  "h1": "Line Sorter & Deduplicator",
+  "body": 3852,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "number-to-words",
+  "errs": [],
+  "ov": 0,
+  "h1": "Number to Words Converter",
+  "body": 3490,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "text-repeater",
+  "errs": [],
+  "ov": 0,
+  "h1": "Text Repeater & Multiplier",
+  "body": 17362,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "ai-token-counter",
+  "errs": [],
+  "ov": 0,
+  "h1": "AI Token Counter & Visualizer",
+  "body": 5335,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "jwt-encoder",
+  "errs": [],
+  "ov": 0,
+  "h1": "JWT Encoder & Token Generator",
+  "body": 3952,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "cron-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Cron Expression Generator",
+  "body": 4147,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "password-strength-analyzer",
+  "errs": [],
+  "ov": 0,
+  "h1": "Password Strength Analyzer",
+  "body": 4890,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "faker-data-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Faker Data Generator",
+  "body": 7692,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "json-schema-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "JSON Schema Generator & Validator",
+  "body": 5386,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "certificate-decoder",
+  "errs": [],
+  "ov": 0,
+  "h1": "X.509 Certificate Decoder & Inspector",
+  "body": 6131,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "json-diff",
+  "errs": [],
+  "ov": 0,
+  "h1": "JSON Diff",
+  "body": 3949,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "image-compressor",
+  "errs": [],
+  "ov": 0,
+  "h1": "Image Compressor & Converter",
+  "body": 4109,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "pdf-merge-split",
+  "errs": [],
+  "ov": 0,
+  "h1": "PDF Merge & Split",
+  "body": 3668,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "meta-tag-generator",
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 (Offline image not found)"
+  ],
+  "ov": 0,
+  "h1": "Open Graph & Meta Tag Generator",
+  "body": 8165,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "css-js-minifier",
+  "errs": [],
+  "ov": 0,
+  "h1": "CSS / JS Minifier",
+  "body": 3756,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "svg-optimizer",
+  "errs": [],
+  "ov": 0,
+  "h1": "SVG Optimizer",
+  "body": 4863,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "image-to-base64",
+  "errs": [],
+  "ov": 0,
+  "h1": "Image to Base64 / Data URI",
+  "body": 4146,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "time-zone-converter",
+  "errs": [],
+  "ov": 0,
+  "h1": "Time Zone Converter & Meeting Planner",
+  "body": 12676,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "favicon-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Favicon Generator",
+  "body": 4446,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "css-gradient-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "CSS Gradient Generator",
+  "body": 4922,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "toml-json-yaml-converter",
+  "errs": [],
+  "ov": 0,
+  "h1": "TOML / JSON / YAML Converter",
+  "body": 4497,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "box-shadow-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "Box Shadow Generator",
+  "body": 4579,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "cubic-bezier-editor",
+  "errs": [],
+  "ov": 0,
+  "h1": "Cubic-Bezier Easing Editor",
+  "body": 4913,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "markdown-to-html",
+  "errs": [],
+  "ov": 0,
+  "h1": "Markdown to HTML",
+  "body": 5514,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "webhook-signature-verifier",
+  "errs": [],
+  "ov": 0,
+  "h1": "Webhook Signature Verifier",
+  "body": 5615,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "csp-builder",
+  "errs": [],
+  "ov": 0,
+  "h1": "CSP Header Builder & Analyzer",
+  "body": 7305,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "ulid-uuidv7-generator",
+  "errs": [],
+  "ov": 0,
+  "h1": "ULID & UUID v7 Generator",
+  "body": 5319,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "openapi-explorer",
+  "errs": [],
+  "ov": 0,
+  "h1": "OpenAPI / Swagger 3.0 Explorer",
+  "body": 5510,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "regex-railroad-visualizer",
+  "errs": [],
+  "ov": 0,
+  "h1": "Regex Railroad Visualizer",
+  "body": 5328,
+  "nf": false,
+  "eb": false
+ },
+ {
+  "slug": "totp-authenticator",
+  "errs": [],
+  "ov": 0,
+  "h1": "TOTP / 2FA Authenticator & URI Builder",
+  "body": 5057,
+  "nf": false,
+  "eb": false
+ }
+]

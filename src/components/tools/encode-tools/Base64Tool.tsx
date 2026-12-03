@@ -132,7 +132,7 @@ export default function Base64Tool() {
                 type="checkbox"
                 checked={urlSafe}
                 onChange={(e) => handleUrlSafeToggle(e.target.checked)}
-                className="rounded border-border accent-indigo-500"
+                className="rounded border-border accent-accent"
               />
               URL-Safe Base64
             </label>
@@ -143,7 +143,7 @@ export default function Base64Tool() {
                   type="checkbox"
                   checked={dataUriMode}
                   onChange={(e) => handleDataUriToggle(e.target.checked)}
-                  className="rounded border-border accent-indigo-500"
+                  className="rounded border-border accent-accent"
                 />
                 Data URI Format
               </label>

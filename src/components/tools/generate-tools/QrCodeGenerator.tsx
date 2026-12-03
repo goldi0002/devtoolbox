@@ -770,7 +770,7 @@ export default function QrCodeGenerator() {
                       type="text"
                       value={fgColor}
                       onChange={e => setFgColor(e.target.value)}
-                      className="input-base font-mono text-xs flex-1 uppercase"
+                      className="input-base font-mono text-xs flex-1"
                     />
                   </div>
                 </div>
@@ -803,7 +803,7 @@ export default function QrCodeGenerator() {
                       value={transparentBg ? 'TRANSPARENT' : bgColor}
                       disabled={transparentBg}
                       onChange={e => setBgColor(e.target.value)}
-                      className={`input-base font-mono text-xs flex-1 uppercase ${
+                      className={`input-base font-mono text-xs flex-1 ${
                         transparentBg ? 'opacity-40 cursor-not-allowed text-accent font-semibold' : ''
                       }`}
                     />

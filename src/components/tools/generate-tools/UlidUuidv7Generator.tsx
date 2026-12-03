@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import ClientOnly from '../../ClientOnly'
 import ToolLayout from '../../ToolLayout'
 import SectionPanel from '../../ui/SectionPanel'
 import ToggleGroup from '../../ui/ToggleGroup'
@@ -28,7 +29,7 @@ const SHAPE_OPTIONS: ReadonlyArray<{ value: OutputShape; label: string }> = [
   { value: 'sql', label: 'SQL VALUES' },
 ]
 
-export default function UlidUuidv7Generator() {
+function UlidUuidv7GeneratorInner() {
   const [kind, setKind] = useState<SortableIdKind>('ulid')
   const [count, setCount] = useState<number>(5)
   const [monotonic, setMonotonic] = useState<boolean>(true)
@@ -291,5 +292,14 @@ export default function UlidUuidv7Generator() {
         </SectionPanel>
       </div>
     </ToolLayout>
+  )
+}
+
+/** Rendered on the client only: initial state depends on the current time or random values. */
+export default function UlidUuidv7Generator() {
+  return (
+    <ClientOnly>
+      <UlidUuidv7GeneratorInner />
+    </ClientOnly>
   )
 }

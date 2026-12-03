@@ -126,7 +126,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
       <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-bg border-b border-border">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 text-xs text-bright font-medium">
-            <Table size={14} className="text-indigo-400" />
+            <Table size={14} className="text-accent" />
             <span>Table View ({items.length} records)</span>
           </div>
 
@@ -140,7 +140,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
                 setCurrentPage(1)
               }}
               placeholder="Filter table rows..."
-              className="pl-7 pr-3 py-1 bg-surface border border-border rounded text-[11px] text-bright placeholder-[#606060] focus:outline-none focus:border-indigo-500 w-44 sm:w-60"
+              className="pl-7 pr-3 py-1 bg-surface border border-border rounded text-[11px] text-bright placeholder-[#606060] focus:outline-none focus:border-accent w-44 sm:w-60"
             />
           </div>
         </div>
@@ -189,7 +189,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
                     <span className="text-sky-600 dark:text-sky-300">{header}</span>
                     <ArrowUpDown
                       size={11}
-                      className={sortColumn === header ? 'text-indigo-400' : 'text-subtle'}
+                      className={sortColumn === header ? 'text-accent' : 'text-subtle'}
                     />
                   </div>
                 </th>
@@ -221,7 +221,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
                         e.stopPropagation()
                         setInspectRow(row)
                       }}
-                      className="p-1 rounded bg-border/50 hover:bg-indigo-600 text-bright hover:text-white transition-colors"
+                      className="p-1 rounded bg-border/50 hover:bg-accent text-bright hover:text-white transition-colors"
                       title="Inspect record JSON"
                       aria-label={`Inspect record ${(currentPage - 1) * pageSize + idx + 1}`}
                     >
@@ -277,7 +277,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
           <div className="w-full max-w-2xl bg-surface border border-border rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between px-4 py-3 bg-bg border-b border-border">
               <span className="font-mono text-xs text-bright font-medium flex items-center gap-1.5">
-                <Eye size={13} className="text-indigo-400" />
+                <Eye size={13} className="text-accent" />
                 Row JSON Inspection
               </span>
               <button
@@ -297,7 +297,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
                   navigator.clipboard.writeText(JSON.stringify(inspectRow, null, 2))
                   setInspectRow(null)
                 }}
-                className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-mono font-medium transition-colors"
+                className="px-3 py-1.5 bg-accent hover:brightness-110 text-white rounded text-xs font-mono font-medium transition-colors"
               >
                 Copy Row JSON
               </button>

@@ -599,7 +599,7 @@ export default function QrCodeScanner() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 gap-1 sm:gap-0">
                 <span className="text-subtle">Security</span>
-                <span className="sm:col-span-2 text-bright font-mono uppercase">{wifi.encryption}</span>
+                <span className="sm:col-span-2 text-bright font-mono">{wifi.encryption}</span>
               </div>
               {wifi.password && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 items-start sm:items-center gap-1 sm:gap-0">
@@ -924,7 +924,7 @@ export default function QrCodeScanner() {
                       <p className="text-xs text-bright font-mono font-medium max-w-[260px] truncate mx-auto">
                         {selectedFile?.name}
                       </p>
-                      <p className="text-[10px] text-muted font-mono uppercase mt-0.5">
+                      <p className="text-[10px] text-muted font-mono mt-0.5">
                         {(selectedFile!.size / 1024).toFixed(1)} KB · Click to swap image
                       </p>
                     </div>

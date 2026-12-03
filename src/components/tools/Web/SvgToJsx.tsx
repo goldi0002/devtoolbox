@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import ClientOnly from '../../ClientOnly'
 import SectionPanel from '../../ui/SectionPanel'
 import TextAreaField from '../../ui/TextAreaField'
 import TextInputField from '../../ui/TextInputField'
@@ -285,7 +286,7 @@ function convertSvgToJsx(
   }
 }
 
-export default function SvgToJsx() {
+function SvgToJsxInner() {
   const [svgInput, setSvgInput] = useState(SAMPLE_SVGS[0].svg)
   const [componentName, setComponentName] = useState('ShieldCheckIcon')
   const [isTypeScript, setIsTypeScript] = useState(true)
@@ -482,5 +483,14 @@ export default function SvgToJsx() {
         </div>
       </div>
     </div>
+  )
+}
+
+/** Rendered on the client only: initial state depends on the current time or random values. */
+export default function SvgToJsx() {
+  return (
+    <ClientOnly>
+      <SvgToJsxInner />
+    </ClientOnly>
   )
 }

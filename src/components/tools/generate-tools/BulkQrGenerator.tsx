@@ -251,17 +251,17 @@ export default function BulkQrGenerator() {
   return (
     <div className="space-y-6">
       {/* ── Privacy & Safety Banner ─────────────────────────── */}
-      <div className="p-3.5 bg-purple-500/10 border border-purple-500/30 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-        <div className="flex items-center gap-2.5 text-purple-300 font-medium">
-          <Grid3x3 className="w-5 h-5 text-purple-400 shrink-0" />
+      <div className="p-3.5 bg-accent-soft border border-accent rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+        <div className="flex items-center gap-2.5 text-accent font-medium">
+          <Grid3x3 className="w-5 h-5 text-accent shrink-0" />
           <div>
-            <span className="font-semibold text-purple-200">Bulk QR Generator:</span>
-            <span className="text-purple-300/90 ml-1.5 hidden sm:inline">
+            <span className="font-semibold text-accent">Bulk QR Generator:</span>
+            <span className="text-accent/90 ml-1.5 hidden sm:inline">
               Generate hundreds of QR codes at once. Pure client-side, zero tracking.
             </span>
           </div>
         </div>
-        <div className="flex items-center gap-2 text-[11px] text-purple-400/80 bg-purple-500/10 px-2.5 py-1 rounded-md border border-purple-500/20">
+        <div className="flex items-center gap-2 text-[11px] text-accent/80 bg-accent-soft px-2.5 py-1 rounded-md border border-accent">
           <span>Batch Export (ZIP)</span>
           <span>•</span>
           <span>Up to 500 QR codes</span>
@@ -439,7 +439,7 @@ export default function BulkQrGenerator() {
                       type="text"
                       value={fgColor}
                       onChange={e => setFgColor(e.target.value)}
-                      className="input-base font-mono text-xs flex-1 uppercase"
+                      className="input-base font-mono text-xs flex-1"
                     />
                   </div>
                 </div>
@@ -472,7 +472,7 @@ export default function BulkQrGenerator() {
                       value={transparentBg ? 'TRANSPARENT' : bgColor}
                       disabled={transparentBg}
                       onChange={e => setBgColor(e.target.value)}
-                      className={`input-base font-mono text-xs flex-1 uppercase ${
+                      className={`input-base font-mono text-xs flex-1 ${
                         transparentBg ? 'opacity-40 cursor-not-allowed text-accent font-semibold' : ''
                       }`}
                     />

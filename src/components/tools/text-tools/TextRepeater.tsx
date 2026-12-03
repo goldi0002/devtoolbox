@@ -109,7 +109,7 @@ export default function TextRepeater() {
 
             {/* Repeat Configuration Panel */}
             <div className="card space-y-4 bg-surface/40 border border-border/80">
-              <h3 className="text-xs font-semibold font-mono text-dim tracking-wider uppercase border-b border-border/40 pb-2">
+              <h3 className="text-xs font-semibold font-mono text-dim border-b border-border/40 pb-2">
                 Replication Settings
               </h3>
 

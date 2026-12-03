@@ -156,7 +156,7 @@ export default function YamlJsonConverter() {
               onClick={() => handleDirectionChange('yaml-to-json')}
               className={`px-3 py-1.5 text-xs font-mono rounded-md transition-all ${
                 direction === 'yaml-to-json'
-                  ? 'bg-indigo-600 text-white font-medium shadow-xs'
+                  ? 'bg-accent text-white font-medium shadow-xs'
                   : 'text-dim hover:text-bright'
               }`}
             >
@@ -167,7 +167,7 @@ export default function YamlJsonConverter() {
               onClick={() => handleDirectionChange('json-to-yaml')}
               className={`px-3 py-1.5 text-xs font-mono rounded-md transition-all ${
                 direction === 'json-to-yaml'
-                  ? 'bg-indigo-600 text-white font-medium shadow-xs'
+                  ? 'bg-accent text-white font-medium shadow-xs'
                   : 'text-dim hover:text-bright'
               }`}
             >
@@ -182,7 +182,7 @@ export default function YamlJsonConverter() {
                 type="checkbox"
                 checked={sortKeys}
                 onChange={(e) => setSortKeys(e.target.checked)}
-                className="rounded border-border text-indigo-500 focus:ring-indigo-500/20"
+                className="rounded border-border text-accent focus:ring-accent-soft"
               />
               <span>Alphabetize Keys</span>
             </label>
@@ -192,7 +192,7 @@ export default function YamlJsonConverter() {
               <select
                 value={indentSize}
                 onChange={(e) => setIndentSize(Number(e.target.value))}
-                className="bg-bg border border-border text-bright rounded px-2 py-1 text-xs outline-none focus:border-indigo-500"
+                className="bg-bg border border-border text-bright rounded px-2 py-1 text-xs outline-none focus:border-accent"
               >
                 <option value={2}>2 Spaces</option>
                 <option value={4}>4 Spaces</option>

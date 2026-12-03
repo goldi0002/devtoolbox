@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useCallback } from 'react'
+import ClientOnly from '../ClientOnly'
 import {
   PIPELINE_OPERATIONS,
   PipelineStep,
@@ -31,7 +32,7 @@ interface DevFlowStudioProps {
   initialInput?: string
 }
 
-export default function DevFlowStudio({ initialRecipe, initialInput }: DevFlowStudioProps) {
+function DevFlowStudioInner({ initialRecipe, initialInput }: DevFlowStudioProps) {
   const [input, setInput] = useState<string>(() => {
     return initialInput ?? initialRecipe?.sampleInput ?? '{"auth":{"token":"eyJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOjg5MjF9.x"},"status":"ok"}'
   })
@@ -583,7 +584,7 @@ export default function DevFlowStudio({ initialRecipe, initialInput }: DevFlowSt
             })}
 
             {/* Add Step Action Strip */}
-            <div className="flex items-center gap-2 p-3 rounded-xl border border-dashed border-border bg-surface/50">
+            <div className="flex flex-wrap items-center gap-2 p-3 rounded-xl border border-dashed border-border bg-surface/50">
               <select
                 aria-label="Select operation to append"
                 value={selectedOpToAdd}
@@ -675,5 +676,14 @@ export default function DevFlowStudio({ initialRecipe, initialInput }: DevFlowSt
         </div>
       </div>
     </div>
+  )
+}
+
+/** Client-only: step timings and generated ids differ between the pre-render and the browser. */
+export default function DevFlowStudio(props: DevFlowStudioProps) {
+  return (
+    <ClientOnly>
+      <DevFlowStudioInner {...props} />
+    </ClientOnly>
   )
 }

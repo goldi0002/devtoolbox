@@ -20,7 +20,7 @@ const METHOD_BADGE_CLASS: Record<HttpMethod, string> = {
   get: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
   post: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
   put: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
-  patch: 'bg-violet-500/15 text-violet-400 border-violet-500/30',
+  patch: 'bg-accent-soft text-accent border-accent',
   delete: 'bg-rose-500/15 text-rose-400 border-rose-500/30',
   options: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
   head: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
@@ -169,7 +169,7 @@ export default function OpenApiExplorer() {
                           key={m}
                           type="button"
                           onClick={() => setMethodFilter(m)}
-                          className={`px-2.5 py-1 rounded text-[11px] font-mono uppercase border transition-colors ${
+                          className={`px-2.5 py-1 rounded text-[11px] font-mono border transition-colors ${
                             methodFilter === m
                               ? 'bg-accent text-accent-fg border-accent font-semibold'
                               : 'bg-surface border-border text-dim hover:text-bright'
@@ -200,7 +200,7 @@ export default function OpenApiExplorer() {
                                 }`}
                               >
                                 <span
-                                  className={`px-2 py-0.5 rounded border text-[10px] font-mono font-bold uppercase shrink-0 mt-0.5 ${METHOD_BADGE_CLASS[ep.method]}`}
+                                  className={`px-2 py-0.5 rounded border text-[10px] font-mono font-bold shrink-0 mt-0.5 ${METHOD_BADGE_CLASS[ep.method]}`}
                                 >
                                   {ep.method}
                                 </span>
@@ -229,7 +229,7 @@ export default function OpenApiExplorer() {
                     <SectionPanel
                       title="Endpoint Inspector & Request Builder"
                       extra={
-                        <span className={`px-2 py-0.5 rounded border text-[10px] font-mono font-bold uppercase ${METHOD_BADGE_CLASS[selectedEndpoint.method]}`}>
+                        <span className={`px-2 py-0.5 rounded border text-[10px] font-mono font-bold ${METHOD_BADGE_CLASS[selectedEndpoint.method]}`}>
                           {selectedEndpoint.method}
                         </span>
                       }
@@ -290,7 +290,7 @@ export default function OpenApiExplorer() {
                         {/* Parameters */}
                         {selectedEndpoint.parameters.length > 0 && (
                           <div className="space-y-2.5">
-                            <div className="text-xs font-mono text-dim uppercase tracking-wider">
+                            <div className="text-xs font-mono text-dim">
                               Parameters ({selectedEndpoint.parameters.length})
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

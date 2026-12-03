@@ -103,7 +103,7 @@ export default function JsonCsvConverter() {
               type="button"
               onClick={() => setMode('json-to-csv')}
               className={`px-4 py-1.5 text-xs font-mono font-medium rounded-md transition-all ${
-                mode === 'json-to-csv' ? 'bg-indigo-600 text-white shadow-xs' : 'text-dim hover:text-bright'
+                mode === 'json-to-csv' ? 'bg-accent text-white shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               JSON to CSV
@@ -112,7 +112,7 @@ export default function JsonCsvConverter() {
               type="button"
               onClick={() => setMode('csv-to-json')}
               className={`px-4 py-1.5 text-xs font-mono font-medium rounded-md transition-all ${
-                mode === 'csv-to-json' ? 'bg-indigo-600 text-white shadow-xs' : 'text-dim hover:text-bright'
+                mode === 'csv-to-json' ? 'bg-accent text-white shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               CSV to JSON
@@ -151,7 +151,7 @@ export default function JsonCsvConverter() {
               type="checkbox"
               checked={flatten}
               onChange={(e) => setFlatten(e.target.checked)}
-              className="rounded border-border bg-muted/40 text-indigo-600 focus:ring-0"
+              className="rounded border-border bg-muted/40 text-accent focus:ring-0"
             />
             <span>{mode === 'json-to-csv' ? 'Flatten Nested Objects' : 'Unflatten Dot-Notation'}</span>
           </label>
@@ -163,7 +163,7 @@ export default function JsonCsvConverter() {
                   type="checkbox"
                   checked={includeHeaders}
                   onChange={(e) => setIncludeHeaders(e.target.checked)}
-                  className="rounded border-border bg-muted/40 text-indigo-600 focus:ring-0"
+                  className="rounded border-border bg-muted/40 text-accent focus:ring-0"
                 />
                 <span>Include Header Row</span>
               </label>
@@ -172,7 +172,7 @@ export default function JsonCsvConverter() {
                   type="checkbox"
                   checked={quoteAll}
                   onChange={(e) => setQuoteAll(e.target.checked)}
-                  className="rounded border-border bg-muted/40 text-indigo-600 focus:ring-0"
+                  className="rounded border-border bg-muted/40 text-accent focus:ring-0"
                 />
                 <span>Quote All Fields</span>
               </label>
@@ -184,7 +184,7 @@ export default function JsonCsvConverter() {
                   type="checkbox"
                   checked={parseNumbers}
                   onChange={(e) => setParseNumbers(e.target.checked)}
-                  className="rounded border-border bg-muted/40 text-indigo-600 focus:ring-0"
+                  className="rounded border-border bg-muted/40 text-accent focus:ring-0"
                 />
                 <span>Auto-Parse Numbers</span>
               </label>
@@ -193,7 +193,7 @@ export default function JsonCsvConverter() {
                   type="checkbox"
                   checked={parseBooleans}
                   onChange={(e) => setParseBooleans(e.target.checked)}
-                  className="rounded border-border bg-muted/40 text-indigo-600 focus:ring-0"
+                  className="rounded border-border bg-muted/40 text-accent focus:ring-0"
                 />
                 <span>Auto-Parse Booleans</span>
               </label>
@@ -203,7 +203,7 @@ export default function JsonCsvConverter() {
           <button
             type="button"
             onClick={swapMode}
-            className="ml-auto inline-flex items-center gap-1.5 text-xs text-indigo-400 hover:text-indigo-300 font-mono transition-colors"
+            className="ml-auto inline-flex items-center gap-1.5 text-xs text-accent hover:text-accent font-mono transition-colors"
           >
             <ArrowLeftRight size={13} />
             Swap Direction
@@ -238,7 +238,7 @@ export default function JsonCsvConverter() {
             onChange={(e) => setInput(e.target.value)}
             rows={14}
             placeholder={mode === 'json-to-csv' ? 'Paste JSON array here...' : 'Paste CSV data here...'}
-            className="w-full flex-1 p-3 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright placeholder:text-subtle focus:outline-none focus:border-indigo-500 transition-all resize-y"
+            className="w-full flex-1 p-3 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright placeholder:text-subtle focus:outline-none focus:border-accent transition-all resize-y"
           />
         </div>
 
@@ -250,7 +250,7 @@ export default function JsonCsvConverter() {
                 type="button"
                 onClick={() => setActiveTab('output')}
                 className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded-md transition-colors ${
-                  activeTab === 'output' ? 'bg-indigo-500/20 text-indigo-300 font-medium' : 'text-dim hover:text-bright'
+                  activeTab === 'output' ? 'bg-accent-soft text-accent font-medium' : 'text-dim hover:text-bright'
                 }`}
               >
                 <Code2 size={13} />
@@ -260,7 +260,7 @@ export default function JsonCsvConverter() {
                 type="button"
                 onClick={() => setActiveTab('table')}
                 className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded-md transition-colors ${
-                  activeTab === 'table' ? 'bg-indigo-500/20 text-indigo-300 font-medium' : 'text-dim hover:text-bright'
+                  activeTab === 'table' ? 'bg-accent-soft text-accent font-medium' : 'text-dim hover:text-bright'
                 }`}
               >
                 <Table size={13} />
@@ -297,7 +297,7 @@ export default function JsonCsvConverter() {
                   <thead>
                     <tr className="border-b border-border/80 bg-muted/40">
                       {tableData.headers.map((h, i) => (
-                        <th key={i} className="p-2 font-semibold text-indigo-300 whitespace-nowrap">
+                        <th key={i} className="p-2 font-semibold text-accent whitespace-nowrap">
                           {h}
                         </th>
                       ))}

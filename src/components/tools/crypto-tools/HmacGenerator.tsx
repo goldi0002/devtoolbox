@@ -111,7 +111,7 @@ const signature = crypto
               setKeyEncoding('utf8')
               setOutputEncoding('hex-lower')
             }}
-            className="px-2.5 py-1 text-xs font-mono rounded bg-surface border border-border hover:border-indigo-500/50 text-dim hover:text-bright"
+            className="px-2.5 py-1 text-xs font-mono rounded bg-surface border border-border hover:border-accent text-dim hover:text-bright"
           >
             GitHub (sha256 hex)
           </button>
@@ -122,7 +122,7 @@ const signature = crypto
               setKeyEncoding('utf8')
               setOutputEncoding('base64')
             }}
-            className="px-2.5 py-1 text-xs font-mono rounded bg-surface border border-border hover:border-indigo-500/50 text-dim hover:text-bright"
+            className="px-2.5 py-1 text-xs font-mono rounded bg-surface border border-border hover:border-accent text-dim hover:text-bright"
           >
             Shopify / Twilio (sha256 base64)
           </button>
@@ -133,7 +133,7 @@ const signature = crypto
               setKeyEncoding('utf8')
               setOutputEncoding('hex-lower')
             }}
-            className="px-2.5 py-1 text-xs font-mono rounded bg-surface border border-border hover:border-indigo-500/50 text-dim hover:text-bright"
+            className="px-2.5 py-1 text-xs font-mono rounded bg-surface border border-border hover:border-accent text-dim hover:text-bright"
           >
             Stripe (sha256 hex)
           </button>
@@ -147,7 +147,7 @@ const signature = crypto
             onChange={e => setMessage(e.target.value)}
             rows={4}
             placeholder="Paste raw request body or payload string..."
-            className="w-full bg-bg border border-border rounded-xl p-3 text-xs font-mono text-bright outline-none focus:border-indigo-500 transition-all resize-none"
+            className="w-full bg-bg border border-border rounded-xl p-3 text-xs font-mono text-bright outline-none focus:border-accent transition-all resize-none"
           />
         </div>
 
@@ -160,7 +160,7 @@ const signature = crypto
               value={secretKey}
               onChange={e => setSecretKey(e.target.value)}
               placeholder="Enter secret key..."
-              className="w-full bg-bg border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-indigo-500"
+              className="w-full bg-bg border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-accent"
             />
           </div>
 
@@ -169,7 +169,7 @@ const signature = crypto
             <select
               value={keyEncoding}
               onChange={e => setKeyEncoding(e.target.value as KeyEncoding)}
-              className="w-full bg-bg border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-indigo-500"
+              className="w-full bg-bg border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-accent"
             >
               <option value="utf8">UTF-8 / Plain Text</option>
               <option value="hex">Hex String</option>
@@ -189,7 +189,7 @@ const signature = crypto
                   type="button"
                   onClick={() => setAlgo(a)}
                   className={`flex-1 py-1.5 text-xs font-mono rounded-lg transition-all ${
-                    algo === a ? 'bg-indigo-600 text-white font-medium shadow-xs' : 'text-dim hover:text-bright'
+                    algo === a ? 'bg-accent text-white font-medium shadow-xs' : 'text-dim hover:text-bright'
                   }`}
                 >
                   {a}
@@ -203,7 +203,7 @@ const signature = crypto
             <select
               value={outputEncoding}
               onChange={e => setOutputEncoding(e.target.value as OutputEncoding)}
-              className="w-full bg-bg border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-indigo-500"
+              className="w-full bg-bg border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-accent"
             >
               <option value="hex-lower">Hex (lowercase)</option>
               <option value="hex-upper">Hex (UPPERCASE)</option>
@@ -223,7 +223,7 @@ const signature = crypto
         {/* Generated Signature Result */}
         <div className="p-4 bg-surface border border-border rounded-xl space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono text-indigo-400 font-medium">Computed HMAC Signature</span>
+            <span className="text-xs font-mono text-accent font-medium">Computed HMAC Signature</span>
             <CopyButton text={hmacResult} />
           </div>
           <div className="font-mono text-sm font-semibold text-bright break-all bg-bg p-3 rounded-lg border border-border/80 min-h-[48px] flex items-center">

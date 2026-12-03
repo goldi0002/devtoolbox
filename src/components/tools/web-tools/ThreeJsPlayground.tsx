@@ -568,23 +568,23 @@ const TemplateCard = React.memo(({ template, isActive, onSelect }: { template: T
       onClick={() => onSelect(template)}
       className={`text-left p-4 rounded-xl border transition-all flex flex-col justify-between group hover:scale-[1.01] ${
         isActive
-          ? "bg-indigo-950/70 border-indigo-500 shadow-lg shadow-indigo-500/20 ring-2 ring-indigo-500/40"
+          ? "bg-indigo-950/70 border-accent shadow-lg  ring-2 ring-indigo-500/40"
           : "bg-slate-900/90 border-slate-800 hover:bg-slate-800/95 hover:border-slate-700"
       }`}
     >
       <div>
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold text-indigo-400 uppercase tracking-widest bg-indigo-950/80 px-2 py-0.5 rounded border border-indigo-800/50">
+          <span className="text-[11px] font-bold text-accent bg-indigo-950/80 px-2 py-0.5 rounded border border-indigo-800/50">
             {template.category}
           </span>
           {isActive && (
-            <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+            <CheckCircle2 className="w-4 h-4 text-accent" />
           )}
         </div>
-        <h4 className="text-sm font-bold text-white mt-2 group-hover:text-indigo-300 transition-colors">{template.name}</h4>
+        <h4 className="text-sm font-bold text-white mt-2 group-hover:text-accent transition-colors">{template.name}</h4>
         <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">{template.description}</p>
       </div>
-      <div className="mt-4 text-[11px] text-indigo-400 font-mono font-medium flex items-center gap-1">
+      <div className="mt-4 text-[11px] text-accent font-mono font-medium flex items-center gap-1">
         Load Template &rarr;
       </div>
     </button>
@@ -764,7 +764,7 @@ export function ThreeJsPlayground() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800 shadow-sm">
           <div>
             <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-indigo-400" />
+              <Sparkles className="w-5 h-5 text-accent" />
               Interactive 3D Scene Editor & Template Gallery
             </h3>
             <p className="text-sm text-slate-400 mt-1">
@@ -777,7 +777,7 @@ export function ThreeJsPlayground() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-slate-400 uppercase tracking-wider mr-2 flex items-center gap-1">
+          <span className="text-xs font-medium text-slate-400 mr-2 flex items-center gap-1">
             <Layers className="w-3.5 h-3.5" /> Categories:
           </span>
           {[
@@ -792,7 +792,7 @@ export function ThreeJsPlayground() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 selectedCategory === cat.id
-                  ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/20"
+                  ? "bg-accent text-white shadow-lg "
                   : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
               }`}
             >
@@ -816,7 +816,7 @@ export function ThreeJsPlayground() {
           <div className="lg:col-span-5 flex flex-col space-y-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800 shadow-xl">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-indigo-400" />
+                <Cpu className="w-4 h-4 text-accent" />
                 <span className="text-sm font-semibold text-white">Three.js Code Editor</span>
               </div>
               <div className="flex items-center gap-2">
@@ -829,7 +829,7 @@ export function ThreeJsPlayground() {
                 </button>
                 <button
                   onClick={handleRun}
-                  className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 shadow-lg shadow-indigo-600/20 transition-all"
+                  className="px-3 py-1.5 bg-accent hover:brightness-110 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 shadow-lg  transition-all"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" /> Run Code
                 </button>
@@ -860,7 +860,7 @@ export function ThreeJsPlayground() {
 
           <div className="lg:col-span-7 flex flex-col bg-slate-950 rounded-xl border border-slate-800 shadow-xl overflow-hidden relative">
             <div className="absolute top-3 left-3 z-10 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-700/50 flex items-center gap-2 text-xs text-slate-300 shadow-md">
-              <Compass className="w-3.5 h-3.5 text-indigo-400" />
+              <Compass className="w-3.5 h-3.5 text-accent" />
               <span>OrbitControls Active (Drag to rotate, scroll to zoom)</span>
             </div>
 
@@ -871,7 +871,7 @@ export function ThreeJsPlayground() {
 
             <div className="p-3 bg-slate-900/80 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
               <span className="flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" /> Active Template: <strong className="text-white">{activeTemplate.name}</strong>
+                <Sparkles className="w-3.5 h-3.5 text-accent" /> Active Template: <strong className="text-white">{activeTemplate.name}</strong>
               </span>
               <span>WebGL2 • PBR Lighting • ACESFilmic</span>
             </div>

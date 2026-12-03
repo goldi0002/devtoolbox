@@ -113,7 +113,7 @@ export default function TomlJsonYamlConverter() {
               <select
                 value={indent}
                 onChange={e => setIndent(Number(e.target.value))}
-                className="bg-bg border border-border text-bright rounded px-2 py-1 text-xs outline-none focus:border-indigo-500"
+                className="bg-bg border border-border text-bright rounded px-2 py-1 text-xs outline-none focus:border-accent"
               >
                 <option value={2}>2 spaces</option>
                 <option value={4}>4 spaces</option>

@@ -155,9 +155,9 @@ export default function JsonSchemaGenerator() {
       {/* Control bar: Preset selection & Schema Options */}
       <div className="surface-panel p-4 rounded-lg space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-mono text-dim">Presets:</span>
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => {

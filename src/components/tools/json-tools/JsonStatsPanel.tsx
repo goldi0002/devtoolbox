@@ -22,10 +22,10 @@ export default function JsonStatsPanel({ stats }: JsonStatsPanelProps) {
       {/* Top Header */}
       <div className="flex items-center justify-between px-4 py-2.5 bg-bg border-b border-border">
         <div className="flex items-center gap-2 text-bright font-medium">
-          <BarChart3 size={14} className="text-indigo-400" />
+          <BarChart3 size={14} className="text-accent" />
           <span>JSON Structure & Memory Analytics</span>
         </div>
-        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-[11px]">
+        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-accent-soft text-accent border border-accent text-[11px]">
           <Zap size={11} />
           <span>Parsed in {stats.parseTimeMs}ms</span>
         </div>
@@ -56,7 +56,7 @@ export default function JsonStatsPanel({ stats }: JsonStatsPanelProps) {
 
           <div className="p-3 bg-bg border border-border rounded-lg">
             <div className="flex items-center gap-1.5 text-subtle text-[11px] mb-1">
-              <Box size={12} className="text-purple-400" />
+              <Box size={12} className="text-accent" />
               <span>Objects & Arrays</span>
             </div>
             <div className="text-base font-bold text-white">

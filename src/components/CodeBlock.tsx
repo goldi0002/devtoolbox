@@ -17,7 +17,7 @@ const STATUS_CONFIG: Record<StatusType, { label: string; color: string }> = {
   saved: { label: 'Saved', color: 'bg-blue-400/60' },
   error: { label: 'Error', color: 'bg-red-500/60' },
   loading: { label: 'Loading', color: 'bg-gray-400/50' },
-  copied: { label: 'Copied', color: 'bg-purple-400/60' },
+  copied: { label: 'Copied', color: 'bg-accent/60' },
 }
 
 interface CodeBlockProps {

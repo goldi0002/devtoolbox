@@ -40,7 +40,7 @@ export default function CidrCalculator() {
               value={inputCidr}
               onChange={(e) => setInputCidr(e.target.value)}
               placeholder="192.168.1.0/24"
-              className="flex-1 px-4 py-3 bg-muted/40 border border-border rounded-lg font-mono text-sm text-bright focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 transition-all"
+              className="flex-1 px-4 py-3 bg-muted/40 border border-border rounded-lg font-mono text-sm text-bright focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent-soft transition-all"
             />
             {result && (
               <div className="shrink-0">
@@ -60,7 +60,7 @@ export default function CidrCalculator() {
               onClick={() => setInputCidr(preset)}
               className={`px-2.5 py-1 text-xs font-mono rounded-md border transition-colors ${
                 inputCidr === preset
-                  ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
+                  ? 'bg-accent-soft text-accent border-accent'
                   : 'bg-muted/30 text-dim border-border/60 hover:bg-muted/60 hover:text-bright'
               }`}
             >
@@ -96,7 +96,7 @@ export default function CidrCalculator() {
 
             <div className="card p-4 bg-surface border border-border rounded-xl">
               <span className="text-[10px] text-subtle block mb-1">IP Classification</span>
-              <span className="text-base font-bold font-mono text-indigo-400">{result.ipClass}</span>
+              <span className="text-base font-bold font-mono text-accent">{result.ipClass}</span>
               <span className="text-[10px] text-muted block mt-1">{result.ipType} Scope</span>
             </div>
 
@@ -110,8 +110,8 @@ export default function CidrCalculator() {
           {/* Detailed Breakdown Grid */}
           <div className="card p-6 bg-surface border border-border rounded-xl space-y-4">
             <div className="flex items-center justify-between border-b border-border/60 pb-3">
-              <h3 className="text-xs font-mono font-semibold text-bright uppercase tracking-wider flex items-center gap-2">
-                <Network size={14} className="text-indigo-400" />
+              <h3 className="text-xs font-mono font-semibold text-bright flex items-center gap-2">
+                <Network size={14} className="text-accent" />
                 Network Addressing Table
               </h3>
             </div>
@@ -140,11 +140,11 @@ export default function CidrCalculator() {
 
             {/* Binary Representations */}
             <div className="pt-3 border-t border-border/40 space-y-3">
-              <h4 className="text-[11px] font-mono text-subtle uppercase">Binary Bit Breakdown</h4>
+              <h4 className="text-[11px] font-mono text-subtle">Binary Bit Breakdown</h4>
               <div className="space-y-2 text-xs font-mono">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded bg-muted/30 gap-1">
                   <span className="text-muted">IP Address (Binary):</span>
-                  <span className="text-indigo-300 select-all">{result.ipBinary}</span>
+                  <span className="text-accent select-all">{result.ipBinary}</span>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded bg-muted/30 gap-1">
                   <span className="text-muted">Subnet Mask (Binary):</span>

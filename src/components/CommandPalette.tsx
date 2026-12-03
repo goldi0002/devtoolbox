@@ -195,7 +195,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
             }}
             onMouseEnter={() => setSelectedIndex(0)}
             className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-colors ${
-              selectedIndex === 0 ? 'bg-indigo-500/15 border border-indigo-500/30' : 'hover:bg-surface'
+              selectedIndex === 0 ? 'bg-accent-soft border border-accent' : 'hover:bg-surface'
             }`}
           >
             <div className="flex items-center gap-3">
@@ -217,7 +217,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
             }}
             onMouseEnter={() => setSelectedIndex(1)}
             className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-colors ${
-              selectedIndex === 1 ? 'bg-indigo-500/15 border border-indigo-500/30' : 'hover:bg-surface'
+              selectedIndex === 1 ? 'bg-accent-soft border border-accent' : 'hover:bg-surface'
             }`}
           >
             <div className="flex items-center gap-3">
@@ -247,7 +247,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
                     onClick={() => triggerQuickAction(action)}
                     onMouseEnter={() => setSelectedIndex(itemIdx)}
                     className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-colors ${
-                      selectedIndex === itemIdx ? 'bg-indigo-500/15 border border-indigo-500/30' : 'hover:bg-surface'
+                      selectedIndex === itemIdx ? 'bg-accent-soft border border-accent' : 'hover:bg-surface'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -298,7 +298,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
                     onClick={onClose}
                     onMouseEnter={() => setSelectedIndex(itemIndex)}
                     className={`flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors ${
-                      isSelected ? 'bg-indigo-500/15 border border-indigo-500/30' : 'hover:bg-surface'
+                      isSelected ? 'bg-accent-soft border border-accent' : 'hover:bg-surface'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">

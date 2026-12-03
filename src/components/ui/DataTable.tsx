@@ -27,11 +27,12 @@ export default function DataTable<T>({
   copyText,
   emptyMessage = 'No results found.',
   align = 'start',
-  bodyClass = 'divide-y divide-border',
+  bodyClass = 'divide-y divide-border/70',
 }: DataTableProps<T>) {
   return (
-    <div className="border border-border rounded overflow-hidden">
-      <div className={`grid ${gridClass} gap-3 px-4 py-2 bg-surface border-b border-border text-[10px] font-mono uppercase tracking-[0.16em] text-subtle`}>
+    <div className="overflow-x-auto rounded-xl bg-surface shadow-soft">
+      <div className="min-w-[600px]">
+      <div className={`grid ${gridClass} gap-3 border-b border-border/70 px-4 py-2 text-xs font-semibold text-subtle`}>
         {columns.map(column => (
           <span key={column.label} className={column.align === 'right' ? 'text-right' : undefined}>
             {column.label}
@@ -46,7 +47,7 @@ export default function DataTable<T>({
           {rows.map(row => (
             <div
               key={rowKey(row)}
-              className={`grid ${gridClass} gap-3 px-4 py-3 ${align === 'center' ? 'items-center' : 'items-start'} bg-[#f8f8f8]`}
+              className={`grid ${gridClass} gap-3 px-4 py-3 ${align === 'center' ? 'items-center' : 'items-start'} bg-surface`}
             >
               {renderRow(row)}
               {copyText && (
@@ -58,6 +59,7 @@ export default function DataTable<T>({
           ))}
         </div>
       )}
+      </div>
     </div>
   )
 }

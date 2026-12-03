@@ -108,7 +108,7 @@ export default function Toolbar() {
         </button>
         <Link to="/" className="flex items-center gap-2 lg:hidden" aria-label="ToolBox4Devs home">
           <LogoMark size={22} />
-          <span className="text-sm font-semibold tracking-tight text-bright">ToolBox4Devs</span>
+          <span className="hidden text-sm font-semibold tracking-tight text-bright min-[480px]:inline">ToolBox4Devs</span>
         </Link>
 
         {/* Tool pages portal their title, view tabs and actions into these slots */}
@@ -158,7 +158,7 @@ export default function Toolbar() {
 
           <button
             onClick={() => setDrawerOpen(true)}
-            className={iconButton}
+            className={`${iconButton} hidden sm:flex`}
             aria-label="Favorites & Recent Tools (Shift+F)"
             title="Favorites & Recent Tools (Shift+F)"
           >
@@ -172,7 +172,7 @@ export default function Toolbar() {
 
           <button
             onClick={() => setPwaOpen(true)}
-            className={iconButton}
+            className={`${iconButton} hidden sm:flex`}
             aria-label="PWA & Offline Storage Manager"
             title="PWA & Offline Storage (Caches, App Status)"
           >
@@ -188,7 +188,7 @@ export default function Toolbar() {
             <Keyboard className="h-4 w-4" />
           </button>
 
-          <FontPicker />
+          <span className="hidden sm:contents"><FontPicker /></span>
           <ThemePicker />
         </div>
       </header>

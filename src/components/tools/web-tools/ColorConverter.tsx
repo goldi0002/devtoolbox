@@ -37,7 +37,7 @@ export default function ColorConverter() {
           <div className="border border-border rounded overflow-hidden bg-surface">
             <div className="h-48 border-b border-border" style={{ backgroundColor: color.hex }} />
             <div className="p-4 space-y-2">
-              <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle">Preview</div>
+              <div className="text-[10px] font-mono tracking-[0.16em] text-subtle">Preview</div>
               <div className="text-sm font-mono text-bright">{color.hex}</div>
               <div className="text-xs font-mono text-subtle">rgb({color.rgb.r}, {color.rgb.g}, {color.rgb.b})</div>
               <div className="text-xs font-mono text-subtle">hsl({color.hsl.h}, {color.hsl.s}%, {color.hsl.l}%)</div>
@@ -52,7 +52,7 @@ export default function ColorConverter() {
             ].map(item => (
               <div key={item.label} className="border border-border rounded bg-surface p-4 flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle">{item.label}</span>
+                  <span className="text-[10px] font-mono tracking-[0.16em] text-subtle">{item.label}</span>
                   <CopyButton text={item.value} />
                 </div>
                 <div className="text-sm font-mono text-bright break-all leading-relaxed">{item.value}</div>
@@ -69,7 +69,7 @@ export default function ColorConverter() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {harmonies.map(harmony => (
               <div key={harmony.kind}>
-                <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle mb-2">{harmony.title}</div>
+                <div className="text-[10px] font-mono tracking-[0.16em] text-subtle mb-2">{harmony.title}</div>
                 <div className="flex flex-wrap gap-2">
                   {harmony.swatches.map(swatch => (
                     <button

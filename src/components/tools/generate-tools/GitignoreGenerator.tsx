@@ -97,14 +97,14 @@ export default function GitignoreGenerator() {
         {(['Languages & runtimes', 'Frameworks & tools', 'Editors & operating systems'] as const).map(group => {
           const templates = filteredTemplates.filter(template => template.group === group)
           if (!templates.length) return null
-          return <fieldset key={group} className="mb-5 last:mb-0"><legend className="mb-2 text-xs font-mono uppercase tracking-wider text-subtle">{group}</legend><div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">{templates.map(template => {
+          return <fieldset key={group} className="mb-5 last:mb-0"><legend className="mb-2 text-xs font-mono text-subtle">{group}</legend><div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">{templates.map(template => {
             const isSelected = selected.includes(template.id)
             return <label key={template.id} className={`flex cursor-pointer items-center gap-2 rounded border px-3 py-2 text-sm transition-colors ${isSelected ? 'border-accent/60 bg-accent/10 text-bright' : 'border-border bg-muted/20 text-dim hover:border-border/80 hover:text-main'}`}><input className="sr-only" type="checkbox" checked={isSelected} onChange={() => toggleTemplate(template.id)} />{isSelected ? <CheckSquare size={16} className="shrink-0 text-accent" /> : <Square size={16} className="shrink-0" />}{template.name}</label>
           })}</div></fieldset>
         })}
       </SectionPanel>
 
-      <SectionPanel label="Options" dot="bg-indigo-400">
+      <SectionPanel label="Options" dot="bg-accent">
         <div className="grid gap-3 sm:grid-cols-2"><label className="flex cursor-pointer items-center gap-2 text-sm text-main"><input type="checkbox" checked={includeStandardPatterns} onChange={event => setIncludeStandardPatterns(event.target.checked)} className="rounded border-border" />Include common environment and log rules</label><label className="flex cursor-pointer items-center gap-2 text-sm text-main"><input type="checkbox" checked={includeComments} onChange={event => setIncludeComments(event.target.checked)} className="rounded border-border" />Add readable section comments</label></div>
         <label className="mt-4 block text-xs font-medium text-subtle">Custom patterns <span className="font-normal">(one per line)</span><textarea value={customPatterns} onChange={event => setCustomPatterns(event.target.value)} placeholder={'private-notes/\n*.local.json'} rows={4} className="input-base mt-1.5 w-full resize-y font-mono text-sm" /></label>
         <button type="button" onClick={reset} className="mt-4 inline-flex items-center gap-1.5 text-sm text-dim hover:text-bright transition-colors"><RotateCcw size={14} /> Reset defaults</button>

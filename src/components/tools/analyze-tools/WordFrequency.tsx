@@ -99,7 +99,7 @@ function FrequencyTableView({ id, caption, itemHeader, table, topN, sort, onSort
         <div className="border border-border rounded overflow-x-auto">
           <table className="w-full text-xs font-mono border-collapse">
             <caption className="sr-only">{caption}, sorted by {sort.key} {sort.direction === 'asc' ? 'ascending' : 'descending'}</caption>
-            <thead className="bg-surface border-b border-border text-[10px] uppercase tracking-[0.16em] text-subtle">
+            <thead className="bg-surface border-b border-border text-[10px] tracking-[0.16em] text-subtle">
               <tr>
                 {headers.map(header => (
                   <th

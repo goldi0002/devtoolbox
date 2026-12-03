@@ -106,7 +106,7 @@ export default function TimestampConverter() {
             ] as const).map(([label, value]) => (
               <div key={label} className="border border-border rounded p-4 bg-surface">
                 <div className="flex items-start justify-between gap-3 mb-2">
-                  <span className="text-[10px] font-mono text-subtle uppercase tracking-[0.16em]">{label}</span>
+                  <span className="text-[10px] font-mono text-subtle tracking-[0.16em]">{label}</span>
                   <CopyButton text={value} />
                 </div>
                 <div className="text-sm font-mono text-bright break-all leading-relaxed">{value}</div>

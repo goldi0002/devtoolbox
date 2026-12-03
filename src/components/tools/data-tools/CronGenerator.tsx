@@ -286,7 +286,7 @@ export default function CronGenerator() {
         <SectionPanel label="Generated Expression">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <code className="flex-1 font-mono text-lg text-bright bg-surface border border-border rounded-lg px-4 py-3 tracking-wider">
+              <code className="flex-1 font-mono text-lg text-bright bg-surface border border-border rounded-lg px-4 py-3">
                 {activeExpression}
               </code>
               <CopyButton text={activeExpression} size="md" />
@@ -306,7 +306,7 @@ export default function CronGenerator() {
                 { label: 'DOW', value: activeExpression.split(' ')[4] || '*' },
               ].map(field => (
                 <div key={field.label} className="p-2 bg-surface border border-border rounded">
-                  <div className="text-[10px] font-mono text-muted uppercase tracking-wider mb-0.5">{field.label}</div>
+                  <div className="text-[10px] font-mono text-muted mb-0.5">{field.label}</div>
                   <div className="font-mono text-xs text-bright font-medium">{field.value}</div>
                 </div>
               ))}

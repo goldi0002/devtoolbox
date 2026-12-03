@@ -173,7 +173,7 @@ export default function ToolPage() {
 
       {/* ── Tool Interactive Workspace ──────────────────────────────────── */}
       <div className="flex min-h-[calc(100vh-52px)] flex-col px-4 pt-4 sm:px-5">
-        <div className="flex-1">
+        <div className="min-w-0 flex-1 overflow-x-clip">
         <ErrorBoundary key={slug} label={meta.name}>
           <Suspense fallback={<ToolFallback />}>
             <ToolComponent />
@@ -273,7 +273,7 @@ export default function ToolPage() {
                   <span>Zero Latency</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-dim">
-                  <Lock size={14} className="text-indigo-400 shrink-0" />
+                  <Lock size={14} className="text-accent shrink-0" />
                   <span>Zero Data Logs</span>
                 </div>
               </div>
