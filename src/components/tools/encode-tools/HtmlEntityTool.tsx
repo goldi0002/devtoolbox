@@ -79,7 +79,7 @@ export default function HtmlEntityTool() {
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs text-dim font-mono">Output</label>
+              <label className="text-xs text-dim">Output</label>
               <CopyButton text={output} disabled={!output} />
             </div>
             <textarea value={output} readOnly className="textarea-base h-56" spellCheck={false} />

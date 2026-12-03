@@ -22,7 +22,7 @@ export default function ColorConverter() {
         </div>
 
         <div>
-          <label className="block text-xs text-dim font-mono mb-1.5">Color input</label>
+          <label className="block text-xs text-dim mb-1.5">Color input</label>
           <input
             value={input}
             onChange={e => setInput(e.target.value)}

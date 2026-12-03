@@ -98,7 +98,7 @@ export default function DockerfileGenerator() {
         {/* Parameters Row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div>
-            <label htmlFor="base-ver" className="block text-xs font-mono text-subtle mb-1">
+            <label htmlFor="base-ver" className="block text-xs text-subtle mb-1">
               Base Image Tag / Version
             </label>
             <input
@@ -111,7 +111,7 @@ export default function DockerfileGenerator() {
           </div>
 
           <div>
-            <label htmlFor="exp-port" className="block text-xs font-mono text-subtle mb-1">
+            <label htmlFor="exp-port" className="block text-xs text-subtle mb-1">
               Exposed Container Port
             </label>
             <input
@@ -124,7 +124,7 @@ export default function DockerfileGenerator() {
           </div>
 
           <div>
-            <label htmlFor="pkg-mgr" className="block text-xs font-mono text-subtle mb-1">
+            <label htmlFor="pkg-mgr" className="block text-xs text-subtle mb-1">
               Package Manager
             </label>
             <select

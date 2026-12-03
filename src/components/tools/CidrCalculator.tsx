@@ -30,7 +30,7 @@ export default function CidrCalculator() {
       {/* ── Input Header & Presets ── */}
       <div className="card p-6 bg-surface border border-border rounded-xl space-y-4">
         <div>
-          <label htmlFor="cidr-input" className="block text-xs font-mono text-subtle mb-2 font-medium">
+          <label htmlFor="cidr-input" className="block text-xs text-subtle mb-2 font-medium">
             IP Address / CIDR Prefix (e.g., 192.168.1.0/24 or 10.0.0.1/16)
           </label>
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
@@ -83,25 +83,25 @@ export default function CidrCalculator() {
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="card p-4 bg-surface border border-border rounded-xl">
-              <span className="text-[10px] font-mono text-subtle uppercase tracking-wider block mb-1">Usable Hosts</span>
+              <span className="text-[10px] text-subtle block mb-1">Usable Hosts</span>
               <span className="text-xl font-bold font-mono text-emerald-400">{result.usableHosts.toLocaleString()}</span>
               <span className="text-[10px] text-muted block mt-1">({result.totalHosts.toLocaleString()} total addresses)</span>
             </div>
 
             <div className="card p-4 bg-surface border border-border rounded-xl">
-              <span className="text-[10px] font-mono text-subtle uppercase tracking-wider block mb-1">Subnet Mask</span>
+              <span className="text-[10px] text-subtle block mb-1">Subnet Mask</span>
               <span className="text-base font-bold font-mono text-bright">{result.netmask}</span>
               <span className="text-[10px] text-muted block mt-1">CIDR /{result.prefix}</span>
             </div>
 
             <div className="card p-4 bg-surface border border-border rounded-xl">
-              <span className="text-[10px] font-mono text-subtle uppercase tracking-wider block mb-1">IP Classification</span>
+              <span className="text-[10px] text-subtle block mb-1">IP Classification</span>
               <span className="text-base font-bold font-mono text-indigo-400">{result.ipClass}</span>
               <span className="text-[10px] text-muted block mt-1">{result.ipType} Scope</span>
             </div>
 
             <div className="card p-4 bg-surface border border-border rounded-xl">
-              <span className="text-[10px] font-mono text-subtle uppercase tracking-wider block mb-1">Wildcard Mask</span>
+              <span className="text-[10px] text-subtle block mb-1">Wildcard Mask</span>
               <span className="text-base font-bold font-mono text-amber-400">{result.wildcard}</span>
               <span className="text-[10px] text-muted block mt-1">Inverse mask</span>
             </div>
@@ -144,11 +144,11 @@ export default function CidrCalculator() {
               <div className="space-y-2 text-xs font-mono">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded bg-muted/30 gap-1">
                   <span className="text-muted">IP Address (Binary):</span>
-                  <span className="text-indigo-300 select-all font-mono tracking-wider">{result.ipBinary}</span>
+                  <span className="text-indigo-300 select-all">{result.ipBinary}</span>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded bg-muted/30 gap-1">
                   <span className="text-muted">Subnet Mask (Binary):</span>
-                  <span className="text-amber-300 select-all font-mono tracking-wider">{result.netmaskBinary}</span>
+                  <span className="text-amber-300 select-all">{result.netmaskBinary}</span>
                 </div>
               </div>
             </div>

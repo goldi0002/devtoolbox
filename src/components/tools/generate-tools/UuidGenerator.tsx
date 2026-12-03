@@ -32,9 +32,9 @@ export default function UuidGenerator() {
       <div className="space-y-5">
         {/* Single */}
         <div>
-          <label className="block text-xs text-dim font-mono mb-2">Single UUID</label>
+          <label className="block text-xs text-dim mb-2">Single UUID</label>
           <div className="flex gap-2">
-            <div className="flex-1 bg-[#f8f8f8] border border-border rounded px-3 py-2 font-mono text-sm text-light min-h-[38px] flex items-center">
+            <div className="flex-1 bg-bg border border-border rounded px-3 py-2 font-mono text-sm text-light min-h-[38px] flex items-center">
               {single || <span className="text-subtle">Click generate...</span>}
             </div>
             <button onClick={generateSingle} className="btn-primary whitespace-nowrap">Generate</button>
@@ -44,7 +44,7 @@ export default function UuidGenerator() {
 
         {/* Batch */}
         <div>
-          <label className="block text-xs text-dim font-mono mb-2">Batch Generator</label>
+          <label className="block text-xs text-dim mb-2">Batch Generator</label>
           <div className="flex gap-2 mb-3">
             <input
               type="number"
@@ -60,11 +60,11 @@ export default function UuidGenerator() {
 
           {batch.length > 0 && (
             <div className="border border-border rounded overflow-hidden">
-              <div className="flex items-center justify-between px-3 py-2 bg-[#f8f8f8] border-b border-border">
+              <div className="flex items-center justify-between px-3 py-2 bg-bg border-b border-border">
                 <span className="text-xs text-subtle font-mono">{batch.length} UUIDs</span>
                 <CopyButton text={batch.join('\n')} />
               </div>
-              <div className="max-h-60 overflow-y-auto bg-[#f8f8f8]">
+              <div className="max-h-60 overflow-y-auto bg-bg">
                 {batch.map((uuid, i) => (
                   <div
                     key={i}

@@ -391,7 +391,7 @@ export default function CurlConverter() {
 
         {/* Target Language Selection Tabs */}
         <div>
-          <label className="block text-xs font-mono text-subtle mb-2">Target Code Language:</label>
+          <label className="block text-xs text-subtle mb-2">Target Code Language:</label>
           <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-surface border border-border rounded-xl">
             {[
               { id: 'js-fetch', label: 'JavaScript (Fetch)' },

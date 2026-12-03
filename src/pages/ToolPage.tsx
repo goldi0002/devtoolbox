@@ -172,12 +172,23 @@ export default function ToolPage() {
       </ToolbarSlot>
 
       {/* ── Tool Interactive Workspace ──────────────────────────────────── */}
-      <div className="px-4 pt-4 sm:px-5">
+      <div className="flex min-h-[calc(100vh-52px)] flex-col px-4 pt-4 sm:px-5">
+        <div className="flex-1">
         <ErrorBoundary key={slug} label={meta.name}>
           <Suspense fallback={<ToolFallback />}>
             <ToolComponent />
           </Suspense>
         </ErrorBoundary>
+        </div>
+      {meta.slug !== 'json-formatter' && (
+          <div className="sticky bottom-16 z-20 -mx-4 mt-6 flex shrink-0 items-center justify-between border-t border-border/70 bg-bg/80 px-4 py-1.5 text-xs text-subtle backdrop-blur-xl sm:-mx-5 sm:px-5 lg:bottom-0">
+            <span className="flex items-center gap-3">
+              <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Runs locally</span>
+              <span>No data leaves your browser</span>
+            </span>
+            <span>{categoryLabels[meta.category]}</span>
+          </div>
+        )}
       </div>
 
       <div className="mx-auto max-w-6xl px-4 pb-8 sm:px-8">

@@ -159,7 +159,7 @@ export default function SemverCalculator() {
           <div className="lg:col-span-6 space-y-4">
             <div className="p-4 bg-surface border border-border rounded-xl space-y-4 shadow-sm">
               <div>
-                <label className="block text-xs font-mono text-dim mb-1.5 font-medium">
+                <label className="block text-xs text-dim mb-1.5 font-medium">
                   SemVer Version String
                 </label>
                 <div className="flex items-center gap-2">
@@ -283,7 +283,7 @@ export default function SemverCalculator() {
           <div className="lg:col-span-6 space-y-4">
             <div className="p-4 bg-surface border border-border rounded-xl space-y-4 shadow-sm">
               <div>
-                <label className="block text-xs font-mono text-dim mb-1.5 font-medium">
+                <label className="block text-xs text-dim mb-1.5 font-medium">
                   SemVer Range Expression (NPM / Cargo / Pip format)
                 </label>
                 <div className="flex items-center gap-2">
@@ -370,7 +370,7 @@ export default function SemverCalculator() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono text-dim mb-1 font-medium">Input Versions (One per line)</label>
+              <label className="block text-xs text-dim mb-1 font-medium">Input Versions (One per line)</label>
               <textarea
                 value={batchInput}
                 onChange={(e) => setBatchInput(e.target.value)}
@@ -381,7 +381,7 @@ export default function SemverCalculator() {
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-mono text-dim font-medium">Sorted Version List</label>
+                <label className="block text-xs text-dim font-medium">Sorted Version List</label>
                 <CopyButton text={sortedBatch.map(s => s.raw).join('\n')} />
               </div>
               <div className="p-3 bg-bg border border-border rounded-lg h-[138px] overflow-auto font-mono text-xs space-y-1">

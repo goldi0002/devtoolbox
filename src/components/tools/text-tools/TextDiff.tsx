@@ -65,7 +65,7 @@ export default function TextDiff() {
 
         {diffResult && (
           <div className="border border-border rounded overflow-hidden">
-            <div className="flex items-center justify-between px-3 py-2 bg-[#f8f8f8] border-b border-border">
+            <div className="flex items-center justify-between px-3 py-2 bg-bg border-b border-border">
               <div className="flex gap-4">
                 <span className="text-xs font-mono text-dim">
                   <span className="text-light">+{addedLines}</span> added
@@ -76,7 +76,7 @@ export default function TextDiff() {
               </div>
               <span className="text-xs text-subtle font-mono">diff output</span>
             </div>
-            <div className="max-h-80 overflow-auto bg-[#f8f8f8]">
+            <div className="max-h-80 overflow-auto bg-bg">
               <pre className="p-4 text-xs font-mono leading-relaxed">
                 {diffResult.map((part, i) => {
                   const lines = part.value.split('\n').filter((_, idx, arr) => idx < arr.length - 1 || part.value.endsWith('\n') ? true : idx < arr.length - 1)

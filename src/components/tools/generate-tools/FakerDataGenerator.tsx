@@ -326,7 +326,7 @@ export default function FakerDataGenerator() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Count */}
             <div>
-              <label className="block text-xs font-mono text-dim mb-1.5">Records (1–100)</label>
+              <label className="block text-xs text-dim mb-1.5">Records (1–100)</label>
               <input
                 type="number"
                 min={1}
@@ -342,7 +342,7 @@ export default function FakerDataGenerator() {
 
             {/* Data Type */}
             <div className="sm:col-span-2">
-              <label className="block text-xs font-mono text-dim mb-1.5">Data Type</label>
+              <label className="block text-xs text-dim mb-1.5">Data Type</label>
               <div className="flex flex-wrap gap-1.5">
                 <ToggleGroup options={DATA_TYPE_OPTIONS} value={dataType} onChange={setDataType} />
               </div>
@@ -351,7 +351,7 @@ export default function FakerDataGenerator() {
 
           {/* Format */}
           <div>
-            <label className="block text-xs font-mono text-dim mb-1.5">Output Format</label>
+            <label className="block text-xs text-dim mb-1.5">Output Format</label>
             <div className="flex gap-1.5">
               <ToggleGroup options={FORMAT_OPTIONS} value={format} onChange={setFormat} />
             </div>

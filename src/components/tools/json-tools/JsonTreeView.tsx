@@ -301,7 +301,7 @@ function NodeActions({
           onCopy(path, path)
         }}
         title={`Copy JSONPath: ${path}`}
-        className="px-1.5 py-0.5 rounded bg-[#333333] hover:bg-border/50 text-[10px] text-bright flex items-center gap-1 transition-colors"
+        className="px-1.5 py-0.5 rounded bg-border/60 hover:bg-border/50 text-[10px] text-bright flex items-center gap-1 transition-colors"
       >
         {isCopied ? <Check size={10} className="text-emerald-400" /> : <Copy size={10} />}
         <span>Path</span>
@@ -314,7 +314,7 @@ function NodeActions({
           onCopy(text, `${path}_val`)
         }}
         title="Copy Raw Value"
-        className="px-1.5 py-0.5 rounded bg-[#333333] hover:bg-border/50 text-[10px] text-bright flex items-center gap-1 transition-colors"
+        className="px-1.5 py-0.5 rounded bg-border/60 hover:bg-border/50 text-[10px] text-bright flex items-center gap-1 transition-colors"
       >
         {copiedPath === `${path}_val` ? <Check size={10} className="text-emerald-400" /> : <Copy size={10} />}
         <span>Value</span>

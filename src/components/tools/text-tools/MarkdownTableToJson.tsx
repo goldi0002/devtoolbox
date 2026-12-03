@@ -54,7 +54,7 @@ export default function MarkdownTableToJson() {
         </div>
 
         <div>
-          <label className="block text-xs text-dim font-mono mb-1.5">Markdown table</label>
+          <label className="block text-xs text-dim mb-1.5">Markdown table</label>
           <CodeBlock
             code={input}
             language="markdown"

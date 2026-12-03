@@ -34,7 +34,7 @@ export default function CronParser() {
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-dim mb-1">Cron Expression (5 fields):</label>
+            <label className="block text-xs text-dim mb-1">Cron Expression (5 fields):</label>
             <input
               type="text"
               value={cron}

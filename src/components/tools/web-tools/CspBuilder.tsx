@@ -155,7 +155,7 @@ export default function CspBuilder() {
           <div role="group" aria-label="Workspace mode" className="flex flex-wrap gap-2">
             <ToggleGroup options={MODE_OPTIONS} value={mode} onChange={setMode} />
           </div>
-          <label className="flex items-center gap-2 text-xs font-mono text-dim cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-dim cursor-pointer">
             <input
               type="checkbox"
               checked={activeReportOnly}

@@ -261,7 +261,7 @@ export default function OpenApiExplorer() {
 
                         {/* Base server selector */}
                         <div>
-                          <label htmlFor="openapi-server-select" className="block text-xs font-mono text-dim mb-1.5">
+                          <label htmlFor="openapi-server-select" className="block text-xs text-dim mb-1.5">
                             Target Server Base URL
                           </label>
                           <div className="flex flex-col sm:flex-row gap-2">

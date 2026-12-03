@@ -236,7 +236,7 @@ export default function PasswordStrengthAnalyzer() {
                 </button>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[10px] font-mono text-subtle uppercase tracking-wider mr-1">
+                <span className="text-[10px] text-subtle mr-1">
                   Try sample:
                 </span>
                 {[

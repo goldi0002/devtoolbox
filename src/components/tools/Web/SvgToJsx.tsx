@@ -322,7 +322,7 @@ export default function SvgToJsx() {
       {/* Preset Buttons Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-border bg-surface/30">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-mono text-subtle uppercase tracking-wider font-semibold mr-1">
+          <span className="text-xs text-subtle font-semibold mr-1">
             Samples:
           </span>
           {SAMPLE_SVGS.map(sample => (

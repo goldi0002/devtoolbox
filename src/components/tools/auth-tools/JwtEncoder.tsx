@@ -63,7 +63,7 @@ export default function JwtEncoder() {
       <div className="space-y-5">
         {/* Algorithm selector */}
         <div className="flex items-center gap-3">
-          <label className="text-xs text-dim font-mono">Algorithm:</label>
+          <label className="text-xs text-dim">Algorithm:</label>
           <div className="flex gap-1.5">
             {ALGORITHMS.map(alg => (
               <button
@@ -109,7 +109,7 @@ export default function JwtEncoder() {
 
         {/* Secret */}
         <div>
-          <label className="block text-xs text-dim font-mono mb-1.5">Signing Secret Key</label>
+          <label className="block text-xs text-dim mb-1.5">Signing Secret Key</label>
           <input
             type="text"
             value={secret}

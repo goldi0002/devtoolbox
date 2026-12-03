@@ -86,7 +86,7 @@ export default function TimeZoneConverter() {
       <div className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="space-y-1">
-            <label htmlFor="tz-source" className="text-xs font-mono text-dim">
+            <label htmlFor="tz-source" className="text-xs text-dim">
               Source time zone
             </label>
             <select
@@ -103,13 +103,13 @@ export default function TimeZoneConverter() {
             </select>
           </div>
           <div className="space-y-1">
-            <label htmlFor="tz-date" className="text-xs font-mono text-dim">
+            <label htmlFor="tz-date" className="text-xs text-dim">
               Date
             </label>
             <input id="tz-date" type="date" className="input-base w-full" value={date} onChange={e => setDate(e.target.value)} />
           </div>
           <div className="space-y-1">
-            <label htmlFor="tz-time" className="text-xs font-mono text-dim">
+            <label htmlFor="tz-time" className="text-xs text-dim">
               Time
             </label>
             <input id="tz-time" type="time" step={60} className="input-base w-full" value={time} onChange={e => setTime(e.target.value)} />

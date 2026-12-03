@@ -690,7 +690,7 @@ export default function QrCodeGenerator() {
               {/* Encoded Payload Inspector */}
               <div className="pt-2 border-t border-border">
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-[11px] font-mono text-muted uppercase tracking-wider">Raw Encoded Payload:</span>
+                  <span className="text-[11px] text-muted">Raw Encoded Payload:</span>
                   <CopyButton text={computedPayload} label="Copy Payload" />
                 </div>
                 <div className="p-2 bg-surface-dark border border-border rounded font-mono text-xs text-dim break-all select-all max-h-24 overflow-y-auto">

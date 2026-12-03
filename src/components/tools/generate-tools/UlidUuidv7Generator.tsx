@@ -97,7 +97,7 @@ export default function UlidUuidv7Generator() {
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
               <div>
-                <label htmlFor="sortable-count" className="block text-xs text-dim font-mono mb-1.5">
+                <label htmlFor="sortable-count" className="block text-xs text-dim mb-1.5">
                   Count (1–{MAX_SORTABLE_ID_COUNT})
                 </label>
                 <input
@@ -112,7 +112,7 @@ export default function UlidUuidv7Generator() {
               </div>
 
               <div className="flex flex-col gap-2 pb-1">
-                <label className="flex items-center gap-2 text-xs font-mono text-dim cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-dim cursor-pointer">
                   <input
                     type="checkbox"
                     checked={monotonic}
@@ -122,7 +122,7 @@ export default function UlidUuidv7Generator() {
                 </label>
                 {kind === 'uuidv7' ? (
                   <div className="flex flex-wrap gap-4">
-                    <label className="flex items-center gap-2 text-xs font-mono text-dim cursor-pointer">
+                    <label className="flex items-center gap-2 text-xs text-dim cursor-pointer">
                       <input
                         type="checkbox"
                         checked={uppercaseUuid}
@@ -130,7 +130,7 @@ export default function UlidUuidv7Generator() {
                       />
                       Uppercase hex
                     </label>
-                    <label className="flex items-center gap-2 text-xs font-mono text-dim cursor-pointer">
+                    <label className="flex items-center gap-2 text-xs text-dim cursor-pointer">
                       <input
                         type="checkbox"
                         checked={noHyphens}
@@ -140,7 +140,7 @@ export default function UlidUuidv7Generator() {
                     </label>
                   </div>
                 ) : (
-                  <label className="flex items-center gap-2 text-xs font-mono text-dim cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs text-dim cursor-pointer">
                     <input
                       type="checkbox"
                       checked={lowercaseUlid}
@@ -152,7 +152,7 @@ export default function UlidUuidv7Generator() {
               </div>
 
               <div className="flex flex-col gap-2 pb-1">
-                <label className="flex items-center gap-2 text-xs font-mono text-dim cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-dim cursor-pointer">
                   <input
                     type="checkbox"
                     checked={useCustomTimestamp}

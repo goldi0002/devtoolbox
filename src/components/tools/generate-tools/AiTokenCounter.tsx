@@ -247,7 +247,7 @@ export default function AiTokenCounter() {
         {/* Model Selection Row */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <div className="md:col-span-4 space-y-1.5">
-            <label className="text-xs font-mono text-dim tracking-wide uppercase">Select Encoder Model</label>
+            <label className="text-xs text-dim tracking-wide">Select Encoder Model</label>
             <select
               value={selectedModelId}
               onChange={e => setSelectedModelId(e.target.value)}
@@ -323,7 +323,7 @@ export default function AiTokenCounter() {
                   value={inputText}
                   onChange={e => setInputText(e.target.value)}
                   placeholder="Paste your prompt, markdown, code blocks, or JSON payload here to analyze..."
-                  className="w-full h-80 bg-[#0c0c0e] text-xs font-mono text-bright p-4 rounded-lg border border-border/80 focus:border-accent focus:ring-1 focus:ring-accent outline-none resize-none leading-relaxed"
+                  className="w-full h-80 bg-bg text-xs font-mono text-bright p-4 rounded-lg border border-border/80 focus:border-accent focus:ring-1 focus:ring-accent outline-none resize-none leading-relaxed"
                 />
 
                 {/* Fast Presets Options */}
@@ -351,7 +351,7 @@ export default function AiTokenCounter() {
             <SectionPanel title="Visual Token Highlighter">
               <div className="space-y-4">
                 {/* Highlight Panel wrapper */}
-                <div className="w-full h-80 overflow-y-auto bg-[#0c0c0e] border border-border/80 rounded-lg p-4 font-mono text-xs select-text leading-relaxed whitespace-pre-wrap break-all">
+                <div className="w-full h-80 overflow-y-auto bg-bg border border-border/80 rounded-lg p-4 font-mono text-xs select-text leading-relaxed whitespace-pre-wrap break-all">
                   {tokenAnalysis.tokensList.length > 0 ? (
                     tokenAnalysis.tokensList.map((token, index) => {
                       const colorClass = TOKEN_COLORS[index % TOKEN_COLORS.length]

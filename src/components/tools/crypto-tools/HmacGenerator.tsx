@@ -141,35 +141,35 @@ const signature = crypto
 
         {/* Message Input */}
         <div>
-          <label className="block text-xs font-mono text-subtle mb-1.5">Raw Payload / Message</label>
+          <label className="block text-xs text-subtle mb-1.5">Raw Payload / Message</label>
           <textarea
             value={message}
             onChange={e => setMessage(e.target.value)}
             rows={4}
             placeholder="Paste raw request body or payload string..."
-            className="w-full bg-[#1e1e1e] border border-border rounded-xl p-3 text-xs font-mono text-bright outline-none focus:border-indigo-500 transition-all resize-none"
+            className="w-full bg-bg border border-border rounded-xl p-3 text-xs font-mono text-bright outline-none focus:border-indigo-500 transition-all resize-none"
           />
         </div>
 
         {/* Secret Key Input & Settings */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-mono text-subtle mb-1.5">Secret Key</label>
+            <label className="block text-xs text-subtle mb-1.5">Secret Key</label>
             <input
               type="text"
               value={secretKey}
               onChange={e => setSecretKey(e.target.value)}
               placeholder="Enter secret key..."
-              className="w-full bg-[#1e1e1e] border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-indigo-500"
+              className="w-full bg-bg border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-indigo-500"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-subtle mb-1.5">Key Encoding</label>
+            <label className="block text-xs text-subtle mb-1.5">Key Encoding</label>
             <select
               value={keyEncoding}
               onChange={e => setKeyEncoding(e.target.value as KeyEncoding)}
-              className="w-full bg-[#1e1e1e] border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-indigo-500"
+              className="w-full bg-bg border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-indigo-500"
             >
               <option value="utf8">UTF-8 / Plain Text</option>
               <option value="hex">Hex String</option>
@@ -181,7 +181,7 @@ const signature = crypto
         {/* Algorithm & Output Encoding */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-mono text-subtle mb-1.5">Hash Algorithm</label>
+            <label className="block text-xs text-subtle mb-1.5">Hash Algorithm</label>
             <div className="flex gap-1 p-1 bg-surface border border-border rounded-xl">
               {(['SHA-256', 'SHA-512', 'SHA-1', 'SHA-384'] as Algo[]).map(a => (
                 <button
@@ -199,11 +199,11 @@ const signature = crypto
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-subtle mb-1.5">Output Format</label>
+            <label className="block text-xs text-subtle mb-1.5">Output Format</label>
             <select
               value={outputEncoding}
               onChange={e => setOutputEncoding(e.target.value as OutputEncoding)}
-              className="w-full bg-[#1e1e1e] border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-indigo-500"
+              className="w-full bg-bg border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-indigo-500"
             >
               <option value="hex-lower">Hex (lowercase)</option>
               <option value="hex-upper">Hex (UPPERCASE)</option>
@@ -226,7 +226,7 @@ const signature = crypto
             <span className="text-xs font-mono text-indigo-400 font-medium">Computed HMAC Signature</span>
             <CopyButton text={hmacResult} />
           </div>
-          <div className="font-mono text-sm font-semibold text-bright break-all bg-[#1e1e1e] p-3 rounded-lg border border-border/80 min-h-[48px] flex items-center">
+          <div className="font-mono text-sm font-semibold text-bright break-all bg-bg p-3 rounded-lg border border-border/80 min-h-[48px] flex items-center">
             {hmacResult || <span className="text-subtle font-normal text-xs">// HMAC result will appear here</span>}
           </div>
         </div>
@@ -237,7 +237,7 @@ const signature = crypto
             <span className="text-xs font-mono text-subtle">Node.js Verification Snippet</span>
             <CopyButton text={nodeSnippet} />
           </div>
-          <pre className="font-mono text-xs text-dim bg-[#1e1e1e] p-3 rounded-lg border border-border/80 overflow-x-auto">
+          <pre className="font-mono text-xs text-dim bg-bg p-3 rounded-lg border border-border/80 overflow-x-auto">
             {nodeSnippet}
           </pre>
         </div>

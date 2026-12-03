@@ -29,7 +29,7 @@ export default function BaseConverter() {
       <div className="card p-6 bg-surface border border-border rounded-xl space-y-4">
         <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-end">
           <div className="flex-1">
-            <label htmlFor="base-input" className="block text-xs font-mono text-subtle mb-2 font-medium">
+            <label htmlFor="base-input" className="block text-xs text-subtle mb-2 font-medium">
               Input Value
             </label>
             <input
@@ -43,7 +43,7 @@ export default function BaseConverter() {
           </div>
 
           <div className="w-full sm:w-48">
-            <label htmlFor="source-base" className="block text-xs font-mono text-subtle mb-2 font-medium">
+            <label htmlFor="source-base" className="block text-xs text-subtle mb-2 font-medium">
               Source Base
             </label>
             <select
@@ -115,7 +115,7 @@ export default function BaseConverter() {
             <div className="card p-4 bg-surface border border-border rounded-xl flex items-center justify-between col-span-1 md:col-span-2">
               <div className="overflow-x-auto pr-2">
                 <span className="text-[10px] font-mono text-subtle uppercase block mb-1">Binary (Base 2 - 4-bit nibbles)</span>
-                <span className="text-sm font-mono font-bold text-emerald-400 tracking-wider select-all">{result.binaryFormatted || '0'}</span>
+                <span className="text-sm font-bold text-emerald-400 select-all">{result.binaryFormatted || '0'}</span>
               </div>
               <CopyButton text={result.binary} />
             </div>

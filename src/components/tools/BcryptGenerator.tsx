@@ -74,7 +74,7 @@ export default function BcryptGenerator() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2">
-            <label htmlFor="bcrypt-pwd" className="block text-xs font-mono text-subtle mb-2 font-medium">
+            <label htmlFor="bcrypt-pwd" className="block text-xs text-subtle mb-2 font-medium">
               Plaintext Password / String
             </label>
             <input
@@ -89,7 +89,7 @@ export default function BcryptGenerator() {
 
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label htmlFor="cost-rounds" className="text-xs font-mono text-subtle font-medium">
+              <label htmlFor="cost-rounds" className="text-xs text-subtle font-medium">
                 Cost Factor (Rounds): {rounds}
               </label>
               <span className="text-[10px] font-mono text-muted">{Math.pow(2, rounds).toLocaleString()} iterations</span>
@@ -133,7 +133,7 @@ export default function BcryptGenerator() {
         {generatedHash && (
           <div className="p-4 bg-muted/30 border border-border rounded-xl space-y-2 animate-fade-in">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-subtle uppercase tracking-wider">Generated Bcrypt Hash (60 chars)</span>
+              <span className="text-xs text-subtle">Generated Bcrypt Hash (60 chars)</span>
               <CopyButton text={generatedHash} />
             </div>
             <div className="p-3 bg-muted/40 rounded-lg border border-border/80 font-mono text-xs text-indigo-300 break-all select-all font-semibold">
@@ -181,7 +181,7 @@ export default function BcryptGenerator() {
 
         <div className="space-y-3">
           <div>
-            <label htmlFor="verify-pwd" className="block text-xs font-mono text-subtle mb-1">
+            <label htmlFor="verify-pwd" className="block text-xs text-subtle mb-1">
               Plaintext to Compare
             </label>
             <input
@@ -195,7 +195,7 @@ export default function BcryptGenerator() {
           </div>
 
           <div>
-            <label htmlFor="verify-hash" className="block text-xs font-mono text-subtle mb-1">
+            <label htmlFor="verify-hash" className="block text-xs text-subtle mb-1">
               Bcrypt Hash to Test Against ($2a$, $2b$, or $2y$)
             </label>
             <input

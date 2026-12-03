@@ -110,7 +110,7 @@ export default function PasswordGenerator() {
         {/* Password display */}
         <div className="border border-border rounded-lg overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 bg-surface border-b border-border">
-            <span className="text-xs font-mono text-subtle tracking-widest uppercase">Generated Password</span>
+            <span className="text-xs text-subtle">Generated Password</span>
             <div className="flex items-center gap-2">
               {password && <CopyButton text={password} size="md" />}
               <button
@@ -158,7 +158,7 @@ export default function PasswordGenerator() {
         {/* Length slider */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <label className="text-xs font-mono text-dim">Length</label>
+            <label className="text-xs text-dim">Length</label>
             <span className="text-sm font-mono text-bright font-medium">{opts.length}</span>
           </div>
           <input
@@ -185,7 +185,7 @@ export default function PasswordGenerator() {
 
         {/* Character options */}
         <div>
-          <label className="block text-xs font-mono text-dim mb-2">Character Types</label>
+          <label className="block text-xs text-dim mb-2">Character Types</label>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {([
               { key: 'uppercase',    label: 'Uppercase',  sample: 'A–Z'      },
@@ -223,7 +223,7 @@ export default function PasswordGenerator() {
 
         {/* Extra options */}
         <div>
-          <label className="block text-xs font-mono text-dim mb-2">Options</label>
+          <label className="block text-xs text-dim mb-2">Options</label>
           <button
             onClick={() => toggle('excludeAmbiguous')}
             className={`flex items-center gap-3 px-3 py-2.5 rounded border w-full text-left
@@ -251,7 +251,7 @@ export default function PasswordGenerator() {
 
         {/* Batch generator */}
         <div className="border-t border-border pt-5">
-          <label className="block text-xs font-mono text-dim mb-2">Batch Generator</label>
+          <label className="block text-xs text-dim mb-2">Batch Generator</label>
           <div className="flex gap-2 mb-3">
             <input
               type="number"

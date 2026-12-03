@@ -281,7 +281,7 @@ export default function TotpAuthenticator() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="otp-digits" className="block text-xs font-mono text-dim mb-1.5">
+                    <label htmlFor="otp-digits" className="block text-xs text-dim mb-1.5">
                       Code Digits
                     </label>
                     <select
@@ -298,7 +298,7 @@ export default function TotpAuthenticator() {
 
                   {mode === 'totp' ? (
                     <div>
-                      <label htmlFor="otp-period" className="block text-xs font-mono text-dim mb-1.5">
+                      <label htmlFor="otp-period" className="block text-xs text-dim mb-1.5">
                         Period (seconds)
                       </label>
                       <input
@@ -313,7 +313,7 @@ export default function TotpAuthenticator() {
                     </div>
                   ) : (
                     <div>
-                      <label htmlFor="otp-counter" className="block text-xs font-mono text-dim mb-1.5">
+                      <label htmlFor="otp-counter" className="block text-xs text-dim mb-1.5">
                         HOTP Counter
                       </label>
                       <input

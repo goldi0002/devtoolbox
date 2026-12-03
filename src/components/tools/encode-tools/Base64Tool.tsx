@@ -127,7 +127,7 @@ export default function Base64Tool() {
           <div className="flex flex-wrap items-center gap-2">
             <ToggleGroup options={MODES} value={mode} onChange={handleModeChange} />
 
-            <label className="flex items-center gap-1.5 text-xs font-mono text-dim hover:text-bright cursor-pointer px-2 py-1 rounded bg-muted/40">
+            <label className="flex items-center gap-1.5 text-xs text-dim hover:text-bright cursor-pointer px-2 py-1 rounded bg-muted/40">
               <input
                 type="checkbox"
                 checked={urlSafe}
@@ -138,7 +138,7 @@ export default function Base64Tool() {
             </label>
 
             {mode === 'encode' && (
-              <label className="flex items-center gap-1.5 text-xs font-mono text-dim hover:text-bright cursor-pointer px-2 py-1 rounded bg-muted/40">
+              <label className="flex items-center gap-1.5 text-xs text-dim hover:text-bright cursor-pointer px-2 py-1 rounded bg-muted/40">
                 <input
                   type="checkbox"
                   checked={dataUriMode}

@@ -221,7 +221,7 @@ export default function RegexRailroadVisualizer() {
             </div>
           }
         >
-          <div className="overflow-auto rounded-lg border border-border bg-[#0b1120] p-4 min-h-[120px] flex items-center">
+          <div className="overflow-auto rounded-lg border border-border bg-bg p-4 min-h-[120px] flex items-center">
             <div
               style={{
                 transform: `scale(${zoom / 100})`,

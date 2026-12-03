@@ -30,7 +30,7 @@ export default function CssUnitConverter() {
       <div className="card p-6 bg-surface border border-border rounded-xl space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2">
-            <label htmlFor="unit-val" className="block text-xs font-mono text-subtle mb-2 font-medium">
+            <label htmlFor="unit-val" className="block text-xs text-subtle mb-2 font-medium">
               Value to Convert
             </label>
             <div className="flex gap-2">
@@ -59,7 +59,7 @@ export default function CssUnitConverter() {
           </div>
 
           <div>
-            <label htmlFor="base-font" className="block text-xs font-mono text-subtle mb-2 font-medium">
+            <label htmlFor="base-font" className="block text-xs text-subtle mb-2 font-medium">
               Base Font Size (px)
             </label>
             <input

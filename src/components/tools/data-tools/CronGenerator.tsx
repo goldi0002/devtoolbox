@@ -79,7 +79,7 @@ export default function CronGenerator() {
           <div className="space-y-4">
             {/* Minute */}
             <div>
-              <label className="block text-xs font-mono text-dim mb-1.5">Minute (0-59)</label>
+              <label className="block text-xs text-dim mb-1.5">Minute (0-59)</label>
               <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
@@ -121,7 +121,7 @@ export default function CronGenerator() {
 
             {/* Hour */}
             <div>
-              <label className="block text-xs font-mono text-dim mb-1.5">Hour (0-23)</label>
+              <label className="block text-xs text-dim mb-1.5">Hour (0-23)</label>
               <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
@@ -163,7 +163,7 @@ export default function CronGenerator() {
 
             {/* Day of Month */}
             <div>
-              <label className="block text-xs font-mono text-dim mb-1.5">Day of Month (1-31)</label>
+              <label className="block text-xs text-dim mb-1.5">Day of Month (1-31)</label>
               <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
@@ -194,7 +194,7 @@ export default function CronGenerator() {
 
             {/* Month */}
             <div>
-              <label className="block text-xs font-mono text-dim mb-1.5">Month (1-12)</label>
+              <label className="block text-xs text-dim mb-1.5">Month (1-12)</label>
               <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
@@ -225,7 +225,7 @@ export default function CronGenerator() {
 
             {/* Day of Week */}
             <div>
-              <label className="block text-xs font-mono text-dim mb-1.5">Day of Week (0-6)</label>
+              <label className="block text-xs text-dim mb-1.5">Day of Week (0-6)</label>
               <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
@@ -272,7 +272,7 @@ export default function CronGenerator() {
 
         {/* Custom expression input */}
         <div>
-          <label className="block text-xs font-mono text-dim mb-1.5">Or type a custom expression</label>
+          <label className="block text-xs text-dim mb-1.5">Or type a custom expression</label>
           <input
             type="text"
             value={customExpression}

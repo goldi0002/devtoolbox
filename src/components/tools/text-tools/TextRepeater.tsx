@@ -116,7 +116,7 @@ export default function TextRepeater() {
               {/* Iterations selection */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-mono text-dim">Iterations (Max 50,000)</label>
+                  <label className="text-xs text-dim">Iterations (Max 50,000)</label>
                   <input
                     type="number"
                     min={1}
@@ -164,7 +164,7 @@ export default function TextRepeater() {
 
               {/* Separators selection */}
               <div>
-                <label className="block text-xs font-mono text-dim mb-2">Separator</label>
+                <label className="block text-xs text-dim mb-2">Separator</label>
                 <div className="flex flex-wrap gap-2">
                   <ToggleGroup options={SEPARATOR_OPTIONS} value={separator} onChange={setSeparator} />
                 </div>
@@ -183,7 +183,7 @@ export default function TextRepeater() {
 
               {/* Numbering options */}
               <div>
-                <label className="block text-xs font-mono text-dim mb-2">Prefix / Numbering</label>
+                <label className="block text-xs text-dim mb-2">Prefix / Numbering</label>
                 <div className="flex flex-wrap gap-2">
                   <ToggleGroup options={NUMBERING_OPTIONS} value={numbering} onChange={setNumbering} />
                 </div>
@@ -192,7 +192,7 @@ export default function TextRepeater() {
               {/* Advanced option toggles */}
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <div>
-                  <label className="block text-xs font-mono text-dim mb-1.5">Case Formatting</label>
+                  <label className="block text-xs text-dim mb-1.5">Case Formatting</label>
                   <select
                     value={caseMode}
                     onChange={e => setCaseMode(e.target.value as any)}

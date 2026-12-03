@@ -177,7 +177,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
       <div className="overflow-x-auto overflow-y-auto max-h-[560px]">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#2a2a2b] text-bright sticky top-0 z-10 border-b border-border text-[11px]">
+            <tr className="bg-border/60 text-bright sticky top-0 z-10 border-b border-border text-[11px]">
               <th className="p-2.5 w-12 text-center text-subtle">#</th>
               {headers.map(header => (
                 <th
@@ -288,7 +288,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
                 <X size={14} />
               </button>
             </div>
-            <pre className="p-4 max-h-96 overflow-auto font-mono text-xs text-bright bg-[#141414] leading-relaxed select-text whitespace-pre-wrap">
+            <pre className="p-4 max-h-96 overflow-auto font-mono text-xs text-bright bg-bg leading-relaxed select-text whitespace-pre-wrap">
               {JSON.stringify(inspectRow, null, 2)}
             </pre>
             <div className="flex justify-end p-3 bg-bg border-t border-border">
@@ -325,7 +325,7 @@ function CellFormatter({ value }: { value: any }) {
   }
   if (typeof value === 'object') {
     return (
-      <span className="text-sky-600 dark:text-sky-300 text-[10px] bg-[#2a2a2b] px-1.5 py-0.5 rounded">
+      <span className="text-sky-600 dark:text-sky-300 text-[10px] bg-border/60 px-1.5 py-0.5 rounded">
         {Array.isArray(value) ? `[${value.length} items]` : '{...}'}
       </span>
     )

@@ -47,7 +47,7 @@ export default function Base32Tool() {
         <div className="flex flex-wrap items-center gap-2 p-3 bg-surface border border-border rounded-xl">
           <ToggleGroup options={MODES} value={mode} onChange={setMode} />
           {mode === 'encode' && (
-            <label className="flex items-center gap-1.5 text-xs font-mono text-dim hover:text-bright cursor-pointer px-2 py-1 rounded bg-muted/40">
+            <label className="flex items-center gap-1.5 text-xs text-dim hover:text-bright cursor-pointer px-2 py-1 rounded bg-muted/40">
               <input
                 type="checkbox"
                 checked={pad}

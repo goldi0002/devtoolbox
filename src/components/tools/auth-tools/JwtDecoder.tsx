@@ -175,7 +175,7 @@ export default function JwtDecoder() {
         {/* Input */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs text-dim font-mono">Paste JWT Token</label>
+            <label className="text-xs text-dim">Paste JWT Token</label>
             <button
               onClick={() => {
                 decode(SAMPLE_JWT)
@@ -275,7 +275,7 @@ export default function JwtDecoder() {
                 <p className="font-mono text-xs text-subtle break-all mb-3">{decoded.signature}</p>
 
                 <div className="pt-3 border-t border-border space-y-2">
-                  <label className="block text-xs font-mono text-dim">
+                  <label className="block text-xs text-dim">
                     Verify Signature (HMAC Secret Key):
                   </label>
                   <div className="flex gap-2">

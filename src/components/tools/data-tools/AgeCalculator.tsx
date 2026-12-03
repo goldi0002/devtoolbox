@@ -308,7 +308,7 @@ export default function AgeCalculator() {
         <div className="p-4 bg-surface border border-border rounded-xl space-y-4 shadow-sm">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-xs font-mono text-dim mb-1 font-medium">
+              <label className="block text-xs text-dim mb-1 font-medium">
                 Date of Birth (DOB)
               </label>
               <input
@@ -320,7 +320,7 @@ export default function AgeCalculator() {
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-dim mb-1 font-medium">
+              <label className="block text-xs text-dim mb-1 font-medium">
                 Time of Birth (Optional)
               </label>
               <input
@@ -332,7 +332,7 @@ export default function AgeCalculator() {
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-dim mb-1 font-medium">
+              <label className="block text-xs text-dim mb-1 font-medium">
                 Compare Against
               </label>
               <div className="flex items-center gap-2 h-9.5">
@@ -363,7 +363,7 @@ export default function AgeCalculator() {
 
             {useCustomCompare ? (
               <div>
-                <label className="block text-xs font-mono text-dim mb-1 font-medium">
+                <label className="block text-xs text-dim mb-1 font-medium">
                   Custom Target Date
                 </label>
                 <input
@@ -375,7 +375,7 @@ export default function AgeCalculator() {
               </div>
             ) : (
               <div className="flex items-end pb-1">
-                <label className="flex items-center gap-2 cursor-pointer text-xs font-mono text-dim hover:text-bright select-none">
+                <label className="flex items-center gap-2 cursor-pointer text-xs text-dim hover:text-bright select-none">
                   <input
                     type="checkbox"
                     checked={liveTicker}
