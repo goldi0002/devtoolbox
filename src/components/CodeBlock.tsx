@@ -33,6 +33,8 @@ interface CodeBlockProps {
   theme?: 'light' | 'dark' | 'none'
   isForInput?: boolean
   status?: StatusType
+  /** Small status pill shown in the header, e.g. "Formatted". */
+  badge?: string
 }
 
 export default function CodeBlock({
@@ -48,6 +50,7 @@ export default function CodeBlock({
   theme = 'none',
   isForInput = false,
   status: externalStatus,
+  badge,
 }: CodeBlockProps) {
   const [internalStatus, setInternalStatus] = useState<StatusType>('ready')
   const [cursorPos, setCursorPos] = useState({ line: 1, col: 1 })
@@ -89,10 +92,13 @@ export default function CodeBlock({
 
   return (
     <div className="rounded-xl bg-surface overflow-hidden shadow-soft">
-      <div className="flex items-center justify-between px-4 py-2 border-b border-border/70">
+      <div className="flex min-h-[42px] items-center justify-between px-4 py-1.5 border-b border-border/70">
         <span className="text-[13px] text-dim">{label ?? language}</span>
         <div className="flex items-center gap-2">
-          <CopyButton text={code} />
+          {badge && (
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${badge === 'Error' ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}`}>{badge}</span>
+          )}
+          {!badge && <CopyButton text={code} />}
           {shareTool && (
             <ShareButton data={shareTool} size="sm" disabled={false} />
           )}

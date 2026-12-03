@@ -70,6 +70,7 @@ function NavRow({ item, active, onNavigate }: { item: NavItem; active: boolean; 
       color={item.color}
       icon={<Icon size={12} strokeWidth={2.4} />}
       label={item.label}
+      count={item.path === '/tools' ? tools.length : undefined}
       onNavigate={onNavigate}
     />
   )
@@ -169,7 +170,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </nav>
         <p className="flex items-center gap-2 px-2 pt-3 text-xs text-dim">
           <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-[#30d158]" aria-hidden="true" />
-          {tools.length} tools · runs on your device
+          Everything runs on your device
         </p>
       </div>
     </div>

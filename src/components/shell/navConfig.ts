@@ -36,7 +36,7 @@ export const PRIMARY_NAV: NavItem[] = [
   { label: 'Pipelines', path: '/pipeline-studio', icon: Workflow, color: '#ff9f0a' },
   { label: 'Dashboard', path: '/dashboard', icon: ChartColumn, color: '#30d158' },
   { label: 'Recipes', path: '/recipes', icon: BookOpen, color: '#ff375f' },
-  { label: 'Blog', path: '/blog', icon: FileText, color: '#8e8e93' },
+  { label: 'Guides', path: '/blog', icon: FileText, color: '#8e8e93' },
 ]
 
 /** Secondary pages, shown at the bottom of the sidebar. */

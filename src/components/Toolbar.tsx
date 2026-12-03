@@ -111,7 +111,12 @@ export default function Toolbar() {
           <span className="text-sm font-semibold tracking-tight text-bright">ToolBox4Devs</span>
         </Link>
 
+        {/* Tool pages portal their title, view tabs and actions into these slots */}
+        <div id="toolbar-title" className="flex min-w-0 items-center gap-2" />
+        <div id="toolbar-center" className="ml-2 hidden min-w-0 sm:flex" />
+
         <div className="ml-auto flex items-center gap-1">
+          <div id="toolbar-actions" className="flex items-center gap-1.5 empty:hidden" />
           {!isOnline && (
             <button
               onClick={() => setPwaOpen(true)}

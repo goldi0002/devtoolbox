@@ -101,7 +101,7 @@ export default function CodeInput({
       }`}
     >
       {/* ── Header ─────────────────────────────────────────── */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-b border-border/70">
+      <div className="flex min-h-[42px] flex-wrap items-center justify-between gap-2 px-4 py-1.5 border-b border-border/70">
         <div className="flex items-center gap-3">
           {label && <span className="text-[13px] text-dim">{label}</span>}
         </div>
@@ -122,7 +122,7 @@ export default function CodeInput({
           {!disabled && (
             <FileDropzone
               variant="compact"
-              label="Upload file"
+              label="Upload"
               accept={UPLOAD_ACCEPT}
               onFiles={files => {
                 setFileError('')

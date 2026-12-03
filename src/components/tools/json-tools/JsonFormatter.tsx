@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
-import { createPortal } from 'react-dom'
+import ToolbarSlot from '../../shell/ToolbarSlot'
+import ShareButton from '../../ui/ShareTool'
 import { useNavigate } from 'react-router-dom'
 import { serializePipelineToHash } from '../../../utils/pipelineEngine'
 import CodeInput from '../../CodeInput'
@@ -312,8 +313,6 @@ export default function JsonFormatter() {
     }
   }
   const [showQuery, setShowQuery] = useState(false)
-  const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null)
-  useEffect(() => setHeaderSlot(document.getElementById('tool-header-slot')), [])
   const formatBytes = (n: number) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} KB`)
   const views: Array<{ id: ViewMode; label: string }> = [
     { id: 'split', label: 'Split' },
@@ -336,30 +335,27 @@ export default function JsonFormatter() {
   }
 
   return (
-    <div className="space-y-4">
-      {headerSlot && createPortal(
+    <div className="space-y-3">
+      <ToolbarSlot id="toolbar-center">
         <div className="flex gap-0.5 rounded-[10px] bg-border/50 p-0.5" role="tablist" aria-label="View mode">
           {views.map(v => (
             <button key={v.id} role="tab" aria-selected={viewMode === v.id} onClick={() => setViewMode(v.id)} className={segBtn(viewMode === v.id)}>
               {v.label}
             </button>
           ))}
-        </div>
-        , headerSlot)}
-      <div className="flex flex-wrap items-center justify-end gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <button onClick={handleCopyTypeScript} disabled={!isValid || !parsedJson} className={outBtn}>
-            {copiedAction === 'typescript' ? 'Copied' : 'Copy as TypeScript'}
-          </button>
-          <button onClick={handleCopyYaml} disabled={!isValid || !parsedJson} className={outBtn}>
-            {copiedAction === 'yaml' ? 'Copied' : 'Copy YAML'}
-          </button>
-          <button onClick={handleDownloadJson} disabled={!output} className={outBtn}>Download</button>
-          <button onClick={handleCopyOutput} disabled={!output} className="btn-primary !py-1.5 !text-[13px] disabled:opacity-40">
-            {copiedAction === 'output' ? 'Copied' : 'Copy output'}
+          <button
+            role="tab"
+            aria-selected={showQuery}
+            onClick={() => setShowQuery(q => !q)}
+            className={segBtn(showQuery || Boolean(filterQuery))}
+          >
+            Query
           </button>
         </div>
-      </div>
+      </ToolbarSlot>
+      <ToolbarSlot id="toolbar-actions">
+        <ShareButton data={getShareData()} size="sm" disabled={!output} />
+      </ToolbarSlot>
 
       {/* ── Options row ────────────────────────────────────────── */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -387,20 +383,34 @@ export default function JsonFormatter() {
           <Wrench size={13} /> Repair
         </button>
 
+        <button onClick={() => setShowAdvancedOptions(!showAdvancedOptions)} className={`text-[13px] ${showAdvancedOptions ? 'text-accent' : 'text-dim hover:text-bright'}`}>
+          Transforms
+        </button>
+
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${isValid ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}`}
         >
           {isProcessing ? 'Working…' : isValid ? `✓ Valid${execTime > 0 ? ` · ${execTime} ms` : ''}` : 'Invalid JSON'}
         </span>
 
-        <div className="ml-auto flex items-center gap-2">
-          <button onClick={() => setShowAdvancedOptions(!showAdvancedOptions)} className={`text-[13px] ${showAdvancedOptions ? 'text-accent' : 'text-dim hover:text-bright'}`}>
-            Transforms
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <button onClick={handleCopyTypeScript} disabled={!isValid || !parsedJson} className={outBtn}>
+            {copiedAction === 'typescript' ? 'Copied' : 'Copy as TypeScript'}
           </button>
-          <button onClick={() => setShowQuery(!showQuery)} className={`text-[13px] ${showQuery || filterQuery ? 'text-accent' : 'text-dim hover:text-bright'}`}>
-            Query
+          <button onClick={handleCopyYaml} disabled={!isValid || !parsedJson} className={outBtn}>
+            {copiedAction === 'yaml' ? 'Copied' : 'Copy YAML'}
           </button>
-          <select
+          <button onClick={handleCopyOutput} disabled={!output} className="btn-primary !py-1.5 !text-[13px] disabled:opacity-40">
+            {copiedAction === 'output' ? 'Copied' : 'Copy output'}
+          </button>
+        </div>
+      </div>
+
+      {(showAdvancedOptions || showQuery) && (
+        <div className="space-y-2.5 rounded-xl bg-surface p-3 shadow-soft">
+          <div className="flex items-center gap-2 text-xs text-dim">
+            <span>Samples:</span>
+            <select
             aria-label="Load sample JSON"
             onChange={(e) => {
               if (e.target.value) {
@@ -418,11 +428,7 @@ export default function JsonFormatter() {
             <option value="broken">Broken JSON (Test Auto-Repair)</option>
             <option value="weather">Weather Forecast GeoJSON</option>
           </select>
-        </div>
-      </div>
-
-      {(showAdvancedOptions || showQuery) && (
-        <div className="space-y-2.5 rounded-xl bg-surface p-3 shadow-soft">
+          </div>
           {/* Advanced Transformations Collapsible Bar */}
           {showAdvancedOptions && (
             <div className="pt-2.5 border-t border-border/70 flex flex-wrap items-center gap-4 text-xs  text-dim animate-in fade-in duration-150">
@@ -591,7 +597,7 @@ export default function JsonFormatter() {
 
 
       {/* ── Workspace ──────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_240px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_250px]">
         <div className="min-w-0">
         {viewMode === 'split' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
@@ -603,8 +609,8 @@ export default function JsonFormatter() {
                 language="json"
                 label="input.json"
                 placeholder="Paste or drop JSON here..."
-                minHeight="calc(100vh - 380px)"
-                maxHeight="calc(100vh - 380px)"
+                minHeight="calc(100vh - 235px)"
+                maxHeight="calc(100vh - 235px)"
                 sampleValue={INITIAL_SAMPLE}
                 sampleLabel="Sample"
               />
@@ -623,9 +629,9 @@ export default function JsonFormatter() {
                     : 'output.json'
                 }
                 status={isProcessing ? 'loading' : isValid ? 'ready' : 'error'}
-                minHeight="calc(100vh - 380px)"
-                maxHeight="calc(100vh - 380px)"
-                shareTool={getShareData()}
+                minHeight="calc(100vh - 235px)"
+                maxHeight="calc(100vh - 235px)"
+                badge={isValid ? 'Formatted' : 'Error'}
               />
             </div>
           </div>
@@ -687,6 +693,7 @@ export default function JsonFormatter() {
                 ['JSON → TypeScript', handleCopyTypeScript],
                 ['JSON → YAML', handleCopyYaml],
                 ['JSON Schema', () => setViewMode('stats')],
+                ['Download .json', handleDownloadJson],
                 ['Add to pipeline', sendToPipeline],
               ].map(([label, fn]) => (
                 <button key={label as string} onClick={fn as () => void} disabled={!isValid} className="flex w-full items-center justify-between px-3.5 py-2 text-left text-[13px] text-bright transition-colors hover:bg-border/40 disabled:opacity-40">
@@ -699,9 +706,9 @@ export default function JsonFormatter() {
         </aside>
       </div>
 
-      <div className="sticky bottom-16 z-20 -mx-4 flex items-center justify-between border-t border-border/70 bg-bg/80 px-4 py-1.5 text-xs text-subtle backdrop-blur-xl sm:-mx-8 sm:px-8 lg:bottom-0">
-        <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Runs locally · Web Worker · UTF-8</span>
-        <span>{stats ? `${formatBytes(stats.rawSizeBytes)} · ${stats.lineCount} lines` : ''}</span>
+      <div className="sticky bottom-16 z-20 -mx-4 flex items-center justify-between border-t border-border/70 bg-bg/80 px-4 py-1.5 text-xs text-subtle backdrop-blur-xl sm:-mx-5 sm:px-5 lg:bottom-0">
+        <span className="flex items-center gap-3"><span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Runs locally · Web Worker</span><span>UTF-8</span></span>
+        <span>⌘↵ Format</span>
       </div>
     </div>
   )

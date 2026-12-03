@@ -2,7 +2,9 @@ import { Suspense, lazy, useEffect, useMemo } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { tools, categoryLabels } from '../tools/registry'
 import ErrorBoundary from '../components/ErrorBoundary'
+import ToolIcon from '../components/ui/ToolIcon'
 import ToolTile from '../components/ui/ToolTile'
+import ToolbarSlot from '../components/shell/ToolbarSlot'
 import FaqAccordion from '../components/ui/FaqAccordion'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO, FAQItem, HowToStep } from '../hooks/useSEO'
@@ -135,7 +137,7 @@ export default function ToolPage() {
   ].slice(0, 6)
 
   return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-8 py-8">
+    <main>
       <SEO
         title={meta.seo?.title || `${meta.name} — Free Online Client-Side Tool`}
         description={meta.seo?.description || meta.description}
@@ -149,32 +151,28 @@ export default function ToolPage() {
         toolName={meta.name}
       />
 
-      {/* ── Workspace Header ─────────────────────────────────────────────── */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <ToolTile slug={meta.slug} category={meta.category} icon={meta.icon} size="md" />
-          <div className="min-w-0">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-subtle">
-              <Link to="/tools" className="hover:text-accent">Tools</Link>
-              <span className="text-muted">›</span>
-              <Link to={`/tools/${meta.category}`} className="hover:text-accent">{categoryLabels[meta.category]}</Link>
-            </nav>
-            <h1 className="truncate text-xl font-display text-bright">{meta.name}</h1>
-          </div>
-        </div>
-        <div id="tool-header-slot" className="flex flex-1 items-center md:px-2" />
+      {/* ── Toolbar content (title + pin) ────────────────────────────────── */}
+      <h1 className="sr-only">{meta.name}</h1>
+      <ToolbarSlot id="toolbar-title">
+        <Link to={`/tools/${meta.category}`} className="text-subtle hover:text-bright" aria-label={`Back to ${categoryLabels[meta.category]} tools`}>
+          <ToolIcon slug={meta.slug} category={meta.category} name={meta.icon} size={16} />
+        </Link>
+        <span className="truncate text-[15px] font-semibold text-bright">{meta.name}</span>
+      </ToolbarSlot>
+      <ToolbarSlot id="toolbar-actions">
         <button
           type="button"
           onClick={() => toggleFavorite(meta.slug)}
-          className="rounded-lg bg-surface px-3 py-1.5 text-[13px] font-medium text-bright shadow-soft transition-colors hover:bg-border/40"
+          className="rounded-lg bg-surface px-2.5 py-1 text-[13px] font-medium text-bright shadow-soft transition-colors hover:bg-border/40"
           aria-pressed={favoriteSet.has(meta.slug)}
+          aria-label={favoriteSet.has(meta.slug) ? `Unpin ${meta.name}` : `Pin ${meta.name}`}
         >
-          {favoriteSet.has(meta.slug) ? '★ Pinned' : '☆ Pin'}
+          {favoriteSet.has(meta.slug) ? '★' : '☆'}
         </button>
-      </div>
+      </ToolbarSlot>
 
       {/* ── Tool Interactive Workspace ──────────────────────────────────── */}
-      <div>
+      <div className="px-4 pt-4 sm:px-5">
         <ErrorBoundary key={slug} label={meta.name}>
           <Suspense fallback={<ToolFallback />}>
             <ToolComponent />
@@ -182,6 +180,7 @@ export default function ToolPage() {
         </ErrorBoundary>
       </div>
 
+      <div className="mx-auto max-w-6xl px-4 pb-8 sm:px-8">
       {/* ── How to Use Guide (Optimized for HowTo Schema & SERP Guide) ───── */}
       <section aria-labelledby="guide-heading" className="mt-14 pt-10 border-t border-border/70">
         <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
@@ -421,6 +420,7 @@ export default function ToolPage() {
           </div>
         </section>
       )}
+      </div>
     </main>
   )
 }
