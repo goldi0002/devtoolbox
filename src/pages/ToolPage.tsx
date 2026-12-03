@@ -162,6 +162,7 @@ export default function ToolPage() {
             <h1 className="truncate text-xl font-display text-bright">{meta.name}</h1>
           </div>
         </div>
+        <div id="tool-header-slot" className="flex flex-1 items-center md:px-2" />
         <button
           type="button"
           onClick={() => toggleFavorite(meta.slug)}

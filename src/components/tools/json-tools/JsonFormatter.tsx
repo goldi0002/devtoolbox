@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { serializePipelineToHash } from '../../../utils/pipelineEngine'
 import CodeInput from '../../CodeInput'
@@ -311,6 +312,8 @@ export default function JsonFormatter() {
     }
   }
   const [showQuery, setShowQuery] = useState(false)
+  const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null)
+  useEffect(() => setHeaderSlot(document.getElementById('tool-header-slot')), [])
   const formatBytes = (n: number) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} KB`)
   const views: Array<{ id: ViewMode; label: string }> = [
     { id: 'split', label: 'Split' },
@@ -334,8 +337,7 @@ export default function JsonFormatter() {
 
   return (
     <div className="space-y-4">
-      {/* ── View switcher + export actions ─────────────────────── */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {headerSlot && createPortal(
         <div className="flex gap-0.5 rounded-[10px] bg-border/50 p-0.5" role="tablist" aria-label="View mode">
           {views.map(v => (
             <button key={v.id} role="tab" aria-selected={viewMode === v.id} onClick={() => setViewMode(v.id)} className={segBtn(viewMode === v.id)}>
@@ -343,6 +345,8 @@ export default function JsonFormatter() {
             </button>
           ))}
         </div>
+        , headerSlot)}
+      <div className="flex flex-wrap items-center justify-end gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <button onClick={handleCopyTypeScript} disabled={!isValid || !parsedJson} className={outBtn}>
             {copiedAction === 'typescript' ? 'Copied' : 'Copy as TypeScript'}
@@ -599,8 +603,8 @@ export default function JsonFormatter() {
                 language="json"
                 label="input.json"
                 placeholder="Paste or drop JSON here..."
-                minHeight="420px"
-                maxHeight="650px"
+                minHeight="calc(100vh - 380px)"
+                maxHeight="calc(100vh - 380px)"
                 sampleValue={INITIAL_SAMPLE}
                 sampleLabel="Sample"
               />
@@ -619,8 +623,8 @@ export default function JsonFormatter() {
                     : 'output.json'
                 }
                 status={isProcessing ? 'loading' : isValid ? 'ready' : 'error'}
-                minHeight="420px"
-                maxHeight="650px"
+                minHeight="calc(100vh - 380px)"
+                maxHeight="calc(100vh - 380px)"
                 shareTool={getShareData()}
               />
             </div>
@@ -695,7 +699,7 @@ export default function JsonFormatter() {
         </aside>
       </div>
 
-      <div className="flex items-center justify-between rounded-lg bg-border/40 px-3.5 py-1.5 text-xs text-subtle">
+      <div className="sticky bottom-16 z-20 -mx-4 flex items-center justify-between border-t border-border/70 bg-bg/80 px-4 py-1.5 text-xs text-subtle backdrop-blur-xl sm:-mx-8 sm:px-8 lg:bottom-0">
         <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Runs locally · Web Worker · UTF-8</span>
         <span>{stats ? `${formatBytes(stats.rawSizeBytes)} · ${stats.lineCount} lines` : ''}</span>
       </div>
