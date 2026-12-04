@@ -1244,3 +1244,36 @@ test.describe('Privacy and offline behaviour', () => {
     await context.setOffline(false);
   });
 });
+
+test.describe('Shell accessibility', () => {
+  test('mobile menu locks scroll, traps focus and returns focus on Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const trigger = page.getByRole('button', { name: 'Open menu' });
+    await gotoHydrated(page, '/', trigger);
+
+    await trigger.click();
+    const menu = page.getByRole('dialog', { name: 'Menu' });
+    await expect(menu).toBeVisible();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
+    await expect(page.getByRole('button', { name: 'Close menu' })).toBeFocused();
+
+    for (let i = 0; i < 60; i++) await page.keyboard.press('Tab');
+    expect(await menu.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+  });
+
+  test('theme picker closes on Escape and returns focus to its button', async ({ page }) => {
+    const trigger = page.getByRole('button', { name: /Change theme/ });
+    await gotoHydrated(page, '/', trigger);
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(trigger).toBeFocused();
+  });
+});
