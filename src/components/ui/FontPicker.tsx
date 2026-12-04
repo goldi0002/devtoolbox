@@ -11,6 +11,7 @@ import {
   loadFontStylesheet
 } from '../../utils/fonts'
 import { Type, Sparkles, Check } from 'lucide-react'
+import { toolbarButton, toolbarButtonActive } from '../shell/toolbarStyles'
 
 export default function FontPicker() {
   const [open, setOpen] = useState(false)
@@ -74,11 +75,7 @@ export default function FontPicker() {
       {/* Trigger Button */}
       <button
         onClick={() => setOpen(o => !o)}
-        className={`flex items-center justify-center w-8 h-8 rounded-md border text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-          open
-            ? 'border-subtle text-bright bg-surface'
-            : 'border-border text-dim hover:text-bright hover:border-subtle hover:bg-surface'
-        }`}
+        className={`${toolbarButton} w-8 ${open ? toolbarButtonActive : ''}`}
         aria-label="Change typography and fonts"
         aria-expanded={open}
         title="Change Typography & Fonts"

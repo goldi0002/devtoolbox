@@ -7,13 +7,14 @@ import ThemePicker from './ui/Themepicker'
 import FontPicker from './ui/FontPicker'
 import { LogoMark, SidebarContent } from './shell/Sidebar'
 import { OPEN_MENU_EVENT, OPEN_PALETTE_EVENT } from './shell/navConfig'
+import Breadcrumb from './shell/Breadcrumb'
+import { toolbarButton, toolbarButtonActive } from './shell/toolbarStyles'
 
 const CommandPalette = lazy(() => import('./CommandPalette'))
 const PwaModal = lazy(() => import('./ui/PwaModal'))
 const QuickFavoritesDrawer = lazy(() => import('./QuickFavoritesDrawer'))
 
-const iconButton =
-  'relative flex h-8 w-8 items-center justify-center rounded-md text-dim transition-colors hover:bg-border/60 hover:text-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+const iconButton = `${toolbarButton} w-8`
 
 const SHORTCUTS = [
   { keys: ['?'], desc: 'Toggle this panel' },
@@ -111,9 +112,11 @@ export default function Toolbar() {
           <span className="hidden text-sm font-semibold tracking-tight text-bright min-[480px]:inline">ToolBox4Devs</span>
         </Link>
 
-        {/* Tool pages portal their title, view tabs and actions into these slots */}
-        <div id="toolbar-title" className="flex min-w-0 items-center gap-2" />
-        <div id="toolbar-center" className="ml-2 hidden min-w-0 sm:flex" />
+        <Breadcrumb />
+
+        {/* Pages can portal extra title content, view tabs and actions into these slots */}
+        <div id="toolbar-title" className="flex min-w-0 items-center gap-2 empty:hidden" />
+        <div id="toolbar-center" className="no-scrollbar ml-2 hidden min-w-0 shrink overflow-x-auto sm:flex" />
 
         <div className="ml-auto flex items-center gap-1">
           <div id="toolbar-actions" className="flex items-center gap-1.5 empty:hidden" />
@@ -141,7 +144,7 @@ export default function Toolbar() {
 
           <button
             onClick={() => setPaletteOpen(true)}
-            className="mr-1 hidden h-8 w-56 items-center gap-2 rounded-lg bg-border/50 px-2.5 text-[13px] text-subtle transition-colors hover:bg-border/80 md:flex"
+            className="toolbar-search-wide mr-1 hidden h-8 w-56 items-center gap-2 rounded-lg bg-border/50 px-2.5 text-[13px] text-subtle transition-colors hover:bg-border/80 md:flex"
             aria-label="Open command palette"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
@@ -150,7 +153,7 @@ export default function Toolbar() {
           </button>
           <button
             onClick={() => setPaletteOpen(true)}
-            className={`${iconButton} md:hidden`}
+            className={`toolbar-search-icon ${iconButton} md:hidden`}
             aria-label="Search tools"
           >
             <Search className="h-[18px] w-[18px]" />
@@ -181,7 +184,7 @@ export default function Toolbar() {
 
           <button
             onClick={() => setShowShortcutHint(h => !h)}
-            className={`${iconButton} hidden sm:flex`}
+            className={`${iconButton} hidden sm:flex ${showShortcutHint ? toolbarButtonActive : ''}`}
             aria-label="Keyboard shortcuts"
             title="Keyboard shortcuts (?)"
           >

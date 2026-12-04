@@ -104,3 +104,33 @@ export function activeNavKey(pathname: string): { primary?: string; category?: s
 /** Window events that let distant components (tab bar, home hero) drive the shell. */
 export const OPEN_PALETTE_EVENT = 'toolbox4devs:open-palette'
 export const OPEN_MENU_EVENT = 'toolbox4devs:open-menu'
+
+export interface Crumb {
+  label: string
+  /** Omitted for the current page. */
+  to?: string
+}
+
+/** The toolbar breadcrumb for a pathname: where the page sits in the site, ending with the page itself. */
+export function breadcrumbFor(pathname: string): Crumb[] {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  const tools: Crumb = { label: 'Tools', to: '/tools' }
+  const navItem = [...PRIMARY_NAV, ...SECONDARY_NAV].find(item => item.path === path)
+  if (navItem) return [{ label: navItem.label }]
+  if (PIPELINE_PATHS.includes(path)) return [{ label: 'Pipelines' }]
+  if (path.startsWith('/tools/')) {
+    const category = path.split('/')[2] as ToolMeta['category']
+    return categoryLabels[category] ? [tools, { label: categoryLabels[category] }] : [tools]
+  }
+  if (path.startsWith('/recipes/')) return [{ label: 'Recipes', to: '/recipes' }]
+  if (path.startsWith('/blog/')) return [{ label: 'Guides', to: '/blog' }]
+  const tool = toolForSlug(path.replace(/^\//, ''))
+  if (tool) {
+    return [
+      tools,
+      { label: categoryLabels[tool.category] ?? tool.category, to: `/tools/${tool.category}` },
+      { label: tool.name },
+    ]
+  }
+  return []
+}

@@ -9,7 +9,8 @@ import FaqAccordion from '../components/ui/FaqAccordion'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO, FAQItem, HowToStep } from '../hooks/useSEO'
 import { useToolPreferences } from '../hooks/useToolPreferences'
-import { ShieldCheck, Zap, Lock, HelpCircle, CheckCircle2, ArrowRight } from 'lucide-react'
+import { ShieldCheck, Zap, Lock, HelpCircle, CheckCircle2, ArrowRight, Star } from 'lucide-react'
+import { toolbarButton, toolbarButtonActive } from '../components/shell/toolbarStyles'
 import { dedupeKeywords } from '../utils/dedupeKeywords'
 
 const ToolFallback = lazy(() => import('../components/ui/tools/ToolFallback'))
@@ -152,23 +153,19 @@ export default function ToolPage() {
         toolName={meta.name}
       />
 
-      {/* ── Toolbar content (title + pin) ────────────────────────────────── */}
+      {/* ── Toolbar content (pin); the breadcrumb shows the tool's name ───── */}
       <h1 className="sr-only">{meta.name}</h1>
-      <ToolbarSlot id="toolbar-title">
-        <Link to={`/tools/${meta.category}`} className="text-subtle hover:text-bright" aria-label={`Back to ${categoryLabels[meta.category]} tools`}>
-          <ToolIcon slug={meta.slug} category={meta.category} name={meta.icon} size={16} />
-        </Link>
-        <span className="truncate text-[15px] font-semibold text-bright">{meta.name}</span>
-      </ToolbarSlot>
       <ToolbarSlot id="toolbar-actions">
         <button
           type="button"
           onClick={() => toggleFavorite(meta.slug)}
-          className="rounded-lg bg-surface px-2.5 py-1 text-[13px] font-medium text-bright shadow-soft transition-colors hover:bg-border/40"
+          className={`${toolbarButton} px-2 text-[13px] font-medium ${favoriteSet.has(meta.slug) ? toolbarButtonActive : ''}`}
           aria-pressed={favoriteSet.has(meta.slug)}
           aria-label={favoriteSet.has(meta.slug) ? `Unpin ${meta.name}` : `Pin ${meta.name}`}
+          title={favoriteSet.has(meta.slug) ? 'Unpin from sidebar' : 'Pin to sidebar'}
         >
-          {favoriteSet.has(meta.slug) ? '★' : '☆'}
+          <Star className={`h-4 w-4 ${favoriteSet.has(meta.slug) ? 'fill-amber-400 text-amber-400' : ''}`} aria-hidden="true" />
+          <span className="toolbar-pin-label hidden md:inline">{favoriteSet.has(meta.slug) ? 'Pinned' : 'Pin'}</span>
         </button>
       </ToolbarSlot>
 
