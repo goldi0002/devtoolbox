@@ -32,9 +32,11 @@ function getOperationsCount(): number {
 }
 
 export function useToolPreferences() {
-  const [favorites, setFavorites] = useState<string[]>(() => readList(FAVORITES_KEY))
-  const [recentTools, setRecentTools] = useState<string[]>(() => readList(RECENTS_KEY))
-  const [operationsCount, setOperationsCount] = useState<number>(() => getOperationsCount())
+  // Start from the same values the pre-rendered HTML used; the effect below reads
+  // localStorage after mount. Reading it here would break hydration.
+  const [favorites, setFavorites] = useState<string[]>([])
+  const [recentTools, setRecentTools] = useState<string[]>([])
+  const [operationsCount, setOperationsCount] = useState<number>(18)
 
   useEffect(() => {
     const sync = () => {

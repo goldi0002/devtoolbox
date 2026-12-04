@@ -337,19 +337,27 @@ export default function JsonFormatter() {
   return (
     <div className="space-y-3">
       <ToolbarSlot id="toolbar-center">
-        <div className="flex gap-0.5 rounded-[10px] bg-border/50 p-0.5" role="tablist" aria-label="View mode">
-          {views.map(v => (
-            <button key={v.id} role="tab" aria-selected={viewMode === v.id} onClick={() => setViewMode(v.id)} className={segBtn(viewMode === v.id)}>
-              {v.label}
-            </button>
-          ))}
+        <div className="flex items-center gap-2">
+          <div className="flex gap-0.5 rounded-[10px] bg-border/50 p-0.5" role="tablist" aria-label="View mode">
+            {views.map(v => (
+              <button key={v.id} role="tab" aria-selected={viewMode === v.id} onClick={() => setViewMode(v.id)} className={segBtn(viewMode === v.id)}>
+                {v.label}
+              </button>
+            ))}
+          </div>
+          {/* Query toggles the filter bar and works with any view, so it is not one of the view tabs. */}
           <button
-            role="tab"
-            aria-selected={showQuery}
+            type="button"
+            aria-pressed={showQuery}
+            aria-label={showQuery ? 'Hide query bar' : 'Show query bar'}
             onClick={() => setShowQuery(q => !q)}
-            className={segBtn(showQuery || Boolean(filterQuery))}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-[13px] font-medium transition-colors ${
+              showQuery ? 'bg-accent text-accent-fg' : 'bg-border/50 text-dim hover:text-bright'
+            }`}
           >
+            <Filter size={13} aria-hidden="true" />
             Query
+            {filterQuery && !showQuery && <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />}
           </button>
         </div>
       </ToolbarSlot>
