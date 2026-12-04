@@ -203,7 +203,7 @@ export default function Toolbar() {
           >
             <button
               type="button"
-              className={`${iconButton} absolute right-2 top-2`}
+              className="absolute right-2.5 top-3 flex h-8 w-8 items-center justify-center rounded-md text-dim transition-colors hover:bg-border/60 hover:text-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               onClick={() => setMenuOpen(false)}
               aria-label="Close menu"
             >
