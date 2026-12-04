@@ -40,7 +40,7 @@ export const PDF_MERGE_SPLIT_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'PDF Merge & Split — Combine and extract PDF pages in your browser',
+    title: 'PDF Merge & Split — Combine and Extract PDF Pages',
     description: 'Merge PDFs into one file or extract pages from a PDF. Private: your files are processed in your browser and never uploaded.',
     extraKeywords: [
       'merge pdf online',

@@ -40,7 +40,7 @@ export const JSONPATH_TESTER_META: ToolMeta = {
   status: 'stable',
   seo: {
     title: 'JSONPath Tester — Evaluate JSONPath expressions online',
-    description: 'Test JSONPath expressions against JSON and see each match with its path and the match count. Supports filters, slices and recursive descent. 100% client-side and private.',
+    description: 'Test JSONPath expressions against JSON and see each match with its path and the match count. Supports filters, slices and recursive descent. 100% client-side.',
     extraKeywords: [
       'jsonpath online tester',
       'jsonpath expression tester',

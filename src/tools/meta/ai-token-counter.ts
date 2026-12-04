@@ -86,7 +86,7 @@ export const AI_TOKEN_COUNTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'AI Token Counter & Visualizer — Count GPT, Claude, Gemini & Llama Tokens',
+    title: 'AI Token Counter — Count GPT, Claude, Gemini & Llama Tokens',
     description: 'Calculate prompt token sizes in your browser. Inspect visual token-by-token highlights and estimate live API expenses for major LLM provider encodings.',
     extraKeywords: [
       'o200k base calculator',

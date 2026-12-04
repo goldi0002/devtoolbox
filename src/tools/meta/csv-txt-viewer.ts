@@ -15,7 +15,7 @@ export const CSV_TXT_VIEWER_META: ToolMeta = {
   toolComponent: lazy(() => import('../../components/tools/data-tools/CsvTxtViewer')),
   seo: {
     title: 'Large CSV & TXT Table Viewer (Up to 1GB) — 100% Client-Side',
-    description: 'Fast, secure in-browser viewer for massive CSV and text files up to 1GB. Supports pipe |, comma, tab, and semicolon delimiter splitting with paginated table view.',
+    description: 'Fast, secure in-browser viewer for massive CSV and text files up to 1GB. Supports pipe, comma, tab and semicolon delimiters with a paginated table view.',
     extraKeywords: ['large text file reader', 'split txt to columns', 'pipe separated values viewer', 'psv viewer', 'big data csv table', 'client side csv parser', '1gb csv reader']
   },
   about: {

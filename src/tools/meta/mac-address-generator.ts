@@ -81,7 +81,7 @@ export const MAC_ADDRESS_GENERATOR_META: ToolMeta = {
     }
   },
   seo: {
-    title: 'MAC Address Generator — Free Random Hardware & Ethernet Address Maker',
+    title: 'MAC Address Generator — Random Hardware Addresses',
     description: 'Generate random MAC addresses with custom formats (colon, hyphen, dot notation), uppercase/lowercase casing, and bulk generation. 100% free and client-side.',
     extraKeywords: [
       'mac address generator online',

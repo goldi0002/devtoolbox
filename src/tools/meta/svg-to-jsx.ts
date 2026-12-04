@@ -52,7 +52,7 @@ export const SVG_TO_JSX_META: ToolMeta = {
     }
   },
   seo: {
-    title: 'SVG to JSX / React Component Converter — Online TSX Icon Generator',
+    title: 'SVG to JSX / React Component Converter — TSX Icons',
     description: 'Convert raw SVG code into production-ready React JSX or TypeScript TSX components with customizable props, forwardRef, memo, and SVG optimization.',
     extraKeywords: ['svg to react online', 'svg to jsx converter', 'svg react icon generator', 'svg to tsx component', 'svg currentColor optimizer'],
   },

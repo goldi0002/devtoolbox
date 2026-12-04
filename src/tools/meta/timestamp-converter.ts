@@ -38,7 +38,7 @@ export const TIMESTAMP_CONVERTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Timestamp Converter — Convert Unix timestamps and dates online',
+    title: 'Timestamp Converter — Unix Timestamps and Dates Online',
     description: 'Convert Unix timestamps, epoch milliseconds, ISO strings, and local date values instantly in your browser.',
     extraKeywords: [
       'epoch time converter',

@@ -39,7 +39,7 @@ export const LINE_SORTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Line Sorter & Deduplicator — Sort and dedupe text lines in your browser',
+    title: 'Line Sorter & Deduplicator — Sort and Dedupe Text Lines',
     description: 'Sort lines alphabetically, by length, or naturally and remove duplicates and empty lines — 100% client-side, instant, and private.',
     extraKeywords: [
       'sort text lines online',
