@@ -11,6 +11,28 @@ All notable changes and releases for **ToolBox4Devs** are documented here.
 
 ---
 
+## [1.3.0] — 2026-12-04
+
+### Added
+- **JSONPath Tester (`/jsonpath-tester`)**: Query JSON with JSONPath expressions, entirely in the browser. The catalog now has **101 tools**.
+- **E2E coverage**: 6 new Playwright tests for the Base64, URL encoder, UUID, JWT, timestamp and text diff tools.
+
+### Privacy
+- **About page**: contacts GitHub only after an explicit click, no longer on page load.
+- **Meta Tag Generator**: loads image previews (a third-party request) only after an explicit click.
+- **Self-hosted fonts**: fonts are bundled with the app, so no requests go to Google Fonts at runtime.
+
+### Fixed
+- **PWA**: no longer reloads the page on the first service worker install.
+- **PWA**: the service worker stays alive until cache writes finish, and one failing precache asset no longer discards the rest.
+- **Accessibility**: labelled form controls, a keyboard-accessible file chip, and de-duplicated SEO keywords.
+- **SEO**: tool titles are under 60 characters and descriptions under 160, with a regression test.
+
+### Changed
+- **Dependencies & docs**: removed the unused PostHog dependencies and refreshed stale tool counts in the docs.
+
+---
+
 ## [1.2.0] — 2026-10-25
 
 ### Added & Improved
