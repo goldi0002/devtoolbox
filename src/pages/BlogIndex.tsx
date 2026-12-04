@@ -370,7 +370,7 @@ export default function BlogIndex() {
         </div>
 
         <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tight text-bright mb-4 leading-[1.05]">
-          Engineering <span className="text-accent">blog</span>
+          Engineering <span className="text-accent">guides</span>
         </h1>
         <p className="text-dim font-sans text-base sm:text-lg leading-relaxed max-w-2xl">
           Deep dives on client-side cryptography, high-performance web streams, auth inspection, and the browser-native architecture powering{' '}

@@ -16,11 +16,17 @@ export interface MarkdownRenderOptions {
   exportMode?: boolean
   /** Adds minimal `style` attributes to elements. Intended for export mode. */
   inlineStyles?: boolean
+  /**
+   * Shifts every heading down by this many levels (capped at h6), so `#` becomes `<h2>` with an
+   * offset of 1. Used where the page already owns the single h1. Default 0.
+   */
+  headingOffset?: number
 }
 
 interface RenderContext {
   exportMode: boolean
   inlineStyles: boolean
+  headingOffset: number
 }
 
 type ListContext = {
@@ -171,6 +177,7 @@ export function renderMarkdown(markdown: string, options: MarkdownRenderOptions 
   const ctx: RenderContext = {
     exportMode: options.exportMode ?? false,
     inlineStyles: options.inlineStyles ?? false,
+    headingOffset: Math.max(0, Math.floor(options.headingOffset ?? 0)),
   }
   const normalized = markdown.replace(/\r\n?/g, '\n')
   const lines = normalized.split('\n')
@@ -255,7 +262,7 @@ export function renderMarkdown(markdown: string, options: MarkdownRenderOptions 
       flushParagraph()
       flushList()
       flushBlockquote()
-      const level = headingMatch[1].length
+      const level = Math.min(6, headingMatch[1].length + ctx.headingOffset)
       html.push(`<h${level}>${parseInline(headingMatch[2], ctx)}</h${level}>`)
       continue
     }

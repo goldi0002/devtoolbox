@@ -20,6 +20,7 @@ export default function FontPicker() {
   const [activeTab, setActiveTab] = useState<'sans' | 'mono'>('sans')
   const [mounted, setMounted] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     setSansFont(getInitialSansFont())
@@ -51,12 +52,16 @@ export default function FontPicker() {
 
   // Close on Escape key
   useEffect(() => {
+    if (!open) return
     function handleKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') {
+        setOpen(false)
+        triggerRef.current?.focus()
+      }
     }
     document.addEventListener('keydown', handleKey)
     return () => document.removeEventListener('keydown', handleKey)
-  }, [])
+  }, [open])
 
   const handleSelectSans = (id: SansFontId) => {
     setSansFont(id)
@@ -74,22 +79,25 @@ export default function FontPicker() {
     <div ref={ref} className="relative">
       {/* Trigger Button */}
       <button
+        ref={triggerRef}
         onClick={() => setOpen(o => !o)}
         className={`${toolbarButton} w-8 ${open ? toolbarButtonActive : ''}`}
         aria-label="Change typography and fonts"
+        aria-haspopup="true"
         aria-expanded={open}
+        aria-controls="font-picker-panel"
         title="Change Typography & Fonts"
       >
-        <Type className="w-4 h-4" />
+        <Type className="w-4 h-4" aria-hidden="true" />
       </button>
 
       {/* Font Selection Dropdown */}
       {open && (
-        <div className="absolute right-0 top-9 w-72 border border-border bg-bg z-50 rounded-lg shadow-xl animate-fade-in overflow-hidden">
+        <div id="font-picker-panel" role="group" aria-label="Typography" className="absolute right-0 top-9 w-72 border border-border bg-bg z-50 rounded-lg shadow-xl animate-fade-in overflow-hidden">
           {/* Header */}
           <div className="p-3 border-b border-border bg-surface/40 flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <Type className="w-3.5 h-3.5 text-accent" />
+              <Type className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
               <span className="text-[10px] font-mono text-bright uppercase tracking-widest font-semibold">
                 Typography
               </span>
@@ -103,7 +111,8 @@ export default function FontPicker() {
           <div className="grid grid-cols-2 p-1.5 bg-surface/20 border-b border-border text-xs font-mono">
             <button
               onClick={() => setActiveTab('sans')}
-              className={`py-1 px-2 rounded text-center transition-colors ${
+              aria-pressed={activeTab === 'sans'}
+              className={`min-h-7 py-1 px-2 rounded text-center transition-colors ${
                 activeTab === 'sans'
                   ? 'bg-surface text-bright font-semibold shadow-xs border border-border/60'
                   : 'text-subtle hover:text-bright'
@@ -113,7 +122,8 @@ export default function FontPicker() {
             </button>
             <button
               onClick={() => setActiveTab('mono')}
-              className={`py-1 px-2 rounded text-center transition-colors ${
+              aria-pressed={activeTab === 'mono'}
+              className={`min-h-7 py-1 px-2 rounded text-center transition-colors ${
                 activeTab === 'mono'
                   ? 'bg-surface text-bright font-semibold shadow-xs border border-border/60'
                   : 'text-subtle hover:text-bright'
@@ -133,6 +143,7 @@ export default function FontPicker() {
                     <button
                       key={f.id}
                       onClick={() => handleSelectSans(f.id)}
+                      aria-pressed={isSelected}
                       style={{ fontFamily: f.family }}
                       className={`w-full flex items-center justify-between p-2.5 rounded-md text-left transition-colors ${
                         isSelected
@@ -154,7 +165,7 @@ export default function FontPicker() {
                         </p>
                       </div>
                       {isSelected && (
-                        <Check className="w-4 h-4 text-accent shrink-0 ml-2" />
+                        <Check className="w-4 h-4 text-accent shrink-0 ml-2" aria-hidden="true" />
                       )}
                     </button>
                   )
@@ -170,6 +181,7 @@ export default function FontPicker() {
                     <button
                       key={f.id}
                       onClick={() => handleSelectMono(f.id)}
+                      aria-pressed={isSelected}
                       style={{ fontFamily: f.family }}
                       className={`w-full flex items-center justify-between p-2.5 rounded-md text-left transition-colors ${
                         isSelected
@@ -191,7 +203,7 @@ export default function FontPicker() {
                         </p>
                       </div>
                       {isSelected && (
-                        <Check className="w-4 h-4 text-accent shrink-0 ml-2" />
+                        <Check className="w-4 h-4 text-accent shrink-0 ml-2" aria-hidden="true" />
                       )}
                     </button>
                   )
@@ -208,7 +220,7 @@ export default function FontPicker() {
                 handleSelectSans('dm-sans')
                 handleSelectMono('jetbrains-mono')
               }}
-              className="text-subtle hover:text-bright underline"
+              className="min-h-6 rounded px-1 text-subtle hover:text-bright underline"
             >
               Reset to Defaults
             </button>

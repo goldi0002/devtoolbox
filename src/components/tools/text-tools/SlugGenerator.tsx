@@ -6,29 +6,12 @@ import TextAreaField from '../../ui/TextAreaField'
 import TextStats from '../../ui/TextStats'
 import TipsCard from '../../ui/TipsCard'
 import ToggleGroup from '../../ui/ToggleGroup'
-import { stripDiacritics } from '../../../utils/text'
-
-type SlugStyle = 'kebab' | 'snake'
+import { buildSlug, type SlugStyle } from '../../../utils/slug'
 
 const SLUG_STYLES = [
   { value: 'kebab' as const, label: 'kebab-case' },
   { value: 'snake' as const, label: 'snake_case' },
 ]
-
-function buildSlug(input: string, style: SlugStyle, keepNumbers: boolean): string {
-  const normalized = stripDiacritics(input)
-    .toLowerCase()
-    .replace(/&/g, ' and ')
-    .replace(/[^a-z0-9\s_-]/g, ' ')
-
-  const withoutNumbers = keepNumbers ? normalized : normalized.replace(/[0-9]/g, ' ')
-  const separator = style === 'kebab' ? '-' : '_'
-
-  return withoutNumbers
-    .replace(/[\s_-]+/g, separator)
-    .replace(new RegExp(`\\${separator}{2,}`, 'g'), separator)
-    .replace(new RegExp(`^\\${separator}|\\${separator}$`, 'g'), '')
-}
 
 export default function SlugGenerator() {
   const [input, setInput] = useState('10 Tips for Building Fast Client-Side Tools in 2026')

@@ -63,7 +63,7 @@ describe('SEO & Schema.org Structured Data', () => {
 
     const breadcrumb = config.schemas.find((s) => s['@type'] === 'BreadcrumbList')
     const items = breadcrumb?.itemListElement as Array<{ name: string }>
-    expect(items.map((i) => i.name)).toEqual(['Home', 'Blog', 'JWT Verification Guide'])
+    expect(items.map((i) => i.name)).toEqual(['Home', 'Guides', 'JWT Verification Guide'])
   })
 
   it('builds accurate BreadcrumbList paths for about, privacy, recipes, and tool categories', () => {

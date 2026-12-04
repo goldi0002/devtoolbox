@@ -49,6 +49,7 @@ export default function ThemePicker() {
     const [open, setOpen] = useState(false)
     const [mounted, setMounted] = useState(false)
     const ref = useRef<HTMLDivElement>(null)
+    const triggerRef = useRef<HTMLButtonElement>(null)
 
     useEffect(() => {
         const t = getInitialTheme()
@@ -75,17 +76,22 @@ export default function ThemePicker() {
 
     // Close on Escape
     useEffect(() => {
+        if (!open) return
         function handleKey(e: KeyboardEvent) {
-            if (e.key === 'Escape') setOpen(false)
+            if (e.key === 'Escape') {
+                setOpen(false)
+                triggerRef.current?.focus()
+            }
         }
         document.addEventListener('keydown', handleKey)
         return () => document.removeEventListener('keydown', handleKey)
-    }, [])
+    }, [open])
 
     const select = (t: Theme) => {
         setTheme(t)
         applyTheme(t)
         setOpen(false)
+        triggerRef.current?.focus()
     }
 
     const current = THEMES.find(t => t.id === theme)
@@ -97,10 +103,13 @@ export default function ThemePicker() {
 
             {/* Trigger button */}
             <button
+                ref={triggerRef}
                 onClick={() => setOpen(o => !o)}
                 className={`${toolbarButton} w-8 ${open ? toolbarButtonActive : ''}`}
                 aria-label={`Change theme (current: ${current?.label ?? theme})`}
+                aria-haspopup="true"
                 aria-expanded={open}
+                aria-controls="theme-picker-panel"
                 title="Change theme"
             >
                 <Palette className="h-4 w-4" aria-hidden="true" />
@@ -108,10 +117,10 @@ export default function ThemePicker() {
 
             {/* Dropdown */}
             {open && (
-                <div className="absolute right-0 top-9 z-50 w-40 animate-fade-in overflow-hidden rounded-lg border border-border bg-bg shadow-lg">
+                <div id="theme-picker-panel" role="group" aria-label="Theme" className="absolute right-0 top-9 z-50 w-40 animate-fade-in overflow-hidden rounded-lg border border-border bg-bg shadow-lg">
                     {/* Header */}
                     <div className="px-3 py-2 border-b border-border">
-                        <span className="text-[11px] font-semibold text-subtle">
+                        <span aria-hidden="true" className="text-[11px] font-semibold text-subtle">
                             Theme
                         </span>
                     </div>
@@ -121,17 +130,18 @@ export default function ThemePicker() {
                         <button
                             key={t.id}
                             onClick={() => select(t.id)}
-                            className={`w-full flex items-center gap-2.5 px-3 py-2 text-[13px]
+                            aria-pressed={theme === t.id}
+                            className={`w-full flex min-h-8 items-center gap-2.5 px-3 py-2 text-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent
                 transition-colors text-left
                 ${theme === t.id
                                     ? 'text-bright bg-surface'
                                     : 'text-dim hover:text-bright hover:bg-surface'
                                 }`}
                         >
-                            <span className="text-sm leading-none">{t.icon}</span>
+                            <span className="text-sm leading-none" aria-hidden="true">{t.icon}</span>
                             <span>{t.label}</span>
                             {theme === t.id && (
-                                <span className="ml-auto text-[10px] text-muted">✓</span>
+                                <span className="ml-auto text-[10px] text-muted" aria-hidden="true">✓</span>
                             )}
                         </button>
                     ))}

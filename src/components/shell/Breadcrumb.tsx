@@ -28,7 +28,7 @@ export default function Breadcrumb() {
                   {crumb.label}
                 </span>
               ) : (
-                <Link to={crumb.to} className="rounded px-0.5 text-dim transition-colors hover:text-bright">
+                <Link to={crumb.to} className="rounded px-0.5 py-1 text-dim transition-colors hover:text-bright">
                   {crumb.label}
                 </Link>
               )}

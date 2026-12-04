@@ -36,6 +36,8 @@ export default function MarkdownPreview() {
   const [input, setInput] = useState(SAMPLE_MARKDOWN)
 
   const renderedHtml = useMemo(() => renderMarkdown(input), [input])
+  // The tool page already has its own h1, so headings inside the preview start at h2.
+  const previewHtml = useMemo(() => renderMarkdown(input, { headingOffset: 1 }), [input])
   const stats = useMemo(() => {
     const lines = input ? input.split(/\r?\n/).length : 0
     const words = input.trim() ? input.trim().split(/\s+/).length : 0
@@ -82,8 +84,8 @@ export default function MarkdownPreview() {
                 </div>
               </div>
               <div className="markdown-preview prose-none max-w-none p-5 min-h-[420px] overflow-auto">
-                {renderedHtml ? (
-                  <div dangerouslySetInnerHTML={{ __html: renderedHtml }} />
+                {previewHtml ? (
+                  <div dangerouslySetInnerHTML={{ __html: previewHtml }} />
                 ) : (
                   <p className="text-sm font-mono text-subtle">Preview output will appear here.</p>
                 )}
