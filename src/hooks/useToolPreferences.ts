@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { startTransition, useCallback, useEffect, useMemo, useState } from 'react'
 
 const FAVORITES_KEY = 'toolbox4devs:favorites'
 const RECENTS_KEY = 'toolbox4devs:recent-tools'
@@ -14,6 +14,14 @@ function readList(key: string): string[] {
     return []
   }
 }
+
+/** True when two lists hold the same items in the same order. */
+export function sameList(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && a.every((item, i) => item === b[i])
+}
+
+/** Keep the previous array when the contents are unchanged, so React can skip the re-render. */
+const keepIfSame = (next: string[]) => (prev: string[]) => (sameList(prev, next) ? prev : next)
 
 function writeList(key: string, value: string[]) {
   if (typeof window === 'undefined') return
@@ -39,10 +47,18 @@ export function useToolPreferences() {
   const [operationsCount, setOperationsCount] = useState<number>(18)
 
   useEffect(() => {
+    // Background syncs are transitions: on a tool page the first sync runs while the lazy
+    // tool chunk may still be hydrating, and an urgent update there makes React discard the
+    // server HTML for that Suspense boundary (error #421).
     const sync = () => {
-      setFavorites(readList(FAVORITES_KEY))
-      setRecentTools(readList(RECENTS_KEY))
-      setOperationsCount(getOperationsCount())
+      const nextFavorites = readList(FAVORITES_KEY)
+      const nextRecents = readList(RECENTS_KEY)
+      const nextOps = getOperationsCount()
+      startTransition(() => {
+        setFavorites(keepIfSame(nextFavorites))
+        setRecentTools(keepIfSame(nextRecents))
+        setOperationsCount(nextOps)
+      })
     }
     sync()
     window.addEventListener('storage', sync)
@@ -66,13 +82,14 @@ export function useToolPreferences() {
   const recordRecentTool = useCallback((slug: string) => {
     const current = readList(RECENTS_KEY)
     const next = [slug, ...current.filter(item => item !== slug)].slice(0, MAX_RECENTS)
-    setRecentTools(next)
+    // Called from a tool page's mount effect, during hydration: see sync above.
+    startTransition(() => setRecentTools(keepIfSame(next)))
     writeList(RECENTS_KEY, next)
 
     if (typeof window !== 'undefined') {
       const nextOps = getOperationsCount() + 1
       window.localStorage.setItem(OPERATIONS_KEY, String(nextOps))
-      setOperationsCount(nextOps)
+      startTransition(() => setOperationsCount(nextOps))
       window.dispatchEvent(new CustomEvent('toolbox4devs:preferences-changed'))
     }
   }, [])
