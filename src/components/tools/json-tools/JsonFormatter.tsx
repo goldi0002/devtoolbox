@@ -60,6 +60,7 @@ const INITIAL_SAMPLE = generateSampleJson('ecommerce')
 
 type ViewMode = 'split' | 'code' | 'tree' | 'table' | 'stats'
 type QueryEngine = 'path' | 'jsexpr' | 'search'
+type SampleType = 'ecommerce' | 'github' | 'broken' | 'large_benchmark' | 'weather'
 
 export default function JsonFormatter() {
   const [input, setInput] = useState(INITIAL_SAMPLE)
@@ -216,8 +217,11 @@ export default function JsonFormatter() {
   }
 
   // Load Preset Samples
-  const handleLoadSample = (sampleType: 'ecommerce' | 'github' | 'broken' | 'large_benchmark' | 'weather') => {
+  // The sample picker shows the loaded sample until the input is edited.
+  const [loadedSample, setLoadedSample] = useState<{ id: SampleType; text: string } | null>(null)
+  const handleLoadSample = (sampleType: SampleType) => {
     const sample = generateSampleJson(sampleType)
+    setLoadedSample({ id: sampleType, text: sample })
     setInput(sample)
     setFilterQuery('')
     setQueryError(null)
@@ -421,12 +425,9 @@ export default function JsonFormatter() {
             <select
             aria-label="Load sample JSON"
             onChange={(e) => {
-              if (e.target.value) {
-                handleLoadSample(e.target.value as any)
-                e.target.value = ''
-              }
+              if (e.target.value) handleLoadSample(e.target.value as SampleType)
             }}
-            defaultValue=""
+            value={loadedSample && loadedSample.text === input ? loadedSample.id : ''}
             className="rounded-lg bg-border/50 px-2.5 py-1 text-[13px] text-bright focus:outline-none focus:ring-2 focus:ring-accent"
           >
             <option value="" disabled>Load sample…</option>
