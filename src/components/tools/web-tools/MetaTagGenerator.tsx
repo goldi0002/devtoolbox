@@ -16,6 +16,7 @@ import {
   type MetaTagInput,
   type TwitterCardType,
 } from '../../../utils/metaTags'
+import { safePreviewUrl } from '../../../utils/safePreviewUrl'
 
 const SAMPLE: MetaTagInput = {
   title: 'Ada Lovelace: Notes on the Analytical Engine',
@@ -33,22 +34,46 @@ const CARD_OPTIONS = (Object.keys(TWITTER_CARD_LABELS) as TwitterCardType[]).map
   label: TWITTER_CARD_LABELS[value],
 }))
 
-/** Shows the user's image URL. Remounts (via key) when the URL changes, and shows a placeholder on failure. */
+/**
+ * Shows the user's image URL only after an explicit click, so nothing is requested while typing.
+ * Remounts (via key) when the URL changes, which resets the loaded state.
+ */
 function PreviewImage({ src, className }: { src: string; className: string }) {
+  const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
-  if (!src.trim() || failed) {
+  const trimmed = src.trim()
+  const safeUrl = safePreviewUrl(src)
+  const placeholder = `${className} flex flex-col items-center justify-center gap-1 bg-muted p-2 text-center text-xs font-mono text-dim`
+  if (!trimmed) {
+    return <div className={placeholder}>No image URL</div>
+  }
+  if (!safeUrl) {
+    return <div className={placeholder}>Preview needs an http(s) image URL</div>
+  }
+  if (failed) {
+    return <div className={placeholder}>Image failed to load</div>
+  }
+  if (!loaded) {
     return (
-      <div className={`${className} flex items-center justify-center bg-muted text-xs font-mono text-dim`}>
-        {src.trim() ? 'Image failed to load' : 'No image URL'}
+      <div className={placeholder}>
+        <span>Preview loads this URL from its server</span>
+        <button
+          type="button"
+          onClick={() => setLoaded(true)}
+          className="rounded border border-border px-2 py-1 text-main hover:bg-surface"
+        >
+          Load image preview
+        </button>
       </div>
     )
   }
   return (
     <img
-      src={src.trim()}
+      src={safeUrl}
       alt=""
       referrerPolicy="no-referrer"
       loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
       className={`${className} object-cover bg-muted`}
     />
