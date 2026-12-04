@@ -14,3 +14,5 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+/** Self-hosted @fontsource stylesheets are bundled by Vite and imported for side effects only. */
+declare module '@fontsource/*'

@@ -1,7 +1,7 @@
 // ToolBox4Devs — Service Worker
 // 100% Offline Support & Intelligent Multi-Tier Caching
 
-const CACHE_VERSION = 'v1.0.1'
+const CACHE_VERSION = 'v1.0.2'
 const STATIC_CACHE = `tb4devs-static-${CACHE_VERSION}`
 const RUNTIME_CACHE = `tb4devs-runtime-${CACHE_VERSION}`
 const FONTS_CACHE = `tb4devs-fonts-${CACHE_VERSION}`
@@ -85,8 +85,8 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // 1. Google Fonts Caching (Cache First with 1-year max age)
-  if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {
+  // 1. Self-hosted fonts: hashed, immutable woff2 files from our own origin (Cache First)
+  if (url.origin === self.location.origin && /\.woff2?$/.test(url.pathname)) {
     event.respondWith(
       caches.open(FONTS_CACHE).then(async (cache) => {
         const cachedResponse = await cache.match(request)
