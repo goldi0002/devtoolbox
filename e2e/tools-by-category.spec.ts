@@ -210,10 +210,10 @@ test.describe('data-tools', () => {
   });
 
   test('Cron Parser rejects an out-of-range minute', async ({ page }) => {
-    test.fail(true, 'Known bug: "61 * * * *" is described as "Runs at minute 61" instead of being rejected.');
     const input = page.getByPlaceholder('* * * * *');
     await gotoHydrated(page, '/cron-parser', input);
     await input.fill('61 * * * *');
+    await expect(workspace(page)).toContainText('Invalid minute value "61": must be between 0 and 59.');
     await expect(workspace(page)).not.toContainText('Runs at minute 61');
   });
 

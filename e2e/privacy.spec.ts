@@ -110,7 +110,7 @@ test.describe('privacy: no third-party traffic', () => {
     for (let i = 0; i < total; i++) await options.nth(i).click();
 
     await page.getByRole('button', { name: /^Change theme/ }).click();
-    await page.getByRole('button', { name: /🌹 Rose/ }).click();
+    await page.getByRole('button', { name: /^Rose/ }).click();
     await page.waitForLoadState('networkidle');
 
     const external = externalRequests(rec.urls, baseURL!);

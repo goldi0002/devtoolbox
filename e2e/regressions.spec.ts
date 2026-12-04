@@ -101,7 +101,7 @@ test.describe('layout regressions', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await gotoHydrated(page, '/');
     await page.getByRole('button', { name: 'Open menu' }).click();
-    const panel = page.getByRole('complementary', { name: 'Menu' });
+    const panel = page.getByRole('dialog', { name: 'Menu' });
     await expect(panel).toBeVisible();
     // Let the fade-in animation settle before measuring.
     await page.waitForTimeout(500);

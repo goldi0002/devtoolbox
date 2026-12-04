@@ -62,10 +62,12 @@ test.describe('sidebar and breadcrumb', () => {
   test('blog post and recipe breadcrumbs name their section', async ({ page }) => {
     await gotoHydrated(page, '/blog/why-client-side-tools-matter', searchButton(page));
     const crumb = page.getByRole('navigation', { name: 'Breadcrumb' });
-    await expect(crumb.locator('[aria-current="page"]')).toHaveText('Guides');
+    await expect(crumb.getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/blog');
+    await expect(crumb.locator('[aria-current="page"]')).toHaveText(/\S/);
     await expect(page.locator('h1')).toHaveText(/\S/);
     await page.goto('/recipes/webhook-payload-inspector');
-    await expect(crumb.locator('[aria-current="page"]')).toHaveText('Recipes');
+    await expect(crumb.getByRole('link', { name: 'Recipes' })).toHaveAttribute('href', '/recipes');
+    await expect(crumb.locator('[aria-current="page"]')).toHaveText(/\S/);
   });
 });
 
@@ -182,7 +184,7 @@ test.describe('appearance preferences persist', () => {
     await gotoHydrated(page, '/about', picker);
 
     await picker.click();
-    await page.getByRole('button', { name: /☀️ Light/ }).click();
+    await page.getByRole('button', { name: /^Light/ }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await expect(page.locator('html')).not.toHaveClass(/dark/);
     expect(await readStore(page, 'theme')).toBe('light');
@@ -193,7 +195,7 @@ test.describe('appearance preferences persist', () => {
 
     // Switching back to a dark theme flips the dark class.
     await page.getByRole('button', { name: /^Change theme/ }).click();
-    await page.getByRole('button', { name: /❄️ Nord/ }).click();
+    await page.getByRole('button', { name: /^Nord/ }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'nord');
     await expect(page.locator('html')).toHaveClass(/dark/);
   });

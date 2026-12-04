@@ -25,12 +25,6 @@ function collectErrors(page: Page): string[] {
 
 const INTERACTIVE = ['button', 'input', 'textarea', 'select', 'canvas', '[contenteditable="true"]', '[role="tab"]'].map((s) => s + ':visible').join(', ');
 
-/**
- * Known app bug: the Markdown Preview sample renders its own "# ..." as a second <h1>.
- * Tracked by the test.fail() case below; the rest of its smoke checks still run.
- */
-const EXTRA_H1_SLUGS = new Set(['markdown-preview']);
-
 const realErrors = (errors: string[]) => errors.filter((e) => !/Failed to load resource/.test(e));
 
 test.describe('smoke: tool pages', () => {
@@ -39,8 +33,7 @@ test.describe('smoke: tool pages', () => {
     expect(new Set(TOOLS.map((t) => t.slug)).size).toBe(TOOLS.length);
   });
 
-  test('Markdown Preview has a single h1 (known bug: preview sample adds a second)', async ({ page }) => {
-    test.fail(true, 'The rendered markdown sample contributes an extra <h1> to the page.');
+  test('Markdown Preview has a single h1 (user headings render below it)', async ({ page }) => {
     await page.goto('/markdown-preview', { waitUntil: 'load' });
     await expect(page.locator('h1')).toHaveCount(1);
   });
@@ -52,14 +45,14 @@ test.describe('smoke: tool pages', () => {
       // Pre-rendered HTML
       const raw = await request.get(path);
       expect(raw.status()).toBe(200);
-      assertStaticHtml(await raw.text(), path, EXTRA_H1_SLUGS.has(tool.slug) ? 2 : 1);
+      assertStaticHtml(await raw.text(), path, 1);
 
       // Browser
       const errors = collectErrors(page);
       const response = await page.goto(path, { waitUntil: 'load' });
       expect(response?.status()).toBe(200);
-      // The page heading is the first <h1>; tool output may add more (see EXTRA_H1_SLUGS).
-      await expect(page.locator('h1')).toHaveCount(EXTRA_H1_SLUGS.has(tool.slug) ? 2 : 1);
+      // The page heading is the first <h1>; tool output may add more.
+      await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('h1').first()).toHaveText(/\S/);
       await expect(page).toHaveTitle(/\S/);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(

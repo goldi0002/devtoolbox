@@ -29,7 +29,7 @@ test.describe('mobile (390x844)', () => {
     await gotoHydrated(page, '/about', menuButton(page));
     await menuButton(page).tap();
 
-    const menu = page.getByRole('complementary', { name: 'Menu' });
+    const menu = page.getByRole('dialog', { name: 'Menu' });
     await expect(menu).toBeVisible();
     await expect(menuButton(page)).toHaveAttribute('aria-expanded', 'true');
     await expect(menu.getByRole('navigation', { name: 'Primary' })).toBeVisible();
@@ -43,20 +43,20 @@ test.describe('mobile (390x844)', () => {
   test('menu closes with its close button and with Escape', async ({ page }) => {
     await gotoHydrated(page, '/about', menuButton(page));
     await menuButton(page).tap();
-    await expect(page.getByRole('complementary', { name: 'Menu' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible();
     await page.getByRole('button', { name: 'Close menu' }).tap();
-    await expect(page.getByRole('complementary', { name: 'Menu' })).toHaveCount(0);
+    await expect(page.getByRole('dialog', { name: 'Menu' })).toHaveCount(0);
 
     await menuButton(page).tap();
-    await expect(page.getByRole('complementary', { name: 'Menu' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('complementary', { name: 'Menu' })).toHaveCount(0);
+    await expect(page.getByRole('dialog', { name: 'Menu' })).toHaveCount(0);
   });
 
   test('"More" in the tab bar opens the menu and "Search" opens the palette', async ({ page }) => {
     await gotoHydrated(page, '/about', menuButton(page));
     await quickNav(page).getByRole('button', { name: 'More' }).tap();
-    await expect(page.getByRole('complementary', { name: 'Menu' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible();
     await page.getByRole('button', { name: 'Close menu' }).tap();
 
     await quickNav(page).getByRole('button', { name: 'Search' }).tap();
