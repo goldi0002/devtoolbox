@@ -55,7 +55,7 @@ function Row({
       <Tile color={color}>{icon}</Tile>
       <span className="truncate">{label}</span>
       {count !== undefined && (
-        <span className={`ml-auto text-xs tabular-nums ${active ? 'text-accent-fg/70' : 'text-subtle'}`}>{count}</span>
+        <span className={`ml-auto text-xs tabular-nums ${active ? 'text-accent-fg' : 'text-dim'}`}>{count}</span>
       )}
     </Link>
   )
@@ -77,7 +77,7 @@ function NavRow({ item, active, onNavigate }: { item: NavItem; active: boolean; 
 }
 
 function SectionLabel({ children }: { children: ReactNode }) {
-  return <p className="px-2 pb-1 pt-4 text-[11px] font-semibold text-subtle">{children}</p>
+  return <p className="px-2 pb-1 pt-4 text-[11px] font-semibold text-dim">{children}</p>
 }
 
 export function LogoMark({ size = 22 }: { size?: number }) {
@@ -162,7 +162,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             ))}
           </div>
         ) : (
-          <p className="px-2 text-xs leading-relaxed text-subtle">Star a tool to pin it here.</p>
+          <p className="px-2 text-xs leading-relaxed text-dim">Star a tool to pin it here.</p>
         )}
       </section>
 
