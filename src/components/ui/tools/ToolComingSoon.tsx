@@ -173,6 +173,7 @@ export default function ToolComingSoon({
               <div style={{ display:"flex", gap:8, maxWidth:420 }}>
                 <input
                   type="email"
+                  aria-label="Email address"
                   placeholder="your@email.com"
                   value={email}
                   onChange={e => setEmail(e.target.value)}

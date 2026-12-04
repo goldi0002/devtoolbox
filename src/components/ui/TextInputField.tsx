@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useId, useRef } from 'react'
 import ClearFieldButton from './ClearFieldButton'
 
 interface TextInputFieldProps {
@@ -27,6 +27,8 @@ export default function TextInputField({
   ...rest
 }: TextInputFieldProps) {
   const fieldRef = useRef<HTMLInputElement>(null)
+  const generatedId = useId()
+  const fieldId = (rest.id as string | undefined) ?? generatedId
   const canClear = showClearButton && Boolean(value) && !rest.disabled && !rest.readOnly
 
   const clear = () => {
@@ -36,7 +38,7 @@ export default function TextInputField({
 
   return (
     <div className={containerClassName ? `relative ${containerClassName}` : 'relative'}>
-      <label className={`block text-xs font-medium text-dim mb-1.5${canClear ? ' pr-12' : ''}`}>{label}</label>
+      <label htmlFor={fieldId} className={`block text-xs font-medium text-dim mb-1.5${canClear ? ' pr-12' : ''}`}>{label}</label>
       <input
         ref={fieldRef}
         value={value}
@@ -46,6 +48,7 @@ export default function TextInputField({
         type={type}
         spellCheck={false}
         {...rest}
+        id={fieldId}
       />
       {canClear && <ClearFieldButton fieldLabel={label} onClear={clear} />}
     </div>

@@ -1,6 +1,9 @@
 import { ToolMeta } from "./tool-meta"
 import { JSON_FORMATTER_META } from "./meta/json-formatter"
 import { JSON_DIFF_META } from "./meta/json-diff"
+import { JSON_FLATTEN_META } from "./meta/json-flatten"
+import { JSON_KEY_SORTER_META } from "./meta/json-key-sorter"
+import { JSONPATH_TESTER_META } from "./meta/jsonpath-tester"
 import { PDF_MERGE_SPLIT_META } from "./meta/pdf-merge-split"
 import { META_TAG_GENERATOR_META } from "./meta/meta-tag-generator"
 import { CSS_JS_MINIFIER_META } from "./meta/css-js-minifier"
@@ -182,6 +185,9 @@ export const tools: ToolMeta[] = [
   JSON_SCHEMA_GENERATOR_META,
   CERTIFICATE_DECODER_META,
   JSON_DIFF_META,
+  JSON_FLATTEN_META,
+  JSON_KEY_SORTER_META,
+  JSONPATH_TESTER_META,
   IMAGE_COMPRESSOR_META,
   PDF_MERGE_SPLIT_META,
   META_TAG_GENERATOR_META,

@@ -5,8 +5,6 @@ interface ImportMetaEnv {
   readonly VITE_SITE_NAME: string
   readonly VITE_VERCEL_URL?: string
   readonly VITE_ENVIRONMENT: 'development' | 'production' | 'preview',
-  readonly VITE_PUBLIC_POSTHOG_KEY?: string,
-  readonly VITE_PUBLIC_POSTHOG_HOST?: string,
   readonly VITE_CONTACT_QUESTIONS_EMAIL?: string,
   readonly VITE_CONCAT_QUESTIONS_EMAIL?: string,
   readonly VITE_WEB_OWNER_GIT_PROFILE_URL?: string
@@ -16,3 +14,5 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+/** Self-hosted @fontsource stylesheets are bundled by Vite and imported for side effects only. */
+declare module '@fontsource/*'

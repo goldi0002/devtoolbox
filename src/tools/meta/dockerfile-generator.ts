@@ -56,8 +56,8 @@ export const DOCKERFILE_GENERATOR_META: ToolMeta = {
     }
   },
   seo: {
-    title: 'Dockerfile & Container Generator — Multi-Stage Docker Creator',
-    description: 'Generate production-grade Dockerfiles, .dockerignore files, and docker-compose configurations for Node.js, Python, Go, Rust, React, and Java with security audits.',
+    title: 'Dockerfile Generator — Multi-Stage Docker Builds',
+    description: 'Generate production-grade Dockerfiles, .dockerignore files and docker-compose configs for Node.js, Python, Go, Rust, React and Java with security audits.',
     extraKeywords: ['dockerfile builder online', 'docker compose maker', 'node dockerfile generator', 'python fastapi dockerfile', 'lean docker multi-stage'],
   },
   about: {

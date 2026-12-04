@@ -56,7 +56,7 @@ export const JSON_TO_CSV_META: ToolMeta = {
     }
   },
   seo: {
-    title: 'JSON to CSV & CSV to JSON Converter — Table & Spreadsheet Tool',
+    title: 'JSON to CSV & CSV to JSON Converter — Table Tool',
     description: 'Convert JSON objects and arrays into CSV or transform CSV spreadsheets into clean JSON with delimiter selection and dot-notation flattening in your browser.',
     extraKeywords: ['convert json to csv online', 'csv to json generator', 'flatten nested json csv', 'delimiter comma semicolon tab', 'export csv from json'],
   },

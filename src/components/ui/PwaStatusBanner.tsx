@@ -31,17 +31,21 @@ export default function PwaStatusBanner() {
       {isUpdateAvailable && !dismissUpdate && (
         <div
           id="pwa-update-banner"
+          role="status"
+          aria-live="polite"
           className="bg-accent/15 border-b border-accent/30 text-bright px-4 py-2.5 text-xs font-mono flex items-center justify-between gap-3 shadow-sm animate-fade-in"
         >
           <div className="flex items-center justify-between gap-3 max-w-5xl mx-auto w-full">
             <div className="flex items-center gap-2 text-subtle">
-              <RefreshCw className="w-4 h-4 text-accent animate-spin" />
-              <span>A new version of <strong>ToolBox4Devs</strong> is ready.</span>
+              <RefreshCw aria-hidden="true" className="w-4 h-4 text-accent motion-safe:animate-spin" />
+              <span>A new version of <strong>ToolBox4Devs</strong> is ready. Update when convenient; the page reloads only after you click.</span>
             </div>
             <div className="flex items-center gap-2">
               <button
                 id="btn-apply-pwa-update"
+                type="button"
                 onClick={applyUpdate}
+                aria-label="Update ToolBox4Devs now and reload"
                 className="px-3 py-1 bg-accent text-accent-fg font-sans text-xs font-semibold rounded hover:bg-accent/90 transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -49,6 +53,7 @@ export default function PwaStatusBanner() {
               </button>
               <button
                 id="btn-dismiss-pwa-update"
+                type="button"
                 onClick={() => setDismissUpdate(true)}
                 className="p-1 text-muted hover:text-bright rounded hover:bg-surface transition-colors"
                 title="Dismiss update alert"

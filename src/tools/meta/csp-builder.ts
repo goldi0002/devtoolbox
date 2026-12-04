@@ -44,7 +44,7 @@ export const CSP_BUILDER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'CSP Header Builder & Analyzer — Content-Security-Policy Generator',
+    title: 'CSP Header Builder — Content-Security-Policy Generator',
     description: 'Build and audit Content-Security-Policy (CSP) headers visually. Detect XSS risks and export Nginx, Apache, Express, and HTTP header snippets client-side.',
     extraKeywords: [
       'content security policy builder online',

@@ -82,7 +82,7 @@ export const SLUG_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Slug Generator — Create clean kebab-case and snake_case slugs online',
+    title: 'Slug Generator — Clean kebab-case & snake_case Slugs',
     description: 'Generate clean slugs for URLs, blog posts, and labels in your browser. Supports kebab-case and snake_case output with live preview.',
     extraKeywords: ['slugify text', 'url slug creator', 'blog slug generator'],
   },

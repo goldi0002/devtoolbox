@@ -11,8 +11,8 @@ export const DOCKER_RUN_TO_COMPOSE_META: ToolMeta = {
   status: 'stable',
   toolComponent: lazy(() => import('../../components/tools/Generators/DockerRunToCompose')),
   seo: {
-    title: 'Docker Run to Docker Compose Converter — Instant Online YAML Generator',
-    description: 'Transform docker run shell commands into clean, formatted docker-compose.yml files. Supports ports, environment variables, volumes, networks, restart policies, and resource limits.',
+    title: 'Docker Run to Docker Compose Converter — YAML Generator',
+    description: 'Turn docker run commands into clean docker-compose.yml files. Supports ports, environment variables, volumes, networks, restart policies and resource limits.',
     extraKeywords: ['docker run to compose online', 'convert docker command to compose', 'docker compose v3 generator', 'docker cli to compose yaml'],
   },
   about: {

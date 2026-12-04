@@ -77,8 +77,8 @@ export const MARKDOWN_PREVIEW_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'Markdown Preview — Write Markdown and see live preview online',
-        description: 'Write Markdown on the left and see a live preview on the right with the Markdown Preview tool. Supports all standard Markdown syntax and GitHub Flavored Markdown features. Free, runs entirely in your browser.',
+        title: 'Markdown Preview — Write Markdown, See Live Preview',
+        description: 'Write Markdown on the left and see a live preview on the right. Supports standard Markdown syntax and GitHub Flavored Markdown. Free, runs in your browser.',
         extraKeywords: [
             'markdown preview',
             'markdown renderer',

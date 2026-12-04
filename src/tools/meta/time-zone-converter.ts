@@ -44,7 +44,7 @@ export const TIME_ZONE_CONVERTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Time Zone Converter & Meeting Planner — Compare world clocks online',
+    title: 'Time Zone Converter & Meeting Planner — World Clocks',
     description: 'Convert a date and time across time zones, with DST handling and a meeting planner that highlights working hours. 100% client-side and private.',
     extraKeywords: [
       'time zone converter online',

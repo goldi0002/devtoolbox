@@ -4,7 +4,7 @@
   "name": "ToolBox4Devs Catalog",
   "url": "https://www.toolbox4devs.com",
   "description": "Fast, private, 100% client-side developer utilities running directly in browser memory.",
-  "totalTools": 100,
+  "totalTools": 103,
   "privacyPolicy": "Zero outbound network requests during tool execution. 100% in-browser processing.",
   "categories": [
     {
@@ -2022,6 +2022,82 @@
         "Copy the change list as plain text."
       ],
       "tip": "Turn on \"Ignore array order\" when comparing lists of IDs or tags; otherwise one item inserted at the start shows every later item as changed."
+    },
+    {
+      "slug": "json-flatten",
+      "name": "JSON Flatten / Unflatten",
+      "category": "json-tools",
+      "url": "https://www.toolbox4devs.com/json-flatten",
+      "description": "Flatten nested JSON into single-level path keys like a.b.0.c, or rebuild the nested structure from flat keys, with a custom delimiter and safe escaping.",
+      "complexity": "simple",
+      "keywords": [
+        "json flatten",
+        "json unflatten",
+        "flatten json",
+        "unflatten json",
+        "json dot notation",
+        "json path keys",
+        "nested json to flat",
+        "flat json to nested"
+      ],
+      "features": [
+        "Dot (a.0.b) or bracket (a[0].b) notation for array indexes.",
+        "Any non-empty delimiter, including multi-character ones such as ::.",
+        "Empty objects and arrays are kept as {} and [] leaves, or can be dropped.",
+        "Keys containing the delimiter, a backslash or a bracket are escaped with a backslash and restored on unflatten.",
+        "Unflatten refuses __proto__, constructor and prototype keys, reports path conflicts, and caps depth, entry count and array index."
+      ],
+      "tip": "Use bracket notation if your data has object keys that are plain numbers, or if you want array positions to be visible at a glance. In dot notation, numeric object keys are escaped (\\0) so they are not mistaken for array indexes."
+    },
+    {
+      "slug": "json-key-sorter",
+      "name": "JSON Key Sorter",
+      "category": "json-tools",
+      "url": "https://www.toolbox4devs.com/json-key-sorter",
+      "description": "Sort JSON object keys alphabetically (A to Z or Z to A), recursively or at the top level, while keeping every value exactly as written.",
+      "complexity": "simple",
+      "keywords": [
+        "json key sorter",
+        "sort json keys",
+        "json sort",
+        "alphabetize json",
+        "json canonical order",
+        "sort json object",
+        "json key order"
+      ],
+      "features": [
+        "Ascending or descending order, with an optional case-insensitive comparison.",
+        "Sort every nested object, or only the top level.",
+        "Optionally sort arrays that contain only primitive values; arrays of objects keep their order.",
+        "Indent with 2 spaces, 4 spaces, a tab, or minify.",
+        "Large integers, 1.50-style numbers and \\u escapes are preserved; duplicate keys are kept or reduced to the last one."
+      ],
+      "tip": "Keep Sort arrays of primitives off unless order is meaningless. Array order is data in JSON, so by default only object keys are moved."
+    },
+    {
+      "slug": "jsonpath-tester",
+      "name": "JSONPath Tester",
+      "category": "json-tools",
+      "url": "https://www.toolbox4devs.com/jsonpath-tester",
+      "description": "Test JSONPath expressions against your JSON and see every match with its path, the match count and clear errors.",
+      "complexity": "simple",
+      "keywords": [
+        "jsonpath tester",
+        "jsonpath evaluator",
+        "jsonpath online",
+        "jsonpath query",
+        "jsonpath filter",
+        "json query tester",
+        "test jsonpath"
+      ],
+      "features": [
+        "Supports $, .key, ['key'], [n] with negative indexes, [*], .*, .. recursive descent and [start:end:step] slices.",
+        "Filters with ==, !=, <, <=, >, >=, && , ||, ! and existence tests like @.isbn.",
+        "Each match shows its path, such as $.store.book[0].title, and its value.",
+        "Shows the match count and clear messages for invalid JSON or an invalid expression.",
+        "Copy the matched values as a JSON array, or the paths with their values."
+      ],
+      "tip": "Start with $..key to find every place a field appears, then narrow it down with a path or a filter."
     },
     {
       "slug": "image-compressor",

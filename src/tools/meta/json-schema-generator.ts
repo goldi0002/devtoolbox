@@ -88,7 +88,7 @@ export const JSON_SCHEMA_GENERATOR_META: ToolMeta = {
     tip: 'Switch to the "Test & Validate Payload" tab to test modified payloads against your generated schema in real time.'
   },
   seo: {
-    title: 'JSON Schema Generator & Validator — Draft-07, 2020-12 & OpenAPI — ToolBox4Devs',
+    title: 'JSON Schema Generator & Validator — Draft-07 & 2020-12',
     description: 'Convert JSON to JSON Schema (Draft-07, Draft 2020-12, OpenAPI) with format inference and live interactive testing. 100% private client-side utility.',
     extraKeywords: [
       'json to json schema',

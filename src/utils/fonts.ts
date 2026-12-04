@@ -9,8 +9,8 @@ export interface FontOption<T extends string = string> {
   label: string
   sample: string
   family: string
-  /** Google Fonts `family=` value. Set only for fonts index.html does not already load. */
-  googleFamily?: string
+  /** Imports the self-hosted @fontsource CSS (bundled by Vite, served from our own origin). */
+  load?: () => Promise<unknown>
 }
 
 export const SANS_FONTS: FontOption<SansFontId>[] = [
@@ -25,35 +25,35 @@ export const SANS_FONTS: FontOption<SansFontId>[] = [
     label: 'DM Sans',
     sample: 'Clean geometric modern',
     family: '"DM Sans", system-ui, -apple-system, sans-serif',
-    googleFamily: 'DM+Sans:wght@400;500;700'
+    load: () => Promise.all([import('@fontsource/dm-sans/latin-400.css'), import('@fontsource/dm-sans/latin-500.css')])
   },
   {
     id: 'inter',
     label: 'Inter',
     sample: 'Ultra legible UI standard',
     family: '"Inter", system-ui, -apple-system, sans-serif',
-    googleFamily: 'Inter:wght@400;500;600'
+    load: () => Promise.all([import('@fontsource/inter/latin-400.css'), import('@fontsource/inter/latin-500.css'), import('@fontsource/inter/latin-600.css')])
   },
   {
     id: 'geist',
     label: 'Geist',
     sample: 'Precision technical typeface',
-    family: '"Geist", system-ui, -apple-system, sans-serif',
-    googleFamily: 'Geist:wght@400;500;600'
+    family: '"Geist Sans", "Geist", system-ui, -apple-system, sans-serif',
+    load: () => Promise.all([import('@fontsource/geist-sans/latin-400.css'), import('@fontsource/geist-sans/latin-500.css'), import('@fontsource/geist-sans/latin-600.css')])
   },
   {
     id: 'plus-jakarta',
     label: 'Plus Jakarta',
     sample: 'Refined contemporary sans',
     family: '"Plus Jakarta Sans", system-ui, sans-serif',
-    googleFamily: 'Plus+Jakarta+Sans:wght@400;500;600'
+    load: () => Promise.all([import('@fontsource/plus-jakarta-sans/latin-400.css'), import('@fontsource/plus-jakarta-sans/latin-500.css'), import('@fontsource/plus-jakarta-sans/latin-600.css')])
   },
   {
     id: 'space-grotesk',
     label: 'Space Grotesk',
     sample: 'Expressive tech monospace feel',
     family: '"Space Grotesk", system-ui, sans-serif',
-    googleFamily: 'Space+Grotesk:wght@400;500;600'
+    load: () => Promise.all([import('@fontsource/space-grotesk/latin-400.css'), import('@fontsource/space-grotesk/latin-500.css'), import('@fontsource/space-grotesk/latin-600.css')])
   }
 ]
 
@@ -69,39 +69,34 @@ export const MONO_FONTS: FontOption<MonoFontId>[] = [
     label: 'JetBrains Mono',
     sample: 'const code = 0x4F;',
     family: '"JetBrains Mono", "Fira Code", monospace',
-    googleFamily: 'JetBrains+Mono:wght@400;500;600'
+    load: () => Promise.all([import('@fontsource/jetbrains-mono/latin-400.css'), import('@fontsource/jetbrains-mono/latin-500.css'), import('@fontsource/jetbrains-mono/latin-600.css')])
   },
   {
     id: 'fira-code',
     label: 'Fira Code',
     sample: 'fn() => value != null',
     family: '"Fira Code", "JetBrains Mono", monospace',
-    googleFamily: 'Fira+Code:wght@400;500'
+    load: () => Promise.all([import('@fontsource/fira-code/latin-400.css'), import('@fontsource/fira-code/latin-500.css')])
   },
   {
     id: 'geist-mono',
     label: 'Geist Mono',
     sample: 'import { hash } from "crypto"',
     family: '"Geist Mono", monospace',
-    googleFamily: 'Geist+Mono:wght@400;500'
+    load: () => Promise.all([import('@fontsource/geist-mono/latin-400.css'), import('@fontsource/geist-mono/latin-500.css')])
   }
 ]
 
 /**
  * The default fonts are the operating system's (SF Pro / SF Mono on Apple
  * devices), so a first visit makes no font requests at all. Every other family
- * is fetched the first time it is chosen, so visitors who never change the font
- * download nothing extra.
+ * is self-hosted (@fontsource, bundled by Vite) and fetched from our own origin
+ * the first time it is chosen. Nothing is requested from Google Fonts or any
+ * other third-party origin.
  */
 export function loadFontStylesheet(font: FontOption) {
-  if (!font.googleFamily || typeof document === 'undefined') return
-  const id = `font-css-${font.id}`
-  if (document.getElementById(id)) return
-  const link = document.createElement('link')
-  link.id = id
-  link.rel = 'stylesheet'
-  link.href = `https://fonts.googleapis.com/css2?family=${font.googleFamily}&display=swap`
-  document.head.appendChild(link)
+  if (!font.load || typeof document === 'undefined') return
+  font.load().catch(error => reportError(`Failed to load font ${font.label}`, error))
 }
 
 export function getInitialSansFont(): SansFontId {

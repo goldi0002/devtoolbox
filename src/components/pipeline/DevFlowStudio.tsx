@@ -259,6 +259,7 @@ function DevFlowStudioInner({ initialRecipe, initialInput }: DevFlowStudioProps)
               </div>
             </div>
             <textarea
+              aria-label="Pipeline input"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Paste raw JSON, Base64 string, JWT token, or log lines here..."
@@ -368,8 +369,9 @@ function DevFlowStudioInner({ initialRecipe, initialInput }: DevFlowStudioProps)
                       {step.operationId === 'json-prettify' && (
                         <>
                           <div className="flex items-center gap-1.5">
-                            <span className="text-muted">Indent:</span>
+                            <label htmlFor={`indent-${step.id}`} className="text-muted">Indent:</label>
                             <select
+                              id={`indent-${step.id}`}
                               value={Number(step.options.indent) || 2}
                               onChange={(e) => handleUpdateOption(step.id, 'indent', Number(e.target.value))}
                               className="text-xs px-2 py-1 rounded border border-border bg-bg text-bright"
@@ -393,8 +395,9 @@ function DevFlowStudioInner({ initialRecipe, initialInput }: DevFlowStudioProps)
                       {/* JSON Extract Key Option */}
                       {step.operationId === 'extract-json-key' && (
                         <div className="flex items-center gap-2 w-full">
-                          <span className="text-muted shrink-0">Key Path:</span>
+                          <label htmlFor={`keypath-${step.id}`} className="text-muted shrink-0">Key Path:</label>
                           <input
+                            id={`keypath-${step.id}`}
                             type="text"
                             value={String(step.options.path ?? '')}
                             onChange={(e) => handleUpdateOption(step.id, 'path', e.target.value)}
@@ -643,6 +646,7 @@ function DevFlowStudioInner({ initialRecipe, initialInput }: DevFlowStudioProps)
             <div className="relative">
               <textarea
                 readOnly
+                aria-label="Pipeline output"
                 value={execution.finalOutput}
                 placeholder="Final transformed output will appear here automatically..."
                 rows={16}

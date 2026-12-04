@@ -24,7 +24,7 @@ const AUDIT_STEPS = [
   {
     step: '4',
     title: 'Observe Zero Traffic',
-    desc: 'Verify that 0 network requests are made. No background telemetry, no pings, no analytic beacons.'
+    desc: 'Verify that no requests are made while you use a tool. No background telemetry, no pings, no analytic beacons.'
   }
 ]
 
@@ -49,7 +49,8 @@ const SECTIONS = [
     num: '03',
     title: 'Network Requests & Static Assets',
     body: [
-      'The only network requests your browser ever makes while using ToolBox4Devs are initial HTTP GET requests to fetch static web assets (compiled HTML, JavaScript bundles, CSS stylesheets, and vector icons) from our hosting content delivery network (CDN).',
+      'By default, the only network requests your browser makes while using ToolBox4Devs are initial HTTP GET requests to fetch static web assets (compiled HTML, JavaScript bundles, CSS stylesheets, and vector icons) from our hosting content delivery network (CDN). No third-party requests are made when a page loads.',
+      'The one exception is optional and happens only when you click it: the About page has a button labeled "Load live GitHub stats (contacts api.github.com)". Clicking it requests public repository statistics from api.github.com and loads contributor avatars from avatars.githubusercontent.com, so GitHub can see your IP address and browser details. Your tool inputs are never part of that request. If you never click the button, nothing is sent to GitHub.',
       'Once static assets are downloaded into browser cache or registered by the Service Worker (PWA mode), the application is capable of running completely offline with zero active internet connection.',
     ],
   },
@@ -160,7 +161,7 @@ export default function Privacy() {
           <h2 className="font-display text-xl sm:text-2xl text-bright">HOW TO VERIFY IN 60 SECONDS</h2>
         </div>
         <p className="text-xs text-dim mb-6">
-          Don't just take our word for it. You can independently verify our zero-network promise using your browser developer tools:
+          Don't just take our word for it. You can independently verify our no-requests-by-default promise using your browser developer tools:
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

@@ -1,6 +1,6 @@
 # ToolBox4Devs (toolbox4devs.com)
 
-> ToolBox4Devs is a suite of 100 fast, private, 100% browser-based developer utilities. Every tool runs client-side in the browser's JavaScript runtime with zero backend roundtrips, zero cookies, zero analytics trackers, and zero telemetry.
+> ToolBox4Devs is a suite of 103 fast, private, 100% browser-based developer utilities. Every tool runs client-side in the browser's JavaScript runtime with zero backend roundtrips, zero cookies, zero analytics trackers, and zero telemetry.
 
 <!-- Generated from src/tools/registry.ts by `npm run catalog`. Do not edit by hand. -->
 
@@ -17,6 +17,9 @@
 - [JSON to Zod Schema Generator](https://www.toolbox4devs.com/json-to-zod): Convert JSON payloads into strongly-typed Zod schemas and TypeScript types.
 - [JSON Schema Generator & Validator](https://www.toolbox4devs.com/json-schema-generator): Convert JSON payloads into Draft-07, Draft 2020-12, or OpenAPI JSON Schemas with live validation.
 - [JSON Diff](https://www.toolbox4devs.com/json-diff): Compare two JSON documents by structure and list every added, removed and changed value by its JSON path.
+- [JSON Flatten / Unflatten](https://www.toolbox4devs.com/json-flatten): Flatten nested JSON into single-level path keys like a.b.0.c, or rebuild the nested structure from flat keys, with a custom delimiter and safe escaping.
+- [JSON Key Sorter](https://www.toolbox4devs.com/json-key-sorter): Sort JSON object keys alphabetically (A to Z or Z to A), recursively or at the top level, while keeping every value exactly as written.
+- [JSONPath Tester](https://www.toolbox4devs.com/jsonpath-tester): Test JSONPath expressions against your JSON and see every match with its path, the match count and clear errors.
 
 ### Encode / Decode Tools
 - [String Escape & Unescape](https://www.toolbox4devs.com/string-escaper): Escape and unescape strings for JSON, JavaScript, Python, Java, C#, SQL, CSV, HTML, and Shell.

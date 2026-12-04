@@ -11,7 +11,7 @@ export const CSS_UNIT_CONVERTER_META: ToolMeta = {
   status: 'stable',
   toolComponent: lazy(() => import('../../components/tools/CssUnitConverter')),
   seo: {
-    title: 'CSS Unit Converter — PX to REM, Viewport Units & Fluid clamp()',
+    title: 'CSS Unit Converter — PX to REM, Viewport Units & clamp()',
     description: 'Convert CSS units (px, rem, em, vw, vh, pt, %) with customizable base font size and generate fluid clamp() typography formulas.',
     extraKeywords: ['px to rem converter', 'fluid font size clamp generator', 'tailwind rem to px', 'responsive typography calculator', 'css viewport converter'],
   },

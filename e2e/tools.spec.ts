@@ -927,4 +927,320 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
       expect(text).toContain(expected);
     }).toPass();
   });
+
+  test('Base64 encodes, honours URL-safe mode, swaps to decode and reports invalid input', async ({ page }) => {
+    const input = page.getByPlaceholder('Type or paste text to encode...');
+    await gotoHydrated(page, '/base64', input);
+    await expect(page.locator('h1')).toContainText('Base64');
+
+    await input.fill('Hello, World!');
+    await expect(page.getByText('SGVsbG8sIFdvcmxkIQ==', { exact: true }).first()).toBeVisible();
+
+    // '>>>' encodes to 'Pj4+'; '???' to 'Pz8/'; URL-safe swaps + and / and drops padding
+    await input.fill('>>>???');
+    await expect(page.getByText('Pj4+Pz8/', { exact: true }).first()).toBeVisible();
+    await page.getByRole('checkbox', { name: 'URL-Safe Base64' }).check();
+    await expect(page.getByText('Pj4-Pz8_', { exact: true }).first()).toBeVisible();
+    await page.getByRole('checkbox', { name: 'URL-Safe Base64' }).uncheck();
+
+    await input.fill('Hello, World!');
+    await page.getByRole('button', { name: 'Swap' }).click();
+    const decodeInput = page.getByPlaceholder(/Paste Base64 payload/);
+    await expect(decodeInput).toHaveValue('SGVsbG8sIFdvcmxkIQ==');
+    await expect(page.getByText('Hello, World!', { exact: true }).first()).toBeVisible();
+
+    await decodeInput.fill('%%%not-base64%%%');
+    await expect(page.getByText('Invalid Base64 payload')).toBeVisible();
+  });
+
+  test('URL Encoder encodes and decodes, and the copy button gives feedback and copies the result', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const input = page.getByRole('textbox').first();
+    await gotoHydrated(page, '/url-encoder', input);
+    await expect(page.locator('h1')).toContainText('URL Encoder');
+
+    await input.fill('a b&c=d/é');
+    const encoded = 'a%20b%26c%3Dd%2F%C3%A9';
+    await expect(page.getByText(encoded, { exact: true })).toBeVisible();
+
+    const copy = page.getByRole('button', { name: 'Copy to clipboard' });
+    await copy.click();
+    await expect(page.getByRole('button', { name: 'Copied to clipboard' })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(encoded);
+
+    await page.getByRole('button', { name: 'Swap' }).click();
+    await expect(input).toHaveValue(encoded);
+    await expect(page.getByText('a b&c=d/é', { exact: true })).toBeVisible();
+  });
+
+  test('UUID Generator makes a single v4 UUID and a batch of the requested size', async ({ page }) => {
+    const generate = page.getByRole('button', { name: 'Generate', exact: true });
+    await gotoHydrated(page, '/uuid', generate);
+    const uuidV4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+    await generate.click();
+    const single = page.locator('div.font-mono').filter({ hasText: uuidV4 }).first();
+    await expect(single).toBeVisible();
+    const first = (await single.innerText()).trim();
+    expect(first).toMatch(uuidV4);
+
+    await page.locator('input[type="number"]').fill('7');
+    await page.getByRole('button', { name: 'Generate 7', exact: true }).click();
+    await expect(page.getByText('7 UUIDs', { exact: true })).toBeVisible();
+    const rows = page.locator('span.font-mono.text-xs').filter({ hasText: uuidV4 });
+    await expect(rows).toHaveCount(7);
+    const values = await rows.allInnerTexts();
+    expect(new Set(values).size).toBe(7);
+  });
+
+  test('JWT Decoder shows header and payload, and verifies the HMAC signature', async ({ page }) => {
+    const token = page.getByPlaceholder('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...');
+    await gotoHydrated(page, '/jwt', token);
+    await token.fill(
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
+    );
+
+    await expect(page.getByText('alg: HS256')).toBeVisible();
+    await expect(page.getByText('typ: JWT')).toBeVisible();
+    await expect(page.getByText('John Doe').first()).toBeVisible();
+    await expect(page.getByText('1234567890').first()).toBeVisible();
+
+    const secret = page.getByPlaceholder(/Enter secret key/);
+    await secret.fill('wrong-secret');
+    await expect(page.getByText('Invalid Signature')).toBeVisible();
+    await secret.fill('your-256-bit-secret');
+    await expect(page.getByText('Signature Verified')).toBeVisible();
+
+    await token.fill('not.a.jwt');
+    await expect(page.getByText('alg: HS256')).toHaveCount(0);
+  });
+
+  test('Timestamp Converter converts seconds and milliseconds to the same instant and rejects garbage', async ({ page }) => {
+    const input = page.getByPlaceholder('1710460800 or 2026-03-18T09:30:00Z');
+    await gotoHydrated(page, '/timestamp-converter', input);
+
+    // 1710460800 is 2024-03-15T00:00:00Z
+    await input.fill('1710460800');
+    await expect(page.getByText('2024-03-15T00:00:00.000Z', { exact: true })).toBeVisible();
+    await expect(page.getByText('Fri, 15 Mar 2024 00:00:00 GMT', { exact: true })).toBeVisible();
+
+    await input.fill('1710460800000');
+    await expect(page.getByText('2024-03-15T00:00:00.000Z', { exact: true })).toBeVisible();
+
+    await input.fill('2024-03-15T12:30:00Z');
+    await expect(page.getByText('1710505800', { exact: true }).first()).toBeVisible();
+
+    await input.fill('definitely not a date');
+    await expect(page.getByText('Enter a valid Unix timestamp')).toBeVisible();
+  });
+
+  test('Text Diff counts added and removed lines and clears both sides', async ({ page }) => {
+    const original = page.getByLabel('Original (A)');
+    const modified = page.getByLabel('Modified (B)');
+    await gotoHydrated(page, '/text-diff', original);
+
+    await original.fill('one\ntwo\nthree\n');
+    await modified.fill('one\n2\nthree\nfour\n');
+    await page.getByRole('button', { name: 'Compare', exact: true }).click();
+
+    await expect(page.getByText('+2 added')).toBeVisible();
+    await expect(page.getByText('−1 removed')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Clear', exact: true }).first().click();
+    await expect(original).toHaveValue('');
+    await expect(modified).toHaveValue('');
+    await expect(page.getByText('diff output')).toHaveCount(0);
+  });
+});
+
+test.describe('New JSON tools', () => {
+  test('JSONPath Tester evaluates the preset expression and reports errors', async ({ page }) => {
+    const expression = page.getByRole('textbox', { name: 'JSONPath expression' });
+    await gotoHydrated(page, '/jsonpath-tester', expression);
+    await expect(page.locator('h1')).toContainText('JSONPath Tester');
+
+    await expression.fill('$.store.book[*].title');
+    const matches = page.getByTestId('jsonpath-matches').getByRole('listitem');
+    await expect(matches).toHaveCount(3);
+    await expect(matches.nth(0)).toContainText('$.store.book[0].title');
+    await expect(matches.nth(0)).toContainText('Sayings of the Century');
+    await expect(matches.nth(2)).toContainText('Moby Dick');
+
+    await page.getByRole('button', { name: 'All prices' }).click();
+    await expect(expression).toHaveValue('$..price');
+    await expect(matches).toHaveCount(4);
+
+    await page.getByRole('textbox', { name: 'JSON', exact: true }).fill('{ not json');
+    await expect(page.getByText('⚠')).toBeVisible();
+    await expect(page.getByTestId('jsonpath-matches')).toHaveCount(0);
+  });
+
+  test('JSON Flatten round-trips and shows an error banner for invalid JSON', async ({ page }) => {
+    const input = page.getByRole('textbox', { name: 'Nested JSON' });
+    await gotoHydrated(page, '/json-flatten', input);
+    await expect(page.locator('h1')).toContainText('JSON Flatten');
+
+    await input.fill('{"a":{"b":[1,{"c":true}]},"d":"x"}');
+    const output = page.locator('pre').first();
+    await expect(output).toContainText('"a.b.0": 1');
+    await expect(output).toContainText('"a.b.1.c": true');
+    const flat = (await output.textContent()) ?? '';
+
+    await page.getByRole('button', { name: 'Unflatten', exact: true }).click();
+    const flatInput = page.getByRole('textbox', { name: 'Flat JSON (path keys)' });
+    await flatInput.fill(flat);
+    await expect(page.locator('pre').first()).toContainText('"c": true');
+    const restored = JSON.parse((await page.locator('pre').first().textContent()) ?? '');
+    expect(restored).toEqual({ a: { b: [1, { c: true }] }, d: 'x' });
+
+    await flatInput.fill('{ nope');
+    await expect(page.getByText('⚠')).toBeVisible();
+    await expect(page.getByText('Output will appear here...')).toBeVisible();
+  });
+
+  test('JSON Key Sorter sorts keys and keeps big integers exact', async ({ page }) => {
+    const input = page.getByRole('textbox', { name: 'JSON', exact: true });
+    await gotoHydrated(page, '/json-key-sorter', input);
+    await expect(page.locator('h1')).toContainText('JSON Key Sorter');
+
+    await input.fill('{"b": 1, "a": 12345678901234567890, "c": 9007199254740993}');
+    const output = page.locator('pre').first();
+    await expect(output).toContainText('"a": 12345678901234567890');
+    await expect(output).toContainText('"c": 9007199254740993');
+    const text = (await output.textContent()) ?? '';
+    expect(text.indexOf('"a"')).toBeLessThan(text.indexOf('"b"'));
+    expect(text.indexOf('"b"')).toBeLessThan(text.indexOf('"c"'));
+
+    await page.getByRole('button', { name: 'Z → A' }).click();
+    await expect(async () => {
+      const desc = (await output.textContent()) ?? '';
+      expect(desc.indexOf('"c"')).toBeLessThan(desc.indexOf('"a"'));
+    }).toPass();
+    await expect(output).toContainText('12345678901234567890');
+  });
+});
+
+test.describe('Privacy and offline behaviour', () => {
+  const trackOrigins = (page: Page) => {
+    const origins = new Set<string>();
+    page.on('request', (req) => {
+      const url = new URL(req.url());
+      if (url.protocol === 'http:' || url.protocol === 'https:') origins.add(url.origin);
+    });
+    return origins;
+  };
+
+  test('default page loads make no cross-origin requests', async ({ page, baseURL }) => {
+    const origins = trackOrigins(page);
+    const appOrigin = new URL(baseURL!).origin;
+    for (const path of ['/', '/about', '/meta-tag-generator', '/cidr-calculator']) {
+      await page.goto(path, { waitUntil: 'networkidle' });
+      await expect(page.locator('h1').first()).toBeVisible();
+    }
+    expect([...origins].filter((o) => o !== appOrigin)).toEqual([]);
+  });
+
+  // Playwright cannot route requests issued by a service worker, so block it for route-based tests.
+  test.describe('with the service worker blocked', () => {
+    test.use({ serviceWorkers: 'block' });
+
+    test('About page contacts GitHub only after the button is clicked', async ({ page, baseURL }) => {
+      const appOrigin = new URL(baseURL!).origin;
+      const external: string[] = [];
+      page.on('request', (req) => {
+        const url = new URL(req.url());
+        if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== appOrigin) {
+          external.push(req.url());
+        }
+      });
+      await page.route('https://api.github.com/**', (route) => {
+        const isRepo = new URL(route.request().url()).pathname.endsWith('/contributors') === false;
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          headers: { 'access-control-allow-origin': '*' },
+          body: JSON.stringify(
+            isRepo
+              ? { stargazers_count: 1, forks_count: 2, open_issues_count: 3, subscribers_count: 4, watchers_count: 1, size: 10, pushed_at: '2026-01-01T00:00:00Z', license: { spdx_id: 'MIT' } }
+              : []
+          ),
+        });
+      });
+
+      await page.route('https://avatars.githubusercontent.com/**', (route) =>
+        route.fulfill({ status: 200, contentType: 'image/gif', body: Buffer.from('R0lGODlhAQABAAAAACw=', 'base64') })
+      );
+      const button = page.getByRole('button', { name: /Load live GitHub stats/ });
+      await gotoHydrated(page, '/about', button);
+      expect(external).toEqual([]);
+
+      await button.click();
+      await expect.poll(() => external.some((u) => u.startsWith('https://api.github.com/'))).toBe(true);
+      // Only GitHub's API and the contributor avatar host (both documented on the page) may be contacted.
+      expect(external.every((u) => ['api.github.com', 'avatars.githubusercontent.com'].includes(new URL(u).hostname))).toBe(true);
+    });
+
+    test('Meta Tag Generator loads the image only after "Load image preview"', async ({ page, baseURL }) => {
+      const appOrigin = new URL(baseURL!).origin;
+      const external: string[] = [];
+      await page.route((url) => url.origin !== appOrigin, (route) => {
+        external.push(route.request().url());
+        return route.abort();
+      });
+      const button = page.getByRole('button', { name: 'Load image preview' }).first();
+      await gotoHydrated(page, '/meta-tag-generator', button);
+      expect(external).toEqual([]);
+      await expect(page.locator('img[src^="https://example.com"]')).toHaveCount(0);
+
+      await button.click();
+      await expect
+        .poll(() => external.filter((u) => u === 'https://example.com/images/analytical-engine.png').length)
+        .toBeGreaterThan(0);
+    });
+  });
+
+  test('fonts are self-hosted: no font requests by default, same-origin when a font is chosen', async ({ page, baseURL }) => {
+    const appOrigin = new URL(baseURL!).origin;
+    const fontRequests: string[] = [];
+    const recordFonts = (req: { resourceType(): string; url(): string }) => {
+      if (req.resourceType() === 'font') fontRequests.push(req.url());
+    };
+    page.on('request', recordFonts);
+    await gotoHydrated(page, '/cidr-calculator', page.locator('#cidr-input'));
+    // The default fonts are the operating system's, so nothing is downloaded.
+    expect(fontRequests).toEqual([]);
+
+    // Choosing a bundled font fetches it from our own origin, never from a font CDN.
+    await page.evaluate(() => localStorage.setItem('font_sans', 'inter'));
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect.poll(() => fontRequests.length).toBeGreaterThan(0);
+    expect(fontRequests.filter((u) => new URL(u).origin !== appOrigin)).toEqual([]);
+  });
+
+  test('service worker installs without reloading and serves the app offline', async ({ page, context }) => {
+    test.skip(!process.env.CI, 'Service worker is only registered by the production preview build (CI=true)');
+    // 'load' fires once per full document load; client-side route changes do not trigger it.
+    let navigations = 0;
+    page.on('load', () => {
+      navigations += 1;
+    });
+    await gotoHydrated(page, '/', page.getByPlaceholder(/Search/i).first());
+    const supported = await page.evaluate(() => 'serviceWorker' in navigator);
+    test.skip(!supported, 'Service workers unavailable in this browser context');
+
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+    await expect
+      .poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state ?? null))
+      .toBe('activated');
+    // Let any (unwanted) reload triggered by the first install surface before counting.
+    await page.evaluate(
+      () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))
+    );
+    expect(navigations).toBe(1);
+
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.locator('h1')).toContainText('Modern Engineers');
+    await context.setOffline(false);
+  });
 });

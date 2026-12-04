@@ -44,7 +44,7 @@ export const WEBHOOK_SIGNATURE_VERIFIER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Webhook Signature Verifier — Stripe, GitHub, Slack, Shopify & Svix',
+    title: 'Webhook Signature Verifier — Stripe, GitHub, Slack & More',
     description: 'Verify and generate Stripe, GitHub, Slack, Shopify, and Standard Webhooks HMAC signatures with timestamp checks. 100% client-side in your browser.',
     extraKeywords: [
       'stripe signature verifier online',

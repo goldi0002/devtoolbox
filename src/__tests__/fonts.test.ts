@@ -23,7 +23,7 @@ describe('Font Switcher & Custom Typography utilities', () => {
     const defaults = [SANS_FONTS.find(f => f.id === getInitialSansFont()), MONO_FONTS.find(f => f.id === getInitialMonoFont())]
     for (const font of defaults) {
       expect(font).toBeDefined()
-      expect(font?.googleFamily).toBeUndefined()
+      expect(font?.load).toBeUndefined()
     }
   })
 

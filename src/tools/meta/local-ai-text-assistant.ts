@@ -74,7 +74,7 @@ export const LOCAL_AI_TEXT_ASSISTANT_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Local Text Summarizer & Keyword Extractor — No API, Runs Offline',
+    title: 'Local Text Summarizer & Keyword Extractor — No API',
     description: 'Summarize text, extract keywords, find action items and estimate sentiment locally in JavaScript. No API key, no upload, works offline.',
   },
 }

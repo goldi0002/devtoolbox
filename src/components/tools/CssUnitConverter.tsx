@@ -43,6 +43,7 @@ export default function CssUnitConverter() {
                 className="min-w-0 flex-1 px-4 py-3 bg-muted/40 border border-border rounded-lg font-mono text-sm text-bright focus:outline-none focus:border-accent"
               />
               <select
+                aria-label="Unit"
                 value={unit}
                 onChange={(e) => setUnit(e.target.value as any)}
                 className="max-w-[45%] shrink-0 px-4 py-3 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright focus:outline-none focus:border-accent"
@@ -76,8 +77,9 @@ export default function CssUnitConverter() {
         <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-border/50 text-xs font-mono text-dim">
           <span>Viewport Context:</span>
           <div className="flex items-center gap-2">
-            <label className="text-muted">Width:</label>
+            <label htmlFor="viewport-width" className="text-muted">Width:</label>
             <input
+              id="viewport-width"
               type="number"
               value={viewportWidth}
               onChange={(e) => setViewportWidth(parseFloat(e.target.value) || 1920)}
@@ -87,8 +89,9 @@ export default function CssUnitConverter() {
           </div>
 
           <div className="flex items-center gap-2">
-            <label className="text-muted">Height:</label>
+            <label htmlFor="viewport-height" className="text-muted">Height:</label>
             <input
+              id="viewport-height"
               type="number"
               value={viewportHeight}
               onChange={(e) => setViewportHeight(parseFloat(e.target.value) || 1080)}
@@ -165,8 +168,9 @@ export default function CssUnitConverter() {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
           <div>
-            <label className="text-subtle block mb-1">Min Value (px)</label>
+            <label htmlFor="clamp-min-px" className="text-subtle block mb-1">Min Value (px)</label>
             <input
+              id="clamp-min-px"
               type="number"
               value={clampMinPx}
               onChange={(e) => setClampMinPx(parseFloat(e.target.value) || 0)}
@@ -175,8 +179,9 @@ export default function CssUnitConverter() {
           </div>
 
           <div>
-            <label className="text-subtle block mb-1">Max Value (px)</label>
+            <label htmlFor="clamp-max-px" className="text-subtle block mb-1">Max Value (px)</label>
             <input
+              id="clamp-max-px"
               type="number"
               value={clampMaxPx}
               onChange={(e) => setClampMaxPx(parseFloat(e.target.value) || 0)}
@@ -185,8 +190,9 @@ export default function CssUnitConverter() {
           </div>
 
           <div>
-            <label className="text-subtle block mb-1">Min Viewport (px)</label>
+            <label htmlFor="clamp-min-vw" className="text-subtle block mb-1">Min Viewport (px)</label>
             <input
+              id="clamp-min-vw"
               type="number"
               value={clampMinVw}
               onChange={(e) => setClampMinVw(parseFloat(e.target.value) || 375)}
@@ -195,8 +201,9 @@ export default function CssUnitConverter() {
           </div>
 
           <div>
-            <label className="text-subtle block mb-1">Max Viewport (px)</label>
+            <label htmlFor="clamp-max-vw" className="text-subtle block mb-1">Max Viewport (px)</label>
             <input
+              id="clamp-max-vw"
               type="number"
               value={clampMaxVw}
               onChange={(e) => setClampMaxVw(parseFloat(e.target.value) || 1440)}
