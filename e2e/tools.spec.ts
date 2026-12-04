@@ -927,4 +927,128 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
       expect(text).toContain(expected);
     }).toPass();
   });
+
+  test('Base64 encodes, honours URL-safe mode, swaps to decode and reports invalid input', async ({ page }) => {
+    const input = page.getByPlaceholder('Type or paste text to encode...');
+    await gotoHydrated(page, '/base64', input);
+    await expect(page.locator('h1')).toContainText('Base64');
+
+    await input.fill('Hello, World!');
+    await expect(page.getByText('SGVsbG8sIFdvcmxkIQ==', { exact: true }).first()).toBeVisible();
+
+    // '>>>' encodes to 'Pj4+'; '???' to 'Pz8/'; URL-safe swaps + and / and drops padding
+    await input.fill('>>>???');
+    await expect(page.getByText('Pj4+Pz8/', { exact: true }).first()).toBeVisible();
+    await page.getByRole('checkbox', { name: 'URL-Safe Base64' }).check();
+    await expect(page.getByText('Pj4-Pz8_', { exact: true }).first()).toBeVisible();
+    await page.getByRole('checkbox', { name: 'URL-Safe Base64' }).uncheck();
+
+    await input.fill('Hello, World!');
+    await page.getByRole('button', { name: 'Swap' }).click();
+    const decodeInput = page.getByPlaceholder(/Paste Base64 payload/);
+    await expect(decodeInput).toHaveValue('SGVsbG8sIFdvcmxkIQ==');
+    await expect(page.getByText('Hello, World!', { exact: true }).first()).toBeVisible();
+
+    await decodeInput.fill('%%%not-base64%%%');
+    await expect(page.getByText('Invalid Base64 payload')).toBeVisible();
+  });
+
+  test('URL Encoder encodes and decodes, and the copy button gives feedback and copies the result', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const input = page.getByRole('textbox').first();
+    await gotoHydrated(page, '/url-encoder', input);
+    await expect(page.locator('h1')).toContainText('URL Encoder');
+
+    await input.fill('a b&c=d/é');
+    const encoded = 'a%20b%26c%3Dd%2F%C3%A9';
+    await expect(page.getByText(encoded, { exact: true })).toBeVisible();
+
+    const copy = page.getByRole('button', { name: 'Copy to clipboard' });
+    await copy.click();
+    await expect(page.getByRole('button', { name: 'Copied to clipboard' })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(encoded);
+
+    await page.getByRole('button', { name: 'Swap' }).click();
+    await expect(input).toHaveValue(encoded);
+    await expect(page.getByText('a b&c=d/é', { exact: true })).toBeVisible();
+  });
+
+  test('UUID Generator makes a single v4 UUID and a batch of the requested size', async ({ page }) => {
+    const generate = page.getByRole('button', { name: 'Generate', exact: true });
+    await gotoHydrated(page, '/uuid', generate);
+    const uuidV4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+    await generate.click();
+    const single = page.locator('div.font-mono').filter({ hasText: uuidV4 }).first();
+    await expect(single).toBeVisible();
+    const first = (await single.innerText()).trim();
+    expect(first).toMatch(uuidV4);
+
+    await page.locator('input[type="number"]').fill('7');
+    await page.getByRole('button', { name: 'Generate 7', exact: true }).click();
+    await expect(page.getByText('7 UUIDs', { exact: true })).toBeVisible();
+    const rows = page.locator('span.font-mono.text-xs').filter({ hasText: uuidV4 });
+    await expect(rows).toHaveCount(7);
+    const values = await rows.allInnerTexts();
+    expect(new Set(values).size).toBe(7);
+  });
+
+  test('JWT Decoder shows header and payload, and verifies the HMAC signature', async ({ page }) => {
+    const token = page.getByPlaceholder('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...');
+    await gotoHydrated(page, '/jwt', token);
+    await token.fill(
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
+    );
+
+    await expect(page.getByText('alg: HS256')).toBeVisible();
+    await expect(page.getByText('typ: JWT')).toBeVisible();
+    await expect(page.getByText('John Doe').first()).toBeVisible();
+    await expect(page.getByText('1234567890').first()).toBeVisible();
+
+    const secret = page.getByPlaceholder(/Enter secret key/);
+    await secret.fill('wrong-secret');
+    await expect(page.getByText('Invalid Signature')).toBeVisible();
+    await secret.fill('your-256-bit-secret');
+    await expect(page.getByText('Signature Verified')).toBeVisible();
+
+    await token.fill('not.a.jwt');
+    await expect(page.getByText('alg: HS256')).toHaveCount(0);
+  });
+
+  test('Timestamp Converter converts seconds and milliseconds to the same instant and rejects garbage', async ({ page }) => {
+    const input = page.getByPlaceholder('1710460800 or 2026-03-18T09:30:00Z');
+    await gotoHydrated(page, '/timestamp-converter', input);
+
+    // 1710460800 is 2024-03-15T00:00:00Z
+    await input.fill('1710460800');
+    await expect(page.getByText('2024-03-15T00:00:00.000Z', { exact: true })).toBeVisible();
+    await expect(page.getByText('Fri, 15 Mar 2024 00:00:00 GMT', { exact: true })).toBeVisible();
+
+    await input.fill('1710460800000');
+    await expect(page.getByText('2024-03-15T00:00:00.000Z', { exact: true })).toBeVisible();
+
+    await input.fill('2024-03-15T12:30:00Z');
+    await expect(page.getByText('1710505800', { exact: true }).first()).toBeVisible();
+
+    await input.fill('definitely not a date');
+    await expect(page.getByText('Enter a valid Unix timestamp')).toBeVisible();
+  });
+
+  test('Text Diff counts added and removed lines and clears both sides', async ({ page }) => {
+    const original = page.getByLabel('Original (A)');
+    const modified = page.getByLabel('Modified (B)');
+    await gotoHydrated(page, '/text-diff', original);
+
+    await original.fill('one\ntwo\nthree\n');
+    await modified.fill('one\n2\nthree\nfour\n');
+    await page.getByRole('button', { name: 'Compare', exact: true }).click();
+
+    await expect(page.getByText('+2 added')).toBeVisible();
+    await expect(page.getByText('−1 removed')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Clear', exact: true }).first().click();
+    await expect(original).toHaveValue('');
+    await expect(modified).toHaveValue('');
+    await expect(page.getByText('diff output')).toHaveCount(0);
+  });
 });
