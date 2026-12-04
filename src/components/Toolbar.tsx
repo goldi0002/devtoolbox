@@ -196,13 +196,15 @@ export default function Toolbar() {
         </div>
       </header>
 
-      {/* Mobile slide-over menu */}
+      {/* Mobile slide-over menu. inset-0 alone stops short on phones once the address bar
+          hides, so the backdrop spans the large viewport (lvh) and the panel the visible one
+          (dvh); see .mobile-menu-overlay in index.css. */}
       {menuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="mobile-menu-overlay fixed inset-x-0 top-0 z-50 lg:hidden">
           <div className="absolute inset-0 animate-fade-in bg-black/30 backdrop-blur-sm" onClick={() => setMenuOpen(false)} />
           <aside
             aria-label="Menu"
-            className="absolute inset-y-0 left-0 w-72 max-w-[85vw] animate-fade-in overflow-y-auto border-r border-border bg-bg px-2.5 py-3.5 shadow-lift"
+            className="mobile-menu-panel absolute left-0 top-0 w-72 max-w-[85vw] animate-fade-in overflow-y-auto border-r border-border bg-bg px-2.5 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] shadow-lift"
           >
             <button
               type="button"

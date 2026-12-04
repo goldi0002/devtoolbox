@@ -328,3 +328,15 @@
     display: flex;
   }
 }
+
+/* Mobile slide-over menu (Toolbar.tsx). 100vh first for browsers without the newer units.
+   The backdrop uses the large viewport so it still covers the screen once the address bar
+   hides; the panel uses the visible viewport so its footer links stay on screen. */
+.mobile-menu-overlay {
+  height: 100vh;
+  height: 100lvh;
+}
+.mobile-menu-panel {
+  height: 100vh;
+  height: 100dvh;
+}
