@@ -27,14 +27,83 @@ const DAY_MAP: Record<string, number> = {
   sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6
 }
 
-export function parseCronExpression(rawCron: string): CronParsedResult {
+interface FieldSpec {
+  label: string
+  min: number
+  max: number
+  names?: Record<string, number>
+  allowQuestion?: boolean
+}
+
+const FIELD_SPECS: FieldSpec[] = [
+  { label: 'minute', min: 0, max: 59 },
+  { label: 'hour', min: 0, max: 23 },
+  { label: 'day-of-month', min: 1, max: 31, allowQuestion: true },
+  { label: 'month', min: 1, max: 12, names: MONTH_MAP },
+  { label: 'day-of-week', min: 0, max: 7, names: DAY_MAP, allowQuestion: true },
+]
+
+function rangeText(spec: FieldSpec): string {
+  return spec.names ? `${spec.min}-${spec.max} or a name` : `${spec.min}-${spec.max}`
+}
+
+function parseFieldValue(token: string, spec: FieldSpec): number | string {
+  if (spec.names && spec.names[token] !== undefined) return spec.names[token]
+  if (/^\d+$/.test(token)) {
+    const n = parseInt(token, 10)
+    if (n < spec.min || n > spec.max) {
+      return `Invalid ${spec.label} value "${token}": must be between ${spec.min} and ${spec.max}.`
+    }
+    return n
+  }
+  if (/[lw#]/.test(token) && /^[\dlw#]+$/.test(token)) {
+    return `Invalid ${spec.label} value "${token}": L, W and # are not supported (use ${rangeText(spec)}).`
+  }
+  return `Invalid ${spec.label} value "${token}": expected ${rangeText(spec)}.`
+}
+
+/** Returns an error message for an invalid field, or null when the field is valid. */
+export function validateCronField(field: string, spec: FieldSpec): string | null {
+  if (field === '') return `${spec.label} field is empty.`
+  if (field === '?') {
+    return spec.allowQuestion ? null : `"?" is only allowed in the day-of-month and day-of-week fields, not ${spec.label}.`
+  }
+  for (const item of field.split(',')) {
+    if (item === '') return `Invalid ${spec.label} field "${field}": empty list item.`
+    const [base, step, ...extra] = item.split('/')
+    if (extra.length > 0) return `Invalid ${spec.label} field "${item}": too many "/" characters.`
+    if (step !== undefined) {
+      if (!/^\d+$/.test(step) || parseInt(step, 10) < 1) {
+        return `Invalid ${spec.label} step "${step}": must be a positive integer.`
+      }
+    }
+    if (base === '*') continue
+    if (base === '') return `Invalid ${spec.label} field "${item}": missing value.`
+    const bounds = base.split('-')
+    if (bounds.length > 2) return `Invalid ${spec.label} range "${base}": expected a-b.`
+    const values: number[] = []
+    for (const b of bounds) {
+      const v = parseFieldValue(b, spec)
+      if (typeof v === 'string') return v
+      values.push(v)
+    }
+    if (values.length === 2 && values[0] > values[1]) {
+      return `Invalid ${spec.label} range "${base}": start must not be greater than end.`
+    }
+  }
+  return null
+}
+
+/** Vixie cron: a field starting with `*` (or Quartz `?`, normalized to `*`) is unrestricted. */
+function isUnrestricted(field: string): boolean {
+  return field.startsWith('*')
+}
+
+export function parseCronExpression(rawCron: string, from: Date = new Date()): CronParsedResult {
   let cron = rawCron.trim().toLowerCase()
   if (MACROS[cron]) {
     cron = MACROS[cron]
   }
-
-  // Replace Quartz '?' with '*'
-  cron = cron.replace(/\?/g, '*')
 
   const parts = cron.split(/\s+/)
   if (parts.length !== 5) {
@@ -46,7 +115,15 @@ export function parseCronExpression(rawCron: string): CronParsedResult {
     }
   }
 
-  const [minute, hour, dayOfMonth, month, dayOfWeek] = parts
+  for (let i = 0; i < 5; i++) {
+    const err = validateCronField(parts[i], FIELD_SPECS[i])
+    if (err) {
+      return { isValid: false, description: 'Invalid expression', nextRuns: [], error: err }
+    }
+  }
+
+  // Quartz '?' means "no specific value"; treat it as '*'
+  const [minute, hour, dayOfMonth, month, dayOfWeek] = parts.map(p => (p === '?' ? '*' : p))
 
   function parsePartValue(partVal: string, nameMap?: Record<string, number>): number {
     const cleaned = partVal.trim().toLowerCase()
@@ -56,44 +133,45 @@ export function parseCronExpression(rawCron: string): CronParsedResult {
     return parseInt(cleaned, 10)
   }
 
-  function describePart(part: string, unit: string, names?: string[], nameMap?: Record<string, number>): string {
+  function describePart(part: string, unit: string, names?: string[], nameMap?: Record<string, number>, offset = 0): string {
     if (part === '*') return `every ${unit}`
+    const label = (tok: string): string => {
+      if (!names) return tok
+      const num = parsePartValue(tok, nameMap)
+      return names[(num - offset + names.length) % names.length] ?? tok
+    }
     if (part.startsWith('*/')) {
-      const step = part.replace('*/', '')
-      return `every ${step} ${unit}s`
+      return `every ${part.slice(2)} ${unit}s`
     }
     if (part.includes(',')) {
-      const vals = part.split(',').map(v => {
-        const num = parsePartValue(v, nameMap)
-        return names ? names[num] || names[num % 7] || v : v
-      })
-      return `at ${unit}s ${vals.join(', ')}`
+      return `at ${unit}s ${part.split(',').map(label).join(', ')}`
+    }
+    if (part.includes('/')) {
+      const [base, step] = part.split('/')
+      const start = base.includes('-') ? base.split('-').map(label).join(' through ') : `${label(base)} onward`
+      return `every ${step} ${unit}s from ${start}`
     }
     if (part.includes('-')) {
       const [start, end] = part.split('-')
-      const sNum = parsePartValue(start, nameMap)
-      const eNum = parsePartValue(end, nameMap)
-      const s = names ? names[sNum] || names[sNum % 7] || start : start
-      const e = names ? names[eNum] || names[eNum % 7] || end : end
-      return `from ${s} through ${e}`
+      return `from ${label(start)} through ${label(end)}`
     }
-    const num = parsePartValue(part, nameMap)
-    const val = names ? names[num] || names[num % 7] || part : part
-    return `at ${unit} ${val}`
+    return `at ${unit} ${label(part)}`
   }
 
   const descMinute = describePart(minute, 'minute')
   const descHour = describePart(hour, 'hour')
   const descDay = describePart(dayOfMonth, 'day of month')
-  const descMonth = describePart(month, 'month', MONTHS, MONTH_MAP)
+  const descMonth = describePart(month, 'month', MONTHS, MONTH_MAP, 1)
   const descWeek = describePart(dayOfWeek, 'day of week', DAYS, DAY_MAP)
 
-  const humanDesc = `Runs ${descMinute}, ${descHour}, ${descDay}, ${descMonth}, and ${descWeek}.`
+  const bothDaysRestricted = !isUnrestricted(dayOfMonth) && !isUnrestricted(dayOfWeek)
+  const humanDesc = bothDaysRestricted
+    ? `Runs ${descMinute}, ${descHour}, ${descDay} or ${descWeek} (standard cron: when both day fields are restricted, either one matching is enough), and ${descMonth}.`
+    : `Runs ${descMinute}, ${descHour}, ${descDay}, ${descMonth}, and ${descWeek}.`
 
   // Generate next 5 scheduled timestamps starting from now
   const nextRuns: string[] = []
-  const now = new Date()
-  let current = new Date(now.getTime() + 60000)
+  let current = new Date(from.getTime() + 60000)
   current.setSeconds(0, 0)
 
   let maxLoop = 525600 // max 1 year check
@@ -111,7 +189,10 @@ export function parseCronExpression(rawCron: string): CronParsedResult {
     const matchMon = matchField(month, mon, MONTH_MAP)
     const matchDow = matchField(dayOfWeek, dow, DAY_MAP)
 
-    if (matchMin && matchHour && matchDom && matchMon && matchDow) {
+    // Standard cron: if both day fields are restricted, either may match; otherwise only the restricted one applies
+    const matchDay = bothDaysRestricted ? matchDom || matchDow : matchDom && matchDow
+
+    if (matchMin && matchHour && matchDay && matchMon) {
       nextRuns.push(current.toUTCString())
     }
 
@@ -126,29 +207,27 @@ export function parseCronExpression(rawCron: string): CronParsedResult {
 }
 
 function matchField(field: string, val: number, nameMap?: Record<string, number>): boolean {
-  if (field === '*') return true
-  if (field.startsWith('*/')) {
-    const step = parseInt(field.replace('*/', ''), 10)
-    return !isNaN(step) && step > 0 && val % step === 0
-  }
-  if (field.includes(',')) {
-    return field.split(',').some(v => matchSingleValue(v, val, nameMap))
-  }
-  if (field.includes('-')) {
-    const [startStr, endStr] = field.split('-')
-    const start = nameMap && nameMap[startStr] !== undefined ? nameMap[startStr] : parseInt(startStr, 10)
-    const end = nameMap && nameMap[endStr] !== undefined ? nameMap[endStr] : parseInt(endStr, 10)
-    return val >= start && val <= end
-  }
-  return matchSingleValue(field, val, nameMap)
+  return field.split(',').some(item => matchItem(item, val, nameMap))
 }
 
-function matchSingleValue(v: string, val: number, nameMap?: Record<string, number>): boolean {
-  const cleaned = v.trim().toLowerCase()
-  if (nameMap && nameMap[cleaned] !== undefined) {
-    return nameMap[cleaned] === val
+function matchItem(item: string, val: number, nameMap?: Record<string, number>): boolean {
+  const [base, stepStr] = item.split('/')
+  const step = stepStr === undefined ? 1 : parseInt(stepStr, 10)
+  const num = (t: string): number => (nameMap && nameMap[t] !== undefined ? nameMap[t] : parseInt(t, 10))
+  // Day-of-week: 7 is also Sunday
+  const eq = (a: number): boolean => a === val || (nameMap === DAY_MAP && a === 7 && val === 0)
+  if (base === '*') {
+    return step === 1 || val % step === 0
   }
-  const parsed = parseInt(cleaned, 10)
-  if (isNaN(parsed)) return false
-  return parsed === val || (val === 0 && parsed === 7) // handle 7 as Sunday
+  if (base.includes('-')) {
+    const [s, e] = base.split('-').map(num)
+    for (let v = s; v <= e; v += step) if (eq(v)) return true
+    return false
+  }
+  const start = num(base)
+  if (stepStr === undefined) return eq(start)
+  // "n/step": from n onward by step, up to the field maximum
+  const max = nameMap === DAY_MAP ? 7 : nameMap === MONTH_MAP ? 12 : 59
+  for (let v = start; v <= max; v += step) if (eq(v)) return true
+  return false
 }
