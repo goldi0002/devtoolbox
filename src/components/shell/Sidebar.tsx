@@ -81,13 +81,17 @@ function SectionLabel({ children }: { children: ReactNode }) {
 }
 
 export function LogoMark({ size = 22 }: { size?: number }) {
+  // The original ToolBox4Devs mark: a 2x2 grid of accent squares, two bright and two dim.
   return (
     <span
-      className="grid shrink-0 place-items-center rounded-[6px] bg-gradient-to-br from-[#5ac8fa] to-[#007aff] font-bold text-white"
-      style={{ width: size, height: size, fontSize: size * 0.55 }}
+      className="grid shrink-0 grid-cols-2 gap-[2px] rounded-md bg-accent-soft p-[3px]"
+      style={{ width: size, height: size }}
       aria-hidden="true"
     >
-      T
+      <span className="rounded-[2px] bg-accent" />
+      <span className="rounded-[2px] bg-accent/40" />
+      <span className="rounded-[2px] bg-accent/40" />
+      <span className="rounded-[2px] bg-accent" />
     </span>
   )
 }
@@ -110,7 +114,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col">
       <Link to="/" onClick={onNavigate} className="flex items-center gap-2.5 px-2 pb-4 pt-1">
-        <LogoMark />
+        <LogoMark size={26} />
         <span className="text-[14px] font-semibold tracking-tight text-bright">ToolBox4Devs</span>
       </Link>
 
