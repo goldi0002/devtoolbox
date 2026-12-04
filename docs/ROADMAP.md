@@ -14,8 +14,8 @@ This document outlines the engineering priorities, completed milestones, and fut
 ## Architecture Snapshot
 
 - **Framework**: React 18 SPA + Vite 5 + `vite-react-ssg` static prerendering
-- **Tool Catalog**: 73 full-featured utilities across 9 categories
-- **Test Suite**: 25 Vitest test files (166 / 166 passing unit/integration tests)
+- **Tool Catalog**: 100 full-featured utilities across 9 categories
+- **Test Suite**: 68 Vitest test files (891 / 891 passing unit/integration tests)
 - **Styling**: Tailwind CSS with custom CSS variable channel architecture across 10 developer themes
 - **Security & Privacy**: 100% in-browser client execution; zero outbound telemetry on user data
 
