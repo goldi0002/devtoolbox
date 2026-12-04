@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest'
+import { parseCronExpression } from '../utils/cronParser'
+
+describe('parseCronExpression validation', () => {
+  it.each([
+    '* * * * *',
+    '*/15 * * * *',
+    '0 0 * * 0',
+    '59 23 31 12 7',
+    '0 9 * * 1-5',
+    '0,30 8-17 * * *',
+    '0 0 1 jan *',
+    '0 0 * * mon-fri',
+    '0 0 ? * sun',
+    '0 0 * * ?',
+    '10-40/10 * * * *',
+    '5/15 * * * *',
+    '@daily',
+    '@hourly',
+  ])('accepts %s', expr => {
+    const r = parseCronExpression(expr)
+    expect(r.error).toBeUndefined()
+    expect(r.isValid).toBe(true)
+  })
+
+  it.each([
+    ['61 * * * *', 'Invalid minute value "61": must be between 0 and 59.'],
+    ['60 * * * *', 'Invalid minute value "60": must be between 0 and 59.'],
+    ['* 24 * * *', 'Invalid hour value "24": must be between 0 and 23.'],
+    ['* * 0 * *', 'Invalid day-of-month value "0": must be between 1 and 31.'],
+    ['* * 32 * *', 'Invalid day-of-month value "32": must be between 1 and 31.'],
+    ['* * * 13 *', 'Invalid month value "13": must be between 1 and 12.'],
+    ['* * * 0 *', 'Invalid month value "0": must be between 1 and 12.'],
+    ['* * * * 8', 'Invalid day-of-week value "8": must be between 0 and 7.'],
+    ['* * * foo *', 'Invalid month value "foo": expected 1-12 or a name.'],
+    ['* * * * funday', 'Invalid day-of-week value "funday": expected 0-7 or a name.'],
+    ['*/0 * * * *', 'Invalid minute step "0": must be a positive integer.'],
+    ['*/x * * * *', 'Invalid minute step "x": must be a positive integer.'],
+    ['30-10 * * * *', 'Invalid minute range "30-10": start must not be greater than end.'],
+    ['1-2-3 * * * *', 'Invalid minute range "1-2-3": expected a-b.'],
+    ['1,,2 * * * *', 'Invalid minute field "1,,2": empty list item.'],
+    ['1,70 * * * *', 'Invalid minute value "70": must be between 0 and 59.'],
+    ['? * * * *', '"?" is only allowed in the day-of-month and day-of-week fields, not minute.'],
+    ['0 0 L * *', 'Invalid day-of-month value "l": L, W and # are not supported (use 1-31).'],
+    ['0 0 * * 1#2', 'Invalid day-of-week value "1#2": L, W and # are not supported (use 0-7 or a name).'],
+  ])('rejects %s', (expr, message) => {
+    const r = parseCronExpression(expr)
+    expect(r.isValid).toBe(false)
+    expect(r.error).toBe(message)
+    expect(r.nextRuns).toEqual([])
+  })
+
+  it('rejects wrong field counts', () => {
+    expect(parseCronExpression('* * * *').isValid).toBe(false)
+    expect(parseCronExpression('* * * * * *').isValid).toBe(false)
+  })
+
+  it('computes next runs for ranges with steps', () => {
+    const r = parseCronExpression('10-40/10 * * * *')
+    expect(r.nextRuns.length).toBe(5)
+    for (const run of r.nextRuns) {
+      expect([10, 20, 30, 40]).toContain(new Date(run).getUTCMinutes())
+    }
+  })
+
+  it('labels month names correctly', () => {
+    expect(parseCronExpression('0 0 1 1 *').description).toContain('at month Jan')
+  })
+})
