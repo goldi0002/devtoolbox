@@ -170,6 +170,15 @@ describe('markdownToHtml: full document option', () => {
   })
 })
 
+describe('renderMarkdown headingOffset', () => {
+  it('shifts headings down and caps at h6', () => {
+    expect(renderMarkdown('# A\n## B\n###### F', { headingOffset: 1 })).toBe('<h2>A</h2>\n<h3>B</h3>\n<h6>F</h6>')
+  })
+  it('defaults to no shift', () => {
+    expect(renderMarkdown('# A')).toBe('<h1>A</h1>')
+  })
+})
+
 describe('renderMarkdown default mode (Markdown Preview)', () => {
   it('keeps unsafe and image syntax as plain text, as before', () => {
     expect(renderMarkdown('[bad](javascript:alert(1))')).toBe('<p>[bad](javascript:alert(1))</p>')
