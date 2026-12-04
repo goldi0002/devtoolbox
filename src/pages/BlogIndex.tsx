@@ -337,7 +337,7 @@ export default function BlogIndex() {
   const hasActiveFilters = Boolean(searchQuery.trim() || selectedCategory !== 'all' || selectedTag)
 
   return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 animate-fade-in">
+    <main className="max-w-6xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 py-12 sm:py-20 animate-fade-in">
       <SEO
         title="Developer Blog & Engineering Guides — ToolBox4Devs"
         description="In-depth technical guides on client-side security, JWT verification, 1GB+ stream processing, regex optimization, and offline PWA developer tooling."
@@ -506,7 +506,7 @@ export default function BlogIndex() {
                 </h3>
                 <span className="text-xs text-dim">{otherPosts.length} posts</span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5">
                 {otherPosts.map(post => (
                   <PostCard
                     key={post.slug}
