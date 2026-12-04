@@ -20,6 +20,8 @@ import {
 } from 'lucide-react'
 import { tools, categoryLabels } from '../../tools/registry'
 import type { ToolMeta } from '../../tools/tool-meta'
+import { getPostBySlug } from '../../data/blog'
+import { getRecipeBySlug } from '../../data/recipes'
 
 export interface NavItem {
   label: string
@@ -111,6 +113,11 @@ export interface Crumb {
   to?: string
 }
 
+/** 'some-post-slug' -> 'Some Post Slug', the fallback label for a slug with no known title. */
+function humanizeSlug(slug: string): string {
+  return slug.split('-').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ')
+}
+
 /** The toolbar breadcrumb for a pathname: where the page sits in the site, ending with the page itself. */
 export function breadcrumbFor(pathname: string): Crumb[] {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
@@ -122,8 +129,14 @@ export function breadcrumbFor(pathname: string): Crumb[] {
     const category = path.split('/')[2] as ToolMeta['category']
     return categoryLabels[category] ? [tools, { label: categoryLabels[category] }] : [tools]
   }
-  if (path.startsWith('/recipes/')) return [{ label: 'Recipes', to: '/recipes' }]
-  if (path.startsWith('/blog/')) return [{ label: 'Guides', to: '/blog' }]
+  if (path.startsWith('/recipes/')) {
+    const slug = path.split('/')[2] ?? ''
+    return [{ label: 'Recipes', to: '/recipes' }, { label: getRecipeBySlug(slug)?.title ?? humanizeSlug(slug) }]
+  }
+  if (path.startsWith('/blog/')) {
+    const slug = path.split('/')[2] ?? ''
+    return [{ label: 'Blog', to: '/blog' }, { label: getPostBySlug(slug)?.title ?? humanizeSlug(slug) }]
+  }
   const tool = toolForSlug(path.replace(/^\//, ''))
   if (tool) {
     return [
