@@ -92,10 +92,10 @@ export function buildBreadcrumbItems(params: {
   ]
 
   if (cleanSlug === 'blog') {
-    items.push({ '@type': 'ListItem', position: 2, name: 'Blog', item: url })
+    items.push({ '@type': 'ListItem', position: 2, name: 'Guides', item: url })
   } else if (cleanSlug.startsWith('blog/')) {
     items.push(
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${WEB_INFO.BASE_URL}/blog` },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${WEB_INFO.BASE_URL}/blog` },
       { '@type': 'ListItem', position: 3, name: title || cleanSlug.replace('blog/', ''), item: url },
     )
   } else if (cleanSlug === 'recipes') {

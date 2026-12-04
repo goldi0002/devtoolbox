@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { breadcrumbFor } from '../components/shell/navConfig'
+import { blogPosts } from '../data/blog'
+import { DEV_RECIPES } from '../data/recipes'
 import { tools, categoryLabels } from '../tools/registry'
 
 describe('breadcrumbFor', () => {
@@ -35,9 +37,21 @@ describe('breadcrumbFor', () => {
     }
   })
 
-  it('links detail pages back to their section', () => {
-    expect(breadcrumbFor('/blog/some-post')).toEqual([{ label: 'Guides', to: '/blog' }])
-    expect(breadcrumbFor('/recipes/some-recipe')).toEqual([{ label: 'Recipes', to: '/recipes' }])
+  it('links blog posts back to Guides and ends with the post title', () => {
+    const post = blogPosts[0]
+    expect(breadcrumbFor(`/blog/${post.slug}`)).toEqual([{ label: 'Guides', to: '/blog' }, { label: post.title }])
+    expect(breadcrumbFor(`/blog/${post.slug}/`)).toEqual([{ label: 'Guides', to: '/blog' }, { label: post.title }])
+  })
+
+  it('links recipes back to Recipes and ends with the recipe title', () => {
+    for (const r of DEV_RECIPES) {
+      expect(breadcrumbFor(`/recipes/${r.slug}`)).toEqual([{ label: 'Recipes', to: '/recipes' }, { label: r.title }])
+    }
+  })
+
+  it('humanizes the slug when no title is known', () => {
+    expect(breadcrumbFor('/blog/some-post')).toEqual([{ label: 'Guides', to: '/blog' }, { label: 'Some Post' }])
+    expect(breadcrumbFor('/recipes/some-recipe')).toEqual([{ label: 'Recipes', to: '/recipes' }, { label: 'Some Recipe' }])
   })
 
   it('returns nothing for unknown paths', () => {
