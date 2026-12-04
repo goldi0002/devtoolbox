@@ -4,7 +4,7 @@
   "name": "ToolBox4Devs Catalog",
   "url": "https://www.toolbox4devs.com",
   "description": "Fast, private, 100% client-side developer utilities running directly in browser memory.",
-  "totalTools": 100,
+  "totalTools": 101,
   "privacyPolicy": "Zero outbound network requests during tool execution. 100% in-browser processing.",
   "categories": [
     {
@@ -2022,6 +2022,31 @@
         "Copy the change list as plain text."
       ],
       "tip": "Turn on \"Ignore array order\" when comparing lists of IDs or tags; otherwise one item inserted at the start shows every later item as changed."
+    },
+    {
+      "slug": "jsonpath-tester",
+      "name": "JSONPath Tester",
+      "category": "json-tools",
+      "url": "https://www.toolbox4devs.com/jsonpath-tester",
+      "description": "Test JSONPath expressions against your JSON and see every match with its path, the match count and clear errors.",
+      "complexity": "simple",
+      "keywords": [
+        "jsonpath tester",
+        "jsonpath evaluator",
+        "jsonpath online",
+        "jsonpath query",
+        "jsonpath filter",
+        "json query tester",
+        "test jsonpath"
+      ],
+      "features": [
+        "Supports $, .key, ['key'], [n] with negative indexes, [*], .*, .. recursive descent and [start:end:step] slices.",
+        "Filters with ==, !=, <, <=, >, >=, && , ||, ! and existence tests like @.isbn.",
+        "Each match shows its path, such as $.store.book[0].title, and its value.",
+        "Shows the match count and clear messages for invalid JSON or an invalid expression.",
+        "Copy the matched values as a JSON array, or the paths with their values."
+      ],
+      "tip": "Start with $..key to find every place a field appears, then narrow it down with a path or a filter."
     },
     {
       "slug": "image-compressor",

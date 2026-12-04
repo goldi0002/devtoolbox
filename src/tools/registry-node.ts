@@ -83,6 +83,7 @@ const toolMeta = [
   { slug: 'json-schema-generator',       category: 'json-tools' },
   { slug: 'certificate-decoder',         category: 'crypto-tools' },
   { slug: 'json-diff',                   category: 'json-tools' },
+  { slug: 'jsonpath-tester',             category: 'json-tools' },
   { slug: 'image-compressor',            category: 'web-tools' },
   { slug: 'pdf-merge-split',             category: 'web-tools' },
   { slug: 'meta-tag-generator',          category: 'web-tools' },

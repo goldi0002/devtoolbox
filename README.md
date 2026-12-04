@@ -87,11 +87,12 @@ ToolBox4Devs was built to solve the frustration of using ad-ridden, slow, and pr
 - **Age & Lifetime Milestone Calculator (`/age-calculator`)**: Precise chronological age, heartbeat/breath estimates, and planetary ages.
 - **Time Zone Converter & Meeting Planner (`/time-zone-converter`)**: Convert a date and time across time zones with DST-aware offsets, a 24-hour planner that highlights working hours, zone search, and a copyable summary line.
 
-### 2. 📋 JSON Utilities (5 Tools)
+### 2. 📋 JSON Utilities (6 Tools)
 - **JSON Formatter & Validator (`/json-formatter`)**: Beautify, minify, repair syntax errors, and query with JSONPath. Includes Tree Explorer, Table Grid, and Schema & Stats views.
 - **JSON Schema Generator (`/json-schema-generator`)**: Auto-generate Draft-07 / 2020-12 JSON Schemas from raw payloads.
 - **JSON to Zod Schema (`/json-to-zod`)**: Convert JSON payloads directly into TypeScript Zod validation schemas.
 - **JSON Diff (`/json-diff`)**: Compare two JSON documents by structure and list every added, removed and changed value by JSON path, ignoring key order.
+- **JSONPath Tester (`/jsonpath-tester`)**: Evaluate JSONPath expressions (filters, slices, recursive descent) against your JSON and see every match with its path, the match count, and clear errors.
 - **JSON Model Generator (`/json-model`)**: Generate TypeScript interfaces, Python Dataclasses, Go Structs, and C# classes.
 
 ### 3. 🔐 Security, Auth & Cryptography (10 Tools)
