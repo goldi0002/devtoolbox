@@ -102,10 +102,13 @@ export function usePWA() {
           // Service worker registration may be restricted in certain sandboxed or iframe environments (handled silently)
         })
 
-      // Reload when new service worker takes control
+      // Reload when a NEW service worker takes over from an existing one. On the very
+      // first install there is no previous controller (clients.claim() also fires
+      // controllerchange), and reloading then would needlessly interrupt the first visit.
       let refreshing = false
+      const hadController = Boolean(navigator.serviceWorker.controller)
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!refreshing) {
+        if (hadController && !refreshing) {
           refreshing = true
           window.location.reload()
         }
