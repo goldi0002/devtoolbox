@@ -8,7 +8,7 @@ export default function RecipesIndex() {
   usePageTitle('Developer Workflow Recipes')
 
   return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <main className="max-w-6xl 2xl:max-w-[1600px] min-[2200px]:max-w-[2000px] mx-auto px-4 sm:px-6 py-8">
       <SEO
         title="Developer Workflow Recipes & Pipelines — ToolBox4Devs"
         description="Curated multi-tool recipes to debug webhooks, inspect JWT auth tokens, clean server logs, and unpack base64 JSON client-side in browser memory."

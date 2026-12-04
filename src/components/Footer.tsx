@@ -35,7 +35,7 @@ const topCategories = Object.entries(
 export default function Footer() {
   return (
     <footer className="mt-16 border-t border-border">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.2fr_1.5fr_1fr]">
+      <div className="mx-auto grid max-w-6xl 2xl:max-w-[1600px] min-[2200px]:max-w-[2000px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.2fr_1.5fr_1fr]">
         <div>
           <p className="mb-2 text-sm font-semibold tracking-tight text-bright">ToolBox4Devs</p>
           <p className="max-w-xs text-[13px] leading-relaxed text-dim">
@@ -76,7 +76,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 py-4 text-xs text-subtle sm:flex-row sm:items-center sm:px-6">
+        <div className="mx-auto flex max-w-6xl 2xl:max-w-[1600px] min-[2200px]:max-w-[2000px] flex-col items-start justify-between gap-3 px-4 py-4 text-xs text-subtle sm:flex-row sm:items-center sm:px-6">
           <p>Free, private developer utilities running 100% in your browser.</p>
           <nav aria-label="Product" className="flex items-center gap-4">
             {productLinks.map(link =>

@@ -19,7 +19,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
-    overflow-x: hidden;
+    /* clip, not hidden: with html also hiding overflow, hidden makes body a scroll
+       container that never scrolls, and the sticky sidebar then scrolls away. */
+    overflow-x: clip;
   }
 
   ::selection {

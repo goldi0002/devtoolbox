@@ -125,7 +125,7 @@ export default function ToolsIndex() {
   }, [activeCategory])
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-10">
+    <main className="mx-auto max-w-6xl 2xl:max-w-[1600px] min-[2200px]:max-w-[2000px] px-4 py-8 sm:px-8 sm:py-10">
       <SEO
         title={pageTitle}
         description={categoryDescriptions[activeCategory] || `Explore free, client-side ${categoryLabels[activeCategory as ToolMeta['category']]} utilities. Run entirely in your browser memory with zero tracking.`}
@@ -279,7 +279,7 @@ export default function ToolsIndex() {
 
 function ToolGrid({ items }: { items: ToolMeta[] }) {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[2200px]:grid-cols-5">
       {items.map(tool =>
         tool.status === 'coming-soon' ? (
           <div key={tool.slug} className="flex h-full cursor-not-allowed gap-3.5 rounded-xl bg-surface/60 p-4 opacity-60 shadow-soft">
