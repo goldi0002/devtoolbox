@@ -91,7 +91,7 @@ export default function JsonDiff() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <label className="flex items-center gap-2 cursor-pointer text-xs font-mono text-dim">
+          <label className="flex items-center gap-2 cursor-pointer text-xs text-dim">
             <input
               type="checkbox"
               checked={ignoreArrayOrder}

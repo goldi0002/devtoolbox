@@ -167,7 +167,7 @@ export default function FileMetadataPanel({ details }: FileMetadataPanelProps) {
             {/* Line Endings & Encoding */}
             <div className="bg-surface p-3 rounded-lg border border-border/80 space-y-1">
               <div className="flex items-center gap-1.5 text-subtle text-[11px]">
-                <Binary className="w-3.5 h-3.5 text-purple-400" />
+                <Binary className="w-3.5 h-3.5 text-accent" />
                 <span>Line Endings</span>
               </div>
               <div className="text-bright font-semibold">
@@ -211,7 +211,7 @@ export default function FileMetadataPanel({ details }: FileMetadataPanelProps) {
                   <span className="w-2 h-2 rounded-full bg-amber-400" /> {details.columnTypeBreakdown.date} Date
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-purple-400" /> {details.columnTypeBreakdown.boolean} Boolean
+                  <span className="w-2 h-2 rounded-full bg-accent" /> {details.columnTypeBreakdown.boolean} Boolean
                 </span>
               </div>
             </div>
@@ -235,7 +235,7 @@ export default function FileMetadataPanel({ details }: FileMetadataPanelProps) {
                   title={`${details.columnTypeBreakdown.date} Dates`}
                 />
                 <div 
-                  className="bg-purple-400 h-full transition-all"
+                  className="bg-accent h-full transition-all"
                   style={{ width: `${(details.columnTypeBreakdown.boolean / details.totalColumns) * 100}%` }}
                   title={`${details.columnTypeBreakdown.boolean} Booleans`}
                 />

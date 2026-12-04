@@ -187,7 +187,7 @@ export default function EnvAuditor() {
                 >
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <span
-                      className={`px-2 py-0.5 rounded text-[10px] uppercase font-bold ${
+                      className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                         finding.severity === 'critical'
                           ? 'bg-rose-500/20 text-rose-400'
                           : finding.severity === 'high'

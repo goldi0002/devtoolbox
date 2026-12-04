@@ -191,7 +191,7 @@ function LayerEditor({ index, count, layer, onChange, onMove, onRemove }: LayerE
             />
           </div>
         </div>
-        <label className="flex items-center gap-2 cursor-pointer text-xs font-mono text-dim">
+        <label className="flex items-center gap-2 cursor-pointer text-xs text-dim">
           <input
             type="checkbox"
             checked={layer.inset}

@@ -25,12 +25,12 @@ const categoryMeta: Record<string, { icon: string; color: string; gradient: stri
   'json-tools':        { icon: '{ }',  color: 'text-amber-400',  gradient: 'from-amber-500/20 to-amber-600/5' },
   'encode-tools':      { icon: '🔒',  color: 'text-emerald-400', gradient: 'from-emerald-500/20 to-emerald-600/5' },
   'text-tools':        { icon: 'Aa',   color: 'text-sky-400',    gradient: 'from-sky-500/20 to-sky-600/5' },
-  'generate-tools':    { icon: '⚡',   color: 'text-violet-400', gradient: 'from-violet-500/20 to-violet-600/5' },
+  'generate-tools':    { icon: '⚡',   color: 'text-accent', gradient: 'from-violet-500/20 to-violet-600/5' },
   'auth-tools':        { icon: '🔑',  color: 'text-rose-400',   gradient: 'from-rose-500/20 to-rose-600/5' },
   'web-tools':         { icon: '🌐',  color: 'text-cyan-400',   gradient: 'from-cyan-500/20 to-cyan-600/5' },
   'data-tools':        { icon: '📊',  color: 'text-orange-400',  gradient: 'from-orange-500/20 to-orange-600/5' },
   'crypto-tools':      { icon: '🛡️', color: 'text-red-400',     gradient: 'from-red-500/20 to-red-600/5' },
-  'analyze-tools':     { icon: '🔍',  color: 'text-indigo-400',  gradient: 'from-indigo-500/20 to-indigo-600/5' },
+  'analyze-tools':     { icon: '🔍',  color: 'text-accent',  gradient: 'from-indigo-500/20 to-indigo-600/5' },
 }
 
 export default function Dashboard() {
@@ -53,8 +53,8 @@ export default function Dashboard() {
   }, [])
 
   const stats = [
-    { label: 'Total Utilities', value: tools.length, icon: LayoutGrid, color: 'text-indigo-400', bg: 'bg-indigo-500/10' },
-    { label: 'Active Categories', value: categories.length, icon: Layers, color: 'text-violet-400', bg: 'bg-violet-500/10' },
+    { label: 'Total Utilities', value: tools.length, icon: LayoutGrid, color: 'text-accent', bg: 'bg-accent-soft' },
+    { label: 'Active Categories', value: categories.length, icon: Layers, color: 'text-accent', bg: 'bg-accent-soft' },
     { label: 'Starred Favorites', value: favorites.length, icon: Star, color: 'text-amber-400', bg: 'bg-amber-500/10' },
     { label: 'Recently Used', value: recentTools.length, icon: Clock, color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
   ]
@@ -74,7 +74,7 @@ export default function Dashboard() {
         <div>
           <div className="flex items-center gap-2 mb-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-mono text-subtle uppercase tracking-wider">Command Center</span>
+            <span className="text-xs text-subtle">Command Center</span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl text-bright tracking-tight">
             Developer Dashboard
@@ -111,7 +111,7 @@ export default function Dashboard() {
                   <div className="font-display text-2xl text-bright leading-none tabular-nums">
                     {stat.value}
                   </div>
-                  <div className="text-[11px] font-mono text-subtle mt-1.5">{stat.label}</div>
+                  <div className="text-[11px] text-subtle mt-1.5">{stat.label}</div>
                 </div>
               </div>
             </div>
@@ -120,7 +120,7 @@ export default function Dashboard() {
       </section>
 
       {/* ── Usage Stats & Productivity Widget ───────────────────────────── */}
-      <section className="surface-panel p-6 mb-10 bg-gradient-to-r from-surface via-surface/80 to-accent-soft/20 animate-slide-up stagger-1">
+      <section className="surface-panel p-6 mb-10  animate-slide-up stagger-1">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0">
@@ -129,7 +129,7 @@ export default function Dashboard() {
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-sans font-semibold text-bright">Usage & Productivity Metrics</h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-accent/10 text-accent font-medium">Live Telemetry</span>
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-accent/10 text-accent font-medium">Live Telemetry</span>
               </div>
               <p className="text-xs font-sans text-dim mt-0.5">
                 Computed locally in-browser across your developer sessions with zero network latency.
@@ -142,19 +142,19 @@ export default function Dashboard() {
               <div className="font-display text-xl sm:text-2xl text-bright tabular-nums">
                 {recentTools.length}
               </div>
-              <div className="text-[11px] font-mono text-subtle mt-0.5">Tools Used Today</div>
+              <div className="text-[11px] text-subtle mt-0.5">Tools Used Today</div>
             </div>
             <div>
               <div className="font-display text-xl sm:text-2xl text-accent tabular-nums">
                 ~{Math.max(15, operationsCount * 3)}m
               </div>
-              <div className="text-[11px] font-mono text-subtle mt-0.5">Time Saved</div>
+              <div className="text-[11px] text-subtle mt-0.5">Time Saved</div>
             </div>
             <div>
               <div className="font-display text-xl sm:text-2xl text-emerald-400 tabular-nums">
                 {operationsCount}
               </div>
-              <div className="text-[11px] font-mono text-subtle mt-0.5">Operations</div>
+              <div className="text-[11px] text-subtle mt-0.5">Operations</div>
             </div>
           </div>
         </div>
@@ -172,10 +172,10 @@ export default function Dashboard() {
                 </div>
                 <div>
                   <h2 className="text-sm font-sans font-semibold text-bright">Pinned Favorites</h2>
-                  <p className="text-[11px] font-mono text-subtle">Your quick-access starred utilities</p>
+                  <p className="text-[11px] text-subtle">Your quick-access starred utilities</p>
                 </div>
               </div>
-              <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-surface border border-border text-dim">
+              <span className="text-xs px-2.5 py-1 rounded-full bg-surface border border-border text-dim">
                 {favoriteTools.length} starred
               </span>
             </div>
@@ -188,14 +188,14 @@ export default function Dashboard() {
                     className="group flex items-center justify-between p-3 rounded-xl border border-border/60 bg-surface/40 hover:border-accent/40 hover:bg-surface transition-all duration-150"
                   >
                     <Link to={`/${tool.slug}`} className="flex items-center gap-3 flex-1 min-w-0 mr-3">
-                      <div className="w-9 h-9 rounded-lg bg-accent-soft flex items-center justify-center shrink-0 text-xs font-mono text-accent font-bold">
+                      <div className="w-9 h-9 rounded-lg bg-accent-soft flex items-center justify-center shrink-0 text-xs text-accent font-bold">
                         {tool.name.charAt(0)}
                       </div>
                       <div className="min-w-0">
                         <div className="text-sm font-sans font-medium text-bright truncate group-hover:text-accent transition-colors">
                           {tool.name}
                         </div>
-                        <div className="text-[11px] font-mono text-subtle truncate">
+                        <div className="text-[11px] text-subtle truncate">
                           {categoryLabels[tool.category]} · /{tool.slug}
                         </div>
                       </div>
@@ -226,7 +226,7 @@ export default function Dashboard() {
                   <Bookmark size={20} className="text-amber-400/60" />
                 </div>
                 <p className="text-sm font-sans font-medium text-dim">No favorites pinned yet</p>
-                <p className="text-xs font-mono text-subtle mt-1 mb-4">Click the star icon on any tool card in the directory to pin it here.</p>
+                <p className="text-xs text-subtle mt-1 mb-4">Click the star icon on any tool card in the directory to pin it here.</p>
                 <Link to="/tools" className="btn-secondary !text-xs !py-2 !px-4">
                   Browse Tools
                 </Link>
@@ -245,10 +245,10 @@ export default function Dashboard() {
                 </div>
                 <div>
                   <h2 className="text-sm font-sans font-semibold text-bright">Recent Activity</h2>
-                  <p className="text-[11px] font-mono text-subtle">Recently launched utilities</p>
+                  <p className="text-[11px] text-subtle">Recently launched utilities</p>
                 </div>
               </div>
-              <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-surface border border-border text-dim">
+              <span className="text-xs px-2.5 py-1 rounded-full bg-surface border border-border text-dim">
                 {recentToolCards.length} tools
               </span>
             </div>
@@ -263,13 +263,13 @@ export default function Dashboard() {
                   >
                     <div className="flex items-center gap-3 flex-1 min-w-0 mr-3">
                       <div className="w-9 h-9 rounded-lg bg-surface border border-border flex items-center justify-center shrink-0">
-                        <span className="text-xs font-mono text-subtle font-semibold">{i + 1}</span>
+                        <span className="text-xs text-subtle font-semibold">{i + 1}</span>
                       </div>
                       <div className="min-w-0">
                         <div className="text-sm font-sans font-medium text-bright truncate group-hover:text-emerald-400 transition-colors">
                           {tool.name}
                         </div>
-                        <div className="text-[11px] font-mono text-subtle truncate">
+                        <div className="text-[11px] text-subtle truncate">
                           {categoryLabels[tool.category]}
                         </div>
                       </div>
@@ -284,7 +284,7 @@ export default function Dashboard() {
                   <Clock size={20} className="text-emerald-400/60" />
                 </div>
                 <p className="text-sm font-sans font-medium text-dim">No recent activity</p>
-                <p className="text-xs font-mono text-subtle mt-1 mb-4">Launch any utility from the tool directory to build your history.</p>
+                <p className="text-xs text-subtle mt-1 mb-4">Launch any utility from the tool directory to build your history.</p>
                 <Link to="/tools" className="btn-secondary !text-xs !py-2 !px-4">
                   Explore Directory
                 </Link>
@@ -298,15 +298,15 @@ export default function Dashboard() {
       <section className="surface-panel p-6 mb-10 animate-slide-up stagger-2">
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center">
-              <Code2 size={16} className="text-indigo-400" />
+            <div className="w-8 h-8 rounded-lg bg-accent-soft flex items-center justify-center">
+              <Code2 size={16} className="text-accent" />
             </div>
             <div>
               <h2 className="text-sm font-sans font-semibold text-bright">Categories Quick Launch</h2>
-              <p className="text-[11px] font-mono text-subtle">Jump directly to specific tool categories</p>
+              <p className="text-[11px] text-subtle">Jump directly to specific tool categories</p>
             </div>
           </div>
-          <Link to="/tools" className="text-xs font-mono text-accent hover:underline flex items-center gap-1">
+          <Link to="/tools" className="text-xs text-accent hover:underline flex items-center gap-1">
             View all {tools.length} tools <ArrowRight size={12} />
           </Link>
         </div>
@@ -327,7 +327,7 @@ export default function Dashboard() {
                   <div className="text-xs font-sans font-semibold text-bright truncate group-hover:text-accent transition-colors">
                     {categoryLabels[cat as keyof typeof categoryLabels]}
                   </div>
-                  <div className="text-[11px] font-mono text-subtle mt-1">{count} utilities</div>
+                  <div className="text-[11px] text-subtle mt-1">{count} utilities</div>
                 </div>
               </Link>
             )
@@ -336,7 +336,7 @@ export default function Dashboard() {
       </section>
 
       {/* ── Footer Info Strip ─────────────────────────────────────────────── */}
-      <footer className="pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-subtle">
+      <footer className="pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-subtle">
         <span>{tools.length} total utilities · {favorites.length} starred favorites</span>
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-emerald-400" /> 100% Client-Side</span>

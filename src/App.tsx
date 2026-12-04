@@ -1,6 +1,8 @@
 import { useEffect, lazy, Suspense } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import Navbar from './components/Navbar'
+import Toolbar from './components/Toolbar'
+import Sidebar from './components/shell/Sidebar'
+import TabBar from './components/shell/TabBar'
 import Footer from './components/Footer'
 import ErrorBoundary from './components/ErrorBoundary'
 import PwaStatusBanner from './components/ui/PwaStatusBanner'
@@ -18,16 +20,18 @@ export function Layout() {
   }, [pathname])
 
   return (
-      <div className="min-h-screen bg-bg text-bright flex flex-col">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:left-4 focus:top-4 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:text-accent-fg"
-        >
-          Skip to content
-        </a>
+    <div className="min-h-screen bg-bg text-bright flex">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:left-4 focus:top-4 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:text-accent-fg"
+      >
+        Skip to content
+      </a>
+      <Sidebar />
+      <div className="flex min-w-0 flex-1 flex-col">
         <PwaStatusBanner />
-        <Navbar />
-        <div id="main-content" className="flex-1">
+        <Toolbar />
+        <div id="main-content" className="flex-1 pb-16 lg:pb-0">
           {/* Suspense is required for lazy loaded components in SSG */}
           <ErrorBoundary key={pathname}>
             <Suspense fallback={<PageLoader />}>
@@ -37,5 +41,7 @@ export function Layout() {
         </div>
         <Footer />
       </div>
+      <TabBar />
+    </div>
   )
 }

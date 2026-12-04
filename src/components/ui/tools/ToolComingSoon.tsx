@@ -91,7 +91,7 @@ export default function ToolComingSoon({
             <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:40 }}>
               <GridMark size={13} />
               <span style={{
-                fontFamily: "JetBrains Mono, monospace",
+                fontFamily: "var(--font-mono, ui-monospace, 'SF Mono', Menlo, monospace)",
                 fontSize: 10, letterSpacing: "0.28em", textTransform: "uppercase",
                 color: "rgba(255,255,255,0.22)",
               }}>Toolbox4Devs / Tools</span>
@@ -110,7 +110,7 @@ export default function ToolComingSoon({
                 animation: mounted ? "cs-blink 2s ease-in-out infinite" : "none",
               }} />
               <span style={{
-                fontFamily: "JetBrains Mono, monospace",
+                fontFamily: "var(--font-mono, ui-monospace, 'SF Mono', Menlo, monospace)",
                 fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase",
                 color: "rgba(255,255,255,0.38)",
               }}>In development · {eta}</span>
@@ -118,9 +118,9 @@ export default function ToolComingSoon({
 
             {/* Tool name */}
             <h1 style={{
-              fontFamily: "'Bebas Neue', Impact, sans-serif",
+              fontFamily: "var(--font-sans, -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif)", fontWeight: 700,
               fontSize: "clamp(56px, 9vw, 88px)",
-              letterSpacing: "0.04em", lineHeight: 1,
+              letterSpacing: "-0.02em", lineHeight: 1.05,
               color: "#fff", margin: "0 0 14px",
               animation: mounted ? "cs-fadein 0.5s ease both" : "none",
             }}>
@@ -129,7 +129,7 @@ export default function ToolComingSoon({
 
             {/* Description */}
             <p style={{
-              fontFamily: "'DM Sans', system-ui, sans-serif",
+              fontFamily: "var(--font-sans, -apple-system, BlinkMacSystemFont, system-ui, sans-serif)",
               fontSize: 15, lineHeight: 1.75,
               color: "rgba(255,255,255,0.35)",
               margin: "0 0 32px", maxWidth: 440,
@@ -160,7 +160,7 @@ export default function ToolComingSoon({
                     background: "rgba(255,255,255,0.3)",
                   }} />
                   <span style={{
-                    fontFamily: "JetBrains Mono, monospace",
+                    fontFamily: "var(--font-mono, ui-monospace, 'SF Mono', Menlo, monospace)",
                     fontSize: 11, color: "rgba(255,255,255,0.4)",
                     letterSpacing: "0.02em",
                   }}>{f}</span>
@@ -184,7 +184,7 @@ export default function ToolComingSoon({
                     border: "1px solid rgba(255,255,255,0.1)",
                     borderRadius: 8, padding: "11px 16px",
                     color: "rgba(255,255,255,0.75)",
-                    fontFamily: "JetBrains Mono, monospace",
+                    fontFamily: "var(--font-mono, ui-monospace, 'SF Mono', Menlo, monospace)",
                     fontSize: 13, outline: "none",
                   }}
                 />
@@ -195,7 +195,7 @@ export default function ToolComingSoon({
                     border: "1px solid rgba(255,255,255,0.13)",
                     borderRadius: 8, padding: "11px 22px",
                     color: "rgba(255,255,255,0.65)",
-                    fontFamily: "JetBrains Mono, monospace",
+                    fontFamily: "var(--font-mono, ui-monospace, 'SF Mono', Menlo, monospace)",
                     fontSize: 11, letterSpacing: "0.2em",
                     textTransform: "uppercase", cursor: "pointer",
                     whiteSpace: "nowrap", transition: "all 0.15s",
@@ -211,7 +211,7 @@ export default function ToolComingSoon({
               }}>
                 <GridMark size={13} />
                 <span style={{
-                  fontFamily: "JetBrains Mono, monospace",
+                  fontFamily: "var(--font-mono, ui-monospace, 'SF Mono', Menlo, monospace)",
                   fontSize: 12, color: "rgba(255,255,255,0.4)",
                 }}>We'll let you know when {toolName} is ready.</span>
               </div>
@@ -220,7 +220,7 @@ export default function ToolComingSoon({
             {/* Back link */}
             <div style={{ marginTop: 32 }}>
               <Link to="/tools" style={{
-                fontFamily: "JetBrains Mono, monospace",
+                fontFamily: "var(--font-mono, ui-monospace, 'SF Mono', Menlo, monospace)",
                 fontSize: 11, letterSpacing: "0.1em",
                 color: "rgba(255,255,255,0.2)",
                 textDecoration: "none",
@@ -257,7 +257,7 @@ export default function ToolComingSoon({
 
             <div style={{
               marginTop: 14,
-              fontFamily: "JetBrains Mono, monospace",
+              fontFamily: "var(--font-mono, ui-monospace, 'SF Mono', Menlo, monospace)",
               fontSize: 9, letterSpacing: "0.25em",
               textTransform: "uppercase",
               color: "rgba(255,255,255,0.15)",

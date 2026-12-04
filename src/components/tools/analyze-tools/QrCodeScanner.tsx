@@ -594,16 +594,16 @@ export default function QrCodeScanner() {
             </div>
             <div className="border border-border/80 rounded-lg overflow-hidden bg-surface/30 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 gap-1 sm:gap-0">
-                <span className="text-subtle font-mono uppercase tracking-wider">Network SSID</span>
+                <span className="text-subtle">Network SSID</span>
                 <span className="sm:col-span-2 text-bright font-mono break-all">{wifi.ssid}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 gap-1 sm:gap-0">
-                <span className="text-subtle font-mono uppercase tracking-wider">Security</span>
-                <span className="sm:col-span-2 text-bright font-mono uppercase">{wifi.encryption}</span>
+                <span className="text-subtle">Security</span>
+                <span className="sm:col-span-2 text-bright font-mono">{wifi.encryption}</span>
               </div>
               {wifi.password && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 items-start sm:items-center gap-1 sm:gap-0">
-                  <span className="text-subtle font-mono uppercase tracking-wider">Password</span>
+                  <span className="text-subtle">Password</span>
                   <div className="sm:col-span-2 flex items-center justify-between gap-2">
                     <span className="text-bright font-mono select-all break-all">{wifi.password}</span>
                     <CopyButton text={wifi.password} />
@@ -611,7 +611,7 @@ export default function QrCodeScanner() {
                 </div>
               )}
               <div className="grid grid-cols-1 sm:grid-cols-3 px-3 py-2 gap-1 sm:gap-0">
-                <span className="text-subtle font-mono uppercase tracking-wider">Hidden SSID</span>
+                <span className="text-subtle">Hidden SSID</span>
                 <span className="sm:col-span-2 text-dim font-sans">{wifi.hidden ? 'Yes' : 'No'}</span>
               </div>
             </div>
@@ -630,25 +630,25 @@ export default function QrCodeScanner() {
             <div className="border border-border/80 rounded-lg overflow-hidden bg-surface/30 text-xs space-y-px">
               {contact.name && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 gap-1 sm:gap-0">
-                  <span className="text-subtle font-mono uppercase tracking-wider">Full Name</span>
+                  <span className="text-subtle">Full Name</span>
                   <span className="sm:col-span-2 text-bright font-sans font-medium">{contact.name}</span>
                 </div>
               )}
               {contact.org && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 gap-1 sm:gap-0">
-                  <span className="text-subtle font-mono uppercase tracking-wider">Organization</span>
+                  <span className="text-subtle">Organization</span>
                   <span className="sm:col-span-2 text-dim font-sans">{contact.org}</span>
                 </div>
               )}
               {contact.title && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 gap-1 sm:gap-0">
-                  <span className="text-subtle font-mono uppercase tracking-wider">Job Title</span>
+                  <span className="text-subtle">Job Title</span>
                   <span className="sm:col-span-2 text-dim font-sans">{contact.title}</span>
                 </div>
               )}
               {contact.phone && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 items-start sm:items-center gap-1 sm:gap-0">
-                  <span className="text-subtle font-mono uppercase tracking-wider">Phone</span>
+                  <span className="text-subtle">Phone</span>
                   <div className="sm:col-span-2 flex items-center justify-between gap-1.5">
                     <a href={`tel:${contact.phone}`} className="text-accent hover:underline font-mono select-all">
                       {contact.phone}
@@ -659,7 +659,7 @@ export default function QrCodeScanner() {
               )}
               {contact.email && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 items-start sm:items-center gap-1 sm:gap-0">
-                  <span className="text-subtle font-mono uppercase tracking-wider">Email</span>
+                  <span className="text-subtle">Email</span>
                   <div className="sm:col-span-2 flex items-center justify-between gap-1.5">
                     <a href={`mailto:${contact.email}`} className="text-accent hover:underline font-mono select-all">
                       {contact.email}
@@ -670,7 +670,7 @@ export default function QrCodeScanner() {
               )}
               {contact.url && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 items-start sm:items-center gap-1 sm:gap-0">
-                  <span className="text-subtle font-mono uppercase tracking-wider">Website</span>
+                  <span className="text-subtle">Website</span>
                   <div className="sm:col-span-2 flex items-center justify-between gap-1.5">
                     <a
                       href={contact.url}
@@ -687,7 +687,7 @@ export default function QrCodeScanner() {
               )}
               {contact.address && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 px-3 py-2 gap-1 sm:gap-0">
-                  <span className="text-subtle font-mono uppercase tracking-wider">Address</span>
+                  <span className="text-subtle">Address</span>
                   <span className="sm:col-span-2 text-dim font-sans">{contact.address}</span>
                 </div>
               )}
@@ -706,18 +706,18 @@ export default function QrCodeScanner() {
             </div>
             <div className="border border-border/80 rounded-lg overflow-hidden bg-surface/30 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 gap-1 sm:gap-0">
-                <span className="text-subtle font-mono uppercase tracking-wider">To</span>
+                <span className="text-subtle">To</span>
                 <span className="sm:col-span-2 text-bright font-mono break-all">{email.to}</span>
               </div>
               {email.subject && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 gap-1 sm:gap-0">
-                  <span className="text-subtle font-mono uppercase tracking-wider">Subject</span>
+                  <span className="text-subtle">Subject</span>
                   <span className="sm:col-span-2 text-bright font-sans">{email.subject}</span>
                 </div>
               )}
               {email.body && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 px-3 py-2 gap-1 sm:gap-0">
-                  <span className="text-subtle font-mono uppercase tracking-wider">Body</span>
+                  <span className="text-subtle">Body</span>
                   <span className="sm:col-span-2 text-dim font-sans whitespace-pre-wrap">{email.body}</span>
                 </div>
               )}
@@ -745,12 +745,12 @@ export default function QrCodeScanner() {
             </div>
             <div className="border border-border/80 rounded-lg overflow-hidden bg-surface/30 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 gap-1 sm:gap-0">
-                <span className="text-subtle font-mono uppercase tracking-wider">Phone</span>
+                <span className="text-subtle">Phone</span>
                 <span className="sm:col-span-2 text-bright font-mono">{sms.phone}</span>
               </div>
               {sms.message && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 px-3 py-2 gap-1 sm:gap-0">
-                  <span className="text-subtle font-mono uppercase tracking-wider">Message</span>
+                  <span className="text-subtle">Message</span>
                   <span className="sm:col-span-2 text-dim font-sans whitespace-pre-wrap">{sms.message}</span>
                 </div>
               )}
@@ -776,11 +776,11 @@ export default function QrCodeScanner() {
             </div>
             <div className="border border-border/80 rounded-lg overflow-hidden bg-surface/30 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-border/40 px-3 py-2 gap-1 sm:gap-0">
-                <span className="text-subtle font-mono uppercase tracking-wider">Latitude</span>
+                <span className="text-subtle">Latitude</span>
                 <span className="sm:col-span-2 text-bright font-mono">{geo.lat}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 px-3 py-2 gap-1 sm:gap-0">
-                <span className="text-subtle font-mono uppercase tracking-wider">Longitude</span>
+                <span className="text-subtle">Longitude</span>
                 <span className="sm:col-span-2 text-bright font-mono">{geo.lng}</span>
               </div>
             </div>
@@ -924,7 +924,7 @@ export default function QrCodeScanner() {
                       <p className="text-xs text-bright font-mono font-medium max-w-[260px] truncate mx-auto">
                         {selectedFile?.name}
                       </p>
-                      <p className="text-[10px] text-muted font-mono uppercase mt-0.5">
+                      <p className="text-[10px] text-muted font-mono mt-0.5">
                         {(selectedFile!.size / 1024).toFixed(1)} KB · Click to swap image
                       </p>
                     </div>
@@ -991,7 +991,7 @@ export default function QrCodeScanner() {
                           <div className="absolute left-1 right-1 h-0.5 bg-accent/90 shadow-[0_0_10px_#5d5fef] top-0 animate-scanning-line" />
                         </div>
                         <div className="absolute bottom-4 left-0 right-0 text-center">
-                          <span className="bg-black/80 text-accent font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-accent/20">
+                          <span className="bg-black/80 text-accent text-[10px] px-2.5 py-1 rounded-full border border-accent/20">
                             Align QR Code inside box
                           </span>
                         </div>
@@ -1075,8 +1075,8 @@ export default function QrCodeScanner() {
               <div className="space-y-5 animate-fade-in py-1">
                 {/* Classification Badge */}
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-muted uppercase tracking-wider">Detected Format</span>
-                  <span className="inline-flex items-center gap-1 bg-accent/10 border border-accent/20 text-accent text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded">
+                  <span className="text-[10px] text-muted">Detected Format</span>
+                  <span className="inline-flex items-center gap-1 bg-accent/10 border border-accent/20 text-accent text-[10px] px-2 py-0.5 rounded">
                     <Sparkles size={11} />
                     <span>{decodedResult.type}</span>
                   </span>
@@ -1084,7 +1084,7 @@ export default function QrCodeScanner() {
 
                 {/* Raw Decoded Output */}
                 <div>
-                  <label className="block text-[10px] font-mono text-subtle uppercase tracking-wider mb-1.5">
+                  <label className="block text-[10px] text-subtle mb-1.5">
                     Raw Decoded Text
                   </label>
                   <pre className="p-3 rounded-lg bg-surface/40 border border-border text-xs font-mono select-all text-bright whitespace-pre-wrap break-all max-h-[160px] overflow-y-auto">

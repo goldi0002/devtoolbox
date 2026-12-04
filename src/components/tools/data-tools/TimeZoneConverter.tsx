@@ -86,7 +86,7 @@ export default function TimeZoneConverter() {
       <div className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="space-y-1">
-            <label htmlFor="tz-source" className="text-xs font-mono text-dim">
+            <label htmlFor="tz-source" className="text-xs text-dim">
               Source time zone
             </label>
             <select
@@ -103,13 +103,13 @@ export default function TimeZoneConverter() {
             </select>
           </div>
           <div className="space-y-1">
-            <label htmlFor="tz-date" className="text-xs font-mono text-dim">
+            <label htmlFor="tz-date" className="text-xs text-dim">
               Date
             </label>
             <input id="tz-date" type="date" className="input-base w-full" value={date} onChange={e => setDate(e.target.value)} />
           </div>
           <div className="space-y-1">
-            <label htmlFor="tz-time" className="text-xs font-mono text-dim">
+            <label htmlFor="tz-time" className="text-xs text-dim">
               Time
             </label>
             <input id="tz-time" type="time" step={60} className="input-base w-full" value={time} onChange={e => setTime(e.target.value)} />
@@ -131,7 +131,7 @@ export default function TimeZoneConverter() {
         <SectionPanel title="Conversion">
           <div className="space-y-4">
             {rows.length > 0 ? (
-              <div className="overflow-x-auto">
+              <div className="relative overflow-x-auto">
                 <table data-testid="conversion-table" className="w-full text-xs font-mono">
                   <thead>
                     <tr className="text-left text-dim">
@@ -248,7 +248,7 @@ export default function TimeZoneConverter() {
             </div>
 
             {grid && (
-              <div className="overflow-x-auto">
+              <div className="relative overflow-x-auto">
                 <table data-testid="planner-grid" className="min-w-[760px] w-full text-[10px] font-mono border-separate border-spacing-px">
                   <thead>
                     <tr>

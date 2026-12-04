@@ -30,7 +30,7 @@ export default function CssUnitConverter() {
       <div className="card p-6 bg-surface border border-border rounded-xl space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2">
-            <label htmlFor="unit-val" className="block text-xs font-mono text-subtle mb-2 font-medium">
+            <label htmlFor="unit-val" className="block text-xs text-subtle mb-2 font-medium">
               Value to Convert
             </label>
             <div className="flex gap-2">
@@ -40,13 +40,13 @@ export default function CssUnitConverter() {
                 step="any"
                 value={val}
                 onChange={(e) => setVal(parseFloat(e.target.value) || 0)}
-                className="flex-1 px-4 py-3 bg-muted/40 border border-border rounded-lg font-mono text-sm text-bright focus:outline-none focus:border-indigo-500"
+                className="min-w-0 flex-1 px-4 py-3 bg-muted/40 border border-border rounded-lg font-mono text-sm text-bright focus:outline-none focus:border-accent"
               />
               <select
                 aria-label="Unit"
                 value={unit}
                 onChange={(e) => setUnit(e.target.value as any)}
-                className="px-4 py-3 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright focus:outline-none focus:border-indigo-500"
+                className="max-w-[45%] shrink-0 px-4 py-3 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright focus:outline-none focus:border-accent"
               >
                 <option value="px">px (Pixels)</option>
                 <option value="rem">rem (Root EM)</option>
@@ -60,7 +60,7 @@ export default function CssUnitConverter() {
           </div>
 
           <div>
-            <label htmlFor="base-font" className="block text-xs font-mono text-subtle mb-2 font-medium">
+            <label htmlFor="base-font" className="block text-xs text-subtle mb-2 font-medium">
               Base Font Size (px)
             </label>
             <input
@@ -68,7 +68,7 @@ export default function CssUnitConverter() {
               type="number"
               value={baseFontSize}
               onChange={(e) => setBaseFontSize(parseFloat(e.target.value) || 16)}
-              className="w-full px-4 py-3 bg-muted/40 border border-border rounded-lg font-mono text-sm text-bright focus:outline-none focus:border-indigo-500"
+              className="w-full px-4 py-3 bg-muted/40 border border-border rounded-lg font-mono text-sm text-bright focus:outline-none focus:border-accent"
             />
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function CssUnitConverter() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="card p-4 bg-surface border border-border rounded-xl flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono text-subtle uppercase block mb-1">Pixels (px)</span>
+            <span className="text-[10px] font-mono text-subtle block mb-1">Pixels (px)</span>
             <span className="text-lg font-bold font-mono text-bright">{conversion.px}px</span>
           </div>
           <CopyButton text={`${conversion.px}px`} />
@@ -114,15 +114,15 @@ export default function CssUnitConverter() {
 
         <div className="card p-4 bg-surface border border-border rounded-xl flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono text-subtle uppercase block mb-1">Root EM (rem)</span>
-            <span className="text-lg font-bold font-mono text-indigo-400">{conversion.rem}rem</span>
+            <span className="text-[10px] font-mono text-subtle block mb-1">Root EM (rem)</span>
+            <span className="text-lg font-bold font-mono text-accent">{conversion.rem}rem</span>
           </div>
           <CopyButton text={`${conversion.rem}rem`} />
         </div>
 
         <div className="card p-4 bg-surface border border-border rounded-xl flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono text-subtle uppercase block mb-1">Viewport Width (vw)</span>
+            <span className="text-[10px] font-mono text-subtle block mb-1">Viewport Width (vw)</span>
             <span className="text-lg font-bold font-mono text-emerald-400">{conversion.vw}vw</span>
           </div>
           <CopyButton text={`${conversion.vw}vw`} />
@@ -130,7 +130,7 @@ export default function CssUnitConverter() {
 
         <div className="card p-4 bg-surface border border-border rounded-xl flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono text-subtle uppercase block mb-1">Points (pt)</span>
+            <span className="text-[10px] font-mono text-subtle block mb-1">Points (pt)</span>
             <span className="text-lg font-bold font-mono text-amber-400">{conversion.pt}pt</span>
           </div>
           <CopyButton text={`${conversion.pt}pt`} />
@@ -141,16 +141,16 @@ export default function CssUnitConverter() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="card p-4 bg-surface border border-border rounded-xl flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono text-subtle uppercase block mb-1">Tailwind Spacing Equivalent</span>
-            <span className="text-sm font-bold font-mono text-indigo-300">{conversion.tailwindWidth}</span>
+            <span className="text-[10px] font-mono text-subtle block mb-1">Tailwind Spacing Equivalent</span>
+            <span className="text-sm font-bold font-mono text-accent">{conversion.tailwindWidth}</span>
           </div>
           <CopyButton text={conversion.tailwindWidth} />
         </div>
 
         <div className="card p-4 bg-surface border border-border rounded-xl flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono text-subtle uppercase block mb-1">Tailwind Font Size</span>
-            <span className="text-sm font-bold font-mono text-indigo-300">{conversion.tailwindText}</span>
+            <span className="text-[10px] font-mono text-subtle block mb-1">Tailwind Font Size</span>
+            <span className="text-sm font-bold font-mono text-accent">{conversion.tailwindText}</span>
           </div>
           <CopyButton text={conversion.tailwindText} />
         </div>
@@ -159,8 +159,8 @@ export default function CssUnitConverter() {
       {/* ── Fluid Typography clamp() Generator ── */}
       <div className="card p-6 bg-surface border border-border rounded-xl space-y-4">
         <div className="flex items-center justify-between border-b border-border/60 pb-3">
-          <h3 className="text-xs font-mono font-semibold text-bright uppercase tracking-wider flex items-center gap-2">
-            <Maximize2 size={14} className="text-indigo-400" />
+          <h3 className="text-xs font-mono font-semibold text-bright flex items-center gap-2">
+            <Maximize2 size={14} className="text-accent" />
             Fluid Typography & Spacing CSS clamp() Formula Generator
           </h3>
           <CopyButton text={`font-size: ${clampCss};`} />

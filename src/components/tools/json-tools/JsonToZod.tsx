@@ -40,7 +40,7 @@ export default function JsonToZod() {
     <div className="space-y-6">
       <SectionPanel label="JSON to Zod Schema Generator">
         <div className="flex flex-wrap items-center gap-4 mb-4">
-          <label className="flex items-center gap-2 text-xs font-mono text-dim">
+          <label className="flex items-center gap-2 text-xs text-dim">
             <span>Schema Name:</span>
             <input
               type="text"
@@ -54,7 +54,7 @@ export default function JsonToZod() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <label className="block text-xs font-mono text-dim">JSON Input</label>
+            <label className="block text-xs text-dim">JSON Input</label>
             <CodeInput
               value={jsonInput}
               onChange={val => {
@@ -69,7 +69,7 @@ export default function JsonToZod() {
           </div>
 
           <div className="space-y-2">
-            <label className="block text-xs font-mono text-dim">Generated Zod Schema (TypeScript)</label>
+            <label className="block text-xs text-dim">Generated Zod Schema (TypeScript)</label>
             {error ? (
               <ErrorBanner message={error} />
             ) : (

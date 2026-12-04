@@ -56,7 +56,7 @@ function ReadingProgress() {
   return (
     <div className="fixed top-16 left-0 right-0 z-40 h-[3px] bg-border/20 pointer-events-none">
       <div
-        className="h-full bg-gradient-to-r from-accent via-purple-500 to-pink-500 transition-[width] duration-150 ease-out shadow-[0_0_8px_rgba(99,102,241,0.6)]"
+        className="h-full bg-accent transition-[width] duration-150 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>
@@ -157,7 +157,7 @@ function CodeBlock({ code, lang }: { code: string; lang: string }) {
   return (
     <div className="my-6 rounded-xl border border-border bg-[#0b0f17] overflow-hidden shadow-xl">
       <div className="flex items-center justify-between px-4 py-2.5 bg-surface/70 border-b border-border/80 text-xs font-mono text-subtle">
-        <span className="text-accent uppercase text-[11px] font-bold tracking-wider flex items-center gap-1.5">
+        <span className="text-accent text-[11px] font-bold flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-accent/70 inline-block" />
           {lang || 'code'}
         </span>
@@ -206,8 +206,8 @@ function CalloutBlock({
 
   const styles = {
     note: {
-      border: 'border-indigo-500/40 bg-indigo-500/10 text-indigo-400',
-      icon: <Info className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />,
+      border: 'border-transparent bg-accent-soft text-accent',
+      icon: <Info className="w-5 h-5 text-accent shrink-0 mt-0.5" />,
       title: 'Note',
     },
     warning: {
@@ -231,7 +231,7 @@ function CalloutBlock({
     <div className={`my-6 p-4 sm:p-5 rounded-xl border ${styles.border} flex items-start gap-3.5 shadow-sm`}>
       {styles.icon}
       <div className="min-w-0 flex-1">
-        <span className="block font-mono text-xs font-bold uppercase tracking-wider mb-1">
+        <span className="block font-mono text-xs font-bold mb-1">
           {styles.title}
         </span>
         <div
@@ -275,7 +275,7 @@ function TableOfContents({
     <nav className="hidden xl:block sticky top-28 shrink-0 w-64 self-start p-4 rounded-xl border border-border bg-surface/30">
       <div className="flex items-center gap-2 mb-3 pb-2 border-b border-border/60">
         <Bookmark className="w-3.5 h-3.5 text-accent" />
-        <p className="text-[11px] font-mono text-subtle tracking-[0.15em] uppercase font-semibold">
+        <p className="text-[11px] font-semibold text-subtle">
           Table of Contents
         </p>
       </div>
@@ -447,10 +447,10 @@ function RelatedTools({ toolSlugs }: { toolSlugs?: string[] }) {
   if (tools.length === 0) return null
 
   return (
-    <div className="my-8 p-6 rounded-2xl border border-border bg-gradient-to-br from-surface/80 to-surface/40 shadow-lg">
+    <div className="my-8 p-6 rounded-xl bg-surface shadow-soft shadow-soft">
       <div className="flex items-center gap-2 mb-4">
         <Wrench className="w-4 h-4 text-accent" />
-        <h3 className="font-mono text-xs text-bright uppercase tracking-wider font-semibold">
+        <h3 className="font-mono text-xs text-bright font-semibold">
           Interactive Tools Mentioned in This Guide
         </h3>
       </div>
@@ -579,7 +579,7 @@ export default function BlogPost() {
           description="The requested engineering guide could not be found."
           noindex
         />
-        <h1 className="font-display text-4xl text-bright mb-4">ARTICLE NOT FOUND.</h1>
+        <h1 className="font-display text-4xl text-bright mb-4">Article not found.</h1>
         <p className="text-sm font-sans text-dim mb-8">
           The requested engineering guide could not be found.
         </p>
@@ -626,9 +626,8 @@ export default function BlogPost() {
           {/* ── Main Article Column ─────────────────────────────────────────── */}
           <div className="min-w-0 flex-1">
             {/* ── Article Header Card ───────────────────────────────────────── */}
-            <header className="mb-10 rounded-2xl border border-border bg-gradient-to-b from-surface/80 to-surface/40 overflow-hidden shadow-2xl">
-              <div className="h-1 bg-gradient-to-r from-accent via-purple-500 to-pink-500" />
-              <div className="p-6 sm:p-8 lg:p-10">
+            <header className="mb-10 rounded-xl bg-surface shadow-soft overflow-hidden ">
+                            <div className="p-6 sm:p-8 lg:p-10">
                 {/* Meta row */}
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
                   <div className="flex flex-wrap items-center gap-2">
@@ -685,7 +684,7 @@ export default function BlogPost() {
 
             {/* ── Featured Tool Banner if applicable ─────────────────────────── */}
             {post.featuredTool && (
-              <div className="mb-10 p-5 rounded-2xl border border-accent/30 bg-accent/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="mb-10 p-5 rounded-xl border border-accent/30 bg-accent/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 rounded-xl bg-accent text-background shrink-0">
                     <Wrench className="w-5 h-5" />
@@ -716,7 +715,7 @@ export default function BlogPost() {
             <RelatedTools toolSlugs={post.relatedToolSlugs} />
 
             {/* ── Share Bar (Bottom) ──────────────────────────────────────────── */}
-            <div className="mt-12 p-6 rounded-2xl border border-border bg-surface/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="mt-12 p-6 rounded-xl border border-border bg-surface/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-sm font-semibold text-bright mb-1">
                   Enjoyed this technical guide?

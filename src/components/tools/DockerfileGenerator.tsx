@@ -71,8 +71,8 @@ export default function DockerfileGenerator() {
       {/* ── Configuration Card ── */}
       <div className="card p-6 bg-surface border border-border rounded-xl space-y-5">
         <div className="flex items-center justify-between border-b border-border/60 pb-3">
-          <h2 className="text-sm font-mono font-semibold text-bright uppercase tracking-wider flex items-center gap-2">
-            <Container size={15} className="text-indigo-400" />
+          <h2 className="text-sm font-mono font-semibold text-bright flex items-center gap-2">
+            <Container size={15} className="text-accent" />
             Stack & Architecture Preset
           </h2>
         </div>
@@ -86,7 +86,7 @@ export default function DockerfileGenerator() {
               onClick={() => handleStackChange(stk)}
               className={`p-3 text-left rounded-xl border transition-all text-xs font-mono ${
                 stack === stk
-                  ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500 font-semibold shadow-xs'
+                  ? 'bg-accent-soft text-accent border-accent font-semibold shadow-xs'
                   : 'bg-muted/30 text-dim border-border/70 hover:bg-muted/50 hover:text-bright'
               }`}
             >
@@ -98,7 +98,7 @@ export default function DockerfileGenerator() {
         {/* Parameters Row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div>
-            <label htmlFor="base-ver" className="block text-xs font-mono text-subtle mb-1">
+            <label htmlFor="base-ver" className="block text-xs text-subtle mb-1">
               Base Image Tag / Version
             </label>
             <input
@@ -106,12 +106,12 @@ export default function DockerfileGenerator() {
               type="text"
               value={version}
               onChange={(e) => setVersion(e.target.value)}
-              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright focus:outline-none focus:border-accent"
             />
           </div>
 
           <div>
-            <label htmlFor="exp-port" className="block text-xs font-mono text-subtle mb-1">
+            <label htmlFor="exp-port" className="block text-xs text-subtle mb-1">
               Exposed Container Port
             </label>
             <input
@@ -119,19 +119,19 @@ export default function DockerfileGenerator() {
               type="number"
               value={port}
               onChange={(e) => setPort(Number(e.target.value) || 80)}
-              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright focus:outline-none focus:border-accent"
             />
           </div>
 
           <div>
-            <label htmlFor="pkg-mgr" className="block text-xs font-mono text-subtle mb-1">
+            <label htmlFor="pkg-mgr" className="block text-xs text-subtle mb-1">
               Package Manager
             </label>
             <select
               id="pkg-mgr"
               value={packageManager}
               onChange={(e) => setPackageManager(e.target.value)}
-              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright focus:outline-none focus:border-accent"
             >
               {STACK_DEFAULTS[stack].pkgManagers.map((pm) => (
                 <option key={pm} value={pm}>
@@ -149,7 +149,7 @@ export default function DockerfileGenerator() {
               type="checkbox"
               checked={multiStage}
               onChange={(e) => setMultiStage(e.target.checked)}
-              className="rounded border-border bg-muted/40 text-indigo-600 focus:ring-0"
+              className="rounded border-border bg-muted/40 text-accent focus:ring-0"
             />
             <span>Multi-Stage Build (Lean Production Image)</span>
           </label>
@@ -159,7 +159,7 @@ export default function DockerfileGenerator() {
               type="checkbox"
               checked={nonRootUser}
               onChange={(e) => setNonRootUser(e.target.checked)}
-              className="rounded border-border bg-muted/40 text-indigo-600 focus:ring-0"
+              className="rounded border-border bg-muted/40 text-accent focus:ring-0"
             />
             <span>Non-Root User (Least Privilege)</span>
           </label>
@@ -169,7 +169,7 @@ export default function DockerfileGenerator() {
               type="checkbox"
               checked={enableHealthCheck}
               onChange={(e) => setEnableHealthCheck(e.target.checked)}
-              className="rounded border-border bg-muted/40 text-indigo-600 focus:ring-0"
+              className="rounded border-border bg-muted/40 text-accent focus:ring-0"
             />
             <span>HEALTHCHECK Instruction</span>
           </label>
@@ -184,7 +184,7 @@ export default function DockerfileGenerator() {
               type="button"
               onClick={() => setActiveTab('dockerfile')}
               className={`px-3 py-1.5 text-xs font-mono rounded-md transition-all ${
-                activeTab === 'dockerfile' ? 'bg-indigo-600 text-white font-medium shadow-xs' : 'text-dim hover:text-bright'
+                activeTab === 'dockerfile' ? 'bg-accent text-white font-medium shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               Dockerfile
@@ -193,7 +193,7 @@ export default function DockerfileGenerator() {
               type="button"
               onClick={() => setActiveTab('dockerignore')}
               className={`px-3 py-1.5 text-xs font-mono rounded-md transition-all ${
-                activeTab === 'dockerignore' ? 'bg-indigo-600 text-white font-medium shadow-xs' : 'text-dim hover:text-bright'
+                activeTab === 'dockerignore' ? 'bg-accent text-white font-medium shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               .dockerignore
@@ -202,7 +202,7 @@ export default function DockerfileGenerator() {
               type="button"
               onClick={() => setActiveTab('compose')}
               className={`px-3 py-1.5 text-xs font-mono rounded-md transition-all ${
-                activeTab === 'compose' ? 'bg-indigo-600 text-white font-medium shadow-xs' : 'text-dim hover:text-bright'
+                activeTab === 'compose' ? 'bg-accent text-white font-medium shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               docker-compose.yml
@@ -229,7 +229,7 @@ export default function DockerfileGenerator() {
 
       {/* ── Security & Best Practices Linter ── */}
       <div className="card p-5 bg-surface border border-border rounded-xl space-y-3">
-        <h3 className="text-xs font-mono font-semibold text-bright uppercase tracking-wider flex items-center gap-2">
+        <h3 className="text-xs font-mono font-semibold text-bright flex items-center gap-2">
           <ShieldCheck size={15} className="text-emerald-400" />
           Container Best Practices & Security Audit
         </h3>

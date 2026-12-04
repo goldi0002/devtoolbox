@@ -14,8 +14,8 @@ import { Type, Sparkles, Check } from 'lucide-react'
 
 export default function FontPicker() {
   const [open, setOpen] = useState(false)
-  const [sansFont, setSansFont] = useState<SansFontId>('dm-sans')
-  const [monoFont, setMonoFont] = useState<MonoFontId>('jetbrains-mono')
+  const [sansFont, setSansFont] = useState<SansFontId>('system')
+  const [monoFont, setMonoFont] = useState<MonoFontId>('monospace')
   const [activeTab, setActiveTab] = useState<'sans' | 'mono'>('sans')
   const [mounted, setMounted] = useState(false)
   const ref = useRef<HTMLDivElement>(null)

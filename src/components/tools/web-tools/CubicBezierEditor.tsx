@@ -65,7 +65,7 @@ function CoordinateField({ id, label, value, min, max, onCommit }: CoordinateFie
 
   return (
     <div>
-      <label htmlFor={id} className="block text-xs text-dim font-mono mb-1.5">
+      <label htmlFor={id} className="block text-xs text-dim mb-1.5">
         {label}
       </label>
       <input
@@ -298,7 +298,7 @@ export default function CubicBezierEditor() {
                 ))}
               </div>
               <div>
-                <label htmlFor={`${uid}-paste`} className="block text-xs text-dim font-mono mb-1.5">
+                <label htmlFor={`${uid}-paste`} className="block text-xs text-dim mb-1.5">
                   Paste cubic-bezier() or a CSS keyword
                 </label>
                 <input

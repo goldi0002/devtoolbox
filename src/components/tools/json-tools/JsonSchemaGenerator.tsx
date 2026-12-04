@@ -155,9 +155,9 @@ export default function JsonSchemaGenerator() {
       {/* Control bar: Preset selection & Schema Options */}
       <div className="surface-panel p-4 rounded-lg space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-mono text-dim">Presets:</span>
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => {
@@ -212,7 +212,7 @@ export default function JsonSchemaGenerator() {
         {/* Configuration options grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <div>
-            <label className="block text-[11px] font-mono text-dim mb-1">Schema Draft</label>
+            <label className="block text-[11px] text-dim mb-1">Schema Draft</label>
             <select
               value={draft}
               onChange={e => setDraft(e.target.value as SchemaDraft)}
@@ -225,7 +225,7 @@ export default function JsonSchemaGenerator() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-mono text-dim mb-1">Required Fields</label>
+            <label className="block text-[11px] text-dim mb-1">Required Fields</label>
             <select
               value={requiredMode}
               onChange={e => setRequiredMode(e.target.value as RequiredMode)}
@@ -238,7 +238,7 @@ export default function JsonSchemaGenerator() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-mono text-dim mb-1">Format Detection</label>
+            <label className="block text-[11px] text-dim mb-1">Format Detection</label>
             <div className="flex items-center gap-2 h-9">
               <label className="flex items-center gap-1.5 text-bright cursor-pointer">
                 <input
@@ -253,7 +253,7 @@ export default function JsonSchemaGenerator() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-mono text-dim mb-1">Strict Properties</label>
+            <label className="block text-[11px] text-dim mb-1">Strict Properties</label>
             <div className="flex items-center gap-2 h-9">
               <label className="flex items-center gap-1.5 text-bright cursor-pointer">
                 <input

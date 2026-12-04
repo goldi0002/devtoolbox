@@ -102,21 +102,20 @@ export default function Privacy() {
       {/* ── Header ─────────────────────────────────────────────────────────── */}
       <section className="relative mb-20 pt-4">
         {/* Ambient glow */}
-        <div className="absolute top-0 right-1/4 w-[450px] h-[220px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />
 
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-indigo-500/20 bg-indigo-500/10 text-indigo-400 text-[11px] font-mono font-medium mb-6 shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-transparent bg-accent-soft text-accent text-[11px] font-medium mb-6 shadow-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
             Privacy Architecture
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-12 items-end">
           <div>
-            <h1 className="font-display text-[clamp(2.8rem,9vw,6.5rem)] leading-[0.9] mb-6 tracking-tight">
-              <span className="text-bright">YOUR DATA</span><br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-400 to-cyan-400">STAYS</span>
-              <span className="text-bright"> YOURS.</span>
+            <h1 className="font-display text-[clamp(2.5rem,6vw,4rem)] leading-[1.05] mb-6">
+              <span className="text-bright">Your data</span>{' '}
+              <span className="text-accent">stays</span>
+              <span className="text-bright"> yours.</span>
             </h1>
             <p className="text-dim font-sans text-base sm:text-lg leading-relaxed max-w-xl">
               ToolBox4Devs is designed from first principles around complete client-side isolation. No accounts, zero analytics, and zero telemetry. Here is our plain-English commitment to your security.
@@ -124,10 +123,10 @@ export default function Privacy() {
           </div>
 
           {/* Last updated & Badge */}
-          <div className="p-5 rounded-2xl border border-border bg-surface/60 backdrop-blur-md text-left lg:text-right shadow-sm">
-            <div className="text-[10px] font-mono text-muted uppercase tracking-wider mb-1">Last updated</div>
-            <div className="font-mono text-xs text-bright font-semibold mb-3">{WEB_INFO.PRIVACY_POLICY_LAST_UPDATED}</div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[11px] font-mono font-medium">
+          <div className="p-5 rounded-xl border border-border bg-surface/60 backdrop-blur-md text-left lg:text-right shadow-sm">
+            <div className="text-[10px] text-muted mb-1">Last updated</div>
+            <div className="text-xs text-bright font-semibold mb-3">{WEB_INFO.PRIVACY_POLICY_LAST_UPDATED}</div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-soft border border-transparent text-accent text-[11px] font-medium">
               ● 100% Client-Side
             </span>
           </div>
@@ -144,11 +143,11 @@ export default function Privacy() {
         ].map((item) => {
           const Icon = item.icon
           return (
-            <div key={item.title} className="p-6 rounded-2xl border border-border bg-surface/50 hover:border-indigo-500/30 transition-all shadow-sm group">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <div key={item.title} className="p-6 rounded-xl border border-border bg-surface/50 hover:border-transparent transition-all shadow-sm group">
+              <div className="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <Icon size={20} />
               </div>
-              <h3 className="text-xs font-mono font-bold text-bright mb-2">{item.title}</h3>
+              <h3 className="text-xs font-bold text-bright mb-2">{item.title}</h3>
               <p className="text-xs font-sans text-subtle leading-relaxed">{item.desc}</p>
             </div>
           )
@@ -156,12 +155,12 @@ export default function Privacy() {
       </section>
 
       {/* ── Verification Step-by-Step ───────────────────────────────────────── */}
-      <section className="mb-20 p-6 sm:p-8 rounded-2xl border border-border bg-surface/50 backdrop-blur-md shadow-md">
+      <section className="mb-20 p-6 sm:p-8 rounded-xl border border-border bg-surface/50 backdrop-blur-md shadow-md">
         <div className="flex items-center gap-2.5 mb-2">
-          <Terminal size={20} className="text-indigo-400" />
+          <Terminal size={20} className="text-accent" />
           <h2 className="font-display text-xl sm:text-2xl text-bright">HOW TO VERIFY IN 60 SECONDS</h2>
         </div>
-        <p className="text-xs font-mono text-dim mb-6">
+        <p className="text-xs text-dim mb-6">
           Don't just take our word for it. You can independently verify our no-requests-by-default promise using your browser developer tools:
         </p>
 
@@ -169,10 +168,10 @@ export default function Privacy() {
           {AUDIT_STEPS.map((step) => (
             <div key={step.step} className="p-5 rounded-xl border border-border bg-surface/80 shadow-sm">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono font-bold text-indigo-400 px-2 py-0.5 rounded bg-indigo-500/10">STEP {step.step}</span>
-                <CheckCircle2 size={16} className="text-indigo-400/70" />
+                <span className="text-xs font-bold text-accent px-2 py-0.5 rounded bg-accent-soft">STEP {step.step}</span>
+                <CheckCircle2 size={16} className="text-accent/70" />
               </div>
-              <h3 className="text-xs font-mono font-semibold text-bright mb-1.5">{step.title}</h3>
+              <h3 className="text-xs font-semibold text-bright mb-1.5">{step.title}</h3>
               <p className="text-xs font-sans text-subtle leading-relaxed">{step.desc}</p>
             </div>
           ))}
@@ -188,7 +187,7 @@ export default function Privacy() {
           >
             {/* Left */}
             <div className="lg:pt-1">
-              <span className="text-xs font-mono font-bold text-indigo-400 mb-2 inline-block px-2.5 py-1 rounded bg-indigo-500/10">{section.num}</span>
+              <span className="text-xs font-bold text-accent mb-2 inline-block px-2.5 py-1 rounded bg-accent-soft">{section.num}</span>
               <h2 className="font-display text-xl text-bright leading-tight">{section.title}</h2>
             </div>
 
@@ -202,9 +201,9 @@ export default function Privacy() {
                 <div className="flex flex-wrap gap-3 pt-4">
                   <a
                     href="mailto:privacy@toolbox4devs.com"
-                    className="inline-flex items-center gap-2.5 px-4 py-2.5 border border-border hover:border-indigo-500/40 text-xs font-mono text-dim hover:text-bright transition-all rounded-xl bg-surface/80 shadow-sm"
+                    className="inline-flex items-center gap-2.5 px-4 py-2.5 border border-border hover:border-transparent text-xs text-dim hover:text-bright transition-all rounded-xl bg-surface/80 shadow-sm"
                   >
-                    <svg className="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg className="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <rect x="2" y="4" width="20" height="16" rx="2" />
                       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                     </svg>
@@ -219,16 +218,16 @@ export default function Privacy() {
 
       {/* ── Explore CTA ────────────────────────────────────────────────────── */}
       <section className="border-t border-border pt-16">
-        <div className="p-8 rounded-2xl border border-border bg-surface/50 shadow-md backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="p-8 rounded-xl border border-border bg-surface/50 shadow-md backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <h2 className="font-display text-2xl text-bright mb-1.5">SAFE & PRIVATE BY DESIGN</h2>
-            <p className="text-xs font-mono text-subtle">
+            <h2 className="font-display text-2xl text-bright mb-1.5">Safe & private by design</h2>
+            <p className="text-xs text-subtle">
               Browse all {tools.length} utilities running 100% in your browser. Zero telemetry.
             </p>
           </div>
           <Link
             to="/tools"
-            className="btn-primary text-xs font-mono px-6 py-3 whitespace-nowrap flex items-center gap-2.5 shrink-0 shadow-sm"
+            className="btn-primary text-xs px-6 py-3 whitespace-nowrap flex items-center gap-2.5 shrink-0 shadow-sm"
           >
             <span>Explore All Tools</span>
             <ArrowRight size={14} />

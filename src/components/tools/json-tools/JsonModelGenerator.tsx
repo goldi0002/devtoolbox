@@ -63,7 +63,7 @@ export default function JsonModelGenerator() {
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1">
-            <label className="block text-xs text-dim font-mono mb-1.5">Model / Struct Name</label>
+            <label className="block text-xs text-dim mb-1.5">Model / Struct Name</label>
             <input
               value={className}
               onChange={e => setClassName(e.target.value)}
@@ -78,7 +78,7 @@ export default function JsonModelGenerator() {
         </div>
 
         <div>
-          <label className="block text-xs text-dim font-mono mb-1.5 flex justify-between items-center">
+          <label className="block text-xs text-dim mb-1.5 flex justify-between items-center">
             <span>JSON Input</span>
             <button
               onClick={() => setInput(SAMPLE_JSON)}

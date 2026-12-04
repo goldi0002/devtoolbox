@@ -255,7 +255,7 @@ export default function WebhookSignatureVerifier() {
                       containerClassName="w-48"
                       showClearButton={false}
                     />
-                    <label className="flex items-center gap-2 text-xs font-mono text-dim cursor-pointer pb-2">
+                    <label className="flex items-center gap-2 text-xs text-dim cursor-pointer pb-2">
                       <input
                         type="checkbox"
                         checked={ignoreTolerance}

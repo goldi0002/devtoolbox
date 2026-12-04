@@ -236,7 +236,7 @@ export default function JsonToSql() {
           <div className="flex flex-wrap items-center gap-4">
             {/* Table Name */}
             <div>
-              <label className="block text-[11px] font-mono text-dim mb-1 font-medium">Table Name</label>
+              <label className="block text-[11px] text-dim mb-1 font-medium">Table Name</label>
               <input
                 type="text"
                 value={tableName}
@@ -248,7 +248,7 @@ export default function JsonToSql() {
 
             {/* Dialect Selector */}
             <div>
-              <label className="block text-[11px] font-mono text-dim mb-1 font-medium">SQL Dialect</label>
+              <label className="block text-[11px] text-dim mb-1 font-medium">SQL Dialect</label>
               <select
                 value={dialect}
                 onChange={(e) => setDialect(e.target.value as SqlDialect)}

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import ClientOnly from '../../ClientOnly'
 import ToolLayout from '../../ToolLayout'
 import OutputPanel from '../../ui/OutputPanel'
 import StatCard from '../../ui/StatCard'
@@ -277,7 +278,7 @@ function formatLines(records: Record<string, string>[], dataType: DataType): str
   }).join('\n')
 }
 
-export default function FakerDataGenerator() {
+function FakerDataGeneratorInner() {
   const [count, setCount] = useState(5)
   const [dataType, setDataType] = useState<DataType>('all')
   const [format, setFormat] = useState<OutputFormat>('json')
@@ -309,7 +310,7 @@ export default function FakerDataGenerator() {
         {/* Controls */}
         <div className="card space-y-4 bg-surface/40 border border-border/80">
           <div className="flex items-center justify-between border-b border-border/40 pb-2">
-            <h3 className="text-xs font-semibold font-mono text-dim tracking-wider uppercase">
+            <h3 className="text-xs font-semibold font-mono text-dim">
               Generation Settings
             </h3>
             <button
@@ -326,7 +327,7 @@ export default function FakerDataGenerator() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Count */}
             <div>
-              <label className="block text-xs font-mono text-dim mb-1.5">Records (1–100)</label>
+              <label className="block text-xs text-dim mb-1.5">Records (1–100)</label>
               <input
                 type="number"
                 min={1}
@@ -342,7 +343,7 @@ export default function FakerDataGenerator() {
 
             {/* Data Type */}
             <div className="sm:col-span-2">
-              <label className="block text-xs font-mono text-dim mb-1.5">Data Type</label>
+              <label className="block text-xs text-dim mb-1.5">Data Type</label>
               <div className="flex flex-wrap gap-1.5">
                 <ToggleGroup options={DATA_TYPE_OPTIONS} value={dataType} onChange={setDataType} />
               </div>
@@ -351,7 +352,7 @@ export default function FakerDataGenerator() {
 
           {/* Format */}
           <div>
-            <label className="block text-xs font-mono text-dim mb-1.5">Output Format</label>
+            <label className="block text-xs text-dim mb-1.5">Output Format</label>
             <div className="flex gap-1.5">
               <ToggleGroup options={FORMAT_OPTIONS} value={format} onChange={setFormat} />
             </div>
@@ -401,5 +402,14 @@ export default function FakerDataGenerator() {
         />
       </div>
     </ToolLayout>
+  )
+}
+
+/** Rendered on the client only: initial state depends on the current time or random values. */
+export default function FakerDataGenerator() {
+  return (
+    <ClientOnly>
+      <FakerDataGeneratorInner />
+    </ClientOnly>
   )
 }

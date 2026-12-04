@@ -70,7 +70,7 @@ export default function XmlFormatter() {
           <button onClick={clear} className="btn-ghost">Clear</button>
 
           <div className="flex items-center gap-2 ml-auto">
-            <label className="text-xs font-mono text-subtle">indent</label>
+            <label className="text-xs text-subtle">indent</label>
             <select
               value={indentSize}
               onChange={e => setIndentSize(Number(e.target.value))}
@@ -90,7 +90,7 @@ export default function XmlFormatter() {
         </div>
 
         <div>
-          <label className="block text-xs text-dim font-mono mb-1.5">XML Input</label>
+          <label className="block text-xs text-dim mb-1.5">XML Input</label>
           <CodeBlock
             code={input}
             language="xml"

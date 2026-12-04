@@ -69,7 +69,7 @@ export default function HexConverter() {
         </div>
 
         <div>
-          <label className="block text-xs text-dim font-mono mb-1.5">{mode === 'text-to-hex' ? 'Text Input' : 'Hex Input'}</label>
+          <label className="block text-xs text-dim mb-1.5">{mode === 'text-to-hex' ? 'Text Input' : 'Hex Input'}</label>
           <CodeBlock
             code={input}
             language="text"
@@ -86,7 +86,7 @@ export default function HexConverter() {
 
         {output && (
           <div>
-            <label className="block text-xs text-dim font-mono mb-1.5">{mode === 'text-to-hex' ? 'Hex Output' : 'Text Output'}</label>
+            <label className="block text-xs text-dim mb-1.5">{mode === 'text-to-hex' ? 'Hex Output' : 'Text Output'}</label>
             <CodeBlock
               code={output}
               language="text"

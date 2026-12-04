@@ -88,7 +88,7 @@ export default function HttpHeaderParser() {
 
         <div className="border border-border rounded p-4 bg-surface">
           <div className="flex items-center justify-between gap-3 mb-2">
-            <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle">JSON view</div>
+            <div className="text-[10px] font-mono tracking-[0.16em] text-subtle">JSON view</div>
             <CopyButton text={JSON.stringify(parsed.json, null, 2)} />
           </div>
           <pre className="text-xs font-mono text-dim whitespace-pre-wrap break-all">{JSON.stringify(parsed.json, null, 2)}</pre>

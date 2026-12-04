@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
+import ClientOnly from '../../ClientOnly'
 import ToolLayout from '../../ToolLayout'
 import { tools } from '../../../tools/registry'
 import {
@@ -241,7 +242,7 @@ const PRESETS = [
   { label: 'Moon Landing (1969-07-20)', date: '1969-07-20', time: '20:17' },
 ]
 
-export default function AgeCalculator() {
+function AgeCalculatorInner() {
   const [birthDate, setBirthDate] = useState('1995-06-15')
   const [birthTime, setBirthTime] = useState('09:30')
   const [liveTicker, setLiveTicker] = useState(true)
@@ -308,7 +309,7 @@ export default function AgeCalculator() {
         <div className="p-4 bg-surface border border-border rounded-xl space-y-4 shadow-sm">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-xs font-mono text-dim mb-1 font-medium">
+              <label className="block text-xs text-dim mb-1 font-medium">
                 Date of Birth (DOB)
               </label>
               <input
@@ -320,7 +321,7 @@ export default function AgeCalculator() {
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-dim mb-1 font-medium">
+              <label className="block text-xs text-dim mb-1 font-medium">
                 Time of Birth (Optional)
               </label>
               <input
@@ -332,7 +333,7 @@ export default function AgeCalculator() {
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-dim mb-1 font-medium">
+              <label className="block text-xs text-dim mb-1 font-medium">
                 Compare Against
               </label>
               <div className="flex items-center gap-2 h-9.5">
@@ -363,7 +364,7 @@ export default function AgeCalculator() {
 
             {useCustomCompare ? (
               <div>
-                <label className="block text-xs font-mono text-dim mb-1 font-medium">
+                <label className="block text-xs text-dim mb-1 font-medium">
                   Custom Target Date
                 </label>
                 <input
@@ -375,7 +376,7 @@ export default function AgeCalculator() {
               </div>
             ) : (
               <div className="flex items-end pb-1">
-                <label className="flex items-center gap-2 cursor-pointer text-xs font-mono text-dim hover:text-bright select-none">
+                <label className="flex items-center gap-2 cursor-pointer text-xs text-dim hover:text-bright select-none">
                   <input
                     type="checkbox"
                     checked={liveTicker}
@@ -410,7 +411,7 @@ export default function AgeCalculator() {
               {/* Dynamic Live Units Grid */}
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 pt-2">
                 <div className="p-3 bg-bg/80 border border-border/80 rounded-xl text-center">
-                  <span className="text-2xl sm:text-3xl font-mono font-bold text-indigo-400 block">{stats.years}</span>
+                  <span className="text-2xl sm:text-3xl font-mono font-bold text-accent block">{stats.years}</span>
                   <span className="text-[11px] font-mono text-dim">Years</span>
                 </div>
                 <div className="p-3 bg-bg/80 border border-border/80 rounded-xl text-center">
@@ -426,7 +427,7 @@ export default function AgeCalculator() {
                   <span className="text-[11px] font-mono text-dim">Hours</span>
                 </div>
                 <div className="p-3 bg-bg/80 border border-border/80 rounded-xl text-center">
-                  <span className="text-2xl sm:text-3xl font-mono font-bold text-purple-400 block">{stats.minutes}</span>
+                  <span className="text-2xl sm:text-3xl font-mono font-bold text-accent block">{stats.minutes}</span>
                   <span className="text-[11px] font-mono text-dim">Minutes</span>
                 </div>
                 <div className="p-3 bg-bg/80 border border-accent/40 rounded-xl text-center bg-accent/5">
@@ -471,7 +472,7 @@ export default function AgeCalculator() {
 
               {/* Astrological & Birth Day Insights */}
               <div className="p-5 bg-surface border border-border rounded-xl space-y-3">
-                <div className="flex items-center gap-2 text-indigo-400">
+                <div className="flex items-center gap-2 text-accent">
                   <Compass size={18} />
                   <h4 className="text-sm font-mono font-bold text-bright">Birth Astrological Profile</h4>
                 </div>
@@ -482,7 +483,7 @@ export default function AgeCalculator() {
                   </div>
                   <div className="p-2.5 bg-bg border border-border/70 rounded-lg">
                     <span className="text-[10px] text-dim block mb-1">Western Zodiac</span>
-                    <span className="text-xs font-bold text-purple-400">{stats.zodiacSign}</span>
+                    <span className="text-xs font-bold text-accent">{stats.zodiacSign}</span>
                   </div>
                   <div className="p-2.5 bg-bg border border-border/70 rounded-lg">
                     <span className="text-[10px] text-dim block mb-1">Chinese Zodiac</span>
@@ -508,7 +509,7 @@ export default function AgeCalculator() {
                 </div>
                 <div className="p-3 bg-bg border border-border/70 rounded-lg">
                   <span className="text-dim block text-[11px]">Total Weeks</span>
-                  <span className="text-base font-bold text-indigo-400">{stats.totalWeeks.toLocaleString()}</span>
+                  <span className="text-base font-bold text-accent">{stats.totalWeeks.toLocaleString()}</span>
                 </div>
                 <div className="p-3 bg-bg border border-border/70 rounded-lg">
                   <span className="text-dim block text-[11px]">Total Hours</span>
@@ -520,7 +521,7 @@ export default function AgeCalculator() {
                 </div>
                 <div className="p-3 bg-bg border border-border/70 rounded-lg sm:col-span-2">
                   <span className="text-dim block text-[11px]">Total Seconds</span>
-                  <span className="text-base font-bold text-purple-400">{stats.totalSeconds.toLocaleString()}</span>
+                  <span className="text-base font-bold text-accent">{stats.totalSeconds.toLocaleString()}</span>
                 </div>
                 <div className="p-3 bg-bg border border-border/70 rounded-lg sm:col-span-2">
                   <span className="text-dim block text-[11px]">Total Milliseconds</span>
@@ -548,7 +549,7 @@ export default function AgeCalculator() {
                   </div>
                   <div className="flex items-center justify-between p-2.5 bg-bg border border-border/70 rounded-lg">
                     <span className="text-dim">Estimated Sleep Time (~8 hrs/day):</span>
-                    <span className="font-bold text-indigo-400">{stats.sleepHours.toLocaleString()} hours</span>
+                    <span className="font-bold text-accent">{stats.sleepHours.toLocaleString()} hours</span>
                   </div>
                   <div className="p-2.5 bg-bg border border-border/70 rounded-lg space-y-1.5">
                     <div className="flex justify-between text-dim">
@@ -629,5 +630,14 @@ export default function AgeCalculator() {
         )}
       </div>
     </ToolLayout>
+  )
+}
+
+/** Rendered on the client only: initial state depends on the current time or random values. */
+export default function AgeCalculator() {
+  return (
+    <ClientOnly>
+      <AgeCalculatorInner />
+    </ClientOnly>
   )
 }

@@ -108,12 +108,12 @@ export default function TomlJsonYamlConverter() {
           {to === 'toml' ? (
             <span className="text-xs font-mono text-dim pb-2">TOML output has a fixed layout.</span>
           ) : (
-            <label className="flex items-center gap-2 text-xs font-mono text-dim pb-1.5">
+            <label className="flex items-center gap-2 text-xs text-dim pb-1.5">
               <span>Indentation</span>
               <select
                 value={indent}
                 onChange={e => setIndent(Number(e.target.value))}
-                className="bg-bg border border-border text-bright rounded px-2 py-1 text-xs outline-none focus:border-indigo-500"
+                className="bg-bg border border-border text-bright rounded px-2 py-1 text-xs outline-none focus:border-accent"
               >
                 <option value={2}>2 spaces</option>
                 <option value={4}>4 spaces</option>

@@ -45,7 +45,7 @@ export default function StringEscaper() {
               type="button"
               onClick={() => setMode('escape')}
               className={`px-4 py-1.5 text-xs font-mono font-medium rounded-md transition-all ${
-                mode === 'escape' ? 'bg-indigo-600 text-white shadow-xs' : 'text-dim hover:text-bright'
+                mode === 'escape' ? 'bg-accent text-white shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               Escape String
@@ -54,7 +54,7 @@ export default function StringEscaper() {
               type="button"
               onClick={() => setMode('unescape')}
               className={`px-4 py-1.5 text-xs font-mono font-medium rounded-md transition-all ${
-                mode === 'unescape' ? 'bg-indigo-600 text-white shadow-xs' : 'text-dim hover:text-bright'
+                mode === 'unescape' ? 'bg-accent text-white shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               Unescape String
@@ -69,7 +69,7 @@ export default function StringEscaper() {
                   type="checkbox"
                   checked={preserveNewlines}
                   onChange={(e) => setPreserveNewlines(e.target.checked)}
-                  className="rounded border-border bg-muted/40 text-indigo-600 focus:ring-0"
+                  className="rounded border-border bg-muted/40 text-accent focus:ring-0"
                 />
                 <span>Preserve Real Newlines</span>
               </label>
@@ -80,7 +80,7 @@ export default function StringEscaper() {
                     type="checkbox"
                     checked={escapeUnicode}
                     onChange={(e) => setEscapeUnicode(e.target.checked)}
-                    className="rounded border-border bg-muted/40 text-indigo-600 focus:ring-0"
+                    className="rounded border-border bg-muted/40 text-accent focus:ring-0"
                   />
                   <span>Escape Non-ASCII (\uXXXX)</span>
                 </label>
@@ -98,7 +98,7 @@ export default function StringEscaper() {
               onClick={() => setFormat(f.id)}
               className={`px-3 py-1.5 text-xs font-mono rounded-lg border transition-all ${
                 format === f.id
-                  ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/50 font-semibold'
+                  ? 'bg-accent-soft text-accent border-accent font-semibold'
                   : 'bg-muted/30 text-dim border-border/60 hover:bg-muted/60 hover:text-bright'
               }`}
             >
@@ -128,14 +128,14 @@ export default function StringEscaper() {
             onChange={(e) => setInput(e.target.value)}
             rows={10}
             placeholder="Type or paste text to escape/unescape..."
-            className="w-full flex-1 p-3 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright placeholder:text-subtle focus:outline-none focus:border-indigo-500 transition-all resize-y"
+            className="w-full flex-1 p-3 bg-muted/40 border border-border rounded-lg font-mono text-xs text-bright placeholder:text-subtle focus:outline-none focus:border-accent transition-all resize-y"
           />
         </div>
 
         {/* Output Textarea */}
         <div className="card p-4 bg-surface border border-border rounded-xl flex flex-col">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-mono text-indigo-400 font-medium">
+            <span className="text-xs font-mono text-accent font-medium">
               {mode === 'escape' ? `Escaped Result (${format.toUpperCase()})` : 'Unescaped Result'}
             </span>
             <CopyButton text={output} />

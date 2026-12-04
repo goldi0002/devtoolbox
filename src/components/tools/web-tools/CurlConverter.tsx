@@ -391,7 +391,7 @@ export default function CurlConverter() {
 
         {/* Target Language Selection Tabs */}
         <div>
-          <label className="block text-xs font-mono text-subtle mb-2">Target Code Language:</label>
+          <label className="block text-xs text-subtle mb-2">Target Code Language:</label>
           <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-surface border border-border rounded-xl">
             {[
               { id: 'js-fetch', label: 'JavaScript (Fetch)' },
@@ -407,7 +407,7 @@ export default function CurlConverter() {
                 onClick={() => setTargetLang(lang.id as TargetLanguage)}
                 className={`px-3 py-1.5 text-xs font-mono rounded-lg transition-all ${
                   targetLang === lang.id
-                    ? 'bg-indigo-600 text-white font-semibold shadow-xs'
+                    ? 'bg-accent text-white font-semibold shadow-xs'
                     : 'text-dim hover:text-bright hover:bg-muted/40'
                 }`}
               >

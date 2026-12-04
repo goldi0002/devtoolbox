@@ -88,7 +88,7 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
   test('tools index page categorizes and filters utilities', async ({ page }) => {
     const dataFilter = page.getByRole('button', { name: /Data/i }).first();
     await gotoHydrated(page, '/tools', dataFilter);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('ALL');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/all/i);
 
     // Filter by Data Tools
     await expect(dataFilter).toBeVisible();
@@ -1199,28 +1199,21 @@ test.describe('Privacy and offline behaviour', () => {
     });
   });
 
-  test('fonts are self-hosted: loaded faces and same-origin font requests', async ({ page, baseURL }) => {
+  test('fonts are self-hosted: no font requests by default, same-origin when a font is chosen', async ({ page, baseURL }) => {
     const appOrigin = new URL(baseURL!).origin;
     const fontRequests: string[] = [];
-    page.on('request', (req) => {
+    const recordFonts = (req: { resourceType(): string; url(): string }) => {
       if (req.resourceType() === 'font') fontRequests.push(req.url());
-    });
+    };
+    page.on('request', recordFonts);
     await gotoHydrated(page, '/cidr-calculator', page.locator('#cidr-input'));
-    await page.evaluate(() =>
-      Promise.all(['40px "Bebas Neue"', '16px "DM Sans"', '16px "JetBrains Mono"'].map((f) => document.fonts.load(f)))
-    );
-    for (const family of ['Bebas Neue', 'DM Sans', 'JetBrains Mono']) {
-      await expect
-        .poll(() =>
-          page.evaluate(
-            (fam) => [...document.fonts].some((f) => f.family.replace(/"/g, '') === fam && f.status === 'loaded'),
-            family
-          )
-        )
-        .toBe(true);
-      expect(await page.evaluate((fam) => document.fonts.check(`16px "${fam}"`), family)).toBe(true);
-    }
-    expect(fontRequests.length).toBeGreaterThan(0);
+    // The default fonts are the operating system's, so nothing is downloaded.
+    expect(fontRequests).toEqual([]);
+
+    // Choosing a bundled font fetches it from our own origin, never from a font CDN.
+    await page.evaluate(() => localStorage.setItem('font_sans', 'inter'));
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect.poll(() => fontRequests.length).toBeGreaterThan(0);
     expect(fontRequests.filter((u) => new URL(u).origin !== appOrigin)).toEqual([]);
   });
 

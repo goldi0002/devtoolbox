@@ -136,11 +136,11 @@ const MODEL_SPECS: ModelSpec[] = [
 // Alternating pastel visual highlight colors for tokens
 const TOKEN_COLORS = [
   'bg-sky-500/15 text-sky-300 border-sky-500/25',
-  'bg-purple-500/15 text-purple-300 border-purple-500/25',
+  'bg-accent-soft text-accent border-accent',
   'bg-emerald-500/15 text-emerald-300 border-emerald-500/25',
   'bg-amber-500/15 text-amber-300 border-amber-500/25',
   'bg-pink-500/15 text-pink-300 border-pink-500/25',
-  'bg-indigo-500/15 text-indigo-300 border-indigo-500/25',
+  'bg-accent-soft text-accent border-accent',
   'bg-teal-500/15 text-teal-300 border-teal-500/25',
   'bg-rose-500/15 text-rose-300 border-rose-500/25'
 ]
@@ -247,7 +247,7 @@ export default function AiTokenCounter() {
         {/* Model Selection Row */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <div className="md:col-span-4 space-y-1.5">
-            <label className="text-xs font-mono text-dim tracking-wide uppercase">Select Encoder Model</label>
+            <label className="text-xs text-dim tracking-wide">Select Encoder Model</label>
             <select
               value={selectedModelId}
               onChange={e => setSelectedModelId(e.target.value)}
@@ -323,12 +323,12 @@ export default function AiTokenCounter() {
                   value={inputText}
                   onChange={e => setInputText(e.target.value)}
                   placeholder="Paste your prompt, markdown, code blocks, or JSON payload here to analyze..."
-                  className="w-full h-80 bg-[#0c0c0e] text-xs font-mono text-bright p-4 rounded-lg border border-border/80 focus:border-accent focus:ring-1 focus:ring-accent outline-none resize-none leading-relaxed"
+                  className="w-full h-80 bg-bg text-xs font-mono text-bright p-4 rounded-lg border border-border/80 focus:border-accent focus:ring-1 focus:ring-accent outline-none resize-none leading-relaxed"
                 />
 
                 {/* Fast Presets Options */}
                 <div>
-                  <div className="text-[10px] font-mono text-dim tracking-wider uppercase mb-1.5">Load Template Presets</div>
+                  <div className="text-[10px] font-mono text-dim mb-1.5">Load Template Presets</div>
                   <div className="flex flex-wrap gap-1.5">
                     {SAMPLE_PROMPTS.map((preset, idx) => (
                       <button
@@ -351,7 +351,7 @@ export default function AiTokenCounter() {
             <SectionPanel title="Visual Token Highlighter">
               <div className="space-y-4">
                 {/* Highlight Panel wrapper */}
-                <div className="w-full h-80 overflow-y-auto bg-[#0c0c0e] border border-border/80 rounded-lg p-4 font-mono text-xs select-text leading-relaxed whitespace-pre-wrap break-all">
+                <div className="w-full h-80 overflow-y-auto bg-bg border border-border/80 rounded-lg p-4 font-mono text-xs select-text leading-relaxed whitespace-pre-wrap break-all">
                   {tokenAnalysis.tokensList.length > 0 ? (
                     tokenAnalysis.tokensList.map((token, index) => {
                       const colorClass = TOKEN_COLORS[index % TOKEN_COLORS.length]
@@ -377,16 +377,16 @@ export default function AiTokenCounter() {
                 <div className="card bg-surface/30 border border-border/80 space-y-2.5">
                   <div className="flex items-center gap-1.5 border-b border-border/30 pb-2">
                     <Coins className="w-4 h-4 text-accent" />
-                    <h4 className="text-xs font-semibold font-mono text-dim tracking-wide uppercase">Estimated API Costs</h4>
+                    <h4 className="text-xs font-semibold font-mono text-dim tracking-wide">Estimated API Costs</h4>
                   </div>
                   <div className="grid grid-cols-2 gap-4 text-xs font-sans">
                     <div className="space-y-1">
-                      <div className="text-[10px] font-mono text-muted uppercase">Input Cost</div>
+                      <div className="text-[10px] font-mono text-muted">Input Cost</div>
                       <div className="text-sm font-bold text-bright">{pricingStats.inputCostFormatted}</div>
                       <div className="text-[9px] text-dim">${activeModel.inputCostPerM} per 1M tokens</div>
                     </div>
                     <div className="space-y-1">
-                      <div className="text-[10px] font-mono text-muted uppercase">Output Cost</div>
+                      <div className="text-[10px] font-mono text-muted">Output Cost</div>
                       <div className="text-sm font-bold text-bright">{pricingStats.outputCostFormatted}</div>
                       <div className="text-[9px] text-dim">${activeModel.outputCostPerM} per 1M tokens</div>
                     </div>
@@ -403,7 +403,7 @@ export default function AiTokenCounter() {
             <div className="overflow-x-auto border border-border/60 rounded-lg max-h-72 overflow-y-auto no-scrollbar">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-border bg-surface/60 text-[10px] font-mono uppercase text-dim tracking-wider">
+                  <tr className="border-b border-border bg-surface/60 text-[10px] font-mono text-dim">
                     <th className="py-2.5 px-4 font-semibold">Index</th>
                     <th className="py-2.5 px-4 font-semibold">Visual Segment</th>
                     <th className="py-2.5 px-4 font-semibold">Character Length</th>

@@ -197,7 +197,7 @@ export default function CertificateDecoder() {
                 )}
               </div>
               <div>
-                <span className="text-[10px] font-mono text-muted uppercase tracking-wider block">
+                <span className="text-[10px] text-muted block">
                   Certificate Status
                 </span>
                 <span
@@ -221,7 +221,7 @@ export default function CertificateDecoder() {
                 <Calendar className="w-5 h-5" />
               </div>
               <div className="truncate">
-                <span className="text-[10px] font-mono text-muted uppercase tracking-wider block">
+                <span className="text-[10px] text-muted block">
                   Valid From (Not Before)
                 </span>
                 <span className="text-xs font-medium text-bright block truncate font-mono">
@@ -239,7 +239,7 @@ export default function CertificateDecoder() {
                 <Calendar className="w-5 h-5" />
               </div>
               <div className="truncate">
-                <span className="text-[10px] font-mono text-muted uppercase tracking-wider block">
+                <span className="text-[10px] text-muted block">
                   Valid To (Not After)
                 </span>
                 <span className="text-xs font-medium text-bright block truncate font-mono">

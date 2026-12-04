@@ -74,7 +74,7 @@ export default function CsvToMarkdown() {
           <button onClick={process} className="btn-primary">Convert</button>
           <button onClick={clear} className="btn-ghost">Clear</button>
 
-          <label className="flex items-center gap-2 ml-4 text-xs font-mono text-subtle cursor-pointer">
+          <label className="flex items-center gap-2 ml-4 text-xs text-subtle cursor-pointer">
             <input
               type="checkbox"
               checked={hasHeaders}
@@ -93,7 +93,7 @@ export default function CsvToMarkdown() {
         </div>
 
         <div>
-          <label className="block text-xs text-dim font-mono mb-1.5">CSV / TSV Input</label>
+          <label className="block text-xs text-dim mb-1.5">CSV / TSV Input</label>
           <CodeBlock
             code={input}
             language="text"

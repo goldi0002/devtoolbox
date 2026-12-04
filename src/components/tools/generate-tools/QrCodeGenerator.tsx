@@ -690,7 +690,7 @@ export default function QrCodeGenerator() {
               {/* Encoded Payload Inspector */}
               <div className="pt-2 border-t border-border">
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-[11px] font-mono text-muted uppercase tracking-wider">Raw Encoded Payload:</span>
+                  <span className="text-[11px] text-muted">Raw Encoded Payload:</span>
                   <CopyButton text={computedPayload} label="Copy Payload" />
                 </div>
                 <div className="p-2 bg-surface-dark border border-border rounded font-mono text-xs text-dim break-all select-all max-h-24 overflow-y-auto">
@@ -770,7 +770,7 @@ export default function QrCodeGenerator() {
                       type="text"
                       value={fgColor}
                       onChange={e => setFgColor(e.target.value)}
-                      className="input-base font-mono text-xs flex-1 uppercase"
+                      className="input-base font-mono text-xs flex-1"
                     />
                   </div>
                 </div>
@@ -803,7 +803,7 @@ export default function QrCodeGenerator() {
                       value={transparentBg ? 'TRANSPARENT' : bgColor}
                       disabled={transparentBg}
                       onChange={e => setBgColor(e.target.value)}
-                      className={`input-base font-mono text-xs flex-1 uppercase ${
+                      className={`input-base font-mono text-xs flex-1 ${
                         transparentBg ? 'opacity-40 cursor-not-allowed text-accent font-semibold' : ''
                       }`}
                     />

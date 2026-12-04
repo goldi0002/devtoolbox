@@ -159,7 +159,7 @@ export default function SemverCalculator() {
           <div className="lg:col-span-6 space-y-4">
             <div className="p-4 bg-surface border border-border rounded-xl space-y-4 shadow-sm">
               <div>
-                <label className="block text-xs font-mono text-dim mb-1.5 font-medium">
+                <label className="block text-xs text-dim mb-1.5 font-medium">
                   SemVer Version String
                 </label>
                 <div className="flex items-center gap-2">
@@ -179,7 +179,7 @@ export default function SemverCalculator() {
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div className="p-2.5 bg-bg border border-border/70 rounded-lg">
                       <span className="eyebrow block mb-1">MAJOR</span>
-                      <span className="text-lg font-mono font-bold text-indigo-400">{parsed.major}</span>
+                      <span className="text-lg font-mono font-bold text-accent">{parsed.major}</span>
                       <span className="text-[10px] block text-dim">Breaking Changes</span>
                     </div>
                     <div className="p-2.5 bg-bg border border-border/70 rounded-lg">
@@ -199,7 +199,7 @@ export default function SemverCalculator() {
                       {parsed.prerelease && (
                         <div className="p-2 bg-bg border border-border/70 rounded-lg">
                           <span className="text-dim block text-[10px]">Pre-release:</span>
-                          <span className="text-purple-400 font-semibold">{parsed.prerelease}</span>
+                          <span className="text-accent font-semibold">{parsed.prerelease}</span>
                         </div>
                       )}
                       {parsed.build && (
@@ -256,7 +256,7 @@ export default function SemverCalculator() {
                     className="p-2 bg-bg hover:bg-muted border border-border rounded-lg text-left transition-colors"
                   >
                     <span className="text-[10px] font-mono text-dim block">Pre-Major Alpha</span>
-                    <span className="text-xs font-mono text-purple-400">{bumpPreMajor}</span>
+                    <span className="text-xs font-mono text-accent">{bumpPreMajor}</span>
                   </button>
                   <button
                     type="button"
@@ -264,7 +264,7 @@ export default function SemverCalculator() {
                     className="p-2 bg-bg hover:bg-muted border border-border rounded-lg text-left transition-colors"
                   >
                     <span className="text-[10px] font-mono text-dim block">Pre-Minor Alpha</span>
-                    <span className="text-xs font-mono text-purple-400">{bumpPreMinor}</span>
+                    <span className="text-xs font-mono text-accent">{bumpPreMinor}</span>
                   </button>
                   <button
                     type="button"
@@ -272,7 +272,7 @@ export default function SemverCalculator() {
                     className="p-2 bg-bg hover:bg-muted border border-border rounded-lg text-left transition-colors"
                   >
                     <span className="text-[10px] font-mono text-dim block">Pre-Patch Alpha</span>
-                    <span className="text-xs font-mono text-purple-400">{bumpPrePatch}</span>
+                    <span className="text-xs font-mono text-accent">{bumpPrePatch}</span>
                   </button>
                 </div>
               </div>
@@ -283,7 +283,7 @@ export default function SemverCalculator() {
           <div className="lg:col-span-6 space-y-4">
             <div className="p-4 bg-surface border border-border rounded-xl space-y-4 shadow-sm">
               <div>
-                <label className="block text-xs font-mono text-dim mb-1.5 font-medium">
+                <label className="block text-xs text-dim mb-1.5 font-medium">
                   SemVer Range Expression (NPM / Cargo / Pip format)
                 </label>
                 <div className="flex items-center gap-2">
@@ -328,7 +328,7 @@ export default function SemverCalculator() {
                 <span className="text-[11px] font-semibold text-bright block">Range Rules Cheat Sheet:</span>
                 <div className="grid grid-cols-1 gap-1.5 text-dim">
                   <div className="flex justify-between">
-                    <code className="text-indigo-400">^1.2.3</code>
+                    <code className="text-accent">^1.2.3</code>
                     <span>Compatible with 1.2.3 through &lt;2.0.0</span>
                   </div>
                   <div className="flex justify-between">
@@ -340,7 +340,7 @@ export default function SemverCalculator() {
                     <span>Matches any patch version in 1.2</span>
                   </div>
                   <div className="flex justify-between">
-                    <code className="text-purple-400">* or x</code>
+                    <code className="text-accent">* or x</code>
                     <span>Matches any major.minor.patch release</span>
                   </div>
                 </div>
@@ -370,7 +370,7 @@ export default function SemverCalculator() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono text-dim mb-1 font-medium">Input Versions (One per line)</label>
+              <label className="block text-xs text-dim mb-1 font-medium">Input Versions (One per line)</label>
               <textarea
                 value={batchInput}
                 onChange={(e) => setBatchInput(e.target.value)}
@@ -381,7 +381,7 @@ export default function SemverCalculator() {
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-mono text-dim font-medium">Sorted Version List</label>
+                <label className="block text-xs text-dim font-medium">Sorted Version List</label>
                 <CopyButton text={sortedBatch.map(s => s.raw).join('\n')} />
               </div>
               <div className="p-3 bg-bg border border-border rounded-lg h-[138px] overflow-auto font-mono text-xs space-y-1">

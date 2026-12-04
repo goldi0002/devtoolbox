@@ -47,7 +47,7 @@ export default function UnixPermissionsCalculator() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {(['owner', 'group', 'others'] as Scope[]).map((scope) => (
             <div key={scope} className="border border-border rounded p-4 bg-surface">
-              <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle mb-3">{scope}</div>
+              <div className="text-[10px] font-mono tracking-[0.16em] text-subtle mb-3">{scope}</div>
               <div className="space-y-2">
                 {(['read', 'write', 'execute'] as const).map((key) => (
                   <label key={key} className="flex items-center justify-between text-sm font-sans text-dim gap-3">
@@ -66,14 +66,14 @@ export default function UnixPermissionsCalculator() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="border border-border rounded p-4 bg-surface">
-            <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle mb-2">Octal chmod</div>
+            <div className="text-[10px] font-mono tracking-[0.16em] text-subtle mb-2">Octal chmod</div>
             <div className="flex items-start gap-3">
               <p className="text-lg font-mono text-bright flex-1">{computed.octal}</p>
               <CopyButton text={computed.octal} />
             </div>
           </div>
           <div className="border border-border rounded p-4 bg-surface">
-            <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-subtle mb-2">Symbolic</div>
+            <div className="text-[10px] font-mono tracking-[0.16em] text-subtle mb-2">Symbolic</div>
             <div className="flex items-start gap-3">
               <p className="text-lg font-mono text-bright flex-1">{computed.symbolic}</p>
               <CopyButton text={computed.symbolic} />

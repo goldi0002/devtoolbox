@@ -864,7 +864,7 @@ export default function CsvTxtViewer() {
 
           {/* Configuration Options */}
           <div className="space-y-4 bg-surface/30 p-4 rounded-lg border border-border">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-dim mb-1">
+            <div className="flex items-center gap-2 text-xs font-mono text-dim mb-1">
               <SlidersHorizontal className="w-3.5 h-3.5 text-accent" />
               Parsing Options
             </div>
@@ -1419,7 +1419,7 @@ export default function CsvTxtViewer() {
                                   {header}
                                 </span>
                                 <div className="flex items-center gap-1.5 shrink-0">
-                                  <span className="text-[9px] font-normal px-1.5 py-0.5 rounded bg-background/80 text-subtle uppercase border border-border/50">
+                                  <span className="text-[9px] font-normal px-1.5 py-0.5 rounded bg-background/80 text-subtle border border-border/50">
                                     {type}
                                   </span>
                                   <div className="text-dim group-hover:text-accent transition-colors">

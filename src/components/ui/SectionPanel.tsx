@@ -16,11 +16,11 @@ interface SectionPanelProps {
 export default function SectionPanel({ label, title, children, dot, copyText, extra, action }: SectionPanelProps) {
   const headerText = label ?? title ?? ''
   return (
-    <div className="border border-border rounded-lg overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-surface border-b border-border">
+    <div className="rounded-xl bg-surface shadow-soft overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-border/70">
         <div className="flex items-center gap-2">
           {dot && <span className={`w-2 h-2 rounded-full ${dot}`} />}
-          <span className="text-xs font-mono text-dim tracking-widest uppercase">{headerText}</span>
+          <span className="text-xs font-semibold text-subtle">{headerText}</span>
         </div>
         <div className="flex items-center gap-2">
           {extra}

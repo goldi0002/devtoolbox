@@ -167,7 +167,7 @@ export default function UrlEncoderDecoder() {
 
         {/* Character reference */}
         <div>
-          <p className="text-xs font-mono text-subtle tracking-widest uppercase mb-2">
+          <p className="text-xs font-mono text-subtle mb-2">
             Common Encodings
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">

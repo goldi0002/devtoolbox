@@ -43,7 +43,7 @@ export default function NanoIdGenerator() {
       <div className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label htmlFor="nanoid-alphabet" className="block text-xs text-dim font-mono mb-1.5">Alphabet</label>
+            <label htmlFor="nanoid-alphabet" className="block text-xs text-dim mb-1.5">Alphabet</label>
             <select
               id="nanoid-alphabet"
               value={presetId}
@@ -57,7 +57,7 @@ export default function NanoIdGenerator() {
             </select>
           </div>
           <div>
-            <label htmlFor="nanoid-length" className="block text-xs text-dim font-mono mb-1.5">
+            <label htmlFor="nanoid-length" className="block text-xs text-dim mb-1.5">
               Length ({NANOID_MIN_LENGTH}–{NANOID_MAX_LENGTH})
             </label>
             <input
@@ -71,7 +71,7 @@ export default function NanoIdGenerator() {
             />
           </div>
           <div>
-            <label htmlFor="nanoid-count" className="block text-xs text-dim font-mono mb-1.5">How many (1–{NANOID_MAX_COUNT})</label>
+            <label htmlFor="nanoid-count" className="block text-xs text-dim mb-1.5">How many (1–{NANOID_MAX_COUNT})</label>
             <input
               id="nanoid-count"
               type="number"
@@ -86,7 +86,7 @@ export default function NanoIdGenerator() {
 
         {presetId === CUSTOM && (
           <div>
-            <label htmlFor="nanoid-custom" className="block text-xs text-dim font-mono mb-1.5">Custom alphabet</label>
+            <label htmlFor="nanoid-custom" className="block text-xs text-dim mb-1.5">Custom alphabet</label>
             <input
               id="nanoid-custom"
               value={customAlphabet}

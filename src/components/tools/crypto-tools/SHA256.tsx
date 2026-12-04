@@ -106,7 +106,7 @@ export default function Sha256Hasher() {
         {/* ── Input section ── */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label htmlFor="sha256-input" className="text-xs text-dim font-mono">Input</label>
+            <label htmlFor="sha256-input" className="text-xs text-dim">Input</label>
             <div className="flex items-center gap-3">
               {input && (
                 <span className="text-[10px] font-mono text-subtle">

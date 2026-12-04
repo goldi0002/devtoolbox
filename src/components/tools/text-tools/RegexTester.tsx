@@ -174,7 +174,7 @@ export default function RegexTester() {
 
         {/* Pattern input */}
         <div>
-          <label className="block text-xs font-mono text-dim mb-1.5">Pattern</label>
+          <label className="block text-xs text-dim mb-1.5">Pattern</label>
           <div className="flex items-stretch border border-border rounded overflow-hidden
                           focus-within:border-subtle transition-colors">
             <span className="flex items-center px-3 bg-surface text-subtle font-mono text-sm border-r border-border select-none">
@@ -208,7 +208,7 @@ export default function RegexTester() {
 
         {/* Flags */}
         <div>
-          <label className="block text-xs font-mono text-dim mb-1.5">Flags</label>
+          <label className="block text-xs text-dim mb-1.5">Flags</label>
           <div className="flex flex-wrap gap-2">
             {FLAGS.map(f => (
               <button
@@ -251,7 +251,7 @@ export default function RegexTester() {
 
         {/* Test string with highlights */}
         <div>
-          <label className="block text-xs font-mono text-dim mb-1.5">Test String</label>
+          <label className="block text-xs text-dim mb-1.5">Test String</label>
           <div className="border border-border rounded overflow-hidden">
             <div className="relative">
               {/* Highlighted overlay — shown when there are matches */}
@@ -276,7 +276,7 @@ export default function RegexTester() {
         {/* Match details */}
         {matches.length > 0 && (
           <div>
-            <label className="block text-xs font-mono text-dim mb-1.5">
+            <label className="block text-xs text-dim mb-1.5">
               Matches
               <span className="ml-2 text-muted">({matches.length})</span>
             </label>

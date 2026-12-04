@@ -91,14 +91,14 @@ export default function QueryStringParser() {
             <div className="border border-border rounded bg-surface p-4 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <div className="text-[10px] font-mono text-subtle uppercase tracking-[0.16em] mb-1">Normalized query</div>
+                  <div className="text-[10px] font-mono text-subtle tracking-[0.16em] mb-1">Normalized query</div>
                   <div className="text-sm font-mono text-bright break-all leading-relaxed">{parsed.normalizedQuery || '(empty)'}</div>
                 </div>
                 <CopyButton text={parsed.normalizedQuery} />
               </div>
 
               <div className="border-t border-border pt-4">
-                <div className="text-[10px] font-mono text-subtle uppercase tracking-[0.16em] mb-3">Parameters ({parsed.rows.length})</div>
+                <div className="text-[10px] font-mono text-subtle tracking-[0.16em] mb-3">Parameters ({parsed.rows.length})</div>
                 {parsed.rows.length ? (
                   <div className="space-y-2">
                     {parsed.rows.map((row, index) => (
@@ -116,7 +116,7 @@ export default function QueryStringParser() {
 
             <div className="border border-border rounded bg-surface p-4">
               <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="text-[10px] font-mono text-subtle uppercase tracking-[0.16em]">Grouped JSON</div>
+                <div className="text-[10px] font-mono text-subtle tracking-[0.16em]">Grouped JSON</div>
                 <CopyButton text={jsonOutput} />
               </div>
               <pre className="text-sm font-mono text-bright whitespace-pre-wrap break-words leading-relaxed">{jsonOutput}</pre>

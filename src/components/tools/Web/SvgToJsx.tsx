@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import ClientOnly from '../../ClientOnly'
 import SectionPanel from '../../ui/SectionPanel'
 import TextAreaField from '../../ui/TextAreaField'
 import TextInputField from '../../ui/TextInputField'
@@ -285,7 +286,7 @@ function convertSvgToJsx(
   }
 }
 
-export default function SvgToJsx() {
+function SvgToJsxInner() {
   const [svgInput, setSvgInput] = useState(SAMPLE_SVGS[0].svg)
   const [componentName, setComponentName] = useState('ShieldCheckIcon')
   const [isTypeScript, setIsTypeScript] = useState(true)
@@ -322,7 +323,7 @@ export default function SvgToJsx() {
       {/* Preset Buttons Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-border bg-surface/30">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-mono text-subtle uppercase tracking-wider font-semibold mr-1">
+          <span className="text-xs text-subtle font-semibold mr-1">
             Samples:
           </span>
           {SAMPLE_SVGS.map(sample => (
@@ -482,5 +483,14 @@ export default function SvgToJsx() {
         </div>
       </div>
     </div>
+  )
+}
+
+/** Rendered on the client only: initial state depends on the current time or random values. */
+export default function SvgToJsx() {
+  return (
+    <ClientOnly>
+      <SvgToJsxInner />
+    </ClientOnly>
   )
 }

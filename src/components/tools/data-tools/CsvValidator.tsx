@@ -311,7 +311,7 @@ export default function CsvValidator() {
             onClick={handleAutoInferRules}
             className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-dim hover:text-bright bg-surface-raised border border-border rounded-md transition-colors"
           >
-            <Sparkles size={12} className="text-indigo-400" />
+            <Sparkles size={12} className="text-accent" />
             Auto-Infer Rules
           </button>
           <button
@@ -334,7 +334,7 @@ export default function CsvValidator() {
                 label="Upload CSV / TSV / TXT"
                 accept=".csv,.tsv,.txt,.psv,.tab"
                 onFiles={files => handleFile(files[0])}
-                className="gap-2 px-3.5 py-2 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors shadow-xs"
+                className="gap-2 px-3.5 py-2 text-xs font-medium text-white bg-accent hover:brightness-110 rounded-lg transition-colors shadow-xs"
               />
 
               <button
@@ -366,7 +366,7 @@ export default function CsvValidator() {
                   setDelimiter(e.target.value)
                   handleParseData(rawText, e.target.value)
                 }}
-                className="bg-surface border border-border rounded-md px-2.5 py-1.5 text-bright text-xs focus:outline-none focus:border-indigo-500 font-mono"
+                className="bg-surface border border-border rounded-md px-2.5 py-1.5 text-bright text-xs focus:outline-none focus:border-accent font-mono"
               >
                 <option value="auto">Auto-Detect</option>
                 <option value=",">Comma (,)</option>
@@ -394,7 +394,7 @@ export default function CsvValidator() {
               }}
               rows={6}
               placeholder="id,name,email,age,status&#10;1,Alex,alex@domain.com,28,active&#10;2,Jane,jane-invalid,16,pending"
-              className="w-full bg-surface border border-border rounded-xl p-3 text-xs font-mono text-bright placeholder:text-subtle focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 leading-relaxed resize-y"
+              className="w-full bg-surface border border-border rounded-xl p-3 text-xs font-mono text-bright placeholder:text-subtle focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent-soft leading-relaxed resize-y"
             />
           </div>
         </div>
@@ -439,8 +439,8 @@ export default function CsvValidator() {
                         </span>
                         <div className="flex items-center gap-1.5 shrink-0 text-[10px] font-mono">
                           {rule.required && <span className="text-amber-400 font-medium">Req</span>}
-                          {rule.unique && <span className="text-purple-400 font-medium">Uniq</span>}
-                          {rule.disallowNullStrings && <span className="text-indigo-400 font-medium">NoNull</span>}
+                          {rule.unique && <span className="text-accent font-medium">Uniq</span>}
+                          {rule.disallowNullStrings && <span className="text-accent font-medium">NoNull</span>}
                         </div>
                       </div>
 
@@ -454,7 +454,7 @@ export default function CsvValidator() {
                           aria-label={`Expected Type for ${rule.columnName}`}
                           value={rule.dataType}
                           onChange={e => updateRule(rule.columnName, { dataType: e.target.value as ColumnDataType })}
-                          className="w-full bg-surface-raised border border-border rounded-md px-2 py-1.5 text-xs text-bright font-mono focus:outline-none focus:border-indigo-500"
+                          className="w-full bg-surface-raised border border-border rounded-md px-2 py-1.5 text-xs text-bright font-mono focus:outline-none focus:border-accent"
                         >
                           {DATA_TYPES.map(t => (
                             <option key={t.value} value={t.value}>
@@ -471,7 +471,7 @@ export default function CsvValidator() {
                             type="checkbox"
                             checked={rule.required}
                             onChange={e => updateRule(rule.columnName, { required: e.target.checked })}
-                            className="rounded border-border text-indigo-600 focus:ring-0 bg-surface"
+                            className="rounded border-border text-accent focus:ring-0 bg-surface"
                           />
                           <span>Required (Not empty)</span>
                         </label>
@@ -481,7 +481,7 @@ export default function CsvValidator() {
                             type="checkbox"
                             checked={rule.unique}
                             onChange={e => updateRule(rule.columnName, { unique: e.target.checked })}
-                            className="rounded border-border text-indigo-600 focus:ring-0 bg-surface"
+                            className="rounded border-border text-accent focus:ring-0 bg-surface"
                           />
                           <span>Unique (No dups)</span>
                         </label>
@@ -491,7 +491,7 @@ export default function CsvValidator() {
                             type="checkbox"
                             checked={Boolean(rule.disallowNullStrings)}
                             onChange={e => updateRule(rule.columnName, { disallowNullStrings: e.target.checked })}
-                            className="rounded border-border text-indigo-600 focus:ring-0 bg-surface"
+                            className="rounded border-border text-accent focus:ring-0 bg-surface"
                           />
                           <span>Reject "NULL" / "N/A"</span>
                         </label>
@@ -501,7 +501,7 @@ export default function CsvValidator() {
                             type="checkbox"
                             checked={Boolean(rule.trimCheck)}
                             onChange={e => updateRule(rule.columnName, { trimCheck: e.target.checked })}
-                            className="rounded border-border text-indigo-600 focus:ring-0 bg-surface"
+                            className="rounded border-border text-accent focus:ring-0 bg-surface"
                           />
                           <span>Enforce Trimmed</span>
                         </label>
@@ -682,7 +682,7 @@ export default function CsvValidator() {
                                     type="checkbox"
                                     checked={Boolean(rule.uppercaseOnly)}
                                     onChange={e => updateRule(rule.columnName, { uppercaseOnly: e.target.checked })}
-                                    className="rounded border-border text-indigo-600 focus:ring-0 bg-surface"
+                                    className="rounded border-border text-accent focus:ring-0 bg-surface"
                                   />
                                   <span>ALL UPPERCASE</span>
                                 </label>
@@ -691,7 +691,7 @@ export default function CsvValidator() {
                                     type="checkbox"
                                     checked={Boolean(rule.lowercaseOnly)}
                                     onChange={e => updateRule(rule.columnName, { lowercaseOnly: e.target.checked })}
-                                    className="rounded border-border text-indigo-600 focus:ring-0 bg-surface"
+                                    className="rounded border-border text-accent focus:ring-0 bg-surface"
                                   />
                                   <span>all lowercase</span>
                                 </label>
@@ -739,7 +739,7 @@ export default function CsvValidator() {
                                     type="checkbox"
                                     checked={Boolean(rule.positiveOnly)}
                                     onChange={e => updateRule(rule.columnName, { positiveOnly: e.target.checked })}
-                                    className="rounded border-border text-indigo-600 focus:ring-0 bg-surface"
+                                    className="rounded border-border text-accent focus:ring-0 bg-surface"
                                   />
                                   <span>Positive Only (&gt; 0)</span>
                                 </label>
@@ -749,7 +749,7 @@ export default function CsvValidator() {
                                     type="checkbox"
                                     checked={Boolean(rule.nonNegativeOnly)}
                                     onChange={e => updateRule(rule.columnName, { nonNegativeOnly: e.target.checked })}
-                                    className="rounded border-border text-indigo-600 focus:ring-0 bg-surface"
+                                    className="rounded border-border text-accent focus:ring-0 bg-surface"
                                   />
                                   <span>Non-Negative (&ge; 0)</span>
                                 </label>
@@ -1007,7 +1007,7 @@ export default function CsvValidator() {
                       setCurrentPage(1)
                     }}
                     placeholder="Search errors..."
-                    className="pl-7 pr-3 py-1 bg-surface border border-border rounded-md text-xs text-bright placeholder:text-subtle focus:outline-none focus:border-indigo-500"
+                    className="pl-7 pr-3 py-1 bg-surface border border-border rounded-md text-xs text-bright placeholder:text-subtle focus:outline-none focus:border-accent"
                   />
                 </div>
               </div>
@@ -1023,7 +1023,7 @@ export default function CsvValidator() {
                 <div className="border border-border rounded-xl overflow-hidden shadow-xs">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-surface border-b border-border text-subtle font-mono uppercase text-[11px]">
+                      <thead className="bg-surface border-b border-border text-subtle font-mono text-[11px]">
                         <tr>
                           <th className="py-2.5 px-3 w-16">Row</th>
                           <th className="py-2.5 px-3 w-32">Column</th>
@@ -1065,7 +1065,7 @@ export default function CsvValidator() {
                                     rowData: parsedRows[err.rowIndex - 1] || []
                                   })
                                 }
-                                className="text-subtle hover:text-indigo-400 p-1 rounded transition-colors"
+                                className="text-subtle hover:text-accent p-1 rounded transition-colors"
                                 title="Inspect entire row record"
                                 aria-label="Inspect entire row record"
                               >
@@ -1191,7 +1191,7 @@ export default function CsvValidator() {
             <div className="p-4 border-b border-border flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-bright font-mono flex items-center gap-2">
-                  <FileCode size={16} className="text-indigo-400" />
+                  <FileCode size={16} className="text-accent" />
                   Validation Rules JSON Schema
                 </h3>
                 <p className="text-xs text-subtle">
@@ -1217,7 +1217,7 @@ export default function CsvValidator() {
                 value={jsonSchemaInput}
                 onChange={e => setJsonSchemaInput(e.target.value)}
                 rows={16}
-                className="w-full flex-1 bg-surface-raised border border-border rounded-xl p-3 text-xs font-mono text-bright focus:outline-none focus:border-indigo-500 resize-none"
+                className="w-full flex-1 bg-surface-raised border border-border rounded-xl p-3 text-xs font-mono text-bright focus:outline-none focus:border-accent resize-none"
               />
             </div>
 
@@ -1242,7 +1242,7 @@ export default function CsvValidator() {
                 </button>
                 <button
                   onClick={handleApplyJsonSchema}
-                  className="px-4 py-1.5 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg shadow-xs"
+                  className="px-4 py-1.5 text-xs font-medium text-white bg-accent hover:brightness-110 rounded-lg shadow-xs"
                 >
                   Apply Rules
                 </button>

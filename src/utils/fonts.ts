@@ -9,19 +9,23 @@ export interface FontOption<T extends string = string> {
   label: string
   sample: string
   family: string
-  /**
-   * Loads the self-hosted (@fontsource, latin subset) CSS for this font as a
-   * separate chunk. Unset for fonts bundled up front (see main.tsx) and system fonts.
-   */
+  /** Imports the self-hosted @fontsource CSS (bundled by Vite, served from our own origin). */
   load?: () => Promise<unknown>
 }
 
 export const SANS_FONTS: FontOption<SansFontId>[] = [
   {
+    id: 'system',
+    label: 'System (SF Pro on Mac)',
+    sample: 'Native OS system font',
+    family: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif'
+  },
+  {
     id: 'dm-sans',
     label: 'DM Sans',
     sample: 'Clean geometric modern',
-    family: '"DM Sans", system-ui, -apple-system, sans-serif'
+    family: '"DM Sans", system-ui, -apple-system, sans-serif',
+    load: () => Promise.all([import('@fontsource/dm-sans/latin-400.css'), import('@fontsource/dm-sans/latin-500.css')])
   },
   {
     id: 'inter',
@@ -50,21 +54,22 @@ export const SANS_FONTS: FontOption<SansFontId>[] = [
     sample: 'Expressive tech monospace feel',
     family: '"Space Grotesk", system-ui, sans-serif',
     load: () => Promise.all([import('@fontsource/space-grotesk/latin-400.css'), import('@fontsource/space-grotesk/latin-500.css'), import('@fontsource/space-grotesk/latin-600.css')])
-  },
-  {
-    id: 'system',
-    label: 'System Native',
-    sample: 'Native OS system font',
-    family: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
   }
 ]
 
 export const MONO_FONTS: FontOption<MonoFontId>[] = [
   {
+    id: 'monospace',
+    label: 'System Monospace (SF Mono on Mac)',
+    sample: 'printf("hello\\n");',
+    family: 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace'
+  },
+  {
     id: 'jetbrains-mono',
     label: 'JetBrains Mono',
     sample: 'const code = 0x4F;',
-    family: '"JetBrains Mono", "Fira Code", monospace'
+    family: '"JetBrains Mono", "Fira Code", monospace',
+    load: () => Promise.all([import('@fontsource/jetbrains-mono/latin-400.css'), import('@fontsource/jetbrains-mono/latin-500.css'), import('@fontsource/jetbrains-mono/latin-600.css')])
   },
   {
     id: 'fira-code',
@@ -79,21 +84,15 @@ export const MONO_FONTS: FontOption<MonoFontId>[] = [
     sample: 'import { hash } from "crypto"',
     family: '"Geist Mono", monospace',
     load: () => Promise.all([import('@fontsource/geist-mono/latin-400.css'), import('@fontsource/geist-mono/latin-500.css')])
-  },
-  {
-    id: 'monospace',
-    label: 'System Monospace',
-    sample: 'printf("hello\\n");',
-    family: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
   }
 ]
 
 /**
- * All fonts are self-hosted: nothing is requested from Google Fonts or any other
- * third-party origin, so visitors' IPs are never sent to a font CDN. The default
- * fonts (DM Sans, JetBrains Mono, Bebas Neue) are imported in main.tsx. The optional
- * ones are separate dynamic-import chunks fetched from our own origin the first
- * time they are needed, so visitors who never change the font do not download them.
+ * The default fonts are the operating system's (SF Pro / SF Mono on Apple
+ * devices), so a first visit makes no font requests at all. Every other family
+ * is self-hosted (@fontsource, bundled by Vite) and fetched from our own origin
+ * the first time it is chosen. Nothing is requested from Google Fonts or any
+ * other third-party origin.
  */
 export function loadFontStylesheet(font: FontOption) {
   if (!font.load || typeof document === 'undefined') return
@@ -101,17 +100,17 @@ export function loadFontStylesheet(font: FontOption) {
 }
 
 export function getInitialSansFont(): SansFontId {
-  if (typeof window === 'undefined') return 'dm-sans'
+  if (typeof window === 'undefined') return 'system'
   const stored = readStorage('localStorage', 'font_sans') as SansFontId | null
   if (stored && SANS_FONTS.some(f => f.id === stored)) return stored
-  return 'dm-sans'
+  return 'system'
 }
 
 export function getInitialMonoFont(): MonoFontId {
-  if (typeof window === 'undefined') return 'jetbrains-mono'
+  if (typeof window === 'undefined') return 'monospace'
   const stored = readStorage('localStorage', 'font_mono') as MonoFontId | null
   if (stored && MONO_FONTS.some(f => f.id === stored)) return stored
-  return 'jetbrains-mono'
+  return 'monospace'
 }
 
 export function applySansFont(fontId: SansFontId) {

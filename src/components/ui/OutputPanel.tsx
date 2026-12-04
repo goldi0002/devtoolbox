@@ -55,14 +55,14 @@ export default function OutputPanel({
   }
 
   return (
-    <div className="flex flex-col rounded-xl border border-border bg-surface overflow-hidden shadow-sm transition-all hover:border-border/80">
+    <div className="flex flex-col rounded-xl bg-surface overflow-hidden shadow-soft">
       {/* Panel Header */}
-      <div className="flex items-center justify-between px-3.5 py-2 bg-muted/30 border-b border-border/60">
+      <div className="flex items-center justify-between px-3.5 py-2 border-b border-border/70">
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-emerald-500/80" />
-          <span className="text-xs font-medium font-mono text-bright">{label}</span>
+          <span className="text-xs font-semibold text-subtle">{label}</span>
           {textVal && (
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-accent/10 text-accent font-medium">
+            <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-border/60 text-dim font-medium">
               {lineCount} {lineCount === 1 ? 'line' : 'lines'} • {charCount} chars ({byteSize})
             </span>
           )}
@@ -76,7 +76,7 @@ export default function OutputPanel({
             aria-label={wordWrap ? "Disable word wrap" : "Enable word wrap"}
             title={wordWrap ? "Disable Word Wrap" : "Enable Word Wrap"}
             className={`p-1 rounded text-xs transition-colors ${
-              wordWrap ? 'bg-accent/20 text-accent' : 'text-dim hover:text-bright hover:bg-muted'
+              wordWrap ? 'bg-accent/20 text-accent' : 'text-dim hover:text-bright hover:bg-border/60'
             }`}
           >
             <WrapText size={14} />
@@ -89,7 +89,7 @@ export default function OutputPanel({
               onClick={handleDownload}
               aria-label="Download output"
               title="Download Output"
-              className="p-1.5 rounded text-xs font-mono text-dim hover:text-bright hover:bg-muted transition-colors flex items-center gap-1"
+              className="p-1.5 rounded text-xs font-mono text-dim hover:text-bright hover:bg-border/60 transition-colors flex items-center gap-1"
             >
               {downloaded ? <Check size={14} className="text-emerald-400" /> : <Download size={14} />}
             </button>
@@ -102,7 +102,7 @@ export default function OutputPanel({
                 type="button"
                 onClick={() => setPipeOpen(!pipeOpen)}
                 title="Pipe output to another tool or pipeline"
-                className="flex items-center gap-1 px-2 py-1 rounded text-xs font-mono text-dim hover:text-bright hover:bg-muted transition-colors border border-border/50"
+                className="flex items-center gap-1 px-2 py-1 rounded text-xs font-mono text-dim hover:text-bright hover:bg-border/60 transition-colors border border-border/50"
               >
                 <Workflow size={12} className="text-accent" />
                 <span>Pipe to...</span>
@@ -127,7 +127,7 @@ export default function OutputPanel({
                         })
                         navigate(`/pipeline-studio#recipe=${hash}`)
                       }}
-                      className="w-full text-left px-3 py-1.5 hover:bg-muted text-bright flex items-center justify-between"
+                      className="w-full text-left px-3 py-1.5 hover:bg-border/60 text-bright flex items-center justify-between"
                     >
                       <span>Pipeline Studio</span>
                       <span className="text-[10px] text-accent font-semibold">Chain</span>
@@ -138,7 +138,7 @@ export default function OutputPanel({
                         setPipeOpen(false)
                         navigate(`/json-formatter#${compress(textVal)}`)
                       }}
-                      className="w-full text-left px-3 py-1.5 hover:bg-muted text-dim hover:text-bright"
+                      className="w-full text-left px-3 py-1.5 hover:bg-border/60 text-dim hover:text-bright"
                     >
                       JSON Formatter
                     </button>
@@ -147,7 +147,7 @@ export default function OutputPanel({
                         setPipeOpen(false)
                         navigate(`/jwt#${compress(textVal)}`)
                       }}
-                      className="w-full text-left px-3 py-1.5 hover:bg-muted text-dim hover:text-bright"
+                      className="w-full text-left px-3 py-1.5 hover:bg-border/60 text-dim hover:text-bright"
                     >
                       JWT Decoder
                     </button>
@@ -156,7 +156,7 @@ export default function OutputPanel({
                         setPipeOpen(false)
                         navigate(`/base64#${compress(textVal)}`)
                       }}
-                      className="w-full text-left px-3 py-1.5 hover:bg-muted text-dim hover:text-bright"
+                      className="w-full text-left px-3 py-1.5 hover:bg-border/60 text-dim hover:text-bright"
                     >
                       Base64 Encoder
                     </button>
@@ -165,7 +165,7 @@ export default function OutputPanel({
                         setPipeOpen(false)
                         navigate(`/sha256#${compress(textVal)}`)
                       }}
-                      className="w-full text-left px-3 py-1.5 hover:bg-muted text-dim hover:text-bright"
+                      className="w-full text-left px-3 py-1.5 hover:bg-border/60 text-dim hover:text-bright"
                     >
                       SHA-256 Checksum
                     </button>
@@ -174,7 +174,7 @@ export default function OutputPanel({
                         setPipeOpen(false)
                         navigate(`/text-diff#${compress(textVal)}`)
                       }}
-                      className="w-full text-left px-3 py-1.5 hover:bg-muted text-dim hover:text-bright"
+                      className="w-full text-left px-3 py-1.5 hover:bg-border/60 text-dim hover:text-bright"
                     >
                       Text Diff
                     </button>

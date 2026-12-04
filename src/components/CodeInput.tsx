@@ -4,7 +4,8 @@ import FileDropzone from './ui/FileDropzone'
 import { checkFiles } from '../utils/fileDropzone'
 import ReactCodeMirror, { EditorView } from '@uiw/react-codemirror'
 import { useEditorLanguage } from '../hooks/useEditorLanguage'
-import { Copy, Check, Trash2, FileCode, Play } from 'lucide-react'
+import { Copy, Check, Trash2, Play } from 'lucide-react'
+import { appEditorTheme } from '../lib/editorTheme'
 
 /** Types offered by the upload button. Dropped files are not filtered, so YAML and other text still work. */
 const UPLOAD_ACCEPT = '.txt,.json,.js,.ts,.html,.css,.xml,.sql,.md,.csv,.svg'
@@ -95,29 +96,14 @@ export default function CodeInput({
       onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
       onDragLeave={() => setIsDragging(false)}
       onDrop={handleDrop}
-      className={`rounded-xl border transition-all overflow-hidden bg-[#1e1e1e] shadow-lg ${
-        isDragging ? 'border-indigo-500 ring-2 ring-indigo-500/30' : isFocused ? 'border-indigo-500/60 ring-1 ring-indigo-500/20' : 'border-border'
+      className={`rounded-xl bg-surface transition-shadow overflow-hidden shadow-soft ${
+        isDragging ? 'ring-2 ring-accent' : isFocused ? 'ring-2 ring-accent/40' : ''
       }`}
     >
       {/* ── Header ─────────────────────────────────────────── */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-[#252526] border-b border-[#3c3c3c]">
+      <div className="flex min-h-[42px] flex-wrap items-center justify-between gap-2 px-4 py-1.5 border-b border-border/70">
         <div className="flex items-center gap-3">
-          {/* macOS traffic lights */}
-          <div className="flex gap-1.5">
-            <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
-            <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
-            <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
-          </div>
-
-          {label && (
-            <>
-              <div className="w-px h-4 bg-[#3c3c3c]" />
-              <span className="text-xs font-mono text-[#cccccc] font-medium flex items-center gap-1.5">
-                <FileCode size={13} className="text-indigo-400" />
-                {label}
-              </span>
-            </>
-          )}
+          {label && <span className="text-[13px] text-dim">{label}</span>}
         </div>
 
         <div className="flex items-center gap-2">
@@ -126,7 +112,7 @@ export default function CodeInput({
             <button
               type="button"
               onClick={() => onChange(sampleValue)}
-              className="text-xs font-mono px-2 py-1 rounded bg-[#2d2d2d] hover:bg-[#383838] text-[#cccccc] transition-colors"
+              className="text-[13px] px-2 py-1 rounded-md text-accent hover:bg-border/60 transition-colors"
             >
               {sampleLabel}
             </button>
@@ -136,14 +122,14 @@ export default function CodeInput({
           {!disabled && (
             <FileDropzone
               variant="compact"
-              label="Upload file"
+              label="Upload"
               accept={UPLOAD_ACCEPT}
               onFiles={files => {
                 setFileError('')
                 readFile(files[0])
               }}
               onError={setFileError}
-              className="gap-1 text-xs font-mono text-[#a0a0a0] hover:text-white px-2 py-1 rounded hover:bg-[#2d2d2d] transition-colors"
+              className="gap-1 text-[13px] text-accent px-2 py-1 rounded-md hover:bg-border/60 transition-colors"
             />
           )}
 
@@ -153,17 +139,12 @@ export default function CodeInput({
               type="button"
               onClick={handleCopy}
               title="Copy code"
-              className="flex items-center gap-1 text-xs font-mono text-[#a0a0a0] hover:text-white px-2 py-1 rounded hover:bg-[#2d2d2d] transition-colors"
+              className="flex items-center gap-1 text-[13px] text-accent px-2 py-1 rounded-md hover:bg-border/60 transition-colors"
             >
               {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
               <span className="hidden sm:inline">{copied ? 'Copied' : 'Copy'}</span>
             </button>
           )}
-
-          {/* Language badge */}
-          <span className="text-[11px] font-mono uppercase tracking-wider text-[#9cdcfe] px-2 py-0.5 bg-[#1e1e1e] border border-[#3c3c3c] rounded-md">
-            {language}
-          </span>
 
           {/* Clear button */}
           {value && !disabled && (
@@ -172,7 +153,7 @@ export default function CodeInput({
               onClick={() => onChange('')}
               aria-label="Clear editor"
               title="Clear editor"
-              className="text-[#f43f5e] hover:bg-[#f43f5e]/10 transition-colors text-xs font-mono p-1 rounded"
+              className="text-rose-500 hover:bg-rose-500/10 transition-colors p-1 rounded-md"
             >
               <Trash2 size={13} />
             </button>
@@ -184,9 +165,9 @@ export default function CodeInput({
               type="button"
               onClick={onRun}
               disabled={!value.trim() || disabled}
-              className="flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-md
-                bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition-colors
-                disabled:opacity-40 disabled:cursor-not-allowed shadow-sm"
+              className="flex items-center gap-1.5 text-[13px] px-3 py-1 rounded-md
+                bg-accent text-accent-fg font-medium hover:brightness-110 transition
+                disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Play size={11} fill="currentColor" />
               {runLabel}
@@ -196,7 +177,7 @@ export default function CodeInput({
       </div>
 
       {fileError && (
-        <p role="alert" className="px-3.5 py-1.5 text-xs font-mono text-red-400 bg-[#252526] border-b border-[#3c3c3c]">
+        <p role="alert" className="px-3.5 py-1.5 text-xs text-red-500 border-b border-border/70">
           {fileError}
         </p>
       )}
@@ -209,10 +190,10 @@ export default function CodeInput({
         {/* Placeholder — shown when empty and not focused */}
         {!value && !isFocused && (
           <div
-            className="absolute inset-0 pointer-events-none px-4 py-3 text-sm font-mono text-[#666666] select-none flex flex-col items-center justify-center text-center gap-2"
+            className="absolute inset-0 pointer-events-none px-4 py-3 text-sm text-subtle select-none flex flex-col items-center justify-center text-center gap-2"
           >
             <p className="text-xs">{placeholder}</p>
-            <p className="text-[11px] text-[#555555]">Drag & drop a file or paste content directly</p>
+            <p className="text-[11px] text-muted">Drag & drop a file or paste content directly</p>
           </div>
         )}
 
@@ -224,9 +205,9 @@ export default function CodeInput({
               placeholder={placeholder}
               spellCheck={false}
               disabled={disabled}
-              className="w-full h-full p-4 text-sm font-mono text-[#d4d4d4] bg-[#1e1e1e]
+              className="w-full h-full p-4 text-sm font-mono text-bright bg-transparent
                 resize-none border-none outline-none leading-relaxed"
-              style={{ minHeight, fontFamily: 'JetBrains Mono, Fira Code, Consolas, monospace' }}
+              style={{ minHeight, fontFamily: 'var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace)' }}
             />
           }
         >
@@ -235,6 +216,7 @@ export default function CodeInput({
             onChange={handleChange}
             extensions={[
               ...languageExtensions,
+              ...appEditorTheme,
               EditorView.updateListener.of(update => {
                 if (update.selectionSet) {
                   const sel = update.state.selection.main
@@ -250,7 +232,7 @@ export default function CodeInput({
                 blur:  () => { setIsFocused(false); return false },
               }),
             ]}
-            theme="dark"
+            theme="none"
             editable={!disabled}
             basicSetup={{
               lineNumbers: showLineNumbers,
@@ -265,7 +247,7 @@ export default function CodeInput({
             }}
             style={{
               fontSize: '13px',
-              fontFamily: 'JetBrains Mono, Fira Code, Consolas, monospace',
+              fontFamily: 'var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace)',
             }}
           />
         </ClientOnly>
@@ -273,25 +255,9 @@ export default function CodeInput({
 
       {/* ── Status bar ─────────────────────────────────────── */}
       {showStatusBar && (
-        <div className="flex items-center justify-between px-4 py-1.5 bg-[#252526] border-t border-[#3c3c3c] text-[#808080] text-xs font-mono select-none">
-          <div className="flex items-center gap-3">
-            <span>Ln {cursor.line}, Col {cursor.col}</span>
-            <span className="w-px h-3 bg-[#3c3c3c]" />
-            <span>{lineCount} {lineCount === 1 ? 'line' : 'lines'}</span>
-            <span className="w-px h-3 bg-[#3c3c3c]" />
-            <span>UTF-8</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span>{byteSize}</span>
-            <span className="w-px h-3 bg-[#3c3c3c]" />
-            <div className="flex items-center gap-1.5">
-              <span
-                className="w-2 h-2 rounded-full transition-colors"
-                style={{ background: isFocused ? '#27c93f' : '#6e7681' }}
-              />
-              <span>{disabled ? 'Read Only' : isFocused ? 'Editing' : 'Ready'}</span>
-            </div>
-          </div>
+        <div className="flex items-center justify-between px-4 py-1.5 border-t border-border/70 text-subtle text-xs select-none">
+          <span>Ln {cursor.line}, Col {cursor.col} · {lineCount} {lineCount === 1 ? 'line' : 'lines'}</span>
+          <span>{byteSize} · {disabled ? 'Read only' : isFocused ? 'Editing' : 'Ready'}</span>
         </div>
       )}
     </div>

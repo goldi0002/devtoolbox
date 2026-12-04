@@ -64,7 +64,7 @@ export default function HtmlFormatter() {
           <button onClick={clear} className="btn-ghost">Clear</button>
 
           <div className="flex items-center gap-2 ml-auto">
-            <label className="text-xs font-mono text-subtle">indent</label>
+            <label className="text-xs text-subtle">indent</label>
             <select
               value={tabWidth}
               onChange={e => setTabWidth(Number(e.target.value))}
@@ -84,7 +84,7 @@ export default function HtmlFormatter() {
         </div>
 
         <div>
-          <label className="block text-xs text-dim font-mono mb-1.5">HTML Input</label>
+          <label className="block text-xs text-dim mb-1.5">HTML Input</label>
           <CodeBlock
             code={input}
             language="html"
