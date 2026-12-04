@@ -311,3 +311,32 @@
 .animate-pulse-slow {
   animation: pulse-slow 3s ease-in-out infinite;
 }
+
+/* Pages that put controls in the toolbar's centre (the JSON Formatter's view tabs)
+   need the room below 2xl: keep only the page name and an icon-only pin button. */
+@media (max-width: 1535px) {
+  header:has(#toolbar-center:not(:empty)) .crumb-ancestor,
+  header:has(#toolbar-center:not(:empty)) .toolbar-pin-label {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  header:has(#toolbar-center:not(:empty)) .toolbar-search-wide {
+    display: none;
+  }
+  header:has(#toolbar-center:not(:empty)) .toolbar-search-icon {
+    display: flex;
+  }
+}
+
+/* Mobile slide-over menu (Toolbar.tsx). 100vh first for browsers without the newer units.
+   The backdrop uses the large viewport so it still covers the screen once the address bar
+   hides; the panel uses the visible viewport so its footer links stay on screen. */
+.mobile-menu-overlay {
+  height: 100vh;
+  height: 100lvh;
+}
+.mobile-menu-panel {
+  height: 100vh;
+  height: 100dvh;
+}
