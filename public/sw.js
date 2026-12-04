@@ -29,9 +29,16 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(STATIC_CACHE)
-      .then((cache) => {
-        return cache.addAll(PRECACHE_ASSETS)
-      })
+      .then((cache) =>
+        // Precache each asset individually so one failing asset doesn't discard the rest
+        Promise.allSettled(
+          PRECACHE_ASSETS.map((asset) =>
+            cache.add(asset).catch((error) => {
+              console.warn('[SW] Precache failed for', asset, error)
+            })
+          )
+        )
+      )
       .then(() => {
         // Automatically skip waiting for seamless activation
         return self.skipWaiting()
@@ -95,7 +102,7 @@ self.addEventListener('fetch', (event) => {
         try {
           const networkResponse = await fetch(request)
           if (networkResponse && networkResponse.status === 200) {
-            cache.put(request, networkResponse.clone())
+            event.waitUntil(cache.put(request, networkResponse.clone()).catch(() => {}))
           }
           return networkResponse
         } catch (err) {
@@ -124,7 +131,7 @@ self.addEventListener('fetch', (event) => {
         try {
           const fresh = await fetch(request)
           if (fresh && fresh.status === 200) {
-            cache.put(request, fresh.clone())
+            event.waitUntil(cache.put(request, fresh.clone()).catch(() => {}))
           }
           return fresh
         } catch (err) {
@@ -145,7 +152,7 @@ self.addEventListener('fetch', (event) => {
           const networkResponse = await fetch(request)
           if (networkResponse && networkResponse.status === 200) {
             const cache = await caches.open(RUNTIME_CACHE)
-            cache.put(request, networkResponse.clone())
+            event.waitUntil(cache.put(request, networkResponse.clone()).catch(() => {}))
             return networkResponse
           }
           return networkResponse
@@ -210,7 +217,10 @@ self.addEventListener('fetch', (event) => {
         const fetchPromise = fetch(request)
           .then((networkResponse) => {
             if (networkResponse && networkResponse.status === 200) {
-              cache.put(request, networkResponse.clone())
+              return cache
+                .put(request, networkResponse.clone())
+                .catch(() => {})
+                .then(() => networkResponse)
             }
             return networkResponse
           })
@@ -218,6 +228,9 @@ self.addEventListener('fetch', (event) => {
             // Network fetch failed, silence error if we already served cache
             return cachedResponse
           })
+
+        // Keep the worker alive until the background revalidation (and cache write) finishes
+        event.waitUntil(fetchPromise.catch(() => {}))
 
         // Return cached immediately if present, otherwise await network fetch
         return cachedResponse || fetchPromise
@@ -233,7 +246,12 @@ self.addEventListener('fetch', (event) => {
       return fetch(request).then((res) => {
         if (res && res.status === 200) {
           const clone = res.clone()
-          caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, clone))
+          event.waitUntil(
+            caches
+              .open(RUNTIME_CACHE)
+              .then((cache) => cache.put(request, clone))
+              .catch(() => {})
+          )
         }
         return res
       }).catch(() => {
