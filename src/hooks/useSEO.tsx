@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Head } from 'vite-react-ssg'
 import { WEB_INFO } from '../utils/webinfo'
+import { dedupeKeywords } from '../utils/dedupeKeywords'
 import {
   buildSEOConfig,
   type AggregateRatingInput,
@@ -29,7 +30,8 @@ function removeMetaTag(attrName: string, attrValue: string) {
 }
 
 export function SEO(props: SEOProps = {}) {
-  const { keywords = [], publishedTime, modifiedTime } = props
+  const { publishedTime, modifiedTime } = props
+  const keywords = dedupeKeywords(props.keywords)
   const config = buildSEOConfig(props)
   const {
     fullTitle,

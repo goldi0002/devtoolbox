@@ -1,7 +1,7 @@
 // ToolBox4Devs — Service Worker
 // 100% Offline Support & Intelligent Multi-Tier Caching
 
-const CACHE_VERSION = 'v1.0.1'
+const CACHE_VERSION = 'v1.0.2'
 const STATIC_CACHE = `tb4devs-static-${CACHE_VERSION}`
 const RUNTIME_CACHE = `tb4devs-runtime-${CACHE_VERSION}`
 const FONTS_CACHE = `tb4devs-fonts-${CACHE_VERSION}`
@@ -25,17 +25,22 @@ const PRECACHE_ASSETS = [
 ]
 
 // ── Install Event: Precache App Shell ─────────────────────────────────────────
+// No skipWaiting() here: an updated worker waits until the page asks for it via
+// a {type:'SKIP_WAITING'} message, so a deploy never swaps the worker under an open tab.
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(STATIC_CACHE)
-      .then((cache) => {
-        return cache.addAll(PRECACHE_ASSETS)
-      })
-      .then(() => {
-        // Automatically skip waiting for seamless activation
-        return self.skipWaiting()
-      })
+      .then((cache) =>
+        // Precache each asset individually so one failing asset doesn't discard the rest
+        Promise.allSettled(
+          PRECACHE_ASSETS.map((asset) =>
+            cache.add(asset).catch((error) => {
+              console.warn('[SW] Precache failed for', asset, error)
+            })
+          )
+        )
+      )
       .catch((error) => {
         console.warn('[SW] Precache failed during install:', error)
       })
@@ -85,8 +90,8 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // 1. Google Fonts Caching (Cache First with 1-year max age)
-  if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {
+  // 1. Self-hosted fonts: hashed, immutable woff2 files from our own origin (Cache First)
+  if (url.origin === self.location.origin && /\.woff2?$/.test(url.pathname)) {
     event.respondWith(
       caches.open(FONTS_CACHE).then(async (cache) => {
         const cachedResponse = await cache.match(request)
@@ -95,7 +100,7 @@ self.addEventListener('fetch', (event) => {
         try {
           const networkResponse = await fetch(request)
           if (networkResponse && networkResponse.status === 200) {
-            cache.put(request, networkResponse.clone())
+            event.waitUntil(cache.put(request, networkResponse.clone()).catch(() => {}))
           }
           return networkResponse
         } catch (err) {
@@ -124,7 +129,7 @@ self.addEventListener('fetch', (event) => {
         try {
           const fresh = await fetch(request)
           if (fresh && fresh.status === 200) {
-            cache.put(request, fresh.clone())
+            event.waitUntil(cache.put(request, fresh.clone()).catch(() => {}))
           }
           return fresh
         } catch (err) {
@@ -145,7 +150,7 @@ self.addEventListener('fetch', (event) => {
           const networkResponse = await fetch(request)
           if (networkResponse && networkResponse.status === 200) {
             const cache = await caches.open(RUNTIME_CACHE)
-            cache.put(request, networkResponse.clone())
+            event.waitUntil(cache.put(request, networkResponse.clone()).catch(() => {}))
             return networkResponse
           }
           return networkResponse
@@ -210,7 +215,10 @@ self.addEventListener('fetch', (event) => {
         const fetchPromise = fetch(request)
           .then((networkResponse) => {
             if (networkResponse && networkResponse.status === 200) {
-              cache.put(request, networkResponse.clone())
+              return cache
+                .put(request, networkResponse.clone())
+                .catch(() => {})
+                .then(() => networkResponse)
             }
             return networkResponse
           })
@@ -218,6 +226,9 @@ self.addEventListener('fetch', (event) => {
             // Network fetch failed, silence error if we already served cache
             return cachedResponse
           })
+
+        // Keep the worker alive until the background revalidation (and cache write) finishes
+        event.waitUntil(fetchPromise.catch(() => {}))
 
         // Return cached immediately if present, otherwise await network fetch
         return cachedResponse || fetchPromise
@@ -233,7 +244,12 @@ self.addEventListener('fetch', (event) => {
       return fetch(request).then((res) => {
         if (res && res.status === 200) {
           const clone = res.clone()
-          caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, clone))
+          event.waitUntil(
+            caches
+              .open(RUNTIME_CACHE)
+              .then((cache) => cache.put(request, clone))
+              .catch(() => {})
+          )
         }
         return res
       }).catch(() => {

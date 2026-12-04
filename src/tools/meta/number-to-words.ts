@@ -84,7 +84,7 @@ export const NUMBER_TO_WORDS_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Number to Words Converter — Spell numbers in English in your browser',
+    title: 'Number to Words Converter — Spell Numbers in English',
     description: 'Convert any number into English words, including decimals and negatives, up to 999 trillion — instant, private, and 100% client-side.',
     extraKeywords: [
       'number to english words',

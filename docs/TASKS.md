@@ -18,16 +18,16 @@ Status: ✅ Completed · 🔄 In Progress · ⬜ Backlog
 | 1 | Overhaul MkDocs technical documentation and sync with live URL | Docs | P0 | ✅ Completed |
 | 2 | Feature `https://www.toolbox4devs.com` across all docs and README | Docs | P0 | ✅ Completed |
 | 3 | Remove ephemeral preview/dev URLs from documentation | Docs | P0 | ✅ Completed |
-| 4 | Ensure all 25 Vitest test suites (166 tests) pass cleanly | Quality | P0 | ✅ Completed |
+| 4 | Ensure all 68 Vitest test suites (891 tests) pass cleanly | Quality | P0 | ✅ Completed |
 | 5 | Verify zero-warning ESLint and TypeScript compilation | Quality | P0 | ✅ Completed |
 
 ---
 
 ## Completed Tasks
 
-- [x] **Core Architecture & SSG**: Static site generation configured with `vite-react-ssg` across all 73 tool routes.
+- [x] **Core Architecture & SSG**: Static site generation configured with `vite-react-ssg` across all 100 tool routes.
 - [x] **Dual Tool Registry**: Separated browser component registry (`registry.ts`) from Node static pre-render registry (`registry-node.ts`).
-- [x] **Test Framework**: Installed Vitest and authored 25 unit/integration test suites covering converters, crypto, sharing, and data engines.
+- [x] **Test Framework**: Installed Vitest and authored 68 unit/integration test suites covering converters, crypto, sharing, and data engines.
 - [x] **Share Link Security**: Enforced 250KB payload thresholds and safe error recovery in `src/lib/share.ts`.
 - [x] **Delimited Data Validator**: Implemented `csv-validator` with interactive visual constraint builder and CSV error export.
 - [x] **Command Palette (`Cmd + K`)**: Built fuzzy search with keyboard navigation, hotkeys, and quick actions.

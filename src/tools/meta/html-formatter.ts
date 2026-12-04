@@ -79,7 +79,7 @@ export const HTML_FORMATTER_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'HTML Formatter & Minifier — Format and minify HTML code online',
+        title: 'HTML Formatter & Minifier — Format and Minify HTML Online',
         description: 'Format and minify HTML code for better readability or compactness. Free, runs entirely in your browser.',
         extraKeywords: [
             'html formatter online',

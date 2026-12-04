@@ -33,8 +33,8 @@ export const TEXT_DIFF_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'Text Diff Tool — Compare two text blocks and highlight differences',
-        description: 'Compare two pieces of text line-by-line with the Text Diff tool. Additions are highlighted in green, deletions in red. Useful for comparing code snippets, config files, API responses, and more. Free, runs entirely in your browser.',
+        title: 'Text Diff Tool — Compare Text and Highlight Differences',
+        description: 'Compare two pieces of text line-by-line. Additions are highlighted in green, deletions in red. Useful for code, configs and API responses. Runs in your browser.',
         extraKeywords: [
             'text diff tool',
             'compare text online',

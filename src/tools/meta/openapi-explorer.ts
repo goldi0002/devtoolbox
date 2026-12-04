@@ -42,7 +42,7 @@ export const OPENAPI_EXPLORER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'OpenAPI & Swagger 3.0 Explorer — Client-Side YAML/JSON API Viewer',
+    title: 'OpenAPI & Swagger 3.0 Explorer — YAML/JSON API Viewer',
     description: 'Explore OpenAPI 3.0/3.1 and Swagger 2.0 YAML or JSON specs privately in your browser. Resolve $ref schemas and generate cURL & fetch() snippets.',
     extraKeywords: [
       'openapi 3.0 viewer online',

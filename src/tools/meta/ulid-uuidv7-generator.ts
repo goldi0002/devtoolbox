@@ -44,7 +44,7 @@ export const ULID_UUIDV7_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'ULID & UUID v7 Generator & Inspector — Time-Sortable IDs Online',
+    title: 'ULID & UUID v7 Generator & Inspector — Sortable IDs',
     description: 'Generate monotonic ULIDs and RFC 9562 UUID v7 identifiers, decode embedded millisecond timestamps, and convert ULID to UUID. Free and 100% client-side.',
     extraKeywords: [
       'ulid generator online',

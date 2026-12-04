@@ -42,8 +42,8 @@ export const ROBOTS_SITEMAP_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'robots.txt & sitemap.xml Generator — Crawler rules and XML sitemaps',
-    description: 'Generate robots.txt rules with AI-crawler presets and build sitemap.xml from a URL list, with XML escaping and validation warnings. Private, runs in your browser.',
+    title: 'robots.txt & sitemap.xml Generator — Crawler Rules',
+    description: 'Generate robots.txt rules with AI-crawler presets and build sitemap.xml from a URL list, with XML escaping and validation warnings. Runs in your browser.',
     extraKeywords: [
       'robots.txt generator online',
       'block gptbot robots.txt',

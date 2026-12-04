@@ -46,7 +46,7 @@ export const REGEX_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Check Regex Online — Live Regular Expression Tester & Match Highlighter',
+    title: 'Regex Tester — Live Regular Expression Match Highlighter',
     description: 'Check regex online with live match highlighting and capture group inspection. Test regular expressions in real time. Free, 100% client-side tool.',
     extraKeywords: [
       'check regex online',

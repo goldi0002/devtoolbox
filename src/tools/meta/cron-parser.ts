@@ -27,7 +27,7 @@ export const CRON_PARSER_META: ToolMeta = {
     tip: 'Click any of the preset buttons above to quickly test standard cron formats.'
   },
   seo: {
-    title: 'Cron Expression Parser — Explain Crontab Schedules & Next Run Times',
+    title: 'Cron Expression Parser — Explain Schedules & Next Runs',
     description: 'Paste a cron expression to get a plain-English explanation and the next run times. Supports standard 5-field crontab syntax, in your browser.',
   },
   guide: {

@@ -4,13 +4,13 @@ Website: https://www.toolbox4devs.com
 Architecture: 100% Client-Side React SPA / Static SSG
 Data Transmission: 0 bytes outbound (all operations run in browser memory)
 Pricing: 100% Free Open Source & Ad-Free
-Total Tools: 100
+Total Tools: 103
 
 <!-- Generated from src/tools/registry.ts by `npm run catalog`. Do not edit by hand. -->
 
 ---
 
-## Tool Registry & Technical Specifications (All 100 Tools)
+## Tool Registry & Technical Specifications (All 103 Tools)
 
 ### 1. robots.txt & sitemap.xml Generator
 - URL: https://www.toolbox4devs.com/robots-sitemap-generator
@@ -794,7 +794,37 @@ Total Tools: 100
 - Features: Key order and whitespace are ignored; only real value changes count.; Each change is listed with its JSON path, e.g. $.user.tags[1].; Detects type changes, such as a number that became a string.; Optional "Ignore array order" mode for lists where order does not matter.; Copy the change list as plain text.
 - Tip: Turn on "Ignore array order" when comparing lists of IDs or tags; otherwise one item inserted at the start shows every later item as changed.
 
-### 82. Image Compressor & Converter
+### 82. JSON Flatten / Unflatten
+- URL: https://www.toolbox4devs.com/json-flatten
+- Category: JSON (json-tools)
+- Complexity: Simple
+- Description: Flatten nested JSON into single-level path keys like a.b.0.c, or rebuild the nested structure from flat keys, with a custom delimiter and safe escaping.
+- Summary: JSON Flatten / Unflatten converts a nested JSON document into a single-level object whose keys are paths such as user.tags.0, and converts such flat keys back into the original nested structure. Pick dot or bracket notation for arrays and any delimiter you like. Keys that contain the delimiter are escaped so the round trip stays lossless. Everything runs in your browser; nothing is uploaded.
+- Use Cases: Preparing nested JSON for flat key-value stores, environment-style configs or spreadsheet columns.; Building i18n or settings files from flat key lists, and expanding them back.; Comparing or grepping deeply nested documents by full path.; Rebuilding a nested payload from form fields named like address.city.
+- Features: Dot (a.0.b) or bracket (a[0].b) notation for array indexes.; Any non-empty delimiter, including multi-character ones such as ::.; Empty objects and arrays are kept as {} and [] leaves, or can be dropped.; Keys containing the delimiter, a backslash or a bracket are escaped with a backslash and restored on unflatten.; Unflatten refuses __proto__, constructor and prototype keys, reports path conflicts, and caps depth, entry count and array index.
+- Tip: Use bracket notation if your data has object keys that are plain numbers, or if you want array positions to be visible at a glance. In dot notation, numeric object keys are escaped (\0) so they are not mistaken for array indexes.
+
+### 83. JSON Key Sorter
+- URL: https://www.toolbox4devs.com/json-key-sorter
+- Category: JSON (json-tools)
+- Complexity: Simple
+- Description: Sort JSON object keys alphabetically (A to Z or Z to A), recursively or at the top level, while keeping every value exactly as written.
+- Summary: JSON Key Sorter reorders the keys of every object in a JSON document alphabetically so diffs, commits and snapshots stay stable. It reads your text with its own parser, so number literals, string escapes and duplicate keys come out exactly as you wrote them, including integers too large for a JavaScript number. Everything runs in your browser; nothing is uploaded.
+- Use Cases: Making package.json, config or fixture files diff-friendly.; Normalising API responses before comparing or snapshot testing.; Spotting repeated keys in a hand-edited file.; Sorting tag or ID lists inside a document.
+- Features: Ascending or descending order, with an optional case-insensitive comparison.; Sort every nested object, or only the top level.; Optionally sort arrays that contain only primitive values; arrays of objects keep their order.; Indent with 2 spaces, 4 spaces, a tab, or minify.; Large integers, 1.50-style numbers and \u escapes are preserved; duplicate keys are kept or reduced to the last one.
+- Tip: Keep Sort arrays of primitives off unless order is meaningless. Array order is data in JSON, so by default only object keys are moved.
+
+### 84. JSONPath Tester
+- URL: https://www.toolbox4devs.com/jsonpath-tester
+- Category: JSON (json-tools)
+- Complexity: Simple
+- Description: Test JSONPath expressions against your JSON and see every match with its path, the match count and clear errors.
+- Summary: JSONPath Tester runs a JSONPath expression against a JSON document as you type and lists every match with its normalised path and value. It uses its own small evaluator, with no eval, so filters are parsed rather than executed. Everything runs in your browser; nothing is uploaded.
+- Use Cases: Building and debugging a JSONPath before putting it in code, a config or a CI check.; Finding where a value lives in a large API response.; Checking what a filter such as [?(@.price < 10)] really selects.; Learning JSONPath syntax with instant feedback.
+- Features: Supports $, .key, ['key'], [n] with negative indexes, [*], .*, .. recursive descent and [start:end:step] slices.; Filters with ==, !=, <, <=, >, >=, && , ||, ! and existence tests like @.isbn.; Each match shows its path, such as $.store.book[0].title, and its value.; Shows the match count and clear messages for invalid JSON or an invalid expression.; Copy the matched values as a JSON array, or the paths with their values.
+- Tip: Start with $..key to find every place a field appears, then narrow it down with a path or a filter.
+
+### 85. Image Compressor & Converter
 - URL: https://www.toolbox4devs.com/image-compressor
 - Category: Web (web-tools)
 - Complexity: Moderate
@@ -804,7 +834,7 @@ Total Tools: 100
 - Features: Output as JPEG, WebP, PNG or AVIF (AVIF only where your browser can encode it).; Quality slider for the lossy formats, plus optional maximum width and height that keep the aspect ratio.; Several files at once, each with its before and after size and the percentage saved.; Per-file download; everything is processed locally.
 - Tip: WebP at quality 75-85 is usually a good balance for photos. PNG is lossless, so shrink PNG files by lowering the maximum width instead of the quality.
 
-### 83. PDF Merge & Split
+### 86. PDF Merge & Split
 - URL: https://www.toolbox4devs.com/pdf-merge-split
 - Category: Web (web-tools)
 - Complexity: Moderate
@@ -814,7 +844,7 @@ Total Tools: 100
 - Features: Merge two or more PDFs, with up and down buttons to set the order.; Extract pages with a range such as 1-3, 5, 8- (8 to the last page).; Pages come out in the order you type them, and a page can be repeated.; Shows the page count of each file; download the result as a new PDF.
 - Tip: To reverse or reorder pages, type them in the order you want, for example 3, 2, 1 for a three-page file.
 
-### 84. Open Graph & Meta Tag Generator
+### 87. Open Graph & Meta Tag Generator
 - URL: https://www.toolbox4devs.com/meta-tag-generator
 - Category: Web (web-tools)
 - Complexity: Moderate
@@ -824,7 +854,7 @@ Total Tools: 100
 - Features: Outputs <title>, meta description, canonical link, theme-color, Open Graph and Twitter Card tags.; Escapes &, <, >, quotes and apostrophes in every value.; Omits any tag whose field is empty.; Warns when the title or description is outside the recommended length.; Previews for a search result, an X-style card and a LinkedIn/Slack-style card.; Copy the generated tags with one click.
 - Tip: Keep titles under 60 characters and descriptions under 160 so search engines show them in full. Use an absolute https:// URL for the image, since social crawlers cannot resolve relative paths.
 
-### 85. CSS / JS Minifier
+### 88. CSS / JS Minifier
 - URL: https://www.toolbox4devs.com/css-js-minifier
 - Category: Web (web-tools)
 - Complexity: Simple
@@ -834,7 +864,7 @@ Total Tools: 100
 - Features: Switch between JavaScript and CSS with one click.; Shows the original size, the minified size and the percentage saved, in bytes.; JavaScript options: mangle local names and drop console.* calls.; Syntax errors in JavaScript are shown with their line and column.; Copy the result or download it as minified.js or minified.css.
 - Tip: Minify is a size check, not a build step. Keep your source readable and minify only the output you ship, and always run the minified code once before you deploy it.
 
-### 86. SVG Optimizer
+### 89. SVG Optimizer
 - URL: https://www.toolbox4devs.com/svg-optimizer
 - Category: Web (web-tools)
 - Complexity: Simple
@@ -844,7 +874,7 @@ Total Tools: 100
 - Features: Shows original and optimized sizes in bytes with the percentage saved.; Toggles for removing comments, removing metadata, and minifying path data and numbers.; Precision control for how many decimal places numbers keep.; Side-by-side preview of both SVGs, rendered as images so scripts inside them never run.; Copy the output or download it as a .min.svg file.
 - Tip: Start with the defaults, then compare the two previews. If a shape looks slightly off, raise the precision by one or two places; if it still differs, turn off "Minify paths and numbers".
 
-### 87. Image to Base64 / Data URI
+### 90. Image to Base64 / Data URI
 - URL: https://www.toolbox4devs.com/image-to-base64
 - Category: Encode / Decode (encode-tools)
 - Complexity: Simple
@@ -854,7 +884,7 @@ Total Tools: 100
 - Features: Accepts images and any other small file; the MIME type comes from the file.; Outputs raw Base64, a full Data URI, a CSS background-image rule and an HTML img tag, each with a copy button.; Shows the MIME type, original size and encoded Base64 size.; Warns when a file is over 256 KB, because Base64 grows the text by about a third.; Reverse mode previews base64 image Data URIs and downloads the decoded file.
 - Tip: Inline only small images. For anything over a few kilobytes, a separate file with caching is usually faster for the page than a Data URI.
 
-### 88. Time Zone Converter & Meeting Planner
+### 91. Time Zone Converter & Meeting Planner
 - URL: https://www.toolbox4devs.com/time-zone-converter
 - Category: Data (data-tools)
 - Complexity: Moderate
@@ -864,7 +894,7 @@ Total Tools: 100
 - Features: Converts one wall-clock time into any number of zones, with each zone's UTC offset.; Flags times that do not exist (clocks jump forward) or happen twice (clocks fall back).; Marks zones that are currently on daylight saving time.; Searches zones by city or IANA name, such as "kolkata" or "America/Chicago".; Meeting planner grid with shaded working hours, adjustable start and end.; Copy a one-line summary of the conversion.
 - Tip: Set the source zone to the zone where the meeting is organized, then check the planner for hours that are shaded in every row.
 
-### 89. Favicon Generator
+### 92. Favicon Generator
 - URL: https://www.toolbox4devs.com/favicon-generator
 - Category: Web (web-tools)
 - Complexity: Moderate
@@ -874,7 +904,7 @@ Total Tools: 100
 - Features: Accepts PNG, JPEG and SVG. SVGs are drawn at each size, so they stay sharp.; Previews of every PNG size, with a download for each file.; A favicon.ico with 16, 32 and 48 pixel images stored inside it.; One-click ZIP with all icon files and the manifest.; Copy buttons for the link tags and the manifest, with a base path field for where the files will be hosted.
 - Tip: Start from a square source of at least 512 × 512 pixels. Images that are not square are centred with transparent space around them.
 
-### 90. CSS Gradient Generator
+### 93. CSS Gradient Generator
 - URL: https://www.toolbox4devs.com/css-gradient-generator
 - Category: Web (web-tools)
 - Complexity: Moderate
@@ -884,7 +914,7 @@ Total Tools: 100
 - Features: Linear, radial (circle or ellipse) and conic gradients.; Angle control for linear and conic gradients, as a number input and a slider.; Center position for radial and conic gradients.; Add, remove and edit color stops, each with a color picker, a hex text field and a percentage position.; Enforces at least two stops and up to eight.; Sorts stops by position in the output, so the order you type them does not matter.; Five presets to start from, and a live preview.; Copy the background declaration with one click.
 - Tip: Place the first stop at 0% and the last at 100% so the gradient fills the whole element. Add a middle stop when you want a color to hold its place partway along the gradient.
 
-### 91. TOML / JSON / YAML Converter
+### 94. TOML / JSON / YAML Converter
 - URL: https://www.toolbox4devs.com/toml-json-yaml-converter
 - Category: Data (data-tools)
 - Complexity: Moderate
@@ -894,7 +924,7 @@ Total Tools: 100
 - Features: Any direction between TOML, JSON and YAML; Syntax errors with line and column numbers; Clear messages for values TOML cannot represent, such as null and top-level arrays; Copy the result or download it as .toml, .json or .yaml; 100% in-browser processing — the TOML parser loads on first use and no document leaves your device
 - Tip: Dates in TOML become ISO 8601 strings in JSON and YAML. Converting back makes them quoted strings, so re-check any date fields after a round trip.
 
-### 92. Box Shadow Generator
+### 95. Box Shadow Generator
 - URL: https://www.toolbox4devs.com/box-shadow-generator
 - Category: Generators (generate-tools)
 - Complexity: Moderate
@@ -904,7 +934,7 @@ Total Tools: 100
 - Features: Add, remove and reorder shadow layers; the first layer is drawn on top.; Every value has a slider and a number box, and all controls work from the keyboard.; Colour picker plus hex field, with the opacity converted to rgba() in the output.; Inset toggle per layer and four starter presets: Subtle, Elevated, Inset and Layered.; Adjustable preview canvas and box colours, and a one-click copy of the CSS.
 - Tip: Stack two or three layers with a small blur and a larger, fainter blur below it. This reads as a natural shadow; a single large blur tends to look flat.
 
-### 93. Cubic-Bezier Easing Editor
+### 96. Cubic-Bezier Easing Editor
 - URL: https://www.toolbox4devs.com/cubic-bezier-editor
 - Category: Web (web-tools)
 - Complexity: Moderate
@@ -914,7 +944,7 @@ Total Tools: 100
 - Features: Drag either control point, or type x1, y1, x2 and y2 with the keyboard.; x is kept between 0 and 1, as CSS requires; y can go from -2 to 2 for overshoot.; Preset buttons for linear, the CSS keywords and common easings such as easeInOutBack.; Paste a cubic-bezier() value or a transition-timing-function declaration to load it.; Animated preview with a Replay button. It is turned off when reduced motion is on.; Copy the bare cubic-bezier() value or the full transition-timing-function line.
 - Tip: Keep y between 0 and 1 for everyday UI motion. Values below 0 or above 1 make the element overshoot its target, which is a deliberate effect that can look wrong on small, frequent interactions.
 
-### 94. Markdown to HTML
+### 97. Markdown to HTML
 - URL: https://www.toolbox4devs.com/markdown-to-html
 - Category: Web (web-tools)
 - Complexity: Simple
@@ -924,7 +954,7 @@ Total Tools: 100
 - Features: Headings, bold, italic, strikethrough, links, images, inline code, blockquotes and horizontal rules.; Fenced code blocks with a language class, and ordered or unordered lists.; Pipe tables with a header row.; Raw HTML in the input is escaped, so it appears as text.; Links and images with javascript:, data: or vbscript: URLs are neutralized.; Optional inline styles on tables, code and quotes, or a full document with doctype, title and charset.
 - Tip: Leave "Include inline styles" off when the HTML will be styled by your own CSS; turn it on for emails or snippets that need borders and spacing without a stylesheet.
 
-### 95. Webhook Signature Verifier
+### 98. Webhook Signature Verifier
 - URL: https://www.toolbox4devs.com/webhook-signature-verifier
 - Category: Crypto (crypto-tools)
 - Complexity: Moderate
@@ -934,7 +964,7 @@ Total Tools: 100
 - Features: Provider-specific verification for Stripe, GitHub, Slack, Shopify, and Standard Webhooks / Svix; Automatic handling of whsec_ Base64 keys and multi-signature rotation headers; Configurable replay timestamp tolerance window (default 300 seconds) with an ignore-age toggle for debugging old captures; Constant-time signature comparison and exact signed payload preview; Sign Test Request mode that outputs ready-to-paste headers and a copyable cURL command; 100% browser-side Web Crypto execution — secrets and payloads never leave your device
 - Tip: Always verify webhook signatures against the exact raw request body bytes before JSON.parse() runs. Re-stringifying parsed JSON often changes key order or whitespace and breaks the HMAC.
 
-### 96. CSP Header Builder & Analyzer
+### 99. CSP Header Builder & Analyzer
 - URL: https://www.toolbox4devs.com/csp-builder
 - Category: Web (web-tools)
 - Complexity: Moderate
@@ -944,7 +974,7 @@ Total Tools: 100
 - Features: Visual directive editor with one-click source tokens ('self', 'none', 'strict-dynamic', https:, data:, blob:); Parse & Audit mode that accepts raw Content-Security-Policy or Report-Only headers and loads them into the builder; Deterministic security audit flagging high-risk XSS vectors, duplicate directives, and missing clickjacking protections; Starter presets for Strict SPA, Modern Web + CDN, Nonce + Strict Dynamic, and Static Site; Multi-format export for HTTP Header, Nginx, Apache, Express, and HTML <meta> (with frame-ancestors/report-uri caveats); 100% client-side — your internal domains and policy drafts stay in your browser
 - Tip: When adopting CSP on an existing site, toggle Report-Only mode first so browsers log violations without blocking scripts while you tighten each directive.
 
-### 97. ULID & UUID v7 Generator
+### 100. ULID & UUID v7 Generator
 - URL: https://www.toolbox4devs.com/ulid-uuidv7-generator
 - Category: Generators (generate-tools)
 - Complexity: Simple
@@ -954,7 +984,7 @@ Total Tools: 100
 - Features: Generates ULIDs (26-char Crockford Base32) and RFC 9562 UUID v7s in batches of up to 100; Monotonic mode increments the random component within the same millisecond to guarantee strict sort order; Optional custom Unix millisecond timestamp pinning for deterministic test data; Export generated batches as plain lines, a JSON array, or SQL VALUES tuples; Built-in ULID & UUID Inspector supporting timestamp decoding and ULID <-> UUID 128-bit conversion; 100% browser-side crypto.getRandomValues() execution
 - Tip: Prefer UUID v7 when your database already has a native 128-bit uuid column type (such as PostgreSQL); prefer ULID when you want shorter, URL-friendly 26-character strings without hyphens.
 
-### 98. OpenAPI / Swagger 3.0 Explorer
+### 101. OpenAPI / Swagger 3.0 Explorer
 - URL: https://www.toolbox4devs.com/openapi-explorer
 - Category: Web (web-tools)
 - Complexity: Moderate
@@ -964,7 +994,7 @@ Total Tools: 100
 - Features: Parses both YAML and JSON OpenAPI 3.0 / 3.1 and Swagger 2.0 specifications; Local $ref pointer resolution with circular-reference protection and allOf/oneOf merging; Interactive endpoint catalog with HTTP method filters and search by path, tag, or operationId; Live parameter inputs that populate path variables, query strings, and headers in generated snippets; One-click copy for generated cURL commands and JavaScript fetch() calls
 - Tip: Switch the Target Server Base URL to http://localhost:3000 (or your staging gateway) to copy cURL commands pointed straight at your local dev server.
 
-### 99. Regex Railroad Visualizer
+### 102. Regex Railroad Visualizer
 - URL: https://www.toolbox4devs.com/regex-railroad-visualizer
 - Category: Text (text-tools)
 - Complexity: Moderate
@@ -974,7 +1004,7 @@ Total Tools: 100
 - Features: Pure TypeScript RegExp parser supporting groups, named groups, lookarounds, character classes, escapes, and lazy quantifiers; Zoomable SVG Railroad Diagram with bypass tracks, repetition loops, and parallel alternation branches; One-click SVG markup copy and .svg file download; Token-by-token plain-English breakdown table; Live test string matcher with flag toggles (g, i, m, s, u)
 - Tip: Use the SVG download button to drop visual diagrams of validation rules directly into architecture RFCs or API documentation.
 
-### 100. TOTP / 2FA Authenticator & URI Builder
+### 103. TOTP / 2FA Authenticator & URI Builder
 - URL: https://www.toolbox4devs.com/totp-authenticator
 - Category: Authentication (auth-tools)
 - Complexity: Simple

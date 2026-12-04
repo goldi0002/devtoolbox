@@ -8,6 +8,7 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO, FAQItem, HowToStep } from '../hooks/useSEO'
 import { useToolPreferences } from '../hooks/useToolPreferences'
 import { ShieldCheck, Zap, Lock, HelpCircle, CheckCircle2, ArrowRight } from 'lucide-react'
+import { dedupeKeywords } from '../utils/dedupeKeywords'
 
 const ToolFallback = lazy(() => import('../components/ui/tools/ToolFallback'))
 const ToolComingSoon = lazy(() => import('../components/ui/tools/ToolComingSoon'))
@@ -114,7 +115,7 @@ export default function ToolPage() {
           slug={meta.slug}
           category={meta.category}
           categoryLabel={categoryLabels[meta.category]}
-          keywords={[...meta.keywords, ...(meta.seo?.extraKeywords || [])]}
+          keywords={dedupeKeywords(meta.keywords, meta.seo?.extraKeywords)}
           faqs={faqs}
           features={meta.about?.features || []}
           steps={steps}
@@ -142,7 +143,7 @@ export default function ToolPage() {
         slug={meta.slug}
         category={meta.category}
         categoryLabel={categoryLabels[meta.category]}
-        keywords={[...meta.keywords, ...(meta.seo?.extraKeywords || [])]}
+        keywords={dedupeKeywords(meta.keywords, meta.seo?.extraKeywords)}
         faqs={faqs}
         features={meta.about?.features || []}
         steps={steps}

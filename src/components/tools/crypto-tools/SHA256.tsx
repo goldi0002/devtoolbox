@@ -106,7 +106,7 @@ export default function Sha256Hasher() {
         {/* ── Input section ── */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs text-dim font-mono">Input</label>
+            <label htmlFor="sha256-input" className="text-xs text-dim font-mono">Input</label>
             <div className="flex items-center gap-3">
               {input && (
                 <span className="text-[10px] font-mono text-subtle">
@@ -132,8 +132,9 @@ export default function Sha256Hasher() {
           </div>
 
           {fileInfo ? (
-            <div
-              className="flex items-center gap-3 px-4 py-3 bg-surface border border-border rounded-lg cursor-pointer hover:border-dim transition-colors"
+            <button
+              type="button"
+              className="w-full text-left flex items-center gap-3 px-4 py-3 bg-surface border border-border rounded-lg cursor-pointer hover:border-dim transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dim"
               onClick={() => { setInput(''); setHash(''); setFileInfo(null); setError('') }}
             >
               <div className="w-8 h-8 rounded bg-surface border border-border flex items-center justify-center text-sm flex-shrink-0">
@@ -143,9 +144,10 @@ export default function Sha256Hasher() {
                 <div className="font-mono text-xs text-bright truncate">{fileInfo.name}</div>
                 <div className="font-mono text-[10px] text-subtle">{fileInfo.size} · click to clear</div>
               </div>
-            </div>
+            </button>
           ) : (
             <textarea
+              id="sha256-input"
               value={input}
               onChange={e => handleInput(e.target.value)}
               onDrop={e => { e.preventDefault(); if (e.dataTransfer.files[0]) void handleFile(e.dataTransfer.files[0]) }}
@@ -202,6 +204,7 @@ export default function Sha256Hasher() {
         >
           <input
             type="text"
+            aria-label="Verify hash"
             value={compare}
             onChange={e => setCompare(e.target.value)}
             placeholder="Paste a hash here to compare…"

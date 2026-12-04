@@ -57,7 +57,7 @@ export const JSON_FORMATTER_META: ToolMeta = {
     isNew: true,
     status: 'beta',
     seo: {
-        description: 'Instantly format, validate, filter, repair, and minify JSON in your browser with non-blocking Web Worker performance. Features interactive Tree & Table views, JSONPath queries, and TypeScript export.',
+        description: 'Format, validate, filter, repair and minify JSON in your browser with non-blocking Web Worker speed. Tree and Table views, JSONPath and TypeScript export.',
         extraKeywords: [
             'json formatter online',
             'json validator online',

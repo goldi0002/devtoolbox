@@ -1,8 +1,18 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
 import { tools, getToolCategories } from '../tools/registry'
+import {
+  GITHUB_CONTRIBUTORS_API_URL,
+  GITHUB_REPO_URL,
+  GITHUB_REPO_API_URL,
+  githubErrorMessage,
+  parseContributors,
+  parseRepoMetrics,
+  type Contributor,
+  type RepoMetrics,
+} from '../utils/githubStats'
 import { WEB_DEVELOPER_INFO, WEB_PRINCIPLES } from '../utils/webinfo'
 import {
   ShieldCheck,
@@ -93,30 +103,18 @@ export default function About() {
   const categories = getToolCategories()
   const pageDescription = `ToolBox4Devs is an open, privacy-first, ad-free suite of ${tools.length}+ developer utilities that run 100% inside your browser.`
 
-  interface RepoMetrics {
-    stargazers_count: number
-    forks_count: number
-    open_issues_count: number
-    html_url: string
-  }
-
-  interface Contributor {
-    id: number
-    login: string
-    avatar_url: string
-    html_url: string
-    contributions: number
-  }
-
+  const [requested, setRequested] = useState<boolean>(false)
   const [metrics, setMetrics] = useState<RepoMetrics | null>(null)
-  const [loading, setLoading] = useState<boolean>(true)
+  const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
 
   const [contributors, setContributors] = useState<Contributor[]>([])
-  const [contributorsLoading, setContributorsLoading] = useState<boolean>(true)
+  const [contributorsLoading, setContributorsLoading] = useState<boolean>(false)
   const [contributorsError, setContributorsError] = useState<string | null>(null)
 
+  // Only ever called from a click handler: the page itself makes no third-party requests.
   const fetchAllData = () => {
+    setRequested(true)
     setMetrics(null)
     setLoading(true)
     setError(null)
@@ -124,19 +122,17 @@ export default function About() {
     setContributorsLoading(true)
     setContributorsError(null)
 
-    // Fetch repo metrics
-    fetch('https://api.github.com/repos/goldi0002/devtoolbox', {
+    fetch(GITHUB_REPO_API_URL, {
       headers: { Accept: 'application/vnd.github.v3+json' }
     })
       .then(res => {
-        if (!res.ok) {
-          if (res.status === 403) throw new Error('GitHub API rate limit exceeded. Please try again later.')
-          throw new Error(`Failed to fetch repository data (${res.status})`)
-        }
+        if (!res.ok) throw new Error(githubErrorMessage(res.status, 'repository data'))
         return res.json()
       })
       .then(data => {
-        setMetrics(data)
+        const parsed = parseRepoMetrics(data)
+        if (!parsed) throw new Error('Unexpected response from GitHub')
+        setMetrics(parsed)
         setLoading(false)
       })
       .catch(err => {
@@ -144,21 +140,15 @@ export default function About() {
         setLoading(false)
       })
 
-    // Fetch top contributors
-    fetch('https://api.github.com/repos/goldi0002/devtoolbox/contributors?per_page=5', {
+    fetch(GITHUB_CONTRIBUTORS_API_URL, {
       headers: { Accept: 'application/vnd.github.v3+json' }
     })
       .then(res => {
-        if (!res.ok) {
-          if (res.status === 403) throw new Error('GitHub API rate limit exceeded.')
-          throw new Error(`Failed to fetch contributors (${res.status})`)
-        }
+        if (!res.ok) throw new Error(githubErrorMessage(res.status, 'contributors'))
         return res.json()
       })
       .then(data => {
-        if (Array.isArray(data)) {
-          setContributors(data.slice(0, 5))
-        }
+        setContributors(parseContributors(data))
         setContributorsLoading(false)
       })
       .catch(err => {
@@ -166,10 +156,6 @@ export default function About() {
         setContributorsLoading(false)
       })
   }
-
-  useEffect(() => {
-    fetchAllData()
-  }, [])
 
   return (
     <main className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24 animate-fade-in">
@@ -409,7 +395,7 @@ export default function About() {
                     </a>
                   </div>
                   <p className="text-xs font-sans text-subtle">
-                    Live repository statistics fetched directly from the GitHub REST API.
+                    Nothing is requested from GitHub until you click the button. Loading stats contacts api.github.com and contributor avatars come from avatars.githubusercontent.com.
                   </p>
                 </div>
 
@@ -417,10 +403,10 @@ export default function About() {
                   onClick={fetchAllData}
                   disabled={loading}
                   className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface/80 hover:border-accent text-xs font-mono text-dim hover:text-bright transition-all disabled:opacity-50"
-                  title="Refresh metrics"
+                  title={requested ? 'Refresh metrics (contacts api.github.com)' : 'Load live GitHub stats (contacts api.github.com)'}
                 >
                   <RefreshCw size={12} className={loading ? 'animate-spin' : ''} />
-                  <span>Refresh</span>
+                  <span>{requested ? 'Refresh (contacts api.github.com)' : 'Load live GitHub stats (contacts api.github.com)'}</span>
                 </button>
               </div>
 
@@ -443,7 +429,7 @@ export default function About() {
                     </button>
                   </div>
                 </div>
-              ) : metrics ? (
+              ) : !requested || metrics ? (
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="p-4 rounded-xl border border-border/80 bg-surface/30 flex items-center gap-4">
@@ -452,7 +438,7 @@ export default function About() {
                       </div>
                       <div>
                         <div className="font-display text-2xl text-bright leading-none">
-                          {metrics.stargazers_count.toLocaleString()}
+                          {metrics ? metrics.stargazers_count.toLocaleString() : '—'}
                         </div>
                         <div className="text-[10px] font-mono text-subtle mt-1 uppercase tracking-wider">GitHub Stars</div>
                       </div>
@@ -464,7 +450,7 @@ export default function About() {
                       </div>
                       <div>
                         <div className="font-display text-2xl text-bright leading-none">
-                          {metrics.forks_count.toLocaleString()}
+                          {metrics ? metrics.forks_count.toLocaleString() : '—'}
                         </div>
                         <div className="text-[10px] font-mono text-subtle mt-1 uppercase tracking-wider">Forks</div>
                       </div>
@@ -476,7 +462,7 @@ export default function About() {
                       </div>
                       <div>
                         <div className="font-display text-2xl text-bright leading-none">
-                          {metrics.open_issues_count.toLocaleString()}
+                          {metrics ? metrics.open_issues_count.toLocaleString() : '—'}
                         </div>
                         <div className="text-[10px] font-mono text-subtle mt-1 uppercase tracking-wider">Open Issues</div>
                       </div>
@@ -493,7 +479,12 @@ export default function About() {
                       <span className="text-[10px] font-mono text-subtle">Top 5 active maintainers</span>
                     </div>
 
-                    {contributorsLoading ? (
+                    {!requested ? (
+                      <p className="text-xs font-mono text-dim italic">
+                        Contributor list and avatars are not loaded by default. Use the button above to fetch them from GitHub, or see the{' '}
+                        <a href={`${GITHUB_REPO_URL}/graphs/contributors`} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-bright underline">contributors page on GitHub</a>.
+                      </p>
+                    ) : contributorsLoading ? (
                       <div className="py-6 flex items-center justify-center gap-2 text-subtle">
                         <Loader2 size={16} className="animate-spin text-accent" />
                         <span className="text-xs font-mono">Loading contributors...</span>

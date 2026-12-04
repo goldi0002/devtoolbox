@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
+import { isPendingUpdate, shouldReloadOnControllerChange } from '../lib/pwaUpdate'
 
 export interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[]
@@ -33,6 +34,8 @@ export function usePWA() {
   const [waitingWorker, setWaitingWorker] = useState<ServiceWorker | null>(null)
   const [cacheInfo, setCacheInfo] = useState<CacheInfo | null>(null)
   const [isClearingCache, setIsClearingCache] = useState<boolean>(false)
+  // Set only when the user accepts an update, so a controller swap never reloads on its own
+  const updateAcceptedRef = useRef(false)
 
   // ── Register Service Worker & Install Event ─────────────────────────────────
   useEffect(() => {
@@ -74,13 +77,15 @@ export function usePWA() {
     }
     window.addEventListener('appinstalled', handleAppInstalled)
 
+    let handleControllerChange: (() => void) | null = null
+
     // 5. Service Worker Registration (production builds only; dev mode is cleaned up in main.tsx)
     if (!import.meta.env.DEV && 'serviceWorker' in navigator) {
       navigator.serviceWorker
         .register('/sw.js', { scope: '/' })
         .then((registration) => {
           // Check if there's already a waiting worker
-          if (registration.waiting) {
+          if (registration.waiting && isPendingUpdate('waiting', Boolean(navigator.serviceWorker.controller))) {
             setWaitingWorker(registration.waiting)
             setIsUpdateAvailable(true)
           }
@@ -90,7 +95,7 @@ export function usePWA() {
             const newWorker = registration.installing
             if (newWorker) {
               newWorker.addEventListener('statechange', () => {
-                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                if (isPendingUpdate(newWorker.state, Boolean(navigator.serviceWorker.controller))) {
                   setWaitingWorker(newWorker)
                   setIsUpdateAvailable(true)
                 }
@@ -102,14 +107,17 @@ export function usePWA() {
           // Service worker registration may be restricted in certain sandboxed or iframe environments (handled silently)
         })
 
-      // Reload when new service worker takes control
+      // Reload only after the user accepted an update (applyUpdate) and a previous controller
+      // existed. First installs (clients.claim() also fires controllerchange) never reload.
       let refreshing = false
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!refreshing) {
+      const hadController = Boolean(navigator.serviceWorker.controller)
+      handleControllerChange = () => {
+        if (shouldReloadOnControllerChange(hadController, refreshing, updateAcceptedRef.current)) {
           refreshing = true
           window.location.reload()
         }
-      })
+      }
+      navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange)
     }
 
     return () => {
@@ -118,6 +126,9 @@ export function usePWA() {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
       window.removeEventListener('appinstalled', handleAppInstalled)
       mediaQuery.removeEventListener('change', checkInstalled)
+      if (handleControllerChange && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.removeEventListener('controllerchange', handleControllerChange)
+      }
     }
   }, [])
 
@@ -188,6 +199,7 @@ export function usePWA() {
 
   const applyUpdate = useCallback(() => {
     if (waitingWorker) {
+      updateAcceptedRef.current = true
       waitingWorker.postMessage({ type: 'SKIP_WAITING' })
     } else {
       window.location.reload()

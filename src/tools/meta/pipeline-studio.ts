@@ -88,8 +88,8 @@ export const PIPELINE_STUDIO_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'DevFlow Pipeline Studio — Chain Developer Tools in Browser Memory',
-        description: 'Visual multi-tool developer pipeline workspace. Chain Base64 decoding, JSON formatting, JWT token inspection, regex filtering, and cryptographic hashing in browser memory.',
+        title: 'DevFlow Pipeline Studio — Chain Developer Tools',
+        description: 'Visual multi-tool developer pipeline workspace. Chain Base64 decoding, JSON formatting, JWT inspection, regex filtering and hashing in browser memory.',
         extraKeywords: [
             'developer workflow pipeline',
             'cyberchef online modern alternative',
