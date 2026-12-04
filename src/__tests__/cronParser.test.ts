@@ -67,3 +67,49 @@ describe('parseCronExpression validation', () => {
     expect(parseCronExpression('0 0 1 1 *').description).toContain('at month Jan')
   })
 })
+
+describe('parseCronExpression day-of-month / day-of-week semantics', () => {
+  // Local-time start so getDate()/getDay() agree with the parser; runs are reported via toUTCString.
+  const from = new Date(2026, 0, 1, 0, 0, 0) // Thu 2026-01-01
+  const asRuns = (...dates: Date[]) => dates.map(d => d.toUTCString())
+
+  it('fires on the 13th OR on Fridays when both are restricted', () => {
+    const r = parseCronExpression('0 0 13 * 5', from)
+    expect(r.nextRuns).toEqual(
+      asRuns(
+        new Date(2026, 0, 2), // Fri
+        new Date(2026, 0, 9), // Fri
+        new Date(2026, 0, 13), // Tue the 13th
+        new Date(2026, 0, 16), // Fri
+        new Date(2026, 0, 23), // Fri
+      ),
+    )
+  })
+
+  it('applies only day-of-month when day-of-week is *', () => {
+    const r = parseCronExpression('0 0 13 * *', from)
+    expect(r.nextRuns).toEqual(
+      asRuns(new Date(2026, 0, 13), new Date(2026, 1, 13), new Date(2026, 2, 13), new Date(2026, 3, 13), new Date(2026, 4, 13)),
+    )
+  })
+
+  it('applies only day-of-week when day-of-month is *', () => {
+    const r = parseCronExpression('0 0 * * 5', from)
+    expect(r.nextRuns).toEqual(
+      asRuns(new Date(2026, 0, 2), new Date(2026, 0, 9), new Date(2026, 0, 16), new Date(2026, 0, 23), new Date(2026, 0, 30)),
+    )
+  })
+
+  it('treats ? like * for the unrestricted field', () => {
+    const r = parseCronExpression('0 0 13 * ?', from)
+    expect(r.nextRuns[0]).toBe(new Date(2026, 0, 13).toUTCString())
+  })
+
+  it('describes the either-or rule only when both day fields are restricted', () => {
+    const both = parseCronExpression('0 0 15 * 1').description
+    expect(both).toContain('day of month 15 or at day of week Mon')
+    expect(both).toContain('either')
+    expect(parseCronExpression('0 0 15 * *').description).not.toContain('either')
+    expect(parseCronExpression('0 0 * * 1').description).not.toContain('either')
+  })
+})

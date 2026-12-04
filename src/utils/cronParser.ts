@@ -94,7 +94,12 @@ export function validateCronField(field: string, spec: FieldSpec): string | null
   return null
 }
 
-export function parseCronExpression(rawCron: string): CronParsedResult {
+/** Vixie cron: a field starting with `*` (or Quartz `?`, normalized to `*`) is unrestricted. */
+function isUnrestricted(field: string): boolean {
+  return field.startsWith('*')
+}
+
+export function parseCronExpression(rawCron: string, from: Date = new Date()): CronParsedResult {
   let cron = rawCron.trim().toLowerCase()
   if (MACROS[cron]) {
     cron = MACROS[cron]
@@ -159,12 +164,14 @@ export function parseCronExpression(rawCron: string): CronParsedResult {
   const descMonth = describePart(month, 'month', MONTHS, MONTH_MAP, 1)
   const descWeek = describePart(dayOfWeek, 'day of week', DAYS, DAY_MAP)
 
-  const humanDesc = `Runs ${descMinute}, ${descHour}, ${descDay}, ${descMonth}, and ${descWeek}.`
+  const bothDaysRestricted = !isUnrestricted(dayOfMonth) && !isUnrestricted(dayOfWeek)
+  const humanDesc = bothDaysRestricted
+    ? `Runs ${descMinute}, ${descHour}, ${descDay} or ${descWeek} (standard cron: when both day fields are restricted, either one matching is enough), and ${descMonth}.`
+    : `Runs ${descMinute}, ${descHour}, ${descDay}, ${descMonth}, and ${descWeek}.`
 
   // Generate next 5 scheduled timestamps starting from now
   const nextRuns: string[] = []
-  const now = new Date()
-  let current = new Date(now.getTime() + 60000)
+  let current = new Date(from.getTime() + 60000)
   current.setSeconds(0, 0)
 
   let maxLoop = 525600 // max 1 year check
@@ -182,7 +189,10 @@ export function parseCronExpression(rawCron: string): CronParsedResult {
     const matchMon = matchField(month, mon, MONTH_MAP)
     const matchDow = matchField(dayOfWeek, dow, DAY_MAP)
 
-    if (matchMin && matchHour && matchDom && matchMon && matchDow) {
+    // Standard cron: if both day fields are restricted, either may match; otherwise only the restricted one applies
+    const matchDay = bothDaysRestricted ? matchDom || matchDow : matchDom && matchDow
+
+    if (matchMin && matchHour && matchDay && matchMon) {
       nextRuns.push(current.toUTCString())
     }
 
