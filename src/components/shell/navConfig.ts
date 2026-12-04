@@ -135,7 +135,7 @@ export function breadcrumbFor(pathname: string): Crumb[] {
   }
   if (path.startsWith('/blog/')) {
     const slug = path.split('/')[2] ?? ''
-    return [{ label: 'Blog', to: '/blog' }, { label: getPostBySlug(slug)?.title ?? humanizeSlug(slug) }]
+    return [{ label: 'Guides', to: '/blog' }, { label: getPostBySlug(slug)?.title ?? humanizeSlug(slug) }]
   }
   const tool = toolForSlug(path.replace(/^\//, ''))
   if (tool) {

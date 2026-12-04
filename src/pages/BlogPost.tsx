@@ -588,7 +588,7 @@ export default function BlogPost() {
           className="btn-primary inline-flex items-center gap-2 text-xs font-mono px-5 py-2.5"
         >
           <ArrowLeft size={14} />
-          Back to Blog Overview
+          Back to Guides
         </Link>
       </main>
     )
@@ -616,7 +616,7 @@ export default function BlogPost() {
           </Link>
           <ChevronRight size={12} className="text-muted shrink-0" />
           <Link to="/blog" className="hover:text-accent transition-colors">
-            Blog
+            Guides
           </Link>
           <ChevronRight size={12} className="text-muted shrink-0" />
           <span className="text-bright truncate max-w-xs sm:max-w-md">{post.title}</span>

@@ -37,10 +37,10 @@ describe('breadcrumbFor', () => {
     }
   })
 
-  it('links blog posts back to Blog and ends with the post title', () => {
+  it('links blog posts back to Guides and ends with the post title', () => {
     const post = blogPosts[0]
-    expect(breadcrumbFor(`/blog/${post.slug}`)).toEqual([{ label: 'Blog', to: '/blog' }, { label: post.title }])
-    expect(breadcrumbFor(`/blog/${post.slug}/`)).toEqual([{ label: 'Blog', to: '/blog' }, { label: post.title }])
+    expect(breadcrumbFor(`/blog/${post.slug}`)).toEqual([{ label: 'Guides', to: '/blog' }, { label: post.title }])
+    expect(breadcrumbFor(`/blog/${post.slug}/`)).toEqual([{ label: 'Guides', to: '/blog' }, { label: post.title }])
   })
 
   it('links recipes back to Recipes and ends with the recipe title', () => {
@@ -50,7 +50,7 @@ describe('breadcrumbFor', () => {
   })
 
   it('humanizes the slug when no title is known', () => {
-    expect(breadcrumbFor('/blog/some-post')).toEqual([{ label: 'Blog', to: '/blog' }, { label: 'Some Post' }])
+    expect(breadcrumbFor('/blog/some-post')).toEqual([{ label: 'Guides', to: '/blog' }, { label: 'Some Post' }])
     expect(breadcrumbFor('/recipes/some-recipe')).toEqual([{ label: 'Recipes', to: '/recipes' }, { label: 'Some Recipe' }])
   })
 
