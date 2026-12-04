@@ -60,7 +60,7 @@ export default function Dashboard() {
   ]
 
   return (
-    <main className="max-w-6xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 py-12">
+    <main className="max-w-6xl 2xl:max-w-[1600px] min-[2200px]:max-w-[2000px] mx-auto px-4 sm:px-6 py-12">
       <SEO
         title="Dashboard — Developer Command Center"
         description="Your central developer dashboard to manage favorite utilities, view recent activity, and access client-side developer tools."

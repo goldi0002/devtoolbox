@@ -134,7 +134,7 @@ export default function Home() {
     }`
 
   return (
-    <main className="mx-auto max-w-6xl 2xl:max-w-[1600px] px-4 py-8 sm:px-8 sm:py-10">
+    <main className="mx-auto max-w-6xl 2xl:max-w-[1600px] min-[2200px]:max-w-[2000px] px-4 py-8 sm:px-8 sm:py-10">
       <SEO
         title="ToolBox4Devs — Free Online Developer Tools & Client-Side Utilities"
         description={`Access ${tools.length}+ fast, private client-side developer tools running 100% in your browser. JSON formatters, JWT decoders, Base64 encoders, UUID generators, and regex testers with zero tracking.`}
@@ -312,7 +312,7 @@ export default function Home() {
         </div>
 
         <ErrorBoundary label="Tool listing">
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[2200px]:grid-cols-5">
             {filteredTools.map((tool, i) => (
               <ToolCard
                 key={tool.slug}
