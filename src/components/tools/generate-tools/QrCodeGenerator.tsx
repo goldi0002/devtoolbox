@@ -331,32 +331,36 @@ export default function QrCodeGenerator() {
     setTimeout(() => setCopiedFormat(null), 2000)
   }
 
+  const modeToggle = (
+    <div className="flex items-center gap-3 p-3 bg-surface border border-border rounded-xl">
+      <span className="text-xs font-medium text-subtle">Mode:</span>
+      <div className="flex gap-2">
+        {([
+          { id: 'single', label: 'Single QR', Icon: QrCodeIcon },
+          { id: 'bulk', label: 'Bulk QR', Icon: Grid3x3 },
+        ] as const).map(({ id, label, Icon }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={mode === id}
+            onClick={() => setMode(id)}
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
+              mode === id ? 'bg-accent text-white shadow-xs' : 'text-subtle hover:text-bright hover:bg-hover'
+            }`}
+          >
+            <Icon className="w-3.5 h-3.5" />
+            <span>{label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+
   // If bulk mode, render the bulk generator
   if (mode === 'bulk') {
     return (
       <div className="space-y-6">
-        {/* Mode Toggle */}
-        <div className="flex items-center gap-3 p-3 bg-surface border border-border rounded-xl">
-          <span className="text-xs font-medium text-subtle">Mode:</span>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setMode('single')}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-subtle hover:text-bright hover:bg-hover rounded-lg transition-all"
-            >
-              <QrCodeIcon className="w-3.5 h-3.5" />
-              <span>Single QR</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('bulk')}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-accent text-white shadow-xs rounded-lg transition-all"
-            >
-              <Grid3x3 className="w-3.5 h-3.5" />
-              <span>Bulk QR</span>
-            </button>
-          </div>
-        </div>
+        {modeToggle}
         <Suspense fallback={<div className="text-center py-12 text-muted text-xs">Loading bulk generator...</div>}>
           <BulkQrGenerator />
         </Suspense>
@@ -366,28 +370,7 @@ export default function QrCodeGenerator() {
 
   return (
     <div className="space-y-6">
-      {/* ── Mode Toggle ──────────────────────────────────────────── */}
-      <div className="flex items-center gap-3 p-3 bg-surface border border-border rounded-xl">
-        <span className="text-xs font-medium text-subtle">Mode:</span>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setMode('single')}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-accent text-white shadow-xs rounded-lg transition-all"
-          >
-            <QrCodeIcon className="w-3.5 h-3.5" />
-            <span>Single QR</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode('bulk')}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-subtle hover:text-bright hover:bg-hover rounded-lg transition-all"
-          >
-            <Grid3x3 className="w-3.5 h-3.5" />
-            <span>Bulk QR</span>
-          </button>
-        </div>
-      </div>
+      {modeToggle}
 
       {/* ── Privacy & Safety Guarantee Banner ─────────────────────── */}
       <div className="p-3.5 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
