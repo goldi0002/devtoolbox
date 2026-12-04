@@ -1052,3 +1052,202 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
     await expect(page.getByText('diff output')).toHaveCount(0);
   });
 });
+
+test.describe('New JSON tools', () => {
+  test('JSONPath Tester evaluates the preset expression and reports errors', async ({ page }) => {
+    const expression = page.getByRole('textbox', { name: 'JSONPath expression' });
+    await gotoHydrated(page, '/jsonpath-tester', expression);
+    await expect(page.locator('h1')).toContainText('JSONPath Tester');
+
+    await expression.fill('$.store.book[*].title');
+    const matches = page.getByTestId('jsonpath-matches').getByRole('listitem');
+    await expect(matches).toHaveCount(3);
+    await expect(matches.nth(0)).toContainText('$.store.book[0].title');
+    await expect(matches.nth(0)).toContainText('Sayings of the Century');
+    await expect(matches.nth(2)).toContainText('Moby Dick');
+
+    await page.getByRole('button', { name: 'All prices' }).click();
+    await expect(expression).toHaveValue('$..price');
+    await expect(matches).toHaveCount(4);
+
+    await page.getByRole('textbox', { name: 'JSON', exact: true }).fill('{ not json');
+    await expect(page.getByText('⚠')).toBeVisible();
+    await expect(page.getByTestId('jsonpath-matches')).toHaveCount(0);
+  });
+
+  test('JSON Flatten round-trips and shows an error banner for invalid JSON', async ({ page }) => {
+    const input = page.getByRole('textbox', { name: 'Nested JSON' });
+    await gotoHydrated(page, '/json-flatten', input);
+    await expect(page.locator('h1')).toContainText('JSON Flatten');
+
+    await input.fill('{"a":{"b":[1,{"c":true}]},"d":"x"}');
+    const output = page.locator('pre').first();
+    await expect(output).toContainText('"a.b.0": 1');
+    await expect(output).toContainText('"a.b.1.c": true');
+    const flat = (await output.textContent()) ?? '';
+
+    await page.getByRole('button', { name: 'Unflatten', exact: true }).click();
+    const flatInput = page.getByRole('textbox', { name: 'Flat JSON (path keys)' });
+    await flatInput.fill(flat);
+    await expect(page.locator('pre').first()).toContainText('"c": true');
+    const restored = JSON.parse((await page.locator('pre').first().textContent()) ?? '');
+    expect(restored).toEqual({ a: { b: [1, { c: true }] }, d: 'x' });
+
+    await flatInput.fill('{ nope');
+    await expect(page.getByText('⚠')).toBeVisible();
+    await expect(page.getByText('Output will appear here...')).toBeVisible();
+  });
+
+  test('JSON Key Sorter sorts keys and keeps big integers exact', async ({ page }) => {
+    const input = page.getByRole('textbox', { name: 'JSON', exact: true });
+    await gotoHydrated(page, '/json-key-sorter', input);
+    await expect(page.locator('h1')).toContainText('JSON Key Sorter');
+
+    await input.fill('{"b": 1, "a": 12345678901234567890, "c": 9007199254740993}');
+    const output = page.locator('pre').first();
+    await expect(output).toContainText('"a": 12345678901234567890');
+    await expect(output).toContainText('"c": 9007199254740993');
+    const text = (await output.textContent()) ?? '';
+    expect(text.indexOf('"a"')).toBeLessThan(text.indexOf('"b"'));
+    expect(text.indexOf('"b"')).toBeLessThan(text.indexOf('"c"'));
+
+    await page.getByRole('button', { name: 'Z → A' }).click();
+    await expect(async () => {
+      const desc = (await output.textContent()) ?? '';
+      expect(desc.indexOf('"c"')).toBeLessThan(desc.indexOf('"a"'));
+    }).toPass();
+    await expect(output).toContainText('12345678901234567890');
+  });
+});
+
+test.describe('Privacy and offline behaviour', () => {
+  const trackOrigins = (page: Page) => {
+    const origins = new Set<string>();
+    page.on('request', (req) => {
+      const url = new URL(req.url());
+      if (url.protocol === 'http:' || url.protocol === 'https:') origins.add(url.origin);
+    });
+    return origins;
+  };
+
+  test('default page loads make no cross-origin requests', async ({ page, baseURL }) => {
+    const origins = trackOrigins(page);
+    const appOrigin = new URL(baseURL!).origin;
+    for (const path of ['/', '/about', '/meta-tag-generator', '/cidr-calculator']) {
+      await page.goto(path, { waitUntil: 'networkidle' });
+      await expect(page.locator('h1').first()).toBeVisible();
+    }
+    expect([...origins].filter((o) => o !== appOrigin)).toEqual([]);
+  });
+
+  // Playwright cannot route requests issued by a service worker, so block it for route-based tests.
+  test.describe('with the service worker blocked', () => {
+    test.use({ serviceWorkers: 'block' });
+
+    test('About page contacts GitHub only after the button is clicked', async ({ page, baseURL }) => {
+      const appOrigin = new URL(baseURL!).origin;
+      const external: string[] = [];
+      page.on('request', (req) => {
+        const url = new URL(req.url());
+        if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== appOrigin) {
+          external.push(req.url());
+        }
+      });
+      await page.route('https://api.github.com/**', (route) => {
+        const isRepo = new URL(route.request().url()).pathname.endsWith('/contributors') === false;
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          headers: { 'access-control-allow-origin': '*' },
+          body: JSON.stringify(
+            isRepo
+              ? { stargazers_count: 1, forks_count: 2, open_issues_count: 3, subscribers_count: 4, watchers_count: 1, size: 10, pushed_at: '2026-01-01T00:00:00Z', license: { spdx_id: 'MIT' } }
+              : []
+          ),
+        });
+      });
+
+      await page.route('https://avatars.githubusercontent.com/**', (route) =>
+        route.fulfill({ status: 200, contentType: 'image/gif', body: Buffer.from('R0lGODlhAQABAAAAACw=', 'base64') })
+      );
+      const button = page.getByRole('button', { name: /Load live GitHub stats/ });
+      await gotoHydrated(page, '/about', button);
+      expect(external).toEqual([]);
+
+      await button.click();
+      await expect.poll(() => external.some((u) => u.startsWith('https://api.github.com/'))).toBe(true);
+      // Only GitHub's API and the contributor avatar host (both documented on the page) may be contacted.
+      expect(external.every((u) => ['api.github.com', 'avatars.githubusercontent.com'].includes(new URL(u).hostname))).toBe(true);
+    });
+
+    test('Meta Tag Generator loads the image only after "Load image preview"', async ({ page, baseURL }) => {
+      const appOrigin = new URL(baseURL!).origin;
+      const external: string[] = [];
+      await page.route((url) => url.origin !== appOrigin, (route) => {
+        external.push(route.request().url());
+        return route.abort();
+      });
+      const button = page.getByRole('button', { name: 'Load image preview' }).first();
+      await gotoHydrated(page, '/meta-tag-generator', button);
+      expect(external).toEqual([]);
+      await expect(page.locator('img[src^="https://example.com"]')).toHaveCount(0);
+
+      await button.click();
+      await expect
+        .poll(() => external.filter((u) => u === 'https://example.com/images/analytical-engine.png').length)
+        .toBeGreaterThan(0);
+    });
+  });
+
+  test('fonts are self-hosted: loaded faces and same-origin font requests', async ({ page, baseURL }) => {
+    const appOrigin = new URL(baseURL!).origin;
+    const fontRequests: string[] = [];
+    page.on('request', (req) => {
+      if (req.resourceType() === 'font') fontRequests.push(req.url());
+    });
+    await gotoHydrated(page, '/cidr-calculator', page.locator('#cidr-input'));
+    await page.evaluate(() =>
+      Promise.all(['40px "Bebas Neue"', '16px "DM Sans"', '16px "JetBrains Mono"'].map((f) => document.fonts.load(f)))
+    );
+    for (const family of ['Bebas Neue', 'DM Sans', 'JetBrains Mono']) {
+      await expect
+        .poll(() =>
+          page.evaluate(
+            (fam) => [...document.fonts].some((f) => f.family.replace(/"/g, '') === fam && f.status === 'loaded'),
+            family
+          )
+        )
+        .toBe(true);
+      expect(await page.evaluate((fam) => document.fonts.check(`16px "${fam}"`), family)).toBe(true);
+    }
+    expect(fontRequests.length).toBeGreaterThan(0);
+    expect(fontRequests.filter((u) => new URL(u).origin !== appOrigin)).toEqual([]);
+  });
+
+  test('service worker installs without reloading and serves the app offline', async ({ page, context }) => {
+    test.skip(!process.env.CI, 'Service worker is only registered by the production preview build (CI=true)');
+    // 'load' fires once per full document load; client-side route changes do not trigger it.
+    let navigations = 0;
+    page.on('load', () => {
+      navigations += 1;
+    });
+    await gotoHydrated(page, '/', page.getByPlaceholder(/Search/i).first());
+    const supported = await page.evaluate(() => 'serviceWorker' in navigator);
+    test.skip(!supported, 'Service workers unavailable in this browser context');
+
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+    await expect
+      .poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state ?? null))
+      .toBe('activated');
+    // Let any (unwanted) reload triggered by the first install surface before counting.
+    await page.evaluate(
+      () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))
+    );
+    expect(navigations).toBe(1);
+
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.locator('h1')).toContainText('Modern Engineers');
+    await context.setOffline(false);
+  });
+});
