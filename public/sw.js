@@ -25,6 +25,8 @@ const PRECACHE_ASSETS = [
 ]
 
 // ── Install Event: Precache App Shell ─────────────────────────────────────────
+// No skipWaiting() here: an updated worker waits until the page asks for it via
+// a {type:'SKIP_WAITING'} message, so a deploy never swaps the worker under an open tab.
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
@@ -39,10 +41,6 @@ self.addEventListener('install', (event) => {
           )
         )
       )
-      .then(() => {
-        // Automatically skip waiting for seamless activation
-        return self.skipWaiting()
-      })
       .catch((error) => {
         console.warn('[SW] Precache failed during install:', error)
       })
