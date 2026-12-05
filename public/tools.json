@@ -1085,8 +1085,10 @@
         "Customizable length from 4 to 64 characters",
         "Toggle uppercase, lowercase, numbers, and symbols independently",
         "Exclude ambiguous characters like 0, O, l, 1 to avoid confusion",
-        "Strength meter — Weak to Very Strong rating",
-        "History of last 10 generated passwords, each individually copyable"
+        "Strength meter with entropy in bits and a rough crack-time estimate",
+        "Passphrase mode: 3 to 10 random words from a built-in list, with separator, capitalize and number options",
+        "Batch of up to 100 passwords with per-row copy, Copy all and Download .txt",
+        "Show or hide the result, with letters, digits and symbols colour-coded"
       ],
       "tip": "A 16+ character password with all character types enabled has over 80 bits of entropy — effectively impossible to brute force with any current hardware."
     },

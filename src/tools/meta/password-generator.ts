@@ -23,8 +23,10 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
             'Customizable length from 4 to 64 characters',
             'Toggle uppercase, lowercase, numbers, and symbols independently',
             'Exclude ambiguous characters like 0, O, l, 1 to avoid confusion',
-            'Strength meter — Weak to Very Strong rating',
-            'History of last 10 generated passwords, each individually copyable',
+            'Strength meter with entropy in bits and a rough crack-time estimate',
+            'Passphrase mode: 3 to 10 random words from a built-in list, with separator, capitalize and number options',
+            'Batch of up to 100 passwords with per-row copy, Copy all and Download .txt',
+            'Show or hide the result, with letters, digits and symbols colour-coded',
         ],
         tip: 'A 16+ character password with all character types enabled has over 80 bits of entropy — effectively impossible to brute force with any current hardware.',
     },
@@ -58,7 +60,7 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
         "steps": [
             {
                 "name": "Set the length",
-                "text": "Choose a length between 4 and 64 characters. Longer is stronger."
+                "text": "Choose a length between 4 and 64 characters with the slider, the number box or a preset. Longer is stronger."
             },
             {
                 "name": "Choose character types",
@@ -70,7 +72,7 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
             },
             {
                 "name": "Generate and copy",
-                "text": "Check the strength rating, copy the password, or create a batch of up to 50 at once."
+                "text": "Check the strength rating, copy the password, or create a batch of up to 100 at once."
             }
         ],
         "faqs": [
