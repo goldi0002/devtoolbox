@@ -154,7 +154,7 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
             },
             {
                 "question": "Are the generated passwords truly random?",
-                "answer": "They are created with crypto.getRandomValues, the browser's cryptographically secure random source, rather than the predictable Math.random, and it avoids modulo bias by rejection sampling. Nothing is derived from your input or your device details."
+                "answer": "They are created with crypto.getRandomValues, the browser's cryptographically secure random source, rather than the predictable Math.random, and applies rejection sampling to avoid modulo bias. Nothing is derived from your input or your device details."
             },
             {
                 "question": "Are my passwords stored or sent anywhere?",

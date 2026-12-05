@@ -56,7 +56,8 @@ describe('Password Generator structured data', () => {
     expect(entities.length).toBeGreaterThanOrEqual(8)
     const html = renderToStaticMarkup(createElement(FaqAccordion, { items: faqs }))
     for (const q of entities) {
-      expect(html, q.name).toContain(q.name.replace(/&/g, '&amp;'))
+      const escaped = q.name.replace(/&/g, '&amp;').replace(/'/g, '&#x27;')
+      expect(html, q.name).toContain(escaped)
       expect(q.acceptedAnswer.text.length).toBeGreaterThan(20)
     }
     expect(new Set(entities.map((q) => q.name)).size).toBe(entities.length)
