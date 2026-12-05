@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Star } from 'lucide-react'
-import { tools } from '../../tools/registry'
+import { navTools } from '../../tools/navIndex'
 import { useToolPreferences } from '../../hooks/useToolPreferences'
 import {
   PRIMARY_NAV,
@@ -70,7 +70,7 @@ function NavRow({ item, active, onNavigate }: { item: NavItem; active: boolean; 
       color={item.color}
       icon={<Icon size={12} strokeWidth={2.4} />}
       label={item.label}
-      count={item.path === '/tools' ? tools.length : undefined}
+      count={item.path === '/tools' ? navTools.length : undefined}
       onNavigate={onNavigate}
     />
   )
