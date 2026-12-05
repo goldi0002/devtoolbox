@@ -2403,8 +2403,8 @@
         "Add, remove and reorder shadow layers; the first layer is drawn on top.",
         "Every value has a slider and a number box, and all controls work from the keyboard.",
         "Colour picker plus hex field, with the opacity converted to rgba() in the output.",
-        "Inset toggle per layer and four starter presets: Subtle, Elevated, Inset and Layered.",
-        "Adjustable preview canvas and box colours, and a one-click copy of the CSS."
+        "Inset toggle per layer and seven starter presets: Subtle, Elevated, Inset, Layered, Soft, Neumorphic and Glow.",
+        "Adjustable preview canvas and box colours, a sticky live preview, and output as CSS, a Tailwind arbitrary-value class or a CSS variable with one-click copy."
       ],
       "tip": "Stack two or three layers with a small blur and a larger, fainter blur below it. This reads as a natural shadow; a single large blur tends to look flat."
     },
