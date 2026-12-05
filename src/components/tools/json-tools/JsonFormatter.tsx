@@ -736,7 +736,7 @@ export default function JsonFormatter() {
         </aside>
       </div>
 
-      <div className="sticky bottom-16 z-20 -mx-4 flex items-center justify-between border-t border-border/70 bg-bg/80 px-4 py-1.5 text-xs text-subtle backdrop-blur-xl sm:-mx-5 sm:px-5 lg:bottom-0">
+      <div className="-mx-4 flex items-center justify-between border-t border-border/70 bg-bg px-4 py-1.5 text-xs text-dim sm:-mx-5 sm:px-5 lg:sticky lg:bottom-0 lg:z-20">
         <span className="flex items-center gap-3"><span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Runs locally in your browser</span><span>UTF-8</span></span>
         <span>Formats as you type</span>
       </div>
