@@ -21,10 +21,11 @@ export const CRON_PARSER_META: ToolMeta = {
     ],
     features: [
       'Explains minute, hour, day-of-month, month, and day-of-week fields in plain English.',
-      'Calculates the next 5 upcoming scheduled execution timestamps.',
+      'Lists the next 10 runs with weekday, date, time and relative time, in UTC or your local time zone.',
+      'Highlights the exact field that is invalid and explains why.',
       'Includes quick-select presets for common scheduling patterns.'
     ],
-    tip: 'Click any of the preset buttons above to quickly test standard cron formats.'
+    tip: 'Click a preset chip to load a common schedule, then edit it and watch the five field boxes and the next runs update.'
   },
   seo: {
     title: 'Cron Expression Parser — Explain Schedules & Next Runs',
@@ -46,7 +47,7 @@ export const CRON_PARSER_META: ToolMeta = {
       },
       {
         "name": "Check the next run times",
-        "text": "The next 5 scheduled runs are listed in UTC, so you can confirm the schedule does what you expect."
+        "text": "The next 10 scheduled runs are listed in UTC by default; switch to Local to see them in your own time zone."
       }
     ],
     "faqs": [
@@ -64,7 +65,7 @@ export const CRON_PARSER_META: ToolMeta = {
       },
       {
         "question": "Which time zone does cron use?",
-        "answer": "The time zone of the server or scheduler running it. Many cloud schedulers default to UTC, which is why this tool lists the next runs in UTC."
+        "answer": "The time zone of the server or scheduler running it. Many cloud schedulers default to UTC, which is why this tool defaults to UTC (you can switch to your local time zone)."
       }
     ],
     "example": {
