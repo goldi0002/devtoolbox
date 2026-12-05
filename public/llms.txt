@@ -12,7 +12,7 @@
 ## Tools Directory
 
 ### JSON Tools
-- [JSON Formatter & Validator](https://www.toolbox4devs.com/json-formatter): Format, validate, query, filter, repair, and inspect JSON in real time with non-blocking Web Worker performance. 100% client-side.
+- [JSON Formatter & Validator](https://www.toolbox4devs.com/json-formatter): Format, validate, query, filter, repair, and inspect JSON in real time, with line and column errors and warnings for duplicate keys and unsafe numbers. 100% client-side.
 - [JSON → Model](https://www.toolbox4devs.com/json-model): Convert JSON to C# classes or TypeScript interfaces with proper types.
 - [JSON to Zod Schema Generator](https://www.toolbox4devs.com/json-to-zod): Convert JSON payloads into strongly-typed Zod schemas and TypeScript types.
 - [JSON Schema Generator & Validator](https://www.toolbox4devs.com/json-schema-generator): Convert JSON payloads into Draft-07, Draft 2020-12, or OpenAPI JSON Schemas with live validation.

@@ -512,6 +512,19 @@ export function formatJsonData(parsed: any, options: FormatOptions): string {
   return formatted
 }
 
+/** Maps an indent option to a plain <select> value ("tab" stands for the tab character). */
+export function indentToSelectValue(indent: IndentOption): string {
+  return indent === '\t' ? 'tab' : String(indent)
+}
+
+/** Inverse of indentToSelectValue. Unknown values fall back to 2 spaces. */
+export function indentFromSelectValue(value: string): IndentOption {
+  if (value === 'tab' || value === '\t') return '\t'
+  if (value === 'minified' || value === 'compact') return value
+  const n = Number(value)
+  return n === 3 || n === 4 ? n : 2
+}
+
 export function escapeJsonString(jsonStr: string): string {
   return JSON.stringify(jsonStr)
 }

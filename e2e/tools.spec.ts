@@ -1118,6 +1118,42 @@ test.describe('New JSON tools', () => {
     }).toPass();
     await expect(output).toContainText('12345678901234567890');
   });
+
+  test('JSON Formatter pinpoints errors, clears stale output, warns about lossy input, ignores a BOM and indents with tabs', async ({ page }) => {
+    const ws = page.locator('main div.min-w-0.flex-1');
+    await gotoHydrated(page, '/json-formatter', ws.getByRole('button', { name: 'Minify', exact: true }));
+    const input = ws.locator('.cm-content').nth(0);
+    const output = ws.locator('.cm-content').nth(1);
+    const put = async (text: string) => {
+      await input.click();
+      await page.keyboard.press('ControlOrMeta+a');
+      await page.keyboard.insertText(text);
+    };
+
+    // A syntax error names its line and column, and the previous output is cleared.
+    await put('{\n  "a": 1\n  "b": 2\n}');
+    await expect(ws.getByText('Syntax Error at Line 3, Column 3')).toBeVisible();
+    await expect(ws.locator('.cm-content')).toHaveCount(1);
+    await expect(ws.getByRole('button', { name: 'Copy output' })).toBeDisabled();
+
+    // Duplicate keys and integers beyond 2^53 are flagged instead of changed silently.
+    await put('{"a": 1, "a": 2, "id": 12345678901234567890}');
+    const warnings = ws.getByTestId('json-warnings');
+    await expect(warnings).toContainText('Duplicate key: "a" at $.a');
+    await expect(warnings).toContainText('12345678901234567890 at $.id');
+
+    // A leading byte order mark is ignored rather than reported as a syntax error.
+    await put('﻿{"ok": true}');
+    await expect(ws.getByText(/✓ Valid/)).toBeVisible();
+    await expect(warnings).toContainText('byte order mark');
+    await expect(output).toContainText('"ok": true');
+
+    // The Tab indentation option indents with tabs instead of minifying.
+    await put('{"a": [1]}');
+    await ws.getByRole('button', { name: 'Transforms' }).click();
+    await ws.getByLabel('Indentation').selectOption('tab');
+    await expect.poll(() => output.innerText()).toContain('\t"a": [');
+  });
 });
 
 test.describe('Privacy and offline behaviour', () => {
