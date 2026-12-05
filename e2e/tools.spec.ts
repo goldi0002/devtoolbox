@@ -1042,15 +1042,13 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
 
     await original.fill('one\ntwo\nthree\n');
     await modified.fill('one\n2\nthree\nfour\n');
-    await page.getByRole('button', { name: 'Compare', exact: true }).click();
 
-    await expect(page.getByText('+2 added')).toBeVisible();
-    await expect(page.getByText('−1 removed')).toBeVisible();
+    await expect(page.getByTestId('diff-status')).toContainText('+2 added, −1 removed');
 
     await page.getByRole('button', { name: 'Clear', exact: true }).first().click();
     await expect(original).toHaveValue('');
     await expect(modified).toHaveValue('');
-    await expect(page.getByText('diff output')).toHaveCount(0);
+    await expect(page.getByTestId('diff-result')).toHaveCount(0);
   });
 });
 
