@@ -531,9 +531,9 @@ Total Tools: 103
 - Category: Web (web-tools)
 - Complexity: Simple
 - Description: Search common HTTP response codes and their meanings while debugging APIs. Runs entirely in your browser.
-- Summary: HTTP Status Lookup keeps the most common response codes close at hand so you can debug faster without opening a docs tab. Search by code, phrase, or category and copy the exact code + label when you need it.
-- Use Cases: Checking what a response code means during API or frontend debugging; Quickly confirming the difference between similar client and server errors; Copying a code and label into documentation, tickets, or test cases
-- Features: Fast search by numeric code or keyword; Grouped informational, success, redirect, client, and server errors; Quick answer card for exact code lookups; One-click copy for code and label pairs
+- Summary: HTTP Status Lookup keeps the most common response codes close at hand so you can debug faster without opening a docs tab. Search by code, name or description, filter by class, and open any code to see what it means, why you might get it and how to handle it.
+- Use Cases: Checking what a response code means during API or frontend debugging; Quickly confirming the difference between similar codes such as 401 vs 403 or 301 vs 308; Copying a status line or a link to a code into documentation, tickets, or test cases
+- Features: Search by numeric code, name or description, with a / shortcut to focus the search box; Class filters for 1xx to 5xx with counts, and a Most used row; Detail panel with meaning, when to use it, typical causes, how to handle it and related codes; Copyable status line and curl hint, plus shareable links such as #404
 - Tip: If you keep seeing 304 responses in DevTools, that often means browser caching is working exactly as intended rather than your request failing.
 
 ### 55. MIME Type Lookup

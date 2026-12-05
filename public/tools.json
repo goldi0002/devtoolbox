@@ -1394,10 +1394,10 @@
         "500 internal server error"
       ],
       "features": [
-        "Fast search by numeric code or keyword",
-        "Grouped informational, success, redirect, client, and server errors",
-        "Quick answer card for exact code lookups",
-        "One-click copy for code and label pairs"
+        "Search by numeric code, name or description, with a / shortcut to focus the search box",
+        "Class filters for 1xx to 5xx with counts, and a Most used row",
+        "Detail panel with meaning, when to use it, typical causes, how to handle it and related codes",
+        "Copyable status line and curl hint, plus shareable links such as #404"
       ],
       "tip": "If you keep seeing 304 responses in DevTools, that often means browser caching is working exactly as intended rather than your request failing."
     },
