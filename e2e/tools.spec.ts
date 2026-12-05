@@ -906,8 +906,9 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
     expect(download.suggestedFilename()).toMatch(/\.html$/);
   });
   test('SHA-256 hashes a file dropped on the upload control', async ({ page }) => {
-    const zone = page.getByRole('button', { name: '↑ upload file', exact: true });
-    await gotoHydrated(page, '/sha256', zone);
+    await gotoHydrated(page, '/sha256', page.getByRole('button', { name: 'File', exact: true }));
+    await page.getByRole('button', { name: 'File', exact: true }).click();
+    const zone = page.getByRole('button', { name: /Choose a file or drop it here/ });
 
     await zone.evaluate((el) => {
       const dataTransfer = new DataTransfer();

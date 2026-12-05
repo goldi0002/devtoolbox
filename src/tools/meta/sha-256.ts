@@ -19,10 +19,10 @@ export const SHA_256_META: ToolMeta = {
             'Learning about cryptographic hashing with live examples',
         ],
         features: [
-            'Generates SHA-256 hashes using the Web Crypto API',
-            'Instantly produces a 64-character hexadecimal hash string',
+            'Shows SHA-1, SHA-256, SHA-384 and SHA-512 digests at once using the Web Crypto API, as hex, uppercase hex or Base64',
+            'Hashes text as you type, or a chosen file of up to 256 MB',
             'Works entirely in the browser — no data is transmitted',
-            'Copy the generated hash with one click',
+            'Copy one digest or all of them, and compare against an expected checksum',
         ],
         tip: 'SHA-256 is a one-way hashing algorithm — you can\'t reverse it back to the original input. It\'s designed for security and integrity, not encryption.',
     },
@@ -59,11 +59,11 @@ export const SHA_256_META: ToolMeta = {
             },
             {
                 "name": "Read the hash",
-                "text": "The SHA-256 digest appears as a 64-character hexadecimal string."
+                "text": "The SHA-256 digest appears as a 64-character hexadecimal string, next to SHA-1, SHA-384 and SHA-512."
             },
             {
                 "name": "Verify against a known hash",
-                "text": "Paste an expected checksum into the verify field to see whether it matches."
+                "text": "Paste an expected checksum into the expected hash box to see whether it matches."
             },
             {
                 "name": "Copy the result",
@@ -81,7 +81,7 @@ export const SHA_256_META: ToolMeta = {
             },
             {
                 "question": "How do I verify a downloaded file?",
-                "answer": "Drop the file into the tool and paste the checksum published by the vendor into the verify field. If they match, the file is intact."
+                "answer": "Drop the file into the tool and paste the checksum published by the vendor into the expected hash box. If they match, the file is intact."
             },
             {
                 "question": "Why does a tiny change produce a completely different hash?",
