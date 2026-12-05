@@ -190,7 +190,12 @@ export default function OutputPanel({
       </div>
 
       {/* Panel Body */}
-      <div className={`p-3.5 overflow-auto ${heightClass} font-mono text-xs leading-relaxed`}>
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={label}
+        className={`p-3.5 overflow-auto ${heightClass} font-mono text-xs leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent`}
+      >
         {error ? (
           <div className="flex items-start gap-2 text-rose-500 bg-rose-500/10 p-3 rounded-lg border border-rose-500/20">
             <AlertCircle size={16} className="mt-0.5 shrink-0" />

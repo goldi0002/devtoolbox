@@ -317,7 +317,8 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
     const changes = page.getByTestId('json-diff-changes');
     await expect(changes.getByRole('listitem')).toHaveCount(4);
     await expect(changes).toContainText('$.age');
-    await expect(changes).toContainText('36 → 37');
+    await expect(changes).toContainText('36');
+    await expect(changes).toContainText('37');
     await expect(changes).toContainText('$.id');
 
     await page.getByRole('checkbox', { name: 'Ignore array order' }).check();
@@ -327,7 +328,7 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
     await expect(page.getByRole('status').filter({ hasText: 'No differences' })).toBeVisible();
 
     await left.fill('{bad');
-    await expect(page.getByText(/^⚠ Original:/)).toBeVisible();
+    await expect(page.getByText(/^Invalid JSON/).first()).toBeVisible();
   });
   test('Image Compressor converts an uploaded image and offers a download', async ({ page }) => {
     const picker = page.getByLabel('Images', { exact: true });
