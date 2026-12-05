@@ -176,13 +176,25 @@
   overflow-x: hidden !important;
 }
 
+/* Markdown Preview: document typography, scoped to the preview pane. Theme tokens only. */
 .markdown-preview {
-  color: var(--color-bright);
-  line-height: 1.7;
+  color: var(--color-dim);
+  font-size: 0.975rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
 }
 
-.markdown-preview > * + * {
-  margin-top: 1rem;
+.markdown-preview > :first-child { margin-top: 0; }
+.markdown-preview > :last-child { margin-bottom: 0; }
+
+.markdown-preview p,
+.markdown-preview ul,
+.markdown-preview ol,
+.markdown-preview pre,
+.markdown-preview blockquote,
+.markdown-preview table,
+.markdown-preview hr {
+  margin: 0 0 1.1rem;
 }
 
 .markdown-preview h1,
@@ -194,89 +206,124 @@
   color: var(--color-bright);
   font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 1.9rem 0 0.7rem;
 }
 
-.markdown-preview h1 { font-size: 1.875rem; }
-.markdown-preview h2 { font-size: 1.5rem; }
-.markdown-preview h3 { font-size: 1.25rem; }
-
-.markdown-preview p,
-.markdown-preview li,
-.markdown-preview blockquote {
-  color: var(--color-dim);
-  font-size: 0.95rem;
+.markdown-preview h1 { font-size: 2rem; }
+.markdown-preview h2 {
+  font-size: 1.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-border);
 }
+.markdown-preview h3 { font-size: 1.3rem; }
+.markdown-preview h4 { font-size: 1.1rem; }
+.markdown-preview h5 { font-size: 1rem; }
+.markdown-preview h6 { font-size: 0.9rem; color: var(--color-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.markdown-preview strong { color: var(--color-bright); font-weight: 650; }
 
 .markdown-preview ul,
 .markdown-preview ol {
-  padding-left: 1.25rem;
+  padding-left: 1.6rem;
 }
 
-.markdown-preview ul {
-  list-style: disc;
-}
-
-.markdown-preview ol {
-  list-style: decimal;
-}
+.markdown-preview ul { list-style: disc; }
+.markdown-preview ol { list-style: decimal; }
+.markdown-preview li { margin: 0.3rem 0; padding-left: 0.2rem; }
+.markdown-preview li::marker { color: var(--color-accent); font-weight: 600; }
 
 .markdown-preview a {
-  color: var(--color-bright);
+  color: var(--color-accent);
   text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
+.markdown-preview a:hover { text-decoration-thickness: 2px; }
+.markdown-preview a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 2px; }
+
+.markdown-preview img { max-width: 100%; height: auto; border-radius: 0.5rem; }
 
 .markdown-preview code {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: 0.375rem;
+  color: var(--color-bright);
   font-family: var(--font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
   font-size: 0.85em;
-  padding: 0.125rem 0.35rem;
+  padding: 0.1rem 0.35rem;
 }
 
 .markdown-preview pre {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
+  max-width: 100%;
   overflow-x: auto;
-  padding: 1rem;
+  padding: 0.9rem 1rem;
+  line-height: 1.6;
 }
 
 .markdown-preview pre code {
   background: transparent;
   border: 0;
+  display: block;
+  font-size: 0.82rem;
   padding: 0;
+  white-space: pre;
+  overflow-wrap: normal;
 }
 
 .markdown-preview blockquote {
-  border-left: 3px solid var(--color-border);
-  padding-left: 1rem;
+  background: var(--color-accent-soft);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 0.7rem 1rem;
 }
+.markdown-preview blockquote p { margin: 0; color: var(--color-bright); }
+.markdown-preview blockquote p + p { margin-top: 0.6rem; }
 
 .markdown-preview hr {
   border: 0;
   border-top: 1px solid var(--color-border);
+  margin: 1.8rem 0;
 }
 
+/* Tables scroll inside the pane instead of widening the page. */
 .markdown-preview table {
-  border-collapse: collapse;
-  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  width: max-content;
 }
 
 .markdown-preview th,
 .markdown-preview td {
-  border: 1px solid var(--color-border);
-  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.55rem 0.9rem;
   text-align: left;
+  vertical-align: top;
 }
 
+.markdown-preview tr:last-child td { border-bottom: 0; }
+.markdown-preview th + th,
+.markdown-preview td + td { border-left: 1px solid var(--color-border); }
+
 .markdown-preview th {
+  background: var(--color-bg);
   color: var(--color-bright);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 650;
+  white-space: nowrap;
 }
+
+.markdown-preview tbody tr:nth-child(even) td { background: var(--color-bg); }
 
 /* QR Code Scanner Animation Styles */
 @keyframes scanning-line {
