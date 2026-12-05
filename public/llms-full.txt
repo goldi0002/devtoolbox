@@ -570,10 +570,10 @@ Total Tools: 103
 - URL: https://www.toolbox4devs.com/hash-comparator
 - Category: Encode / Decode (encode-tools)
 - Complexity: Simple
-- Description: Compare two hashes or checksums after trimming whitespace and normalizing letter case.
-- Summary: Hash Comparator is a lightweight utility for verifying whether two pasted digests represent the same value once case differences and stray whitespace are removed. It is handy when comparing CLI output, logs, copied checksums, or deployment artifacts.
+- Description: Compare two hashes or checksums after normalizing case, whitespace and sha256:/0x prefixes, with a character-level diff.
+- Summary: Hash Comparator is a lightweight utility for verifying whether two pasted digests represent the same value once case differences, stray whitespace and common prefixes are removed, and for showing exactly where they differ when they do not. It is handy when comparing CLI output, logs, copied checksums, or deployment artifacts.
 - Use Cases: Checking whether two copied hashes are actually identical; Comparing checksum output from different tools or environments; Removing formatting noise before verifying artifact integrity
-- Features: Normalizes case and whitespace before comparing values; Shows normalized versions side by side for quick inspection; Works with MD5, SHA-family hashes, and arbitrary digest strings
+- Features: Optional toggles for ignoring case, whitespace, sha256:/0x prefixes, colons and a trailing filename; Treats a hex digest and its Base64 form as equal; Highlights differing characters and flags length mismatches; Guesses the likely algorithm (MD5, SHA-1, SHA-256, SHA-384, SHA-512) from length
 - Tip: If your hashes differ only in uppercase vs lowercase hex digits, this tool will still mark them as equal.
 
 ### 59. HTTP Header Parser
