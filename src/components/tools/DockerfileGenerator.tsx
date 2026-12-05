@@ -184,7 +184,7 @@ export default function DockerfileGenerator() {
               type="button"
               onClick={() => setActiveTab('dockerfile')}
               className={`px-3 py-1.5 text-xs font-mono rounded-md transition-all ${
-                activeTab === 'dockerfile' ? 'bg-accent text-white font-medium shadow-xs' : 'text-dim hover:text-bright'
+                activeTab === 'dockerfile' ? 'bg-accent text-accent-fg font-medium shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               Dockerfile
@@ -193,7 +193,7 @@ export default function DockerfileGenerator() {
               type="button"
               onClick={() => setActiveTab('dockerignore')}
               className={`px-3 py-1.5 text-xs font-mono rounded-md transition-all ${
-                activeTab === 'dockerignore' ? 'bg-accent text-white font-medium shadow-xs' : 'text-dim hover:text-bright'
+                activeTab === 'dockerignore' ? 'bg-accent text-accent-fg font-medium shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               .dockerignore
@@ -202,7 +202,7 @@ export default function DockerfileGenerator() {
               type="button"
               onClick={() => setActiveTab('compose')}
               className={`px-3 py-1.5 text-xs font-mono rounded-md transition-all ${
-                activeTab === 'compose' ? 'bg-accent text-white font-medium shadow-xs' : 'text-dim hover:text-bright'
+                activeTab === 'compose' ? 'bg-accent text-accent-fg font-medium shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               docker-compose.yml

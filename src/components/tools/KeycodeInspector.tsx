@@ -128,7 +128,7 @@ export default function KeycodeInspector() {
               key={mod.label}
               className={`px-3 py-1 text-xs font-mono rounded-lg border transition-all ${
                 mod.active
-                  ? 'bg-accent text-white border-accent font-bold shadow-xs'
+                  ? 'bg-accent text-accent-fg border-accent font-bold shadow-xs'
                   : 'bg-muted/30 text-muted border-border/50'
               }`}
             >
@@ -156,7 +156,7 @@ export default function KeycodeInspector() {
                   type="button"
                   onClick={() => setSnippetTab(tab)}
                   className={`px-3 py-1 text-xs font-mono rounded-md capitalize transition-colors ${
-                    snippetTab === tab ? 'bg-accent text-white font-medium' : 'text-dim hover:text-bright'
+                    snippetTab === tab ? 'bg-accent text-accent-fg font-medium' : 'text-dim hover:text-bright'
                   }`}
                 >
                   {tab}

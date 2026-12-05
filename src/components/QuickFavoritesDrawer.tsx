@@ -4,6 +4,7 @@ import { Star, Clock, X, Trash2, ArrowUpRight, Search, Sparkles } from 'lucide-r
 import { navTools as tools } from '../tools/navIndex'
 import type { NavTool } from '../tools/tool-meta'
 import { useToolPreferences } from '../hooks/useToolPreferences'
+import { useModalFocus } from '../hooks/useModalFocus'
 import ToolIcon from './ui/ToolIcon'
 
 interface QuickFavoritesDrawerProps {
@@ -28,6 +29,8 @@ export default function QuickFavoritesDrawer({ isOpen, onClose }: QuickFavorites
   const [activeTab, setActiveTab] = useState<'all' | 'favorites' | 'recents'>('all')
   const { favorites, favoriteSet, recentTools, toggleFavorite, clearRecentTools, removeRecentTool } = useToolPreferences()
   const searchInputRef = useRef<HTMLInputElement>(null)
+  const panelRef = useRef<HTMLElement>(null)
+  useModalFocus(panelRef, isOpen)
 
   // Focus search input on open
   useEffect(() => {
@@ -72,7 +75,7 @@ export default function QuickFavoritesDrawer({ isOpen, onClose }: QuickFavorites
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden animate-fade-in" aria-labelledby="favorites-drawer-title" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-50 overflow-hidden animate-fade-in">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-bg/70 backdrop-blur-sm transition-opacity duration-300"
@@ -82,7 +85,12 @@ export default function QuickFavoritesDrawer({ isOpen, onClose }: QuickFavorites
 
       {/* Drawer panel */}
       <div className="fixed inset-y-0 right-0 flex max-w-full pl-10 pointer-events-none">
-        <aside className="w-screen max-w-md pointer-events-auto bg-surface/95 border-l border-border shadow-2xl backdrop-blur-xl flex flex-col h-full animate-slide-left">
+        <aside
+          ref={panelRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="favorites-drawer-title"
+          className="w-screen max-w-md pointer-events-auto bg-surface/95 border-l border-border shadow-2xl backdrop-blur-xl flex flex-col h-full animate-slide-left">
 
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-border bg-surface/70">
@@ -119,12 +127,12 @@ export default function QuickFavoritesDrawer({ isOpen, onClose }: QuickFavorites
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder="Filter pinned or recent tools..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-bg/80 border border-border rounded-lg text-bright placeholder:text-muted focus:outline-none focus:border-accent font-sans transition-colors"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-bg/80 border border-border rounded-lg text-bright placeholder:text-subtle focus:outline-none focus:border-accent font-sans transition-colors"
               />
               {search && (
                 <button
                   onClick={() => setSearch('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-muted hover:text-bright"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-subtle hover:text-bright"
                 >
                   Clear
                 </button>
@@ -186,11 +194,11 @@ export default function QuickFavoritesDrawer({ isOpen, onClose }: QuickFavorites
 
                 {filteredFavorites.length === 0 ? (
                   <div className="p-4 rounded-lg border border-dashed border-border/70 text-center my-1 bg-surface/30">
-                    <Star className="w-5 h-5 mx-auto text-muted mb-1.5" />
+                    <Star className="w-5 h-5 mx-auto text-subtle mb-1.5" />
                     <p className="text-xs text-subtle font-sans">
                       {search ? 'No pinned tools match your search.' : 'No tools pinned yet.'}
                     </p>
-                    <p className="text-[11px] text-muted mt-1">
+                    <p className="text-[11px] text-subtle mt-1">
                       Click the star icon on any tool card or tool header to pin it here.
                     </p>
                   </div>
@@ -211,7 +219,7 @@ export default function QuickFavoritesDrawer({ isOpen, onClose }: QuickFavorites
                             <h4 className="text-xs font-medium text-bright group-hover:text-accent truncate">
                               {tool.name}
                             </h4>
-                            <p className="text-[10px] text-muted truncate">/{tool.slug}</p>
+                            <p className="text-[10px] text-subtle truncate">/{tool.slug}</p>
                           </div>
                         </Link>
 
@@ -253,7 +261,7 @@ export default function QuickFavoritesDrawer({ isOpen, onClose }: QuickFavorites
                     <button
                       type="button"
                       onClick={clearRecentTools}
-                      className="text-[10px] font-mono text-muted hover:text-red-400 flex items-center gap-1 transition-colors"
+                      className="text-[10px] font-mono text-subtle hover:text-red-400 flex items-center gap-1 transition-colors"
                     >
                       <Trash2 className="w-3 h-3" />
                       <span>Clear</span>
@@ -263,11 +271,11 @@ export default function QuickFavoritesDrawer({ isOpen, onClose }: QuickFavorites
 
                 {filteredRecents.length === 0 ? (
                   <div className="p-4 rounded-lg border border-dashed border-border/70 text-center my-1 bg-surface/30">
-                    <Clock className="w-5 h-5 mx-auto text-muted mb-1.5" />
+                    <Clock className="w-5 h-5 mx-auto text-subtle mb-1.5" />
                     <p className="text-xs text-subtle font-sans">
                       {search ? 'No recent tools match your search.' : 'No recent tools yet.'}
                     </p>
-                    <p className="text-[11px] text-muted mt-1">
+                    <p className="text-[11px] text-subtle mt-1">
                       Tools you open will automatically appear in your session history.
                     </p>
                   </div>
@@ -288,7 +296,7 @@ export default function QuickFavoritesDrawer({ isOpen, onClose }: QuickFavorites
                             <h4 className="text-xs font-medium text-bright group-hover:text-accent truncate">
                               {tool.name}
                             </h4>
-                            <p className="text-[10px] text-muted truncate">/{tool.slug}</p>
+                            <p className="text-[10px] text-subtle truncate">/{tool.slug}</p>
                           </div>
                         </Link>
 
@@ -333,7 +341,7 @@ export default function QuickFavoritesDrawer({ isOpen, onClose }: QuickFavorites
           </div>
 
           {/* Footer note */}
-          <div className="px-5 py-3 border-t border-border bg-surface/80 flex items-center justify-between text-[11px] font-mono text-muted">
+          <div className="px-5 py-3 border-t border-border bg-surface/80 flex items-center justify-between text-[11px] font-mono text-subtle">
             <span className="flex items-center gap-1">
               <Sparkles className="w-3 h-3 text-accent" />
               100% Client-Side Memory

@@ -52,6 +52,7 @@ export default function UuidGenerator() {
               max={100}
               value={count}
               onChange={e => setCount(Number(e.target.value))}
+              aria-label="Number of UUIDs to generate"
               className="input-base w-24"
             />
             <button onClick={generateBatch} className="btn-primary">Generate {count}</button>

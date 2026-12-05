@@ -156,7 +156,7 @@ export default function YamlJsonConverter() {
               onClick={() => handleDirectionChange('yaml-to-json')}
               className={`px-3 py-1.5 text-xs font-mono rounded-md transition-all ${
                 direction === 'yaml-to-json'
-                  ? 'bg-accent text-white font-medium shadow-xs'
+                  ? 'bg-accent text-accent-fg font-medium shadow-xs'
                   : 'text-dim hover:text-bright'
               }`}
             >
@@ -167,7 +167,7 @@ export default function YamlJsonConverter() {
               onClick={() => handleDirectionChange('json-to-yaml')}
               className={`px-3 py-1.5 text-xs font-mono rounded-md transition-all ${
                 direction === 'json-to-yaml'
-                  ? 'bg-accent text-white font-medium shadow-xs'
+                  ? 'bg-accent text-accent-fg font-medium shadow-xs'
                   : 'text-dim hover:text-bright'
               }`}
             >

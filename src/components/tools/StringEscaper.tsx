@@ -45,7 +45,7 @@ export default function StringEscaper() {
               type="button"
               onClick={() => setMode('escape')}
               className={`px-4 py-1.5 text-xs font-mono font-medium rounded-md transition-all ${
-                mode === 'escape' ? 'bg-accent text-white shadow-xs' : 'text-dim hover:text-bright'
+                mode === 'escape' ? 'bg-accent text-accent-fg shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               Escape String
@@ -54,7 +54,7 @@ export default function StringEscaper() {
               type="button"
               onClick={() => setMode('unescape')}
               className={`px-4 py-1.5 text-xs font-mono font-medium rounded-md transition-all ${
-                mode === 'unescape' ? 'bg-accent text-white shadow-xs' : 'text-dim hover:text-bright'
+                mode === 'unescape' ? 'bg-accent text-accent-fg shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               Unescape String

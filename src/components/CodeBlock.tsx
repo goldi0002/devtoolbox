@@ -1,7 +1,7 @@
 import CopyButton from './CopyButton'
 import ShareButton from './ui/ShareTool'
 import ClientOnly from './ClientOnly'
-import ReactCodeMirror from '@uiw/react-codemirror'
+import ReactCodeMirror, { EditorView } from '@uiw/react-codemirror'
 import { useEditorLanguage } from '../hooks/useEditorLanguage'
 import { ToolDataShare } from '../types/share'
 import { useState, useCallback, useMemo } from 'react'
@@ -59,9 +59,10 @@ export default function CodeBlock({
   const extensions = useMemo(() => [
     ...languageExtensions,
     ...appEditorTheme,
+    EditorView.contentAttributes.of({ 'aria-label': label ?? `${language ?? 'Code'} output` }),
     codeFolding(),
     foldGutter(),
-  ], [languageExtensions])
+  ], [languageExtensions, label, language])
   // Use external status if provided, otherwise use internal
   const activeStatus = externalStatus ?? internalStatus
   const { label: statusLabel, color: statusColor } = STATUS_CONFIG[activeStatus]
@@ -96,7 +97,7 @@ export default function CodeBlock({
         <span className="text-[13px] text-dim">{label ?? language}</span>
         <div className="flex items-center gap-2">
           {badge && (
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${badge === 'Error' ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}`}>{badge}</span>
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${badge === 'Error' ? 'bg-rose-500/15 text-rose-700 dark:text-rose-400' : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'}`}>{badge}</span>
           )}
           {!badge && <CopyButton text={code} />}
           {shareTool && (

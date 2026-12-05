@@ -103,7 +103,7 @@ export default function JsonCsvConverter() {
               type="button"
               onClick={() => setMode('json-to-csv')}
               className={`px-4 py-1.5 text-xs font-mono font-medium rounded-md transition-all ${
-                mode === 'json-to-csv' ? 'bg-accent text-white shadow-xs' : 'text-dim hover:text-bright'
+                mode === 'json-to-csv' ? 'bg-accent text-accent-fg shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               JSON to CSV
@@ -112,7 +112,7 @@ export default function JsonCsvConverter() {
               type="button"
               onClick={() => setMode('csv-to-json')}
               className={`px-4 py-1.5 text-xs font-mono font-medium rounded-md transition-all ${
-                mode === 'csv-to-json' ? 'bg-accent text-white shadow-xs' : 'text-dim hover:text-bright'
+                mode === 'csv-to-json' ? 'bg-accent text-accent-fg shadow-xs' : 'text-dim hover:text-bright'
               }`}
             >
               CSV to JSON

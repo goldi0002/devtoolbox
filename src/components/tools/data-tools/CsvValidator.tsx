@@ -334,7 +334,7 @@ export default function CsvValidator() {
                 label="Upload CSV / TSV / TXT"
                 accept=".csv,.tsv,.txt,.psv,.tab"
                 onFiles={files => handleFile(files[0])}
-                className="gap-2 px-3.5 py-2 text-xs font-medium text-white bg-accent hover:brightness-110 rounded-lg transition-colors shadow-xs"
+                className="gap-2 px-3.5 py-2 text-xs font-medium text-accent-fg bg-accent hover:brightness-110 rounded-lg transition-colors shadow-xs"
               />
 
               <button
@@ -1242,7 +1242,7 @@ export default function CsvValidator() {
                 </button>
                 <button
                   onClick={handleApplyJsonSchema}
-                  className="px-4 py-1.5 text-xs font-medium text-white bg-accent hover:brightness-110 rounded-lg shadow-xs"
+                  className="px-4 py-1.5 text-xs font-medium text-accent-fg bg-accent hover:brightness-110 rounded-lg shadow-xs"
                 >
                   Apply Rules
                 </button>

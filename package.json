@@ -60,6 +60,7 @@
     "yaml": "^2.9.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.62.1",
     "@types/diff": "^5.2.1",
     "@types/node": "^20.11.24",

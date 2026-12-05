@@ -417,7 +417,7 @@ function DevFlowStudioInner({ initialRecipe, initialInput }: DevFlowStudioProps)
                                 key={sec}
                                 onClick={() => handleUpdateOption(step.id, 'section', sec)}
                                 className={`px-2 py-0.5 text-[11px] rounded transition-colors ${
-                                  step.options.section === sec ? 'bg-accent text-white font-medium' : 'text-muted hover:text-bright'
+                                  step.options.section === sec ? 'bg-accent text-accent-fg font-medium' : 'text-muted hover:text-bright'
                                 }`}
                               >
                                 {sec.charAt(0).toUpperCase() + sec.slice(1)}
@@ -603,7 +603,7 @@ function DevFlowStudioInner({ initialRecipe, initialInput }: DevFlowStudioProps)
 
               <button
                 onClick={handleAddStep}
-                className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-accent text-white hover:bg-accent/90 transition-colors whitespace-nowrap"
+                className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-accent text-accent-fg hover:bg-accent/90 transition-colors whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Append Step</span>

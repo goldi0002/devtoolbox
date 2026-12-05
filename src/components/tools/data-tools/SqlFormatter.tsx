@@ -56,6 +56,7 @@ export default function SqlFormatter() {
             <div className="flex items-center gap-1">
               <span className="text-subtle">Indent:</span>
               <select
+                aria-label="Indent size"
                 value={indentSize}
                 onChange={e => setIndentSize(Number(e.target.value))}
                 className="bg-surface border border-border text-bright rounded px-2 py-0.5 text-xs outline-none focus:border-accent"

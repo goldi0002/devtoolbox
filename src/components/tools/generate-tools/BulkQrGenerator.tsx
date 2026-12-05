@@ -284,7 +284,7 @@ export default function BulkQrGenerator() {
                     onClick={() => setInputMode('lines')}
                     className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
                       inputMode === 'lines'
-                        ? 'bg-accent text-white shadow-xs'
+                        ? 'bg-accent text-accent-fg shadow-xs'
                         : 'text-subtle hover:text-bright hover:bg-hover'
                     }`}
                   >
@@ -296,7 +296,7 @@ export default function BulkQrGenerator() {
                     onClick={() => setInputMode('csv')}
                     className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
                       inputMode === 'csv'
-                        ? 'bg-accent text-white shadow-xs'
+                        ? 'bg-accent text-accent-fg shadow-xs'
                         : 'text-subtle hover:text-bright hover:bg-hover'
                     }`}
                   >
@@ -352,7 +352,7 @@ export default function BulkQrGenerator() {
                 type="button"
                 onClick={handleGenerate}
                 disabled={!rawInput.trim() || isGenerating}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-accent hover:bg-accent/90 text-white text-xs font-semibold rounded-lg shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-accent hover:bg-accent/90 text-accent-fg text-xs font-semibold rounded-lg shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isGenerating ? (
                   <>

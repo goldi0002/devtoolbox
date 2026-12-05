@@ -100,7 +100,7 @@ export default function RecipesIndex() {
             </div>
 
             <div className="flex items-center justify-between pt-6 mt-4 border-t border-border/60">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-accent/10 border border-accent/30 text-accent text-xs font-medium group-hover:bg-accent group-hover:text-white transition-all">
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-accent/10 border border-accent/30 text-accent text-xs font-medium group-hover:bg-accent group-hover:text-accent-fg transition-all">
                 <span>Open live recipe canvas</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </span>
@@ -120,7 +120,7 @@ export default function RecipesIndex() {
         </div>
         <Link
           to="/pipeline-studio"
-          className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-white font-medium text-xs hover:bg-accent/90 transition-colors whitespace-nowrap shrink-0"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-accent-fg font-medium text-xs hover:bg-accent/90 transition-colors whitespace-nowrap shrink-0"
         >
           <Sparkles className="w-4 h-4" />
           <span>Launch Pipeline Studio</span>

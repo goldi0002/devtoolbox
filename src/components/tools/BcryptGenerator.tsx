@@ -116,7 +116,7 @@ export default function BcryptGenerator() {
             type="button"
             onClick={handleGenerateHash}
             disabled={isHashing || !password}
-            className="px-5 py-2.5 bg-accent hover:brightness-110 text-white font-mono text-xs font-medium rounded-lg shadow-sm disabled:opacity-50 transition-all flex items-center gap-2"
+            className="px-5 py-2.5 bg-accent hover:brightness-110 text-accent-fg font-mono text-xs font-medium rounded-lg shadow-sm disabled:opacity-50 transition-all flex items-center gap-2"
           >
             {isHashing && <RefreshCw size={14} className="animate-spin" />}
             {isHashing ? 'Hashing in Web Worker...' : 'Generate Bcrypt Hash'}

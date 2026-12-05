@@ -31,30 +31,30 @@ function formatDate(iso: string): string {
 }
 
 const TAG_COLORS: Record<string, string> = {
-  Privacy: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-  Security: 'bg-red-500/10 text-red-400 border-red-500/20',
+  Privacy: 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border-emerald-500/20',
+  Security: 'bg-red-500/10 text-red-800 dark:text-red-400 border-red-500/20',
   Architecture: 'bg-accent-soft text-accent border-transparent',
-  WebCrypto: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
-  JWT: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-  Auth: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
-  RFC7519: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20',
-  Regex: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-  Productivity: 'bg-teal-500/10 text-teal-400 border-teal-500/20',
+  WebCrypto: 'bg-cyan-500/10 text-cyan-800 dark:text-cyan-400 border-cyan-500/20',
+  JWT: 'bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20',
+  Auth: 'bg-orange-500/10 text-orange-800 dark:text-orange-400 border-orange-500/20',
+  RFC7519: 'bg-yellow-500/10 text-yellow-800 dark:text-yellow-400 border-yellow-500/20',
+  Regex: 'bg-blue-500/10 text-blue-800 dark:text-blue-400 border-blue-500/20',
+  Productivity: 'bg-teal-500/10 text-teal-800 dark:text-teal-400 border-teal-500/20',
   Performance: 'bg-accent-soft text-accent border-transparent',
   Streams: 'bg-accent-soft text-accent border-transparent',
-  Data: 'bg-pink-500/10 text-pink-400 border-pink-500/20',
-  WebAPIs: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
-  Encoding: 'bg-lime-500/10 text-lime-400 border-lime-500/20',
-  Fundamentals: 'bg-teal-500/10 text-teal-400 border-teal-500/20',
-  Binary: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-  PWA: 'bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/20',
-  Offline: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+  Data: 'bg-pink-500/10 text-pink-800 dark:text-pink-400 border-pink-500/20',
+  WebAPIs: 'bg-sky-500/10 text-sky-800 dark:text-sky-400 border-sky-500/20',
+  Encoding: 'bg-lime-500/10 text-lime-800 dark:text-lime-400 border-lime-500/20',
+  Fundamentals: 'bg-teal-500/10 text-teal-800 dark:text-teal-400 border-teal-500/20',
+  Binary: 'bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20',
+  PWA: 'bg-fuchsia-500/10 text-fuchsia-800 dark:text-fuchsia-400 border-fuchsia-500/20',
+  Offline: 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border-emerald-500/20',
   Tooling: 'bg-accent-soft text-accent border-transparent',
   ServiceWorker: 'bg-accent-soft text-accent border-transparent',
 }
 
 function tagColor(tag: string): string {
-  return TAG_COLORS[tag] || 'bg-surface/60 text-muted border-border'
+  return TAG_COLORS[tag] || 'bg-surface/60 text-dim border-border'
 }
 
 function SharePostButton({ slug, title }: { slug: string; title: string }) {

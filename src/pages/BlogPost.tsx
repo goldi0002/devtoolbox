@@ -157,14 +157,14 @@ function CodeBlock({ code, lang }: { code: string; lang: string }) {
 
   return (
     <div className="my-6 rounded-xl border border-border bg-[#0b0f17] overflow-hidden shadow-xl">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-surface/70 border-b border-border/80 text-xs font-mono text-subtle">
-        <span className="text-accent text-[11px] font-bold flex items-center gap-1.5">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-white/5 border-b border-white/10 text-xs font-mono text-slate-300">
+        <span className="text-sky-300 text-[11px] font-bold flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-accent/70 inline-block" />
           {lang || 'code'}
         </span>
         <button
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface/60 hover:bg-surface border border-border/60 hover:border-accent/40 text-[11px] text-dim hover:text-bright transition-all"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-300/40 text-[11px] text-slate-300 hover:text-white transition-all"
           title="Copy code"
         >
           {copied ? (
@@ -180,7 +180,7 @@ function CodeBlock({ code, lang }: { code: string; lang: string }) {
           )}
         </button>
       </div>
-      <pre className="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed">
+      <pre tabIndex={0} className="p-4 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>
@@ -212,17 +212,17 @@ function CalloutBlock({
       title: 'Note',
     },
     warning: {
-      border: 'border-amber-500/40 bg-amber-500/10 text-amber-400',
+      border: 'border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-400',
       icon: <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />,
       title: 'Caution',
     },
     security: {
-      border: 'border-red-500/40 bg-red-500/10 text-red-400',
+      border: 'border-red-500/40 bg-red-500/10 text-red-800 dark:text-red-400',
       icon: <ShieldCheck className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />,
       title: 'Security Advisory',
     },
     tip: {
-      border: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400',
+      border: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400',
       icon: <Lightbulb className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />,
       title: 'Pro Tip',
     },
@@ -672,7 +672,7 @@ export default function BlogPost() {
                     {post.tags.map(tag => (
                       <span
                         key={tag}
-                        className="px-2.5 py-0.5 rounded-full border border-border bg-surface text-xs font-mono text-muted"
+                        className="px-2.5 py-0.5 rounded-full border border-border bg-surface text-xs font-mono text-subtle"
                       >
                         #{tag}
                       </span>

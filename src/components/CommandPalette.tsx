@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { navTools as tools } from '../tools/navIndex'
 import { categoryLabels } from '../tools/categories'
 import { useToolPreferences } from '../hooks/useToolPreferences'
+import { useModalFocus } from '../hooks/useModalFocus'
 import { generateUlids, generateUuidV7s } from '../utils/sortableId'
 import ToolIcon from './ui/ToolIcon'
 import { Check, Clock, Copy, Hash, LayoutGrid, Workflow } from 'lucide-react'
@@ -23,6 +24,8 @@ interface QuickActionItem {
 export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const navigate = useNavigate()
   const inputRef = useRef<HTMLInputElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  useModalFocus(panelRef, open)
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [copiedActionId, setCopiedActionId] = useState<string | null>(null)
@@ -173,9 +176,16 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Command palette">
-      <button className="absolute inset-0 bg-bg/70 backdrop-blur-md" onClick={onClose} aria-label="Close command palette" />
-      <div className="relative mx-auto mt-20 w-[min(92vw,44rem)] overflow-hidden rounded-2xl border border-border bg-bg shadow-2xl animate-slide-up">
+    <div className="fixed inset-0 z-[70]">
+      {/* Backdrop: mouse-only close; keyboard users press Escape. */}
+      <div className="absolute inset-0 bg-bg/70 backdrop-blur-md" onClick={onClose} aria-hidden="true" />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        className="relative mx-auto mt-20 w-[min(92vw,44rem)] overflow-hidden rounded-2xl border border-border bg-bg shadow-2xl animate-slide-up"
+      >
         <div className="flex items-center gap-3 border-b border-border bg-surface/70 px-4 py-3">
           <span className="text-sm text-subtle" aria-hidden="true">⌘</span>
           <input
@@ -186,7 +196,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
             className="w-full bg-transparent text-sm text-bright outline-none placeholder:text-subtle"
             aria-label="Search commands"
           />
-          <kbd className="rounded border border-border px-2 py-1 text-[10px] font-mono text-muted">Esc</kbd>
+          <kbd className="rounded border border-border px-2 py-1 text-[10px] font-mono text-subtle">Esc</kbd>
         </div>
         <div className="max-h-[60vh] overflow-y-auto p-2">
           <button
@@ -208,7 +218,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
                 <span className="block text-xs text-subtle">Open the complete categorized toolbox</span>
               </span>
             </div>
-            <span className="text-xs font-mono text-muted">/tools</span>
+            <span className="text-xs font-mono text-subtle">/tools</span>
           </button>
 
           <button
@@ -230,7 +240,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
                 <span className="block text-xs text-subtle">Chain JSON, YAML, Base64, JWT, Hex, and Regex steps</span>
               </span>
             </div>
-            <span className="text-xs font-mono text-muted">/pipeline-studio</span>
+            <span className="text-xs font-mono text-subtle">/pipeline-studio</span>
           </button>
 
           {matchingQuickActions.length > 0 && (
@@ -315,7 +325,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
                         </span>
                       </div>
                     </div>
-                    <span className="ml-4 shrink-0 text-xs font-mono text-muted">/{tool.slug}</span>
+                    <span className="ml-4 shrink-0 text-xs font-mono text-subtle">/{tool.slug}</span>
                   </Link>
                 )
               })
