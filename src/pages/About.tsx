@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
+import { aboutSeo } from '../data/pageSeo'
 import { tools, getToolCategories } from '../tools/registry'
 import {
   GITHUB_CONTRIBUTORS_API_URL,
@@ -101,7 +102,7 @@ const faqs = [
 export default function About() {
   usePageTitle('About ToolBox4Devs — Fast, Private Developer Utilities')
   const categories = getToolCategories()
-  const pageDescription = `ToolBox4Devs is an open, privacy-first, ad-free suite of ${tools.length}+ developer utilities that run 100% inside your browser.`
+  const pageDescription = aboutSeo(tools.length).description
 
   const [requested, setRequested] = useState<boolean>(false)
   const [metrics, setMetrics] = useState<RepoMetrics | null>(null)
@@ -160,7 +161,7 @@ export default function About() {
   return (
     <main className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24 animate-fade-in">
       <SEO
-        title="About ToolBox4Devs — Fast, Private Developer Utilities"
+        title={aboutSeo(tools.length).title}
         description={pageDescription}
         slug="about"
       />

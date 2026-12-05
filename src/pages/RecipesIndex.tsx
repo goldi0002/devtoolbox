@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { DEV_RECIPES } from '../data/recipes'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
+import { RECIPES_INDEX_SEO } from '../data/pageSeo'
 import { Sparkles, ArrowRight, ShieldCheck, Zap, Workflow, Layers, Terminal } from 'lucide-react'
 
 export default function RecipesIndex() {
@@ -10,8 +11,8 @@ export default function RecipesIndex() {
   return (
     <main className="max-w-6xl 2xl:max-w-[1600px] min-[2200px]:max-w-[2000px] mx-auto px-4 sm:px-6 py-8">
       <SEO
-        title="Developer Workflow Recipes & Pipelines — ToolBox4Devs"
-        description="Curated multi-tool recipes to debug webhooks, inspect JWT auth tokens, clean server logs, and unpack base64 JSON client-side in browser memory."
+        title={RECIPES_INDEX_SEO.title}
+        description={RECIPES_INDEX_SEO.description}
         slug="recipes"
         keywords={[
           'developer workflow recipes',

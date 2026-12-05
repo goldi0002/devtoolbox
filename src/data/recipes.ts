@@ -123,7 +123,7 @@ export const DEV_RECIPES: DevRecipe[] = [
     title: 'Base64 to Formatted JSON Transformer',
     shortTitle: 'Base64 JSON Unpacker',
     metaTitle: 'Base64 to Formatted JSON Transformer — Private Client-Side Tool',
-    metaDescription: 'Decode base64 and url-safe base64 strings directly into clean, syntax-highlighted, formatted JSON in a single step.',
+    metaDescription: 'Decode base64 and url-safe base64 strings directly into clean, syntax-highlighted, formatted JSON in a single step, entirely in your browser.',
     category: 'data',
     targetKeywords: [
       'base64 to json',
@@ -161,7 +161,7 @@ export const DEV_RECIPES: DevRecipe[] = [
     title: 'Extract & Deduplicate Server Log Errors',
     shortTitle: 'Log Cleaner & Deduplicator',
     metaTitle: 'Server Log Cleaner & Deduplicator — Regex Filter in Browser',
-    metaDescription: 'Extract error lines, deduplicate stack trace signatures, and clean messy server log files in browser memory.',
+    metaDescription: 'Extract error lines, deduplicate stack trace signatures, and clean messy server log files with regex filters, entirely in browser memory.',
     category: 'data',
     targetKeywords: [
       'extract error lines from log',
@@ -204,7 +204,7 @@ export const DEV_RECIPES: DevRecipe[] = [
     title: 'Sanitize Column & Table Names for Database Migrations',
     shortTitle: 'SQL Identifier Sanitizer',
     metaTitle: 'SQL Identifier Sanitizer — CamelCase to snake_case Batch Tool',
-    metaDescription: 'Batch transform frontend camelCase models and JSON keys into Postgres and MySQL compliant snake_case identifiers.',
+    metaDescription: 'Batch transform frontend camelCase models and JSON keys into Postgres and MySQL compliant snake_case identifiers, privately in your browser.',
     category: 'data',
     targetKeywords: [
       'camelcase to snake_case sql',
