@@ -15,8 +15,11 @@ export interface CidrResult {
   netmaskBinary: string
 }
 
+const OCTET_RE = /^\d{1,3}$/
+
 export function ipToNumber(ip: string): number {
-  const octets = ip.trim().split('.').map(Number)
+  const parts = ip.trim().split('.')
+  const octets = parts.map(o => (OCTET_RE.test(o) ? Number(o) : NaN))
   if (octets.length !== 4 || octets.some(o => isNaN(o) || o < 0 || o > 255)) {
     throw new Error('Invalid IPv4 address format. Must be 4 octets between 0 and 255.')
   }
@@ -52,7 +55,7 @@ export function calculateCidr(cidrInput: string): CidrResult {
 
   const ipStr = parts[0]
   const prefixStr = parts[1] ?? '24'
-  const prefix = parseInt(prefixStr, 10)
+  const prefix = /^\d{1,2}$/.test(prefixStr.trim()) ? parseInt(prefixStr, 10) : NaN
 
   if (isNaN(prefix) || prefix < 0 || prefix > 32) {
     throw new Error('Prefix length must be between 0 and 32.')
@@ -120,4 +123,50 @@ export function calculateCidr(cidrInput: string): CidrResult {
     ipBinary: numberToBinary(ipNum),
     netmaskBinary: numberToBinary(maskNum),
   }
+}
+
+
+export interface SubnetSlice {
+  cidr: string
+  network: string
+  firstUsable: string
+  lastUsable: string
+  broadcast: string
+  usableHosts: number
+}
+
+/**
+ * Splits a network into equal subnets of `newPrefix`. Returns at most `limit`
+ * slices plus the real total so callers can say "showing N of M".
+ */
+export function splitSubnet(
+  cidrInput: string,
+  newPrefix: number,
+  limit = 64,
+): { total: number; slices: SubnetSlice[] } {
+  const base = calculateCidr(cidrInput)
+  if (!Number.isInteger(newPrefix) || newPrefix < base.prefix || newPrefix > 32) {
+    throw new Error(`New prefix must be between /${base.prefix} and /32.`)
+  }
+  const total = Math.pow(2, newPrefix - base.prefix)
+  const size = Math.pow(2, 32 - newPrefix)
+  const start = ipToNumber(base.networkAddress)
+  const slices: SubnetSlice[] = []
+  for (let i = 0; i < Math.min(total, limit); i++) {
+    const sub = calculateCidr(`${numberToIp(start + i * size)}/${newPrefix}`)
+    slices.push({
+      cidr: `${sub.networkAddress}/${newPrefix}`,
+      network: sub.networkAddress,
+      firstUsable: sub.firstUsableIp,
+      lastUsable: sub.lastUsableIp,
+      broadcast: sub.broadcastAddress,
+      usableHosts: sub.usableHosts,
+    })
+  }
+  return { total, slices }
+}
+
+/** Splits a dotted binary string into network and host bit groups at `prefix`. */
+export function bitsOf(num: number): string {
+  return (num >>> 0).toString(2).padStart(32, '0')
 }
