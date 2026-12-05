@@ -126,4 +126,8 @@ export const blogTitles: Record<string, string> = {
   "regex-testing-workflow": "Building a Bulletproof Regex Testing Workflow and Avoiding ReDoS",
   "understanding-base64-vs-hex-encoding": "Base64 vs Hex: Which Encoding Should You Use for Binary Data?",
   "pwa-offline-dev-environment": "Turn Your Browser into an Offline Developer Powerhouse with PWAs",
+  "debug-jwt-safely-in-browser": "How to Debug JWTs Safely in the Browser",
+  "regex-for-log-parsing": "Regex for Parsing Log Files: A Practical Guide",
+  "csv-to-json-without-uploading": "Convert CSV to JSON (and Back) Without Uploading Data",
+  "common-cron-expression-mistakes": "Common Cron Expression Mistakes and How to Avoid Them",
 }
