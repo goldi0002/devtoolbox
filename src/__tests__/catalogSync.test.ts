@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'fs'
 import path from 'path'
-import { categoryLabels, getAllAvailableTools } from '../tools/registry'
+import { categoryLabels, getAllAvailableTools, tools as allTools } from '../tools/registry'
+import { blogPosts } from '../data/blog'
 import { DEV_RECIPES } from '../data/recipes'
 import {
   buildCatalogFiles,
@@ -13,7 +14,7 @@ import {
 const root = path.resolve(__dirname, '../../')
 const read = (file: string) => fs.readFileSync(path.join(root, file), 'utf8')
 const tools = getAllAvailableTools()
-const outputs = buildCatalogFiles({ tools, categoryLabels, recipes: DEV_RECIPES })
+const outputs = buildCatalogFiles({ tools, categoryLabels, recipes: DEV_RECIPES, allTools, blogPosts })
 const STALE = 'is out of date with the tool registry — run `npm run catalog` and commit the result'
 
 describe('Tool catalog files are generated from the registry', () => {
@@ -45,6 +46,15 @@ describe('Tool catalog files are generated from the registry', () => {
 
     const nodeSlugs = [...outputs['src/tools/registry-node.ts'].matchAll(/slug: '([a-z0-9-]+)'/g)].map(m => m[1]).sort()
     expect(nodeSlugs).toEqual(slugs)
+
+    const navSlugs = [...outputs['src/tools/navIndex.ts'].matchAll(/\{"slug":"([a-z0-9-]+)"/g)].map(m => m[1])
+    expect(navSlugs).toEqual(allTools.map(t => t.slug))
+  })
+
+  it('keeps the shell nav index free of full tool metadata', () => {
+    const nav = outputs['src/tools/navIndex.ts']
+    expect(nav).not.toMatch(/"(about|guide|seo|toolComponent)":/)
+    expect(nav).not.toMatch(/from '\.\/(registry|meta\/)/)
   })
 
   it('syncToolCount rewrites counts and rejects files missing the phrase', () => {

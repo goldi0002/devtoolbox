@@ -12,7 +12,7 @@
  * public/sitemap.xml is intentionally absent: vite-plugin-sitemap writes
  * dist/sitemap.xml at build time from the routes in vite.config.ts.
  */
-import type { ToolMeta } from './tool-meta'
+import { NAV_TOOL_FIELDS, type ToolMeta } from './tool-meta'
 import type { DevRecipe } from '../data/recipes'
 
 export const SITE_URL = 'https://www.toolbox4devs.com'
@@ -20,6 +20,7 @@ export const SITE_URL = 'https://www.toolbox4devs.com'
 /** Files rewritten in full. */
 export const GENERATED_FILES = [
   'src/tools/registry-node.ts',
+  'src/tools/navIndex.ts',
   'public/tools.json',
   'public/llms.txt',
   'public/llms-full.txt',
@@ -32,9 +33,14 @@ export type GeneratedFile = (typeof GENERATED_FILES)[number]
 export type CountFile = (typeof COUNT_FILES)[number]
 
 export interface CatalogInput {
+  /** Available tools (stable/beta), used for the public catalogs. */
   tools: ToolMeta[]
   categoryLabels: Record<ToolMeta['category'], string>
   recipes: DevRecipe[]
+  /** Every registered tool in registry order, including coming-soon ones (for the nav index). */
+  allTools: ToolMeta[]
+  /** Blog post slugs and titles, for shell breadcrumbs. */
+  blogPosts: { slug: string; title: string }[]
 }
 
 const GENERATED_NOTICE = 'Generated from src/tools/registry.ts by `npm run catalog`. Do not edit by hand.'
@@ -78,6 +84,42 @@ export function getToolCategories() {
       return true
     })
     .map(t => ({ category: t.category }))
+}
+`
+}
+
+/**
+ * src/tools/navIndex.ts: the slim fields the app shell (sidebar, command
+ * palette, breadcrumb, favourites, footer, route list) needs, so the main
+ * bundle does not carry every tool's about/guide/seo text. Tool pages still
+ * load the full metas from the registry in their own route chunk.
+ */
+function navIndex({ allTools, recipes, blogPosts }: CatalogInput): string {
+  const rows = allTools.map(t => {
+    const entry: Record<string, unknown> = {}
+    for (const field of NAV_TOOL_FIELDS) {
+      if (t[field] !== undefined) entry[field] = t[field]
+    }
+    return `  ${JSON.stringify(entry)},`
+  })
+  const titles = (items: { slug: string; title: string }[]) =>
+    items.map(i => `  ${JSON.stringify(i.slug)}: ${JSON.stringify(i.title)},`).join('\n')
+  return `// ${GENERATED_NOTICE}
+// Slim tool index for the app shell. Do not import src/tools/registry.ts from shell components.
+import type { NavTool } from './tool-meta'
+
+export const navTools: NavTool[] = [
+${rows.join('\n')}
+]
+
+/** Recipe slug -> title, for breadcrumbs. */
+export const recipeTitles: Record<string, string> = {
+${titles(recipes)}
+}
+
+/** Blog post slug -> title, for breadcrumbs. */
+export const blogTitles: Record<string, string> = {
+${titles(blogPosts)}
 }
 `
 }
@@ -197,6 +239,7 @@ ${recipeLines.join('\n')}
 export function buildCatalogFiles(input: CatalogInput): Record<GeneratedFile, string> {
   return {
     'src/tools/registry-node.ts': registryNode(input),
+    'src/tools/navIndex.ts': navIndex(input),
     'public/tools.json': toolsJson(input),
     'public/llms.txt': llmsTxt(input),
     'public/llms-full.txt': llmsFullTxt(input),
