@@ -3,6 +3,8 @@ import {
   DEFAULT_LAYER,
   SHADOW_PRESETS,
   buildBoxShadow,
+  buildShadowVariable,
+  buildTailwindShadowClass,
   colorToRgba,
   formatBoxShadowCss,
   formatLength,
@@ -157,6 +159,34 @@ describe('SHADOW_PRESETS', () => {
   it('includes an inset preset and a multi-layer preset', () => {
     expect(SHADOW_PRESETS.some(p => p.layers.some(l => l.inset))).toBe(true)
     expect(SHADOW_PRESETS.some(p => p.layers.length > 1)).toBe(true)
+  })
+})
+
+describe('Tailwind and CSS variable output', () => {
+  it('writes a Tailwind arbitrary value with underscores and no space after commas', () => {
+    const layers = [shadow({ y: 4, blur: 8, spread: -2 }), shadow({ y: 1, blur: 2, inset: true })]
+    expect(buildTailwindShadowClass(layers)).toBe(
+      'shadow-[0_4px_8px_-2px_rgba(0,0,0,0.2),inset_0_1px_2px_0_rgba(0,0,0,0.2)]',
+    )
+    expect(buildTailwindShadowClass([])).toBe('shadow-none')
+  })
+
+  it('writes a custom property and the declaration that uses it', () => {
+    expect(buildShadowVariable([shadow()])).toBe('--shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);\nbox-shadow: var(--shadow);')
+    expect(buildShadowVariable([])).toBe('--shadow: none;\nbox-shadow: var(--shadow);')
+  })
+})
+
+describe('extra presets', () => {
+  it('includes soft, neumorphic and glow with valid layers and unique ids', () => {
+    const ids = SHADOW_PRESETS.map(p => p.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const id of ['soft', 'neumorphic', 'glow']) {
+      const preset = SHADOW_PRESETS.find(p => p.id === id)
+      expect(preset).toBeDefined()
+      for (const l of preset?.layers ?? []) expect(validateLayer(l)).toEqual([])
+    }
+    expect(SHADOW_PRESETS.find(p => p.id === 'neumorphic')?.canvas).toBe('#e0e5ec')
   })
 })
 

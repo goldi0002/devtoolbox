@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import ToolLayout from '../../ToolLayout'
 import SectionPanel from '../../ui/SectionPanel'
-import OutputPanel from '../../ui/OutputPanel'
+import CopyButton from '../../CopyButton'
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
 import {
   DEFAULT_LAYER,
@@ -9,6 +9,8 @@ import {
   SHADOW_LIMITS,
   SHADOW_PRESETS,
   buildBoxShadow,
+  buildShadowVariable,
+  buildTailwindShadowClass,
   formatBoxShadowCss,
   hexToRgb,
   toHex6,
@@ -203,7 +205,7 @@ function LayerEditor({ index, count, layer, onChange, onMove, onRemove }: LayerE
       </div>
 
       {errors.map(message => (
-        <p key={message} role="alert" className="text-xs text-red-500">
+        <p key={message} role="alert" className="text-xs text-red-700 dark:text-red-400">
           {name}: {message}
         </p>
       ))}
@@ -211,34 +213,100 @@ function LayerEditor({ index, count, layer, onChange, onMove, onRemove }: LayerE
   )
 }
 
+type OutputTab = 'css' | 'tailwind' | 'variable'
+
+const OUTPUT_TABS: ReadonlyArray<{ id: OutputTab; label: string }> = [
+  { id: 'css', label: 'CSS' },
+  { id: 'tailwind', label: 'Tailwind' },
+  { id: 'variable', label: 'CSS variable' },
+]
+
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+const CARD = 'rounded-xl bg-surface shadow-soft'
+
 export default function BoxShadowGenerator() {
   const [drafts, setDrafts] = useState<LayerDraft[]>(() => toDrafts(SHADOW_PRESETS[1].layers))
   const [canvasColor, setCanvasColor] = useState('#f1f5f9')
   const [boxColor, setBoxColor] = useState('#ffffff')
+  const [activePreset, setActivePreset] = useState<string | null>('elevated')
+  const [tab, setTab] = useState<OutputTab>('css')
+  const [status, setStatus] = useState('')
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
 
   const layers = drafts.map(d => d.layer)
   const hasErrors = layers.some(layer => validateLayer(layer).length > 0)
-  const css = hasErrors ? '' : formatBoxShadowCss(layers)
   const previewShadow = hasErrors ? 'none' : buildBoxShadow(layers) || 'none'
+  const outputs: Record<OutputTab, string> = hasErrors
+    ? { css: '', tailwind: '', variable: '' }
+    : {
+        css: formatBoxShadowCss(layers),
+        tailwind: buildTailwindShadowClass(layers),
+        variable: buildShadowVariable(layers),
+      }
+  const activeOutput = outputs[tab]
+
+  const edit = (updater: (prev: LayerDraft[]) => LayerDraft[]) => {
+    setActivePreset(null)
+    setDrafts(updater)
+  }
 
   const updateLayer = (id: number, patch: Partial<ShadowLayer>) =>
-    setDrafts(prev => prev.map(d => (d.id === id ? { ...d, layer: { ...d.layer, ...patch } } : d)))
+    edit(prev => prev.map(d => (d.id === id ? { ...d, layer: { ...d.layer, ...patch } } : d)))
 
-  const moveLayer = (index: number, delta: -1 | 1) =>
-    setDrafts(prev => {
-      const target = index + delta
-      if (target < 0 || target >= prev.length) return prev
+  const moveLayer = (index: number, delta: -1 | 1) => {
+    const target = index + delta
+    if (target < 0 || target >= drafts.length) return
+    edit(prev => {
       const next = [...prev]
       ;[next[index], next[target]] = [next[target], next[index]]
       return next
     })
+    setStatus(`Layer moved ${delta < 0 ? 'up' : 'down'}. It is now layer ${target + 1} of ${drafts.length}.`)
+  }
 
-  const removeLayer = (id: number) => setDrafts(prev => prev.filter(d => d.id !== id))
+  const removeLayer = (id: number) => {
+    edit(prev => prev.filter(d => d.id !== id))
+    const left = drafts.length - 1
+    setStatus(`Layer removed. ${left} ${left === 1 ? 'layer' : 'layers'} left.`)
+  }
 
-  const addLayer = () =>
-    setDrafts(prev => (prev.length >= MAX_LAYERS ? prev : [...prev, { id: nextId(), layer: { ...DEFAULT_LAYER } }]))
+  const addLayer = () => {
+    if (drafts.length >= MAX_LAYERS) return
+    edit(prev => [...prev, { id: nextId(), layer: { ...DEFAULT_LAYER } }])
+    setStatus(`Layer added. ${drafts.length + 1} of ${MAX_LAYERS} layers.`)
+  }
 
-  const applyPreset = (presetLayers: ShadowLayer[]) => setDrafts(toDrafts(presetLayers))
+  const applyPreset = (preset: (typeof SHADOW_PRESETS)[number]) => {
+    setDrafts(toDrafts(preset.layers))
+    setActivePreset(preset.id)
+    // Presets with their own surface (neumorphic, glow) set the preview colours; the others keep yours.
+    if (preset.canvas) setCanvasColor(preset.canvas)
+    if (preset.box) setBoxColor(preset.box)
+    setStatus(
+      `${preset.label} preset applied. ${preset.layers.length} ${preset.layers.length === 1 ? 'layer' : 'layers'}.`,
+    )
+  }
+
+  const onTabKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const index = OUTPUT_TABS.findIndex(t => t.id === tab)
+    let next = index
+    if (e.key === 'ArrowRight') next = (index + 1) % OUTPUT_TABS.length
+    else if (e.key === 'ArrowLeft') next = (index - 1 + OUTPUT_TABS.length) % OUTPUT_TABS.length
+    else if (e.key === 'Home') next = 0
+    else if (e.key === 'End') next = OUTPUT_TABS.length - 1
+    else return
+    e.preventDefault()
+    setTab(OUTPUT_TABS[next].id)
+    tabRefs.current[next]?.focus()
+  }
+
+  const summary = hasErrors
+    ? 'Fix the highlighted layer(s) to generate CSS.'
+    : `${drafts.length} ${drafts.length === 1 ? 'layer' : 'layers'}${drafts.some(d => d.layer.inset) ? ', includes inset' : ''}.`
+
+  const previewBox = (testId: string, className: string) => (
+    <div data-testid={testId} className={className} style={{ background: boxColor, boxShadow: previewShadow }} />
+  )
 
   return (
     <ToolLayout
@@ -246,23 +314,58 @@ export default function BoxShadowGenerator() {
       description="Build layered CSS box-shadow values with a live preview and copy the CSS"
       tag="css"
     >
-      <div className="space-y-5">
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Presets">
-          <span className="text-xs text-dim font-mono mr-1">Presets:</span>
-          {SHADOW_PRESETS.map(preset => (
-            <button
-              key={preset.id}
-              type="button"
-              className="btn-ghost"
-              title={preset.description}
-              onClick={() => applyPreset(preset.layers)}
-            >
-              {preset.label}
-            </button>
-          ))}
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Presets">
+            <span className="mr-1 text-xs font-mono text-dim">Presets:</span>
+            {SHADOW_PRESETS.map(preset => (
+              <button
+                key={preset.id}
+                type="button"
+                className={`btn-ghost ${activePreset === preset.id ? 'border-accent text-bright' : ''}`}
+                aria-pressed={activePreset === preset.id}
+                title={preset.description}
+                onClick={() => applyPreset(preset)}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-dim">
+            <label className="flex items-center gap-2">
+              Canvas
+              <input
+                type="color"
+                aria-label="Canvas colour"
+                value={canvasColor}
+                onChange={e => setCanvasColor(e.target.value)}
+                className="h-8 w-10 rounded border border-border p-0.5"
+              />
+            </label>
+            <label className="flex items-center gap-2">
+              Box
+              <input
+                type="color"
+                aria-label="Box colour"
+                value={boxColor}
+                onChange={e => setBoxColor(e.target.value)}
+                className="h-8 w-10 rounded border border-border p-0.5"
+              />
+            </label>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+          {/* Compact preview, sticky under the toolbar on small screens. */}
+          <div
+            role="img"
+            aria-label="Shadow preview"
+            className="sticky top-[60px] z-20 flex h-28 items-center justify-center rounded-xl border border-border lg:hidden"
+            style={{ background: canvasColor }}
+          >
+            {previewBox('shadow-preview-mobile', 'h-14 w-24 rounded-lg')}
+          </div>
+
           <SectionPanel title={`Layers (${drafts.length} of ${MAX_LAYERS})`}>
             <div className="space-y-3">
               {drafts.map((draft, index) => (
@@ -276,66 +379,83 @@ export default function BoxShadowGenerator() {
                   onRemove={() => removeLayer(draft.id)}
                 />
               ))}
-              {drafts.length === 0 && (
-                <p className="text-sm text-dim">No layers. The shadow is set to none.</p>
-              )}
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={addLayer}
-                disabled={drafts.length >= MAX_LAYERS}
-              >
-                <Plus size={14} aria-hidden="true" className="inline mr-1" />
+              {drafts.length === 0 && <p className="text-sm text-dim">No layers. The shadow is set to none.</p>}
+              <button type="button" className="btn-primary" onClick={addLayer} disabled={drafts.length >= MAX_LAYERS}>
+                <Plus size={14} aria-hidden="true" className="mr-1 inline" />
                 Add layer
               </button>
             </div>
           </SectionPanel>
 
-          <div className="space-y-5">
-            <SectionPanel title="Preview">
-              <div className="space-y-4">
-                <div className="flex flex-wrap gap-4 text-xs font-mono text-dim">
-                  <label className="flex items-center gap-2">
-                    Canvas
-                    <input
-                      type="color"
-                      aria-label="Canvas colour"
-                      value={canvasColor}
-                      onChange={e => setCanvasColor(e.target.value)}
-                      className="h-8 w-10 p-0.5 border border-border rounded"
-                    />
-                  </label>
-                  <label className="flex items-center gap-2">
-                    Box
-                    <input
-                      type="color"
-                      aria-label="Box colour"
-                      value={boxColor}
-                      onChange={e => setBoxColor(e.target.value)}
-                      className="h-8 w-10 p-0.5 border border-border rounded"
-                    />
-                  </label>
+          <div className="space-y-4 lg:sticky lg:top-[68px]">
+            <div className={`${CARD} hidden overflow-hidden lg:block`}>
+              <div className="border-b border-border/70 px-4 py-2.5">
+                <h2 className="text-sm font-semibold text-bright">Preview</h2>
+              </div>
+              <div
+                role="img"
+                aria-label="Shadow preview"
+                className="flex min-h-[260px] items-center justify-center p-10"
+                style={{ background: canvasColor }}
+              >
+                {previewBox('shadow-preview', 'h-28 w-40 rounded-xl')}
+              </div>
+            </div>
+
+            <div className={`${CARD} overflow-hidden`}>
+              <div className="flex items-center justify-between gap-2 border-b border-border/70 px-4 py-2.5">
+                <h2 className="text-sm font-semibold text-bright">Output</h2>
+                <CopyButton text={activeOutput} disabled={!activeOutput} />
+              </div>
+              <div className="space-y-3 p-4">
+                <div
+                  role="tablist"
+                  aria-label="Output format"
+                  onKeyDown={onTabKeyDown}
+                  className="inline-flex w-full rounded-lg border border-border bg-bg p-0.5 sm:w-auto"
+                >
+                  {OUTPUT_TABS.map((t, i) => {
+                    const active = t.id === tab
+                    return (
+                      <button
+                        key={t.id}
+                        ref={el => {
+                          tabRefs.current[i] = el
+                        }}
+                        type="button"
+                        role="tab"
+                        id={`shadow-tab-${t.id}`}
+                        aria-selected={active}
+                        aria-controls="shadow-output-panel"
+                        tabIndex={active ? 0 : -1}
+                        onClick={() => setTab(t.id)}
+                        className={`flex-1 rounded-md px-3 py-1.5 text-xs font-medium transition-colors sm:flex-none ${FOCUS} ${
+                          active ? 'bg-accent text-accent-fg' : 'text-dim hover:text-bright'
+                        }`}
+                      >
+                        {t.label}
+                      </button>
+                    )
+                  })}
                 </div>
                 <div
-                  className="flex items-center justify-center rounded-lg p-10 min-h-[260px]"
-                  style={{ background: canvasColor }}
+                  role="tabpanel"
+                  id="shadow-output-panel"
+                  aria-labelledby={`shadow-tab-${tab}`}
+                  className="rounded-lg border border-border bg-bg"
                 >
-                  <div
-                    data-testid="shadow-preview"
-                    className="w-40 h-28 rounded-xl"
-                    style={{ background: boxColor, boxShadow: previewShadow }}
-                  />
+                  <pre
+                    data-testid="shadow-output"
+                    className="whitespace-pre-wrap break-all p-3 font-mono text-sm text-bright"
+                  >
+                    {hasErrors ? 'Fix the highlighted layer(s) to generate CSS.' : activeOutput}
+                  </pre>
                 </div>
+                <p aria-live="polite" data-testid="shadow-status" className="break-words text-xs text-dim">
+                  {status || summary}
+                </p>
               </div>
-            </SectionPanel>
-
-            <OutputPanel
-              label="CSS"
-              value={css}
-              language="css"
-              error={hasErrors ? 'Fix the highlighted layer(s) to generate CSS.' : ''}
-              placeholder="Add a layer to generate CSS."
-            />
+            </div>
           </div>
         </div>
       </div>

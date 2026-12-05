@@ -29,8 +29,8 @@ export const BOX_SHADOW_GENERATOR_META: ToolMeta = {
       'Add, remove and reorder shadow layers; the first layer is drawn on top.',
       'Every value has a slider and a number box, and all controls work from the keyboard.',
       'Colour picker plus hex field, with the opacity converted to rgba() in the output.',
-      'Inset toggle per layer and four starter presets: Subtle, Elevated, Inset and Layered.',
-      'Adjustable preview canvas and box colours, and a one-click copy of the CSS.',
+      'Inset toggle per layer and seven starter presets: Subtle, Elevated, Inset, Layered, Soft, Neumorphic and Glow.',
+      'Adjustable preview canvas and box colours, a sticky live preview, and output as CSS, a Tailwind arbitrary-value class or a CSS variable with one-click copy.',
     ],
     tip: 'Stack two or three layers with a small blur and a larger, fainter blur below it. This reads as a natural shadow; a single large blur tends to look flat.',
   },
@@ -53,7 +53,7 @@ export const BOX_SHADOW_GENERATOR_META: ToolMeta = {
     steps: [
       {
         name: 'Pick a starting preset',
-        text: 'Choose Subtle, Elevated, Inset or Layered to load a ready-made shadow. Presets replace the current layers, so start from one only when you want a fresh shape.',
+        text: 'Choose a preset (Subtle, Elevated, Inset, Layered, Soft, Neumorphic or Glow) to load a ready-made shadow. Presets replace the current layers, and Neumorphic and Glow also set the preview colours they are designed for.',
       },
       {
         name: 'Adjust each layer',
@@ -65,7 +65,7 @@ export const BOX_SHADOW_GENERATOR_META: ToolMeta = {
       },
       {
         name: 'Check the preview and copy the CSS',
-        text: 'The preview box updates as you change values. Copy to clipboard puts the box-shadow declaration on your clipboard, ready to paste into a stylesheet.',
+        text: 'The preview box updates as you change values. Pick the CSS, Tailwind or CSS variable tab, then copy the result to paste into a stylesheet or a class list.',
       },
     ],
     faqs: [

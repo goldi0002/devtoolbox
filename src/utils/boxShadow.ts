@@ -116,11 +116,25 @@ export function formatBoxShadowCss(layers: ShadowLayer[]): string {
   return `box-shadow:\n${layers.map(layerToCss).map(css => `  ${css}`).join(',\n')};`
 }
 
+/** Tailwind arbitrary-value class: spaces become underscores and the space after each comma is dropped. */
+export function buildTailwindShadowClass(layers: ShadowLayer[]): string {
+  if (layers.length === 0) return 'shadow-none'
+  return `shadow-[${buildBoxShadow(layers).replace(/,\s+/g, ',').replace(/\s+/g, '_')}]`
+}
+
+/** The shadow as a CSS custom property plus the declaration that uses it. */
+export function buildShadowVariable(layers: ShadowLayer[]): string {
+  return `--shadow: ${layers.length === 0 ? 'none' : buildBoxShadow(layers)};\nbox-shadow: var(--shadow);`
+}
+
 export interface ShadowPreset {
   id: string
   label: string
   description: string
   layers: ShadowLayer[]
+  /** Preview colours the preset is designed for (neumorphic needs a matching surface). */
+  canvas?: string
+  box?: string
 }
 
 const layer = (partial: Partial<ShadowLayer>): ShadowLayer => ({ ...DEFAULT_LAYER, ...partial })
@@ -156,6 +170,34 @@ export const SHADOW_PRESETS: ShadowPreset[] = [
       layer({ x: 0, y: 2, blur: 4, spread: 0, opacity: 10 }),
       layer({ x: 0, y: 4, blur: 8, spread: 0, opacity: 10 }),
       layer({ x: 0, y: 8, blur: 16, spread: 0, opacity: 10 }),
+    ],
+  },
+  {
+    id: 'soft',
+    label: 'Soft',
+    description: 'A wide, gentle shadow for floating panels.',
+    layers: [layer({ x: 0, y: 10, blur: 40, spread: 0, opacity: 12 })],
+  },
+  {
+    id: 'neumorphic',
+    label: 'Neumorphic',
+    description: 'A light and a dark shadow on a matching surface.',
+    canvas: '#e0e5ec',
+    box: '#e0e5ec',
+    layers: [
+      layer({ x: 8, y: 8, blur: 16, spread: 0, color: '#a3b1c6', opacity: 100 }),
+      layer({ x: -8, y: -8, blur: 16, spread: 0, color: '#ffffff', opacity: 100 }),
+    ],
+  },
+  {
+    id: 'glow',
+    label: 'Glow',
+    description: 'A coloured halo around the box.',
+    canvas: '#0f172a',
+    box: '#1e293b',
+    layers: [
+      layer({ x: 0, y: 0, blur: 12, spread: 0, color: '#6366f1', opacity: 70 }),
+      layer({ x: 0, y: 0, blur: 32, spread: 4, color: '#6366f1', opacity: 40 }),
     ],
   },
 ]
