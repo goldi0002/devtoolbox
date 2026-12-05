@@ -54,7 +54,7 @@ const TAG_COLORS: Record<string, string> = {
 }
 
 function tagColor(tag: string): string {
-  return TAG_COLORS[tag] || 'bg-surface/60 text-muted border-border'
+  return TAG_COLORS[tag] || 'bg-surface/60 text-dim border-border'
 }
 
 function SharePostButton({ slug, title }: { slug: string; title: string }) {

@@ -21,16 +21,17 @@ const PAGES: string[] = [
 ];
 
 /**
- * Known exceptions, each limited to one rule and one selector.
- * - color-contrast on the JSON Formatter's "Valid" status pill (emerald-600 on a 15% emerald
- *   tint, about 3:1 in the light theme). The fix belongs in JsonFormatter.tsx, which another
- *   change is editing at the same time; the shared CodeBlock pill already uses emerald-700.
+ * Known exceptions, each limited to one rule and one selector. Keep this list empty unless a fix
+ * genuinely has to wait, and say why next to the entry.
  */
 const KNOWN_EXCEPTIONS: { rule: string; selector: string }[] = [
-  { rule: 'color-contrast', selector: 'span.bg-emerald-500\\/15.text-emerald-600' },
 ];
 
 async function scan(page: Page) {
+  // Let open/slide animations finish first: axe measures colours mid-fade otherwise.
+  await page.waitForFunction(() =>
+    document.getAnimations().every((a) => a.effect?.getTiming().iterations === Infinity || a.playState !== 'running'),
+  );
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   const blocking = [];
   for (const v of results.violations) {
