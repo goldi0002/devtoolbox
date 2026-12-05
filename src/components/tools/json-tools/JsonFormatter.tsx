@@ -28,9 +28,11 @@ import {
   jsonToTypeScript,
   generateSampleJson,
   escapeJsonString,
-  unescapeJsonString
+  unescapeJsonString,
+  indentToSelectValue,
+  indentFromSelectValue
 } from '../../../utils/jsonEngine'
-import { processJsonInWorker } from '../../../utils/jsonWorkerService'
+import { inspectJson, stripBom, summarizeWarnings } from '../../../utils/jsonInspect'
 import {
   Sparkles,
   Braces,
@@ -66,6 +68,7 @@ export default function JsonFormatter() {
   const [input, setInput] = useState(INITIAL_SAMPLE)
   const [output, setOutput] = useState('')
   const [errorDetail, setErrorDetail] = useState<JsonErrorDetail | null>(null)
+  const [warnings, setWarnings] = useState<string[]>([])
   const [parsedJson, setParsedJson] = useState<any>(null)
   const [stats, setStats] = useState<JsonStats | null>(null)
   const [isValid, setIsValid] = useState(true)
@@ -121,9 +124,11 @@ export default function JsonFormatter() {
     engine = queryEngine
   ) => {
     const runId = ++processingRef.current
-    const trimmed = currentInput.trim()
+    const { text: source, hadBom } = stripBom(currentInput)
+    const trimmed = source.trim()
 
     if (!trimmed) {
+      setWarnings([])
       setOutput('')
       setParsedJson(null)
       setStats(null)
@@ -140,20 +145,26 @@ export default function JsonFormatter() {
       // 1. Initial validation test
       let parsed: any
       try {
-        parsed = JSON.parse(currentInput)
+        parsed = JSON.parse(source)
       } catch {
-        // Detailed error analysis
-        const err = analyzeJsonError(currentInput)
+        // Detailed error analysis. Clear the previous result so a stale output
+        // cannot be copied or downloaded while the input is invalid.
+        const err = analyzeJsonError(source)
         setErrorDetail(err)
         setIsValid(false)
         setParsedJson(null)
         setStats(null)
+        setOutput('')
+        setWarnings([])
         setIsProcessing(false)
         return
       }
 
       setIsValid(true)
       setErrorDetail(null)
+      const notes = summarizeWarnings(inspectJson(source))
+      if (hadBom) notes.unshift('A byte order mark (BOM) at the start of the input was ignored. The output does not include it.')
+      setWarnings(notes)
 
       // 2. Query/Filter step if query is provided
       let dataToFormat = parsed
@@ -177,7 +188,7 @@ export default function JsonFormatter() {
       // 3. Process formatting in Web Worker or synchronous fallback
       const start = performance.now()
       const formatted = formatJsonData(dataToFormat, opts)
-      const computedStats = computeJsonStats(dataToFormat, currentInput)
+      const computedStats = computeJsonStats(dataToFormat, source)
       const duration = Math.max(0.1, Number((performance.now() - start).toFixed(1)))
 
       if (processingRef.current === runId) {
@@ -467,17 +478,15 @@ export default function JsonFormatter() {
               <div className="flex items-center gap-1.5">
                 <span>Indent:</span>
                 <select
-                  value={String(indent)}
-                  onChange={(e) => {
-                    const val = e.target.value
-                    setIndent(val === '\t' ? '\t' : (val === 'minified' ? 'minified' : Number(val) as IndentOption))
-                  }}
+                  aria-label="Indentation"
+                  value={indentToSelectValue(indent)}
+                  onChange={(e) => setIndent(indentFromSelectValue(e.target.value))}
                   className="bg-border/50 rounded-md px-2 py-1 text-bright text-xs focus:outline-none focus:ring-2 focus:ring-accent"
                 >
                   <option value="2">2 Spaces</option>
                   <option value="3">3 Spaces</option>
                   <option value="4">4 Spaces</option>
-                  <option value="\t">Tab</option>
+                  <option value="tab">Tab</option>
                   <option value="minified">Minified (Compact)</option>
                 </select>
               </div>
@@ -609,6 +618,13 @@ export default function JsonFormatter() {
           </div>
         )}
 
+        {isValid && warnings.length > 0 && (
+          <div role="status" data-testid="json-warnings" className="space-y-1 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-700 dark:text-amber-300">
+            {warnings.map(w => (
+              <p key={w}><strong>Warning:</strong> {w}</p>
+            ))}
+          </div>
+        )}
 
       {/* ── Workspace ──────────────────────────────────────────── */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_250px]">
@@ -721,8 +737,8 @@ export default function JsonFormatter() {
       </div>
 
       <div className="sticky bottom-16 z-20 -mx-4 flex items-center justify-between border-t border-border/70 bg-bg/80 px-4 py-1.5 text-xs text-subtle backdrop-blur-xl sm:-mx-5 sm:px-5 lg:bottom-0">
-        <span className="flex items-center gap-3"><span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Runs locally · Web Worker</span><span>UTF-8</span></span>
-        <span>⌘↵ Format</span>
+        <span className="flex items-center gap-3"><span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Runs locally in your browser</span><span>UTF-8</span></span>
+        <span>Formats as you type</span>
       </div>
     </div>
   )

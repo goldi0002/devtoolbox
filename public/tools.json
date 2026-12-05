@@ -209,9 +209,8 @@
       "name": "JSON Formatter & Validator",
       "category": "json-tools",
       "url": "https://www.toolbox4devs.com/json-formatter",
-      "description": "Format, validate, query, filter, repair, and inspect JSON in real time with non-blocking Web Worker performance. 100% client-side.",
+      "description": "Format, validate, query, filter, repair, and inspect JSON in real time, with line and column errors and warnings for duplicate keys and unsafe numbers. 100% client-side.",
       "complexity": "moderate",
-      "status": "beta",
       "keywords": [
         "json formatter",
         "json validator",
@@ -230,7 +229,8 @@
         "large json formatter"
       ],
       "features": [
-        "Non-blocking background processing supporting large multi-megabyte JSON files",
+        "Handles multi-megabyte JSON files and ignores a leading byte order mark (BOM)",
+        "Warns about duplicate keys and integers beyond 2^53 that JavaScript would silently round",
         "Format with 2 spaces, 4 spaces, 3 spaces, or Tab indentation, plus minification",
         "Pinpoint syntax error locator with visual indicator and 1-click Auto-Repair",
         "JSONPath, dot notation, and JavaScript expression query filter engine",
