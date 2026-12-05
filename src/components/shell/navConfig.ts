@@ -18,10 +18,9 @@ import {
   Search,
   type LucideIcon,
 } from 'lucide-react'
-import { tools, categoryLabels } from '../../tools/registry'
+import { navTools as tools, recipeTitles, blogTitles } from '../../tools/navIndex'
+import { categoryLabels } from '../../tools/categories'
 import type { ToolMeta } from '../../tools/tool-meta'
-import { getPostBySlug } from '../../data/blog'
-import { getRecipeBySlug } from '../../data/recipes'
 
 export interface NavItem {
   label: string
@@ -131,11 +130,11 @@ export function breadcrumbFor(pathname: string): Crumb[] {
   }
   if (path.startsWith('/recipes/')) {
     const slug = path.split('/')[2] ?? ''
-    return [{ label: 'Recipes', to: '/recipes' }, { label: getRecipeBySlug(slug)?.title ?? humanizeSlug(slug) }]
+    return [{ label: 'Recipes', to: '/recipes' }, { label: recipeTitles[slug] ?? humanizeSlug(slug) }]
   }
   if (path.startsWith('/blog/')) {
     const slug = path.split('/')[2] ?? ''
-    return [{ label: 'Guides', to: '/blog' }, { label: getPostBySlug(slug)?.title ?? humanizeSlug(slug) }]
+    return [{ label: 'Guides', to: '/blog' }, { label: blogTitles[slug] ?? humanizeSlug(slug) }]
   }
   const tool = toolForSlug(path.replace(/^\//, ''))
   if (tool) {

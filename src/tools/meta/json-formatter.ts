@@ -4,7 +4,7 @@ import type { ToolMeta } from "../tool-meta";
 export const JSON_FORMATTER_META: ToolMeta = {
     slug: 'json-formatter',
     name: 'JSON Formatter & Validator',
-    description: 'Format, validate, query, filter, repair, and inspect JSON in real time with non-blocking Web Worker performance. 100% client-side.',
+    description: 'Format, validate, query, filter, repair, and inspect JSON in real time, with line and column errors and warnings for duplicate keys and unsafe numbers. 100% client-side.',
     category: 'json-tools',
     tag: 'JSON',
     toolComponent: lazy(() => import('../../components/tools/json-tools/JsonFormatter')),
@@ -27,7 +27,7 @@ export const JSON_FORMATTER_META: ToolMeta = {
     ],
     about: {
         summary:
-            'JSON Formatter & Validator instantly formats raw or minified JSON into clean, readable output with proper indentation. Powered by an asynchronous non-blocking engine, it supports massive JSON payloads, JSONPath & JS expression filtering, interactive collapsible Tree & Table visualizers, 1-click Auto-Repair for broken JSON, key case conversions, and TypeScript interface exports. Everything runs in your browser, no data is sent anywhere.',
+            'JSON Formatter & Validator instantly formats raw or minified JSON into clean, readable output with proper indentation. It handles multi-megabyte payloads, warns about duplicate keys and numbers beyond JavaScript precision, and supports JSONPath & JS expression filtering, interactive collapsible Tree & Table visualizers, 1-click Auto-Repair for broken JSON, key case conversions, and TypeScript interface exports. Everything runs in your browser, no data is sent anywhere.',
         useCases: [
             'Formatting minified API responses into readable, indented JSON',
             'Filtering large JSON responses with JSONPath, dot notation, or JS expressions',
@@ -38,7 +38,8 @@ export const JSON_FORMATTER_META: ToolMeta = {
             'Minifying JSON payloads to reduce bandwidth and payload size for production',
         ],
         features: [
-            'Non-blocking background processing supporting large multi-megabyte JSON files',
+            'Handles multi-megabyte JSON files and ignores a leading byte order mark (BOM)',
+            'Warns about duplicate keys and integers beyond 2^53 that JavaScript would silently round',
             'Format with 2 spaces, 4 spaces, 3 spaces, or Tab indentation, plus minification',
             'Pinpoint syntax error locator with visual indicator and 1-click Auto-Repair',
             'JSONPath, dot notation, and JavaScript expression query filter engine',
@@ -55,9 +56,9 @@ export const JSON_FORMATTER_META: ToolMeta = {
     complexity: 'moderate',
     featured: true,
     isNew: true,
-    status: 'beta',
+    status: 'stable',
     seo: {
-        description: 'Format, validate, filter, repair and minify JSON in your browser with non-blocking Web Worker speed. Tree and Table views, JSONPath and TypeScript export.',
+        description: 'Format, validate, filter, repair and minify JSON in your browser. Line and column errors, duplicate key and big number warnings, Tree and Table views, JSONPath.',
         extraKeywords: [
             'json formatter online',
             'json validator online',
@@ -77,7 +78,7 @@ export const JSON_FORMATTER_META: ToolMeta = {
         "steps": [
             {
                 "name": "Paste or load your JSON",
-                "text": "Paste raw, minified or broken JSON into the editor. Large payloads are parsed in a background worker, so the page stays responsive."
+                "text": "Paste raw, minified or broken JSON into the editor. It is formatted as you type, entirely in your browser."
             },
             {
                 "name": "Fix any syntax errors",
@@ -103,11 +104,15 @@ export const JSON_FORMATTER_META: ToolMeta = {
             },
             {
                 "question": "Can it handle large JSON files?",
-                "answer": "Yes. Parsing and formatting run in a Web Worker, so multi-megabyte files do not freeze the page. The practical limit is the memory available to your browser tab."
+                "answer": "Yes. Multi-megabyte files are formatted in a fraction of a second on a typical laptop. The practical limit is the memory available to your browser tab."
             },
             {
                 "question": "How do I pull one field out of a nested JSON response?",
                 "answer": "Type a path such as data.products[*].name in the query bar. JSONPath, dot notation and JavaScript expressions like x => x.price > 100 are all supported."
+            },
+            {
+                "question": "Why does a large ID like 12345678901234567890 change?",
+                "answer": "JavaScript numbers are 64-bit floats, so integers beyond 2^53 (9007199254740991) are rounded. The formatter warns when that happens and names the path; keep such IDs as strings. It also warns about duplicate keys, because only the last value survives parsing."
             }
         ],
         "example": {

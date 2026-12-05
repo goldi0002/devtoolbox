@@ -30,6 +30,7 @@ let changed
 try {
   const registry = await vite.ssrLoadModule('/src/tools/registry.ts')
   const { DEV_RECIPES } = await vite.ssrLoadModule('/src/data/recipes.ts')
+  const { blogPosts } = await vite.ssrLoadModule('/src/data/blog.ts')
   const catalog = await vite.ssrLoadModule('/src/tools/catalog-files.ts')
 
   const tools = registry.getAllAvailableTools()
@@ -37,6 +38,8 @@ try {
     tools,
     categoryLabels: registry.categoryLabels,
     recipes: DEV_RECIPES,
+    allTools: registry.tools,
+    blogPosts,
   })
   for (const file of catalog.COUNT_FILES) {
     const current = fs.readFileSync(path.join(root, file), 'utf8')
