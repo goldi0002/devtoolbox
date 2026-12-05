@@ -1,169 +1,85 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { AlertTriangle, CheckCircle2, Clock, FileKey2, Info, ShieldAlert, ShieldCheck, Sparkles, XCircle } from 'lucide-react'
 import ToolLayout from '../../ToolLayout'
-import ErrorBanner from '../../ui/ErrorBanner'
 import SectionPanel from '../../ui/SectionPanel'
-import { decodeBase64Url } from '../../../utils/encoding'
-import { getErrorMessage } from '../../../utils/errors'
+import {
+  SAMPLE_JWT,
+  SAMPLE_SECRET,
+  algFamilyNote,
+  buildClaimRows,
+  decodeJwt,
+  isHmacAlg,
+  lifetimePercent,
+  splitToken,
+  summarizeStatus,
+  verifyHmac,
+  type TokenStatus,
+  type VerifyOutcome,
+} from '../../../utils/jwtDecoder'
 
-interface DecodedJWT {
-  header: Record<string, unknown>
-  payload: Record<string, unknown>
-  signature: string
+// Part colours are used only as tints, dots and underlines. Text stays on theme tokens so contrast holds in every theme.
+const PART = {
+  header: { dot: 'bg-[#e11d48]', tint: 'bg-[#e11d48]/15 decoration-[#e11d48]', label: 'Header' },
+  payload: { dot: 'bg-[#2563eb]', tint: 'bg-[#2563eb]/15 decoration-[#2563eb]', label: 'Payload' },
+  signature: { dot: 'bg-[#16a34a]', tint: 'bg-[#16a34a]/15 decoration-[#16a34a]', label: 'Signature' },
+} as const
+
+const STATUS_STYLE: Record<TokenStatus, { chip: string; Icon: typeof CheckCircle2 }> = {
+  valid: { chip: 'border-emerald-500/50 bg-emerald-500/10', Icon: CheckCircle2 },
+  'no-expiry': { chip: 'border-amber-500/50 bg-amber-500/10', Icon: Info },
+  expired: { chip: 'border-rose-500/50 bg-rose-500/10', Icon: XCircle },
+  'not-yet-valid': { chip: 'border-amber-500/50 bg-amber-500/10', Icon: Clock },
 }
 
-const SAMPLE_JWT =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzEyMyIsIm5hbWUiOiJBbGljZSBTbWl0aCIsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6OTk5OTk5OTk5OX0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
-
-function decodeJWT(token: string): DecodedJWT {
-  const parts = token.trim().split('.')
-  if (parts.length !== 3) throw new Error('Invalid JWT: must have 3 parts separated by dots')
-
-  let header: Record<string, unknown>
-  let payload: Record<string, unknown>
-
-  try {
-    header = JSON.parse(decodeBase64Url(parts[0]))
-  } catch {
-    throw new Error('Failed to decode header — invalid Base64URL or JSON')
-  }
-
-  try {
-    payload = JSON.parse(decodeBase64Url(parts[1]))
-  } catch {
-    throw new Error('Failed to decode payload — invalid Base64URL or JSON')
-  }
-
-  return { header, payload, signature: parts[2] }
-}
-
-function formatTimestamp(ts: unknown): string | null {
-  if (typeof ts !== 'number') return null
-  return new Date(ts * 1000).toUTCString()
-}
-
-function getExpiryStatus(exp: unknown): { label: string; expired: boolean } | null {
-  if (typeof exp !== 'number') return null
-  const now = Math.floor(Date.now() / 1000)
-  const diff = exp - now
-  if (diff < 0) {
-    const ago = Math.abs(diff)
-    const h = Math.floor(ago / 3600)
-    const m = Math.floor((ago % 3600) / 60)
-    return { label: `Expired ${h > 0 ? h + 'h ' : ''}${m}m ago`, expired: true }
-  }
-  const h = Math.floor(diff / 3600)
-  const m = Math.floor((diff % 3600) / 60)
-  return { label: `Expires in ${h > 0 ? h + 'h ' : ''}${m}m`, expired: false }
-}
-
-function JsonViewer({ data }: { data: Record<string, unknown> }) {
-  const entries = Object.entries(data)
-  const timeKeys = new Set(['iat', 'exp', 'nbf'])
-
-  return (
-    <div className="space-y-1.5">
-      {entries.map(([key, value]) => {
-        const isTime = timeKeys.has(key) && typeof value === 'number'
-        const humanTime = isTime ? formatTimestamp(value) : null
-
-        return (
-          <div key={key} className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 py-1.5 border-b border-border last:border-0">
-            <span className="font-mono text-xs text-subtle min-w-[100px] flex-shrink-0">{key}</span>
-            <div className="flex-1">
-              <span className="font-mono text-xs text-bright break-all">
-                {typeof value === 'string' ? `"${value}"` : JSON.stringify(value)}
-              </span>
-              {humanTime && (
-                <span className="block text-[10px] font-mono text-subtle mt-0.5">{humanTime}</span>
-              )}
-            </div>
-          </div>
-        )
-      })}
-    </div>
-  )
-}
+const CHIP = 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium text-bright'
+const FOCUS = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-accent'
 
 export default function JwtDecoder() {
   const [input, setInput] = useState('')
-  const [decoded, setDecoded] = useState<DecodedJWT | null>(null)
-  const [error, setError] = useState('')
+  const [secret, setSecret] = useState('')
+  const [verify, setVerify] = useState<VerifyOutcome>('idle')
+  // Null until mounted so server HTML and the first client render match.
+  const [nowSec, setNowSec] = useState<number | null>(null)
 
-  const decode = (value: string) => {
-    setInput(value)
-    setError('')
-    setDecoded(null)
-    if (!value.trim()) return
-    try {
-      setDecoded(decodeJWT(value.trim()))
-    } catch (e) {
-      setError(getErrorMessage(e, 'Failed to decode token'))
-    }
-  }
+  useEffect(() => {
+    const tick = () => setNowSec(Math.floor(Date.now() / 1000))
+    tick()
+    const id = window.setInterval(tick, 15000)
+    return () => window.clearInterval(id)
+  }, [])
 
-  const [secretKey, setSecretKey] = useState('')
-  const [verifyStatus, setVerifyStatus] = useState<'idle' | 'valid' | 'invalid'>('idle')
+  const result = useMemo(() => decodeJwt(input), [input])
+  const decoded = result.ok ? result.value : null
+  const error = !result.ok && result.error.code !== 'empty' ? result.error : null
+  const alg = decoded?.header.alg
 
-  const verifySignature = async (token: string, secret: string, alg: string) => {
-    if (!secret || !token || !alg) {
-      setVerifyStatus('idle')
+  useEffect(() => {
+    if (!decoded) {
+      setVerify('idle')
       return
     }
-    try {
-      const parts = token.trim().split('.')
-      if (parts.length !== 3) return
-
-      const hashAlg = alg === 'HS384' ? 'SHA-384' : alg === 'HS512' ? 'SHA-512' : 'SHA-256'
-      const encoder = new TextEncoder()
-      const keyData = encoder.encode(secret)
-      const dataToSign = encoder.encode(`${parts[0]}.${parts[1]}`)
-
-      const cryptoKey = await window.crypto.subtle.importKey(
-        'raw',
-        keyData,
-        { name: 'HMAC', hash: hashAlg },
-        false,
-        ['verify']
-      )
-
-      // Decode Base64URL signature to ArrayBuffer
-      let base64 = parts[2].replace(/-/g, '+').replace(/_/g, '/')
-      while (base64.length % 4) base64 += '='
-      const binarySig = atob(base64)
-      const sigBytes = new Uint8Array(binarySig.length)
-      for (let i = 0; i < binarySig.length; i++) {
-        sigBytes[i] = binarySig.charCodeAt(i)
-      }
-
-      const isValid = await window.crypto.subtle.verify(
-        'HMAC',
-        cryptoKey,
-        sigBytes,
-        dataToSign
-      )
-
-      setVerifyStatus(isValid ? 'valid' : 'invalid')
-    } catch {
-      setVerifyStatus('invalid')
+    let cancelled = false
+    verifyHmac(input, secret, alg).then(outcome => {
+      if (!cancelled) setVerify(outcome)
+    })
+    return () => {
+      cancelled = true
     }
+  }, [decoded, input, secret, alg])
+
+  const rows = useMemo(() => (decoded ? buildClaimRows(decoded.header, decoded.payload, nowSec) : []), [decoded, nowSec])
+  const summary = decoded && nowSec !== null ? summarizeStatus(decoded.payload, nowSec) : null
+  const pct = decoded && nowSec !== null ? lifetimePercent(decoded.payload, nowSec) : null
+  const segments = splitToken(input)
+  const showColoured = input.trim() !== '' && segments.length === 3
+
+  const loadSample = () => {
+    setInput(SAMPLE_JWT)
+    setSecret(SAMPLE_SECRET)
   }
 
-  const handleSecretChange = (val: string) => {
-    setSecretKey(val)
-    if (decoded && decoded.header.alg) {
-      verifySignature(input, val, String(decoded.header.alg))
-    }
-  }
-
-  const expiry = decoded ? getExpiryStatus(decoded.payload.exp) : null
-  const iat = typeof decoded?.payload.iat === 'number' ? decoded.payload.iat : null
-  const exp = typeof decoded?.payload.exp === 'number' ? decoded.payload.exp : null
-  const nowSec = Math.floor(Date.now() / 1000)
-  const lifetimePct = (iat && exp && exp > iat)
-    ? Math.min(100, Math.max(0, ((nowSec - iat) / (exp - iat)) * 100))
-    : null
-
-  const parts = input.trim().split('.')
+  const headerJson = decoded ? JSON.stringify(decoded.header, null, 2) : ''
+  const payloadJson = decoded ? JSON.stringify(decoded.payload, null, 2) : ''
 
   return (
     <ToolLayout
@@ -171,141 +87,228 @@ export default function JwtDecoder() {
       description="Decode, inspect, and verify JSON Web Token headers, claims, and HMAC signatures in real-time"
       tag="auth"
     >
-      <div className="space-y-5">
-        {/* Input */}
-        <div>
-          <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs text-dim">Paste JWT Token</label>
-            <button
-              onClick={() => {
-                decode(SAMPLE_JWT)
-                setSecretKey('your-256-bit-secret')
-                verifySignature(SAMPLE_JWT, 'your-256-bit-secret', 'HS256')
-              }}
-              className="text-xs text-subtle hover:text-dim transition-colors font-mono"
-            >
-              ← load example
-            </button>
-          </div>
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+        {/* Left: token input */}
+        <div className="space-y-4 min-w-0">
+          <SectionPanel
+            label="Encoded token"
+            dot="bg-accent"
+            action={
+              <button
+                type="button"
+                onClick={loadSample}
+                className={`inline-flex items-center gap-1.5 rounded-md border border-border px-2 py-1 text-xs text-dim hover:text-bright ${FOCUS}`}
+              >
+                <Sparkles size={12} aria-hidden="true" />
+                Load sample token
+              </button>
+            }
+          >
+            <label htmlFor="jwt-input" className="mb-1.5 block text-xs text-dim">
+              Paste JWT Token
+            </label>
+            <textarea
+              id="jwt-input"
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              className="textarea-base h-32 break-all"
+              placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+              spellCheck={false}
+              autoComplete="off"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'jwt-error' : undefined}
+            />
 
-          {/* Coloured token display */}
-          {input && parts.length === 3 && (
-            <div className="mb-2 font-mono text-[11px] break-all leading-relaxed px-3 py-2 bg-surface border border-border rounded">
-              <span className="text-[#e06c75]">{parts[0]}</span>
-              <span className="text-subtle">.</span>
-              <span className="text-[#61afef]">{parts[1]}</span>
-              <span className="text-subtle">.</span>
-              <span className="text-[#98c379]">{parts[2]}</span>
-            </div>
-          )}
-
-          <textarea
-            value={input}
-            onChange={e => {
-              decode(e.target.value)
-              if (secretKey && decoded) {
-                verifySignature(e.target.value, secretKey, String(decoded.header.alg))
-              }
-            }}
-            className="textarea-base h-24"
-            placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-            spellCheck={false}
-          />
-        </div>
-
-        <ErrorBanner message={error} />
-
-        {decoded && (
-          <>
-            {/* Status bar */}
-            <div className="flex flex-wrap gap-3 items-center py-2.5 px-3 bg-surface border border-border rounded text-xs font-mono">
-              <span className="text-dim">
-                alg: <span className="text-bright">{String(decoded.header.alg ?? '—')}</span>
-              </span>
-              <span className="text-dim">
-                typ: <span className="text-bright">{String(decoded.header.typ ?? '—')}</span>
-              </span>
-              {expiry && (
-                <span className={`ml-auto ${expiry.expired ? 'text-subtle line-through' : 'text-bright'}`}>
-                  {expiry.expired ? '✗' : '✓'} {expiry.label}
-                </span>
-              )}
-            </div>
-
-            {/* Token Lifetime Progress Bar */}
-            {lifetimePct !== null && (
-              <div className="p-3 bg-surface border border-border rounded space-y-1.5">
-                <div className="flex justify-between text-[11px] font-mono text-subtle">
-                  <span>Issued: {formatTimestamp(iat)}</span>
-                  <span>{lifetimePct >= 100 ? 'Expired' : `${Math.round(lifetimePct)}% Elapsed`}</span>
-                  <span>Expires: {formatTimestamp(exp)}</span>
-                </div>
-                <div className="w-full h-1.5 bg-muted/30 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full transition-all ${lifetimePct >= 100 ? 'bg-rose-500' : 'bg-emerald-500'}`}
-                    style={{ width: `${lifetimePct}%` }}
-                  />
+            {error && (
+              <div id="jwt-error" role="alert" className="mt-3 flex items-start gap-2 rounded-lg border border-rose-500/50 bg-rose-500/10 px-3 py-2.5 text-xs text-bright">
+                <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="font-medium">Cannot decode this token</p>
+                  <p className="mt-0.5 text-dim">{error.message}</p>
+                  <button
+                    type="button"
+                    onClick={loadSample}
+                    className={`mt-2 rounded-md border border-border px-2 py-1 text-xs text-bright hover:bg-bg ${FOCUS}`}
+                  >
+                    Try a sample token
+                  </button>
                 </div>
               </div>
             )}
 
-            {/* Three sections */}
-            <div className="space-y-3">
-              <SectionPanel
-                label="Header"
-                dot="bg-[#e06c75]"
-                copyText={JSON.stringify(decoded.header, null, 2)}
-              >
-                <JsonViewer data={decoded.header} />
-              </SectionPanel>
+            {!input.trim() && (
+              <div className="mt-3 flex items-start gap-3 rounded-lg border border-dashed border-border px-3 py-4 text-xs text-dim">
+                <FileKey2 size={18} className="shrink-0 text-accent" aria-hidden="true" />
+                <p>
+                  Paste a JSON Web Token above, or load a sample, to see its header, claims and expiry. Everything runs in your browser.
+                </p>
+              </div>
+            )}
 
-              <SectionPanel
-                label="Payload"
-                dot="bg-[#61afef]"
-                copyText={JSON.stringify(decoded.payload, null, 2)}
-              >
-                <JsonViewer data={decoded.payload} />
-              </SectionPanel>
-
-              <SectionPanel
-                label="Signature & Client-Side Verification"
-                dot="bg-[#98c379]"
-                copyText={decoded.signature}
-              >
-                <p className="font-mono text-xs text-subtle break-all mb-3">{decoded.signature}</p>
-
-                <div className="pt-3 border-t border-border space-y-2">
-                  <label className="block text-xs text-dim">
-                    Verify Signature (HMAC Secret Key):
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={secretKey}
-                      onChange={e => handleSecretChange(e.target.value)}
-                      placeholder="Enter secret key (e.g. your-256-bit-secret)"
-                      className="input-base text-xs flex-1"
-                    />
-                    {verifyStatus === 'valid' && (
-                      <span className="px-3 py-1.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono flex items-center gap-1">
-                        ✓ Signature Verified
-                      </span>
-                    )}
-                    {verifyStatus === 'invalid' && (
-                      <span className="px-3 py-1.5 rounded bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-mono flex items-center gap-1">
-                        ✕ Invalid Signature
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[10px] font-sans text-muted">
-                    Verification runs 100% locally using Web Crypto API (`window.crypto.subtle`). Your secret never leaves your browser.
-                  </p>
+            {showColoured && (
+              <div className="mt-3">
+                <p className="mb-1.5 text-xs text-dim">Token by part</p>
+                <div
+                  data-testid="jwt-coloured"
+                  className="max-h-40 overflow-auto break-all rounded-lg border border-border bg-bg px-3 py-2 font-mono text-[11px] leading-relaxed text-bright"
+                >
+                  <span className={`underline decoration-2 underline-offset-2 ${PART.header.tint}`}>{segments[0]}</span>
+                  <span className="text-dim">.</span>
+                  <span className={`underline decoration-2 underline-offset-2 ${PART.payload.tint}`}>{segments[1]}</span>
+                  <span className="text-dim">.</span>
+                  <span className={`underline decoration-2 underline-offset-2 ${PART.signature.tint}`}>{segments[2]}</span>
                 </div>
-              </SectionPanel>
+                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-dim" aria-label="Legend">
+                  {(Object.keys(PART) as (keyof typeof PART)[]).map(k => (
+                    <li key={k} className="flex items-center gap-1.5">
+                      <span className={`h-2.5 w-2.5 rounded-full ${PART[k].dot}`} aria-hidden="true" />
+                      {PART[k].label}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </SectionPanel>
+
+          <div className="flex items-start gap-2 rounded-xl bg-surface px-4 py-3 text-xs text-dim shadow-soft">
+            <ShieldAlert size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+            <p>
+              Decoding is not verification. Anyone can read a token&apos;s contents; only a signature check with the right key shows it was not tampered with.
+            </p>
+          </div>
+        </div>
+
+        {/* Right: results */}
+        <div className="space-y-4 min-w-0">
+          {!decoded && (
+            <div className="rounded-xl border border-dashed border-border px-4 py-10 text-center text-xs text-dim">
+              Decoded header, claims and signature check will appear here.
             </div>
-          </>
-        )}
+          )}
+
+          {decoded && (
+            <>
+              <SectionPanel label="Claims summary" dot="bg-accent">
+                <div aria-live="polite" className="mb-3 flex flex-wrap items-center gap-2" data-testid="jwt-status">
+                  {summary ? (
+                    <>
+                      <span className={`${CHIP} ${STATUS_STYLE[summary.status].chip}`}>
+                        {(() => {
+                          const I = STATUS_STYLE[summary.status].Icon
+                          return <I size={13} aria-hidden="true" />
+                        })()}
+                        {summary.label}
+                      </span>
+                      <span className="text-xs text-dim">{summary.detail}</span>
+                    </>
+                  ) : (
+                    <span className="text-xs text-dim">Checking token times…</span>
+                  )}
+                </div>
+
+                <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-dim">
+                  <span>
+                    alg: <span className="text-bright">{String(decoded.header.alg ?? '—')}</span>
+                  </span>
+                  <span>
+                    typ: <span className="text-bright">{String(decoded.header.typ ?? '—')}</span>
+                  </span>
+                </div>
+
+                {pct !== null && (
+                  <div className="mb-3">
+                    <div
+                      className="h-1.5 w-full overflow-hidden rounded-full bg-border"
+                      role="progressbar"
+                      aria-label="Token lifetime elapsed"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={Math.round(pct)}
+                    >
+                      <div className={`h-full ${pct >= 100 ? 'bg-rose-500' : 'bg-emerald-500'}`} style={{ width: `${pct}%` }} />
+                    </div>
+                    <p className="mt-1 text-[11px] text-dim">{pct >= 100 ? 'Lifetime over' : `${Math.round(pct)}% of lifetime elapsed`}</p>
+                  </div>
+                )}
+
+                {rows.length > 0 ? (
+                  <dl className="divide-y divide-border/70 text-xs">
+                    {rows.map(r => (
+                      <div key={r.key} className="grid grid-cols-[6.5rem_1fr] gap-x-3 py-2 sm:grid-cols-[8rem_1fr]">
+                        <dt className="text-dim">{r.label}</dt>
+                        <dd className="min-w-0 break-words font-mono text-bright">
+                          {r.date ?? r.value}
+                          {r.date && (
+                            <span className="block text-[11px] text-dim">
+                              {r.value}
+                              {r.relative ? ` · ${r.relative}` : ''}
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <p className="text-xs text-dim">No standard claims (iss, sub, aud, iat, nbf, exp) found.</p>
+                )}
+              </SectionPanel>
+
+              <SectionPanel label="Header" dot={PART.header.dot} copyText={headerJson}>
+                <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words font-mono text-xs text-bright">{headerJson}</pre>
+              </SectionPanel>
+
+              <SectionPanel label="Payload" dot={PART.payload.dot} copyText={payloadJson}>
+                <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words font-mono text-xs text-bright">{payloadJson}</pre>
+              </SectionPanel>
+            </>
+          )}
+        </div>
       </div>
+
+      {decoded && (
+        <div className="mt-4">
+          <SectionPanel label="Signature & Client-Side Verification" dot={PART.signature.dot} copyText={decoded.signature}>
+            <p className="mb-3 max-h-24 overflow-auto break-all font-mono text-xs text-dim">{decoded.signature || '(empty signature)'}</p>
+
+            <div className="space-y-2 border-t border-border pt-3">
+              <label htmlFor="jwt-secret" className="block text-xs text-dim">
+                Verify Signature (HMAC Secret Key)
+              </label>
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                <input
+                  id="jwt-secret"
+                  type="text"
+                  value={secret}
+                  onChange={e => setSecret(e.target.value)}
+                  placeholder="Enter secret key (e.g. your-256-bit-secret)"
+                  className="input-base min-w-0 flex-1 text-xs"
+                  autoComplete="off"
+                  spellCheck={false}
+                  disabled={!isHmacAlg(alg)}
+                />
+                <div aria-live="polite" className="min-h-[1.75rem]">
+                  {verify === 'valid' && (
+                    <span className={`${CHIP} border-emerald-500/50 bg-emerald-500/10`}>
+                      <ShieldCheck size={13} aria-hidden="true" /> ✓ Signature Verified
+                    </span>
+                  )}
+                  {verify === 'invalid' && (
+                    <span className={`${CHIP} border-rose-500/50 bg-rose-500/10`}>
+                      <XCircle size={13} aria-hidden="true" /> ✕ Invalid Signature
+                    </span>
+                  )}
+                </div>
+              </div>
+              <p className="text-xs text-dim" data-testid="jwt-alg-note">
+                {algFamilyNote(alg)}
+              </p>
+              <p className="text-[11px] text-dim">
+                Verification runs 100% locally using the Web Crypto API. Your secret never leaves your browser.
+              </p>
+            </div>
+          </SectionPanel>
+        </div>
+      )}
     </ToolLayout>
   )
 }
