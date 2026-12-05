@@ -329,12 +329,14 @@
         "json to sqlite"
       ],
       "features": [
-        "Multi-dialect syntax generation: PostgreSQL, MySQL / MariaDB, SQLite, Microsoft SQL Server, and Oracle",
-        "Automatic column data type inference (INTEGER, NUMERIC, BOOLEAN, TIMESTAMPTZ, JSONB, VARCHAR)",
-        "Configurable options for DROP TABLE, Transactions (BEGIN/COMMIT), and Batch INSERTs",
-        "SQL syntax highlighting with instant 1-click copy and download"
+        "Dialect switch for PostgreSQL, MySQL, SQLite, SQL Server and Oracle with matching identifier quoting, types, boolean and timestamp literals",
+        "Column types inferred from every row (INTEGER, BIGINT, floating point, BOOLEAN, timestamp, text, JSON), shown in a table beside the script",
+        "Text values are escaped per dialect: quotes doubled, backslashes doubled for MySQL, N prefix for SQL Server",
+        "Options for CREATE TABLE, INSERT, DROP TABLE, a transaction wrapper, batched multi-row INSERTs (500 rows each) and snake-case names",
+        "Row, column, statement and size counts, line and column of JSON errors, copy and .sql download",
+        "Inputs over 5 MB are refused instead of freezing the tab"
       ],
-      "tip": "Toggle Batch Inserts to combine hundreds of records into high-performance multi-row VALUES clauses."
+      "tip": "Keep Batch inserts on for large arrays: rows are grouped 500 per INSERT, which loads much faster than one statement per row."
     },
     {
       "slug": "age-calculator",

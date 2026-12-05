@@ -1,326 +1,292 @@
-import { useState, useMemo, useEffect, useCallback } from 'react'
+import { useDeferredValue, useMemo, useState } from 'react'
 import ToolLayout from '../../ToolLayout'
 import CodeInput from '../../CodeInput'
 import CodeBlock from '../../CodeBlock'
-import ErrorBanner from '../../ui/ErrorBanner'
 import { navTools as tools } from '../../../tools/navIndex'
-import { Database, FileCode, Play, Sparkles, Settings2, Table } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, CircleDashed, Download, Info } from 'lucide-react'
+import {
+  DEFAULT_OPTIONS,
+  DIALECTS,
+  SAMPLE_JSON,
+  BATCH_SIZE,
+  downloadName,
+  formatBytes,
+  generateSql,
+  type SqlOptions,
+} from '../../../utils/jsonToSql'
 
-type SqlDialect = 'postgres' | 'mysql' | 'sqlite' | 'sqlserver' | 'oracle'
+/** Fixed pane height so the editor and the output stay level and long scripts scroll inside them. */
+const PANE_HEIGHT = 420
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+const CHECKBOX =
+  'flex items-center gap-2 text-xs text-dim hover:text-bright cursor-pointer px-2.5 py-1.5 rounded-lg bg-muted/40 focus-within:ring-2 focus-within:ring-accent'
 
-interface ColumnDef {
-  name: string
-  inferredType: string
-  isNullable: boolean
+type ToggleKey = 'includeCreate' | 'includeInsert' | 'includeDrop' | 'transaction' | 'batch' | 'normalizeNames'
+
+const TOGGLES: ReadonlyArray<{ key: ToggleKey; label: string; title: string }> = [
+  { key: 'includeCreate', label: 'CREATE TABLE', title: 'Write the table definition' },
+  { key: 'includeInsert', label: 'INSERT', title: 'Write the rows as INSERT statements' },
+  { key: 'includeDrop', label: 'DROP TABLE', title: 'Write DROP TABLE IF EXISTS before CREATE TABLE' },
+  { key: 'transaction', label: 'Transaction', title: 'Wrap the script in BEGIN and COMMIT' },
+  { key: 'batch', label: 'Batch inserts', title: `Combine up to ${BATCH_SIZE} rows into one multi-row INSERT (not used for Oracle)` },
+  { key: 'normalizeNames', label: 'Snake-case names', title: 'Lowercase table and column names and replace other characters with underscores' },
+]
+
+function segmentClass(active: boolean) {
+  return `px-3 py-1.5 text-sm rounded-md font-medium transition-colors ${FOCUS} ${
+    active ? 'bg-accent text-accent-fg shadow-soft' : 'text-dim hover:text-bright'
+  }`
 }
 
-const SAMPLE_JSON = `[
-  {
-    "id": 101,
-    "username": "alex_dev",
-    "email": "alex@example.com",
-    "is_active": true,
-    "score": 98.5,
-    "profile": { "bio": "Staff Engineer", "tags": ["react", "typescript"] },
-    "created_at": "2026-08-18T10:30:00Z"
-  },
-  {
-    "id": 102,
-    "username": "sarah_k",
-    "email": "sarah@example.com",
-    "is_active": false,
-    "score": 84.0,
-    "profile": { "bio": "Security Researcher", "tags": ["crypto", "auth"] },
-    "created_at": "2026-08-18T11:15:00Z"
-  }
-]`
-
-// Infer SQL data type for a given value based on dialect
-function inferSqlType(val: unknown, dialect: SqlDialect): string {
-  if (val === null || val === undefined) {
-    return dialect === 'postgres' ? 'TEXT' : dialect === 'mysql' ? 'VARCHAR(255)' : 'TEXT'
-  }
-  if (typeof val === 'boolean') {
-    if (dialect === 'postgres' || dialect === 'sqlite') return 'BOOLEAN'
-    if (dialect === 'mysql') return 'TINYINT(1)'
-    if (dialect === 'sqlserver') return 'BIT'
-    if (dialect === 'oracle') return 'NUMBER(1)'
-    return 'BOOLEAN'
-  }
-  if (typeof val === 'number') {
-    if (Number.isInteger(val)) {
-      return dialect === 'oracle' ? 'NUMBER(10)' : 'INTEGER'
-    }
-    if (dialect === 'postgres') return 'DOUBLE PRECISION'
-    if (dialect === 'mysql') return 'DOUBLE'
-    if (dialect === 'sqlite') return 'REAL'
-    if (dialect === 'sqlserver') return 'FLOAT'
-    if (dialect === 'oracle') return 'NUMBER(12, 4)'
-    return 'NUMERIC(10, 2)'
-  }
-  if (typeof val === 'object') {
-    if (dialect === 'postgres') return 'JSONB'
-    if (dialect === 'mysql') return 'JSON'
-    if (dialect === 'sqlite') return 'TEXT'
-    if (dialect === 'sqlserver') return 'NVARCHAR(MAX)'
-    if (dialect === 'oracle') return 'CLOB'
-    return 'JSON'
-  }
-  if (typeof val === 'string') {
-    // Check if ISO Date string
-    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(val)) {
-      if (dialect === 'postgres') return 'TIMESTAMPTZ'
-      if (dialect === 'mysql') return 'DATETIME'
-      if (dialect === 'sqlite') return 'TEXT'
-      if (dialect === 'sqlserver') return 'DATETIME2'
-      if (dialect === 'oracle') return 'TIMESTAMP'
-      return 'TIMESTAMP'
-    }
-    if (val.length > 255) {
-      if (dialect === 'postgres' || dialect === 'sqlite') return 'TEXT'
-      if (dialect === 'mysql') return 'LONGTEXT'
-      if (dialect === 'sqlserver') return 'NVARCHAR(MAX)'
-      if (dialect === 'oracle') return 'CLOB'
-      return 'TEXT'
-    }
-    if (dialect === 'oracle') return 'VARCHAR2(255)'
-    if (dialect === 'sqlserver') return 'NVARCHAR(255)'
-    return 'VARCHAR(255)'
-  }
-  return 'TEXT'
-}
-
-// Escape SQL string value safely
-function escapeSqlValue(val: unknown): string {
-  if (val === null || val === undefined) return 'NULL'
-  if (typeof val === 'boolean') return val ? 'TRUE' : 'FALSE'
-  if (typeof val === 'number') return String(val)
-  if (typeof val === 'object') {
-    const jsonStr = JSON.stringify(val).replace(/'/g, "''")
-    return `'${jsonStr}'`
-  }
-  const str = String(val).replace(/'/g, "''")
-  return `'${str}'`
-}
-
-// Format column name with proper quotation per dialect
-function formatIdentifier(name: string, dialect: SqlDialect): string {
-  const sanitized = name.replace(/[^a-zA-Z0-9_]/g, '_').toLowerCase()
-  if (dialect === 'postgres' || dialect === 'oracle') return `"${sanitized}"`
-  if (dialect === 'mysql') return `\`${sanitized}\``
-  if (dialect === 'sqlserver') return `[${sanitized}]`
-  return `"${sanitized}"`
+function Chip({ label, value }: { label: string; value: string | number }) {
+  return (
+    <span className="inline-flex items-baseline gap-1.5 rounded-full bg-muted/40 px-2.5 py-1 text-xs text-dim">
+      {label}
+      <strong className="font-semibold text-bright">{typeof value === 'number' ? value.toLocaleString('en-US') : value}</strong>
+    </span>
+  )
 }
 
 export default function JsonToSql() {
-  const [jsonInput, setJsonInput] = useState(SAMPLE_JSON)
-  const [tableName, setTableName] = useState('users')
-  const [dialect, setDialect] = useState<SqlDialect>('postgres')
-  const [includeDropTable, setIncludeDropTable] = useState(true)
-  const [includeTransaction, setIncludeTransaction] = useState(true)
-  const [batchInsert, setBatchInsert] = useState(true)
-  const [generatedSql, setGeneratedSql] = useState('')
-  const [error, setError] = useState('')
+  const [input, setInput] = useState(SAMPLE_JSON)
+  const [options, setOptions] = useState<SqlOptions>(DEFAULT_OPTIONS)
+  // Typing stays responsive on large pastes: the conversion runs on the deferred copy.
+  const deferredInput = useDeferredValue(input)
 
-  const meta = tools.find(t => t.slug === 'json-to-sql')
+  const meta = tools.find((t) => t.slug === 'json-to-sql')
 
-  const handleGenerate = useCallback(() => {
-    setError('')
-    if (!jsonInput.trim()) {
-      setGeneratedSql('')
-      return
-    }
+  const setOption = <K extends keyof SqlOptions>(key: K, value: SqlOptions[K]) =>
+    setOptions((prev) => ({ ...prev, [key]: value }))
 
-    try {
-      const parsed = JSON.parse(jsonInput)
-      const records = Array.isArray(parsed) ? parsed : [parsed]
-      if (records.length === 0 || typeof records[0] !== 'object' || records[0] === null) {
-        throw new Error('Input JSON must be an array of objects or a single JSON object.')
-      }
+  const result = useMemo(() => generateSql(deferredInput, options), [deferredInput, options])
+  const converting = deferredInput !== input
+  const dialectLabel = DIALECTS.find((d) => d.value === options.dialect)?.label ?? ''
 
-      // Collect all unique keys across all records to build schema
-      const columnsMap = new Map<string, ColumnDef>()
-      for (const rec of records) {
-        if (typeof rec === 'object' && rec !== null) {
-          for (const [key, val] of Object.entries(rec)) {
-            if (!columnsMap.has(key)) {
-              columnsMap.set(key, {
-                name: key,
-                inferredType: inferSqlType(val, dialect),
-                isNullable: val === null,
-              })
-            } else if (val !== null) {
-              // Update type if previous was null
-              const existing = columnsMap.get(key)!
-              if (existing.inferredType === 'TEXT' || existing.isNullable) {
-                existing.inferredType = inferSqlType(val, dialect)
-                existing.isNullable = existing.isNullable || (val === null)
-              }
-            }
-          }
-        }
-      }
+  const failed = result.ok === false
+  const empty = result.ok === 'empty'
+  const error = result.ok === false ? result.error : null
+  const sql = result.ok === true ? result.sql : ''
 
-      const columns = Array.from(columnsMap.values())
-      const escapedTable = formatIdentifier(tableName || 'records', dialect)
+  const download = () => {
+    if (result.ok !== true) return
+    const url = URL.createObjectURL(new Blob([result.sql], { type: 'application/sql;charset=utf-8' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = downloadName(result.table, options.dialect)
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+  }
 
-      const sqlLines: string[] = []
-
-      if (includeTransaction) {
-        if (dialect === 'postgres' || dialect === 'sqlite') {
-          sqlLines.push('BEGIN;')
-        } else if (dialect === 'sqlserver') {
-          sqlLines.push('BEGIN TRANSACTION;')
-        } else {
-          sqlLines.push('START TRANSACTION;')
-        }
-        sqlLines.push('')
-      }
-
-      if (includeDropTable) {
-        sqlLines.push(`DROP TABLE IF EXISTS ${escapedTable};`)
-      }
-
-      // Generate CREATE TABLE
-      sqlLines.push(`CREATE TABLE ${escapedTable} (`)
-      const colDefs = columns.map(c => {
-        const colIdent = formatIdentifier(c.name, dialect)
-        return `    ${colIdent} ${c.inferredType}${c.name.toLowerCase() === 'id' ? ' PRIMARY KEY' : ''}`
-      })
-      sqlLines.push(colDefs.join(',\n'))
-      sqlLines.push(');')
-      sqlLines.push('')
-
-      // Generate INSERT statements
-      const colNamesList = columns.map(c => formatIdentifier(c.name, dialect)).join(', ')
-
-      if (batchInsert && dialect !== 'oracle') {
-        const valueRows = records.map(rec => {
-          const vals = columns.map(c => escapeSqlValue((rec as Record<string, unknown>)[c.name]))
-          return `    (${vals.join(', ')})`
-        })
-        sqlLines.push(`INSERT INTO ${escapedTable} (${colNamesList}) VALUES`)
-        sqlLines.push(valueRows.join(',\n') + ';')
-      } else {
-        for (const rec of records) {
-          const vals = columns.map(c => escapeSqlValue((rec as Record<string, unknown>)[c.name])).join(', ')
-          sqlLines.push(`INSERT INTO ${escapedTable} (${colNamesList}) VALUES (${vals});`)
-        }
-      }
-
-      if (includeTransaction) {
-        sqlLines.push('')
-        sqlLines.push('COMMIT;')
-      }
-
-      setGeneratedSql(sqlLines.join('\n'))
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Failed to parse JSON and generate SQL')
-      setGeneratedSql('')
-    }
-  }, [jsonInput, tableName, dialect, includeDropTable, includeTransaction, batchInsert])
-
-  useEffect(() => {
-    handleGenerate()
-  }, [handleGenerate])
+  const chipTone = empty ? 'border-border' : failed ? 'border-rose-500/50 bg-rose-500/10' : 'border-emerald-500/50 bg-emerald-500/10'
+  const chipText = converting
+    ? 'Converting…'
+    : empty
+      ? 'Empty'
+      : failed
+        ? error?.line
+          ? `Invalid input · line ${error.line}${error.column ? `, column ${error.column}` : ''}`
+          : 'Cannot convert'
+        : result.ok === true
+          ? `Valid JSON · ${result.stats.rows.toLocaleString('en-US')} ${result.stats.rows === 1 ? 'row' : 'rows'}, ${result.stats.columns} ${result.stats.columns === 1 ? 'column' : 'columns'}`
+          : ''
 
   return (
     <ToolLayout
-      title={meta?.name || 'JSON to SQL Schema & Query Generator'}
-      description={meta?.description || 'Convert JSON objects and arrays into SQL CREATE TABLE and INSERT statements with automatic column type inference.'}
+      title={meta?.name || 'JSON to SQL Schema & Query Converter'}
+      description={meta?.description || 'Convert JSON objects and arrays into SQL CREATE TABLE and INSERT statements.'}
       tag="SQL"
     >
-      <div className="space-y-6">
-        {/* Controls Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 p-4 bg-surface border border-border rounded-xl shadow-xs">
-          <div className="flex flex-wrap items-center gap-4">
-            {/* Table Name */}
+      <div className="space-y-4">
+        {/* Toolbar */}
+        <div className="space-y-3 p-3 bg-surface rounded-xl shadow-soft">
+          <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
             <div>
-              <label className="block text-[11px] text-dim mb-1 font-medium">Table Name</label>
+              <div className="mb-1 text-[11px] font-medium text-dim" id="dialect-label">
+                SQL dialect
+              </div>
+              <div role="group" aria-labelledby="dialect-label" className="inline-flex flex-wrap rounded-lg bg-muted/40 p-1 gap-1">
+                {DIALECTS.map((d) => (
+                  <button
+                    key={d.value}
+                    type="button"
+                    aria-pressed={options.dialect === d.value}
+                    onClick={() => setOption('dialect', d.value)}
+                    className={segmentClass(options.dialect === d.value)}
+                  >
+                    {d.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <label className="block">
+              <span className="mb-1 block text-[11px] font-medium text-dim">Table name</span>
               <input
                 type="text"
-                value={tableName}
-                onChange={(e) => setTableName(e.target.value)}
+                value={options.tableName}
+                onChange={(e) => setOption('tableName', e.target.value)}
                 placeholder="users"
-                className="px-3 py-1.5 text-xs font-mono bg-bg border border-border rounded-lg text-bright focus:outline-none focus:border-accent w-36"
+                spellCheck={false}
+                autoComplete="off"
+                maxLength={128}
+                className={`w-40 rounded-lg border border-border bg-bg px-3 py-1.5 font-mono text-sm text-bright ${FOCUS}`}
               />
-            </div>
-
-            {/* Dialect Selector */}
-            <div>
-              <label className="block text-[11px] text-dim mb-1 font-medium">SQL Dialect</label>
-              <select
-                value={dialect}
-                onChange={(e) => setDialect(e.target.value as SqlDialect)}
-                className="px-3 py-1.5 text-xs font-mono bg-bg border border-border rounded-lg text-bright focus:outline-none focus:border-accent"
-              >
-                <option value="postgres">PostgreSQL</option>
-                <option value="mysql">MySQL / MariaDB</option>
-                <option value="sqlite">SQLite</option>
-                <option value="sqlserver">Microsoft SQL Server</option>
-                <option value="oracle">Oracle</option>
-              </select>
-            </div>
+            </label>
           </div>
 
-          {/* Toggle Options */}
-          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-dim">
-            <label className="flex items-center gap-1.5 cursor-pointer hover:text-bright">
-              <input
-                type="checkbox"
-                checked={includeDropTable}
-                onChange={(e) => setIncludeDropTable(e.target.checked)}
-                className="rounded border-border bg-bg text-accent focus:ring-0"
-              />
-              <span>DROP TABLE</span>
-            </label>
-
-            <label className="flex items-center gap-1.5 cursor-pointer hover:text-bright">
-              <input
-                type="checkbox"
-                checked={includeTransaction}
-                onChange={(e) => setIncludeTransaction(e.target.checked)}
-                className="rounded border-border bg-bg text-accent focus:ring-0"
-              />
-              <span>Transactions (BEGIN/COMMIT)</span>
-            </label>
-
-            <label className="flex items-center gap-1.5 cursor-pointer hover:text-bright">
-              <input
-                type="checkbox"
-                checked={batchInsert}
-                onChange={(e) => setBatchInsert(e.target.checked)}
-                className="rounded border-border bg-bg text-accent focus:ring-0"
-              />
-              <span>Batch Inserts</span>
-            </label>
+          <div role="group" aria-label="Script options" className="flex flex-wrap items-center gap-2">
+            {TOGGLES.map((t) => (
+              <label key={t.key} className={CHECKBOX} title={t.title}>
+                <input
+                  type="checkbox"
+                  checked={options[t.key]}
+                  onChange={(e) => setOption(t.key, e.target.checked)}
+                  className="accent-accent"
+                />
+                {t.label}
+              </label>
+            ))}
           </div>
         </div>
 
-        {/* Input JSON */}
-        <CodeInput
-          value={jsonInput}
-          onChange={setJsonInput}
-          language="json"
-          label="JSON Records Input"
-          placeholder="Paste JSON array or object here..."
-          minHeight="220px"
-          sampleValue={SAMPLE_JSON}
-          sampleLabel="Load Sample Users"
-        />
+        {/* Input / output */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <div className="min-w-0">
+            <CodeInput
+              value={input}
+              onChange={setInput}
+              language="json"
+              label="JSON input"
+              placeholder="Paste a JSON array of objects (or one object) here"
+              minHeight={`${PANE_HEIGHT}px`}
+              maxHeight={`${PANE_HEIGHT}px`}
+              sampleValue={SAMPLE_JSON}
+              sampleLabel="Load sample"
+              uploadAccept=".json,.txt"
+            />
 
-        {error && <ErrorBanner message={error} />}
+            <div aria-live="polite" className="mt-2 space-y-1.5 px-1">
+              <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs text-bright ${chipTone}`}>
+                {empty || converting ? (
+                  <CircleDashed size={12} aria-hidden="true" />
+                ) : failed ? (
+                  <AlertTriangle size={12} className="text-rose-500" aria-hidden="true" />
+                ) : (
+                  <CheckCircle2 size={12} className="text-emerald-500" aria-hidden="true" />
+                )}
+                {chipText}
+              </span>
+              {error && !converting && (
+                <div className="space-y-1 text-xs">
+                  <p className="break-words text-bright">{error.message}</p>
+                  {error.excerpt && (
+                    <pre className="overflow-x-auto rounded-md bg-muted/40 px-2 py-1 font-mono text-[11px] text-bright whitespace-pre-wrap break-all">
+                      {error.line ? `${error.line} | ` : ''}
+                      {error.excerpt}
+                    </pre>
+                  )}
+                  {error.hint && <p className="break-words text-dim">{error.hint}</p>}
+                </div>
+              )}
+              {empty && <p className="text-xs text-dim">Paste a JSON array of objects, upload a file or load the sample to see the SQL here.</p>}
+            </div>
+          </div>
 
-        {/* Output SQL */}
-        {generatedSql && !error && (
-          <CodeBlock
-            code={generatedSql}
-            language="sql"
-            label={`${tableName || 'schema'}.${dialect}.sql`}
-            status="ready"
-            minHeight="280px"
-            maxHeight="520px"
-          />
+          <div className="min-w-0 lg:sticky lg:top-4">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {result.ok === true ? (
+                  <>
+                    <Chip label="Rows" value={result.stats.rows} />
+                    <Chip label="Columns" value={result.stats.columns} />
+                    <Chip label="Statements" value={result.stats.statements} />
+                    <Chip label="Size" value={formatBytes(result.stats.bytes)} />
+                  </>
+                ) : (
+                  <span className="text-xs text-dim">{dialectLabel} script</span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={download}
+                disabled={result.ok !== true}
+                className={`btn-ghost text-xs disabled:opacity-50 disabled:cursor-not-allowed ${FOCUS}`}
+              >
+                <Download size={13} aria-hidden="true" />
+                Download .sql
+              </button>
+            </div>
+            {sql ? (
+              <CodeBlock
+                code={sql}
+                language="sql"
+                label={`${dialectLabel} SQL output`}
+                status="ready"
+                minHeight={`${PANE_HEIGHT - 20}px`}
+                maxHeight={`${PANE_HEIGHT - 20}px`}
+              />
+            ) : (
+              <div
+                role="region"
+                aria-label={`${dialectLabel} SQL output`}
+                className="flex items-center justify-center rounded-xl bg-surface p-6 text-center text-sm text-dim shadow-soft"
+                style={{ minHeight: PANE_HEIGHT - 20 }}
+              >
+                {failed ? 'Fix the problem described under the input to see the SQL.' : 'The generated SQL appears here as you type.'}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Inferred schema */}
+        {result.ok === true && (
+          <section aria-labelledby="schema-heading" className="rounded-xl bg-surface p-3 shadow-soft">
+            <h2 id="schema-heading" className="mb-2 text-sm font-semibold text-bright">
+              Inferred columns <span className="font-normal text-dim">for {result.table}</span>
+            </h2>
+            <div role="region" aria-label="Inferred columns table" tabIndex={0} className={`overflow-x-auto rounded-md ${FOCUS}`}>
+              <table className="w-full min-w-[480px] text-left text-xs">
+                <thead>
+                  <tr className="border-b border-border/70 text-dim">
+                    <th scope="col" className="py-1.5 pr-3 font-medium">Column</th>
+                    <th scope="col" className="py-1.5 pr-3 font-medium">{dialectLabel} type</th>
+                    <th scope="col" className="py-1.5 pr-3 font-medium">Nullable</th>
+                    <th scope="col" className="py-1.5 font-medium">Values</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {result.columns.map((c) => (
+                    <tr key={c.source} className="border-b border-border/40 last:border-0">
+                      <th scope="row" className="py-1.5 pr-3 font-mono font-normal text-bright">
+                        {c.name}
+                        {c.primaryKey && <span className="ml-1.5 rounded bg-accent/15 px-1 py-0.5 text-[10px] font-semibold text-bright">PK</span>}
+                        {c.name !== c.source && <span className="ml-1.5 text-dim">from “{c.source}”</span>}
+                      </th>
+                      <td className="py-1.5 pr-3 font-mono text-bright">{c.sqlType}</td>
+                      <td className="py-1.5 pr-3 text-dim">{c.nullable ? 'Yes' : 'No'}</td>
+                      <td className="py-1.5 text-dim">
+                        {c.filled.toLocaleString('en-US')} of {result.stats.rows.toLocaleString('en-US')}
+                        {c.mixed ? ' · mixed types' : ''}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {result.ok === true && result.notes.length > 0 && (
+          <ul className="space-y-1.5">
+            {result.notes.map((note) => (
+              <li key={note} className="flex items-start gap-2 text-xs text-dim">
+                <Info size={14} className="mt-px shrink-0 text-accent" aria-hidden="true" />
+                <span className="min-w-0 break-words">{note}</span>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
     </ToolLayout>
