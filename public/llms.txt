@@ -47,7 +47,7 @@
 - [Docker Run to Compose Converter](https://www.toolbox4devs.com/docker-run-to-compose): Convert single or multi-line docker run commands into clean, production-ready docker-compose.yml YAML configurations instantly.
 - [QR Code Generator](https://www.toolbox4devs.com/qr-code-generator): 100% Safe & Secure QR Code Generator. Create infinite vector QR codes (SVG, EPS) and high-res PNGs with transparent background, custom shapes, and zero tracking.
 - [.gitignore Generator](https://www.toolbox4devs.com/gitignore-generator): Generate a clean, deduplicated .gitignore file for your language, framework, editor, and operating system—entirely in your browser.
-- [UUID Generator](https://www.toolbox4devs.com/uuid): Generate RFC 4122 v4 UUIDs one at a time or in bulk up to 100.
+- [UUID Generator](https://www.toolbox4devs.com/uuid): Generate v4, v7, nil and max UUIDs one at a time or in bulk up to 1000, format them, and inspect any UUID.
 - [NanoID Generator](https://www.toolbox4devs.com/nanoid-generator): Generate compact, URL-friendly random IDs with a custom length (4–64) and alphabet, up to 100 at a time.
 - [Password Generator](https://www.toolbox4devs.com/password-generator): Generate strong random passwords with custom length, symbols and character types, using the Web Crypto API in your browser. Free, nothing sent or stored.
 - [Lorem Ipsum Generator](https://www.toolbox4devs.com/lorem-ipsum-generator): Create placeholder paragraphs for wireframes, prototypes, content mocks, and layout testing.

@@ -361,10 +361,10 @@ Total Tools: 103
 - URL: https://www.toolbox4devs.com/uuid
 - Category: Generators (generate-tools)
 - Complexity: Simple
-- Description: Generate RFC 4122 v4 UUIDs one at a time or in bulk up to 100.
+- Description: Generate v4, v7, nil and max UUIDs one at a time or in bulk up to 1000, format them, and inspect any UUID.
 - Summary: UUID Generator creates version 4 UUIDs (Universally Unique Identifiers) using cryptographically secure random values. UUIDs are 128-bit identifiers used across databases, APIs, and distributed systems to uniquely identify records without a central coordination authority.
 - Use Cases: Generating primary keys for database records; Creating unique identifiers for API resources or events; Seeding test data with realistic-looking IDs; Generating correlation IDs for distributed tracing; Creating unique filenames, session tokens, or idempotency keys
-- Features: Generates RFC 4122 compliant version 4 UUIDs; Bulk generation — up to 100 UUIDs at once; Uses crypto.getRandomValues for cryptographic randomness; Copy individual UUIDs or the entire batch; Uppercase and lowercase format options
+- Features: Generates version 4 (random), version 7 (time-ordered), nil and max UUIDs; Bulk generation — up to 1000 UUIDs at once, with a Ctrl+Enter shortcut; Uses crypto.getRandomValues for cryptographic randomness; Copy the first UUID or the whole batch, or download it as a .txt file; Uppercase, hyphen, brace and quote options, plus comma, space and JSON array output; Inspect any pasted UUID for version, variant and embedded timestamp (v1, v6, v7)
 - Tip: UUID v4 is randomly generated with no embedded timestamp or machine identity — making it safe to use in public-facing systems without leaking any server information.
 
 ### 38. NanoID Generator
@@ -432,9 +432,9 @@ Total Tools: 103
 - Category: Text (text-tools)
 - Complexity: Simple
 - Description: Convert text between uppercase, lowercase, camelCase, snake_case, kebab-case and more.
-- Summary: Case Converter transforms plain text, slugs, and variable names into common formats used across apps and codebases. Switch between uppercase, lowercase, title case, sentence case, camelCase, PascalCase, snake_case, and kebab-case instantly in the browser.
+- Summary: Case Converter transforms plain text, slugs, and variable names into common formats used across apps and codebases. Switch between uppercase, lowercase, title case, sentence case, camelCase, PascalCase, snake_case, CONSTANT_CASE, kebab-case, dot.case, and path/case instantly in the browser, and see your text in every case at once.
 - Use Cases: Converting API field names into camelCase or snake_case; Turning headings into URL-friendly kebab-case slugs; Cleaning up copy for titles, labels, and sentence case; Refactoring variable names between frontend and backend naming styles
-- Features: Eight built-in case modes for writing, URLs, and code; Works with phrases, existing camelCase text, slugs, and underscored names; Live conversion as you type with one-click copy; Character and word counts for quick editing feedback
+- Features: Eleven case modes for writing, URLs, and code, with every conversion shown side by side; Works with phrases, existing camelCase text, slugs, and underscored names; Live conversion as you type with one-click copy for each result, line by line for multi-line input; Character, word and line counts for quick editing feedback
 - Tip: Paste an existing variable like userProfileURL or api_response_name — the converter will split common casing and separator patterns automatically.
 
 ### 45. Slug Generator
@@ -464,7 +464,7 @@ Total Tools: 103
 - Description: Generate a SHA-256 hash from any input string instantly in your browser.
 - Summary: SHA-256 Hash Generator creates a unique, fixed-length 256-bit (32-byte) hash from any input string using the SHA-256 algorithm. It's widely used for data integrity checks, password hashing, and cryptographic applications. This tool generates the hash instantly in your browser without sending your data anywhere.
 - Use Cases: Generating a hash of a password or secret before storing it; Creating a checksum to verify file integrity; Hashing API keys or tokens for secure storage; Testing how different inputs produce different hashes; Learning about cryptographic hashing with live examples
-- Features: Generates SHA-256 hashes using the Web Crypto API; Instantly produces a 64-character hexadecimal hash string; Works entirely in the browser — no data is transmitted; Copy the generated hash with one click
+- Features: Shows SHA-1, SHA-256, SHA-384 and SHA-512 digests at once using the Web Crypto API, as hex, uppercase hex or Base64; Hashes text as you type, or a chosen file of up to 256 MB; Works entirely in the browser — no data is transmitted; Copy one digest or all of them, and compare against an expected checksum
 - Tip: SHA-256 is a one-way hashing algorithm — you can't reverse it back to the original input. It's designed for security and integrity, not encryption.
 
 ### 48. Word Counter
@@ -503,8 +503,8 @@ Total Tools: 103
 - Description: Parse, explain, and calculate execution times for 5-part cron expressions.
 - Summary: The Cron Expression Parser converts crontab syntax into human-readable plain language and predicts the next upcoming execution timestamps.
 - Use Cases: Verifying background job and cron task execution schedules.; Translating complex cron expressions for non-technical team members.; Debugging unexpected trigger timings in scheduled cloud functions or server scripts.
-- Features: Explains minute, hour, day-of-month, month, and day-of-week fields in plain English.; Calculates the next 5 upcoming scheduled execution timestamps.; Includes quick-select presets for common scheduling patterns.
-- Tip: Click any of the preset buttons above to quickly test standard cron formats.
+- Features: Explains minute, hour, day-of-month, month, and day-of-week fields in plain English.; Lists the next 10 runs with weekday, date, time and relative time, in UTC or your local time zone.; Highlights the exact field that is invalid and explains why.; Includes quick-select presets for common scheduling patterns.
+- Tip: Click a preset chip to load a common schedule, then edit it and watch the five field boxes and the next runs update.
 
 ### 52. Query String Parser
 - URL: https://www.toolbox4devs.com/query-string-parser
@@ -531,9 +531,9 @@ Total Tools: 103
 - Category: Web (web-tools)
 - Complexity: Simple
 - Description: Search common HTTP response codes and their meanings while debugging APIs. Runs entirely in your browser.
-- Summary: HTTP Status Lookup keeps the most common response codes close at hand so you can debug faster without opening a docs tab. Search by code, phrase, or category and copy the exact code + label when you need it.
-- Use Cases: Checking what a response code means during API or frontend debugging; Quickly confirming the difference between similar client and server errors; Copying a code and label into documentation, tickets, or test cases
-- Features: Fast search by numeric code or keyword; Grouped informational, success, redirect, client, and server errors; Quick answer card for exact code lookups; One-click copy for code and label pairs
+- Summary: HTTP Status Lookup keeps the most common response codes close at hand so you can debug faster without opening a docs tab. Search by code, name or description, filter by class, and open any code to see what it means, why you might get it and how to handle it.
+- Use Cases: Checking what a response code means during API or frontend debugging; Quickly confirming the difference between similar codes such as 401 vs 403 or 301 vs 308; Copying a status line or a link to a code into documentation, tickets, or test cases
+- Features: Search by numeric code, name or description, with a / shortcut to focus the search box; Class filters for 1xx to 5xx with counts, and a Most used row; Detail panel with meaning, when to use it, typical causes, how to handle it and related codes; Copyable status line and curl hint, plus shareable links such as #404
 - Tip: If you keep seeing 304 responses in DevTools, that often means browser caching is working exactly as intended rather than your request failing.
 
 ### 55. MIME Type Lookup

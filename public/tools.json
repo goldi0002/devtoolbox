@@ -970,7 +970,7 @@
       "name": "UUID Generator",
       "category": "generate-tools",
       "url": "https://www.toolbox4devs.com/uuid",
-      "description": "Generate RFC 4122 v4 UUIDs one at a time or in bulk up to 100.",
+      "description": "Generate v4, v7, nil and max UUIDs one at a time or in bulk up to 1000, format them, and inspect any UUID.",
       "complexity": "simple",
       "keywords": [
         "uuid",
@@ -983,11 +983,12 @@
         "generate"
       ],
       "features": [
-        "Generates RFC 4122 compliant version 4 UUIDs",
-        "Bulk generation — up to 100 UUIDs at once",
+        "Generates version 4 (random), version 7 (time-ordered), nil and max UUIDs",
+        "Bulk generation — up to 1000 UUIDs at once, with a Ctrl+Enter shortcut",
         "Uses crypto.getRandomValues for cryptographic randomness",
-        "Copy individual UUIDs or the entire batch",
-        "Uppercase and lowercase format options"
+        "Copy the first UUID or the whole batch, or download it as a .txt file",
+        "Uppercase, hyphen, brace and quote options, plus comma, space and JSON array output",
+        "Inspect any pasted UUID for version, variant and embedded timestamp (v1, v6, v7)"
       ],
       "tip": "UUID v4 is randomly generated with no embedded timestamp or machine identity — making it safe to use in public-facing systems without leaking any server information."
     },
@@ -1160,10 +1161,10 @@
         "text case formatter"
       ],
       "features": [
-        "Eight built-in case modes for writing, URLs, and code",
+        "Eleven case modes for writing, URLs, and code, with every conversion shown side by side",
         "Works with phrases, existing camelCase text, slugs, and underscored names",
-        "Live conversion as you type with one-click copy",
-        "Character and word counts for quick editing feedback"
+        "Live conversion as you type with one-click copy for each result, line by line for multi-line input",
+        "Character, word and line counts for quick editing feedback"
       ],
       "tip": "Paste an existing variable like userProfileURL or api_response_name — the converter will split common casing and separator patterns automatically."
     },
@@ -1226,10 +1227,10 @@
         "digest"
       ],
       "features": [
-        "Generates SHA-256 hashes using the Web Crypto API",
-        "Instantly produces a 64-character hexadecimal hash string",
+        "Shows SHA-1, SHA-256, SHA-384 and SHA-512 digests at once using the Web Crypto API, as hex, uppercase hex or Base64",
+        "Hashes text as you type, or a chosen file of up to 256 MB",
         "Works entirely in the browser — no data is transmitted",
-        "Copy the generated hash with one click"
+        "Copy one digest or all of them, and compare against an expected checksum"
       ],
       "tip": "SHA-256 is a one-way hashing algorithm — you can't reverse it back to the original input. It's designed for security and integrity, not encryption."
     },
@@ -1325,10 +1326,11 @@
       ],
       "features": [
         "Explains minute, hour, day-of-month, month, and day-of-week fields in plain English.",
-        "Calculates the next 5 upcoming scheduled execution timestamps.",
+        "Lists the next 10 runs with weekday, date, time and relative time, in UTC or your local time zone.",
+        "Highlights the exact field that is invalid and explains why.",
         "Includes quick-select presets for common scheduling patterns."
       ],
-      "tip": "Click any of the preset buttons above to quickly test standard cron formats."
+      "tip": "Click a preset chip to load a common schedule, then edit it and watch the five field boxes and the next runs update."
     },
     {
       "slug": "query-string-parser",
@@ -1396,10 +1398,10 @@
         "500 internal server error"
       ],
       "features": [
-        "Fast search by numeric code or keyword",
-        "Grouped informational, success, redirect, client, and server errors",
-        "Quick answer card for exact code lookups",
-        "One-click copy for code and label pairs"
+        "Search by numeric code, name or description, with a / shortcut to focus the search box",
+        "Class filters for 1xx to 5xx with counts, and a Most used row",
+        "Detail panel with meaning, when to use it, typical causes, how to handle it and related codes",
+        "Copyable status line and curl hint, plus shareable links such as #404"
       ],
       "tip": "If you keep seeing 304 responses in DevTools, that often means browser caching is working exactly as intended rather than your request failing."
     },

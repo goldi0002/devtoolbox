@@ -3,7 +3,7 @@ import type { ToolMeta } from "../tool-meta";
 export const UUID_META: ToolMeta = {
     slug: 'uuid',
     name: 'UUID Generator',
-    description: 'Generate RFC 4122 v4 UUIDs one at a time or in bulk up to 100.',
+    description: 'Generate v4, v7, nil and max UUIDs one at a time or in bulk up to 1000, format them, and inspect any UUID.',
     category: 'generate-tools',
     tag: 'generate',
     keywords: ['uuid', 'uuid4', 'uuid v4', 'generate uuid4', 'guid', 'unique', 'id', 'generate'],
@@ -19,11 +19,12 @@ export const UUID_META: ToolMeta = {
             'Creating unique filenames, session tokens, or idempotency keys',
         ],
         features: [
-            'Generates RFC 4122 compliant version 4 UUIDs',
-            'Bulk generation — up to 100 UUIDs at once',
+            'Generates version 4 (random), version 7 (time-ordered), nil and max UUIDs',
+            'Bulk generation — up to 1000 UUIDs at once, with a Ctrl+Enter shortcut',
             'Uses crypto.getRandomValues for cryptographic randomness',
-            'Copy individual UUIDs or the entire batch',
-            'Uppercase and lowercase format options',
+            'Copy the first UUID or the whole batch, or download it as a .txt file',
+            'Uppercase, hyphen, brace and quote options, plus comma, space and JSON array output',
+            'Inspect any pasted UUID for version, variant and embedded timestamp (v1, v6, v7)',
         ],
         tip: 'UUID v4 is randomly generated with no embedded timestamp or machine identity — making it safe to use in public-facing systems without leaking any server information.',
     },
@@ -34,7 +35,7 @@ export const UUID_META: ToolMeta = {
     status: 'stable',
     seo: {
         title: 'UUID4 Generator — Generate RFC 4122 UUID v4 Online',
-        description: 'Generate cryptographically random UUID v4 (UUID4) IDs one at a time or in bulk up to 100. Free, RFC 4122 compliant, 100% in your browser.',
+        description: 'Generate cryptographically random UUID v4 (UUID4) IDs one at a time or in bulk up to 1000, plus v7 and a UUID inspector. Free, 100% in your browser.',
         extraKeywords: [
             'generate uuid4',
             'uuid4 generator',
@@ -66,15 +67,15 @@ export const UUID_META: ToolMeta = {
         "steps": [
             {
                 "name": "Generate a single UUID",
-                "text": "Click Generate to create one random version 4 UUID."
+                "text": "Pick a version (v4 random or v7 time-ordered) and press Generate or Ctrl+Enter."
             },
             {
                 "name": "Or generate a batch",
-                "text": "Enter a count of up to 100 in the batch generator to create many UUIDs at once."
+                "text": "Set a count of up to 1000 to create many UUIDs at once, then choose case, hyphens, wrapping and output style."
             },
             {
                 "name": "Copy what you need",
-                "text": "Copy a single UUID or the whole batch to your clipboard."
+                "text": "Copy the first UUID or the whole batch, or download it as a .txt file."
             },
             {
                 "name": "Use it in your code or database",

@@ -317,7 +317,8 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
     const changes = page.getByTestId('json-diff-changes');
     await expect(changes.getByRole('listitem')).toHaveCount(4);
     await expect(changes).toContainText('$.age');
-    await expect(changes).toContainText('36 → 37');
+    await expect(changes).toContainText('36');
+    await expect(changes).toContainText('37');
     await expect(changes).toContainText('$.id');
 
     await page.getByRole('checkbox', { name: 'Ignore array order' }).check();
@@ -327,7 +328,7 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
     await expect(page.getByRole('status').filter({ hasText: 'No differences' })).toBeVisible();
 
     await left.fill('{bad');
-    await expect(page.getByText(/^⚠ Original:/)).toBeVisible();
+    await expect(page.getByText(/^Invalid JSON/).first()).toBeVisible();
   });
   test('Image Compressor converts an uploaded image and offers a download', async ({ page }) => {
     const picker = page.getByLabel('Images', { exact: true });
@@ -906,8 +907,9 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
     expect(download.suggestedFilename()).toMatch(/\.html$/);
   });
   test('SHA-256 hashes a file dropped on the upload control', async ({ page }) => {
-    const zone = page.getByRole('button', { name: '↑ upload file', exact: true });
-    await gotoHydrated(page, '/sha256', zone);
+    await gotoHydrated(page, '/sha256', page.getByRole('button', { name: 'File', exact: true }));
+    await page.getByRole('button', { name: 'File', exact: true }).click();
+    const zone = page.getByRole('button', { name: /Choose a file or drop it here/ });
 
     await zone.evaluate((el) => {
       const dataTransfer = new DataTransfer();
@@ -973,23 +975,23 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
     await expect(page.getByText('a b&c=d/é', { exact: true })).toBeVisible();
   });
 
-  test('UUID Generator makes a single v4 UUID and a batch of the requested size', async ({ page }) => {
+  test('UUID Generator makes v4 UUIDs and a batch of the requested size', async ({ page }) => {
     const generate = page.getByRole('button', { name: 'Generate', exact: true });
     await gotoHydrated(page, '/uuid', generate);
     const uuidV4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
+    const primary = page.getByTestId('uuid-primary');
+    await expect(primary).toHaveText(uuidV4);
+    const first = (await primary.innerText()).trim();
     await generate.click();
-    const single = page.locator('div.font-mono').filter({ hasText: uuidV4 }).first();
-    await expect(single).toBeVisible();
-    const first = (await single.innerText()).trim();
-    expect(first).toMatch(uuidV4);
+    await expect(primary).not.toHaveText(first);
 
-    await page.locator('input[type="number"]').fill('7');
-    await page.getByRole('button', { name: 'Generate 7', exact: true }).click();
-    await expect(page.getByText('7 UUIDs', { exact: true })).toBeVisible();
-    const rows = page.locator('span.font-mono.text-xs').filter({ hasText: uuidV4 });
-    await expect(rows).toHaveCount(7);
-    const values = await rows.allInnerTexts();
+    await page.getByLabel(/How many/).fill('7');
+    await generate.click();
+    await expect(page.getByText('All 7 UUIDs', { exact: true })).toBeVisible();
+    const values = (await page.locator('pre').first().innerText()).trim().split('\n');
+    expect(values).toHaveLength(7);
+    values.forEach(v => expect(v).toMatch(uuidV4));
     expect(new Set(values).size).toBe(7);
   });
 
@@ -1041,15 +1043,13 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
 
     await original.fill('one\ntwo\nthree\n');
     await modified.fill('one\n2\nthree\nfour\n');
-    await page.getByRole('button', { name: 'Compare', exact: true }).click();
 
-    await expect(page.getByText('+2 added')).toBeVisible();
-    await expect(page.getByText('−1 removed')).toBeVisible();
+    await expect(page.getByTestId('diff-status')).toContainText('+2 added, −1 removed');
 
     await page.getByRole('button', { name: 'Clear', exact: true }).first().click();
     await expect(original).toHaveValue('');
     await expect(modified).toHaveValue('');
-    await expect(page.getByText('diff output')).toHaveCount(0);
+    await expect(page.getByTestId('diff-result')).toHaveCount(0);
   });
 });
 

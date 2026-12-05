@@ -58,12 +58,12 @@ export const TEXT_DIFF_META: ToolMeta = {
                 "text": "Put the second version in the Modified (B) box."
             },
             {
-                "name": "Click Compare",
-                "text": "The tool compares both versions line by line."
+                "name": "Pick a view and options",
+                "text": "The comparison updates as you type. Switch between unified and side-by-side, or ignore whitespace, trailing spaces or case."
             },
             {
                 "name": "Review the changes",
-                "text": "Added lines are highlighted in green and removed lines in red, with unchanged lines kept for context."
+                "text": "Added lines are highlighted in green and removed lines in red, with changed words marked inside each line. Copy the result as a unified diff or download it as a .patch file."
             }
         ],
         "faqs": [
