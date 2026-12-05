@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import ToolLayout from '../../ToolLayout'
-import { tools } from '../../../tools/registry'
+import { navTools as tools } from '../../../tools/navIndex'
 import { Check, X, ArrowUpRight, GitCommit, Filter, ArrowUpDown, Sparkles, AlertCircle } from 'lucide-react'
 import CopyButton from '../../CopyButton'
 import { ParsedSemVer, parseSemVer, compareSemVer } from '../../../utils/semver'

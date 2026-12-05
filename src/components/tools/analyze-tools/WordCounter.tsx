@@ -4,7 +4,7 @@ import CodeBlock from '../../CodeBlock'
 import CodeMirror from '@uiw/react-codemirror'
 import ClientOnly from '../../ClientOnly'
 import ToolLayout from '../../ToolLayout'
-import { tools } from '../../../tools/registry'
+import { navTools as tools } from '../../../tools/navIndex'
 
 const SAMPLE = `The quick brown fox jumps over the lazy dog.
 Pack my box with five dozen liquor jugs.

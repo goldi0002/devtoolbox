@@ -20,7 +20,7 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
 import { BLOG_INDEX_SEO } from '../data/pageSeo'
 import { getSortedPosts, type BlogPost } from '../data/blog'
-import { tools } from '../tools/registry'
+import { navTools as tools } from '../tools/navIndex'
 
 function formatDate(iso: string): string {
   return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', {

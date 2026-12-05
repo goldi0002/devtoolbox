@@ -23,7 +23,9 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
 import { getPostBySlug, getSortedPosts, type BlogPost } from '../data/blog'
 import { blogPostSeo } from '../data/pageSeo'
-import { getToolBySlug } from '../tools/registry'
+import { navTools } from '../tools/navIndex'
+
+const getToolBySlug = (slug: string) => navTools.find((tool) => tool.slug === slug)
 import {
   slugifyHeading,
   parseInlineMarkdown,

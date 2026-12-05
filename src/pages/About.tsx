@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
 import { aboutSeo } from '../data/pageSeo'
-import { tools, getToolCategories } from '../tools/registry'
+import { navTools as tools } from '../tools/navIndex'
+import { categoryLabels } from '../tools/categories'
 import {
   GITHUB_CONTRIBUTORS_API_URL,
   GITHUB_REPO_URL,
@@ -101,7 +102,7 @@ const faqs = [
 
 export default function About() {
   usePageTitle('About ToolBox4Devs — Fast, Private Developer Utilities')
-  const categories = getToolCategories()
+  const categories = Array.from(new Set(tools.map((t) => t.category))).map((category) => ({ category, label: categoryLabels[category] || category }))
   const pageDescription = aboutSeo(tools.length).description
 
   const [requested, setRequested] = useState<boolean>(false)

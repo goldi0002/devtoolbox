@@ -57,6 +57,23 @@ describe('Tool catalog files are generated from the registry', () => {
     expect(nav).not.toMatch(/from '\.\/(registry|meta\/)/)
   })
 
+  it('loads the full registry only on tool pages', () => {
+    // Everything else reads src/tools/navIndex.ts so the full metadata (guides, FAQs, SEO text)
+    // stays out of the chunks for the shell, listing pages, guides and tool components.
+    const allowed = new Set(['src/pages/ToolPage.tsx'])
+    const walk = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+        const p = path.join(dir, e.name)
+        if (e.isDirectory()) return e.name === '__tests__' ? [] : walk(p)
+        return /\.tsx?$/.test(e.name) ? [p] : []
+      })
+    const offenders = [...walk(path.join(root, 'src/components')), ...walk(path.join(root, 'src/pages'))]
+      .map(f => path.relative(root, f).split(path.sep).join('/'))
+      .filter(f => !allowed.has(f))
+      .filter(f => /from '[./]*\/?tools\/registry'/.test(fs.readFileSync(path.join(root, f), 'utf8')))
+    expect(offenders).toEqual([])
+  })
+
   it('syncToolCount rewrites counts and rejects files missing the phrase', () => {
     expect(syncToolCount('public/opensearch.xml', '<d>Search 12+ fast tools</d>', 80)).toBe('<d>Search 80+ fast tools</d>')
     expect(() => syncToolCount('public/opensearch.xml', '<d>no count here</d>', 80)).toThrow(/tool-count phrase/)

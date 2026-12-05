@@ -3,7 +3,7 @@ import ToolLayout from '../../ToolLayout'
 import CodeInput from '../../CodeInput'
 import CodeBlock from '../../CodeBlock'
 import ErrorBanner from '../../ui/ErrorBanner'
-import { tools } from '../../../tools/registry'
+import { navTools as tools } from '../../../tools/navIndex'
 import { Database, FileCode, Play, Sparkles, Settings2, Table } from 'lucide-react'
 
 type SqlDialect = 'postgres' | 'mysql' | 'sqlite' | 'sqlserver' | 'oracle'

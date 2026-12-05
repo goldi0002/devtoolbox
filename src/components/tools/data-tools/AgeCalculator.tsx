@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import ClientOnly from '../../ClientOnly'
 import ToolLayout from '../../ToolLayout'
-import { tools } from '../../../tools/registry'
+import { navTools as tools } from '../../../tools/navIndex'
 import {
   Calendar,
   Clock,
