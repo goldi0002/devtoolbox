@@ -1474,7 +1474,7 @@
       "name": "Hash Comparator",
       "category": "encode-tools",
       "url": "https://www.toolbox4devs.com/hash-comparator",
-      "description": "Compare two hashes or checksums after trimming whitespace and normalizing letter case.",
+      "description": "Compare two hashes or checksums after normalizing case, whitespace and sha256:/0x prefixes, with a character-level diff.",
       "complexity": "simple",
       "keywords": [
         "hash comparator",
@@ -1484,9 +1484,10 @@
         "digest comparison"
       ],
       "features": [
-        "Normalizes case and whitespace before comparing values",
-        "Shows normalized versions side by side for quick inspection",
-        "Works with MD5, SHA-family hashes, and arbitrary digest strings"
+        "Optional toggles for ignoring case, whitespace, sha256:/0x prefixes, colons and a trailing filename",
+        "Treats a hex digest and its Base64 form as equal",
+        "Highlights differing characters and flags length mismatches",
+        "Guesses the likely algorithm (MD5, SHA-1, SHA-256, SHA-384, SHA-512) from length"
       ],
       "tip": "If your hashes differ only in uppercase vs lowercase hex digits, this tool will still mark them as equal."
     },

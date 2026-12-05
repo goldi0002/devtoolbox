@@ -26,7 +26,7 @@
 - [Base64](https://www.toolbox4devs.com/base64): Encode plain text to Base64 or decode Base64 back to plain text.
 - [URL Encoder / Decoder](https://www.toolbox4devs.com/url-encoder): Encode or decode URLs and query string parameters instantly in your browser.
 - [HTML Entity Encoder](https://www.toolbox4devs.com/html-entity): Encode plain text into safe HTML entities and decode entity strings back into readable text in your browser.
-- [Hash Comparator](https://www.toolbox4devs.com/hash-comparator): Compare two hashes or checksums after trimming whitespace and normalizing letter case.
+- [Hash Comparator](https://www.toolbox4devs.com/hash-comparator): Compare two hashes or checksums after normalizing case, whitespace and sha256:/0x prefixes, with a character-level diff.
 - [Hex Converter](https://www.toolbox4devs.com/hex-converter): Convert text to hexadecimal and hexadecimal back to text.
 - [Base32 Encoder / Decoder](https://www.toolbox4devs.com/base32): Encode text to RFC 4648 Base32 or decode Base32 back to text, with optional padding.
 - [Image to Base64 / Data URI](https://www.toolbox4devs.com/image-to-base64): Turn an image or small file into Base64, a Data URI, a CSS background-image rule or an HTML img tag, and decode a Data URI back to a preview and file.
