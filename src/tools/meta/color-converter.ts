@@ -4,7 +4,7 @@ import type { ToolMeta } from '../tool-meta'
 export const COLOR_CONVERTER_META: ToolMeta = {
   slug: 'color-converter',
   name: 'Color Converter',
-  description: 'Convert HEX, RGB, and HSL values instantly with a live color preview. Free and fully client-side.',
+  description: 'Convert colors between HEX, RGB, HSL, HWB and OKLCH with a live preview, WCAG contrast checks and tint scales. Free and fully client-side.',
   category: 'web-tools',
   tag: 'web',
   toolComponent: lazy(() => import('../../components/tools/web-tools/ColorConverter')),
@@ -25,8 +25,10 @@ export const COLOR_CONVERTER_META: ToolMeta = {
       'Copying a normalized color value into a stylesheet or design system',
     ],
     features: [
-      'Accepts HEX, RGB, and HSL input formats',
-      'Outputs normalized HEX, RGB, and HSL values',
+      'Accepts HEX (3, 4, 6 or 8 digits), rgb()/rgba(), hsl()/hsla(), hwb() and CSS color names',
+      'Outputs HEX, RGB, HSL, HWB, OKLCH and the nearest CSS name',
+      'WCAG contrast against white and black with AA and AAA pass or fail chips',
+      'Nine-step tint and shade scale; click a step to use it',
       'Live color preview for quick visual verification',
       'One-click copy for every format',
       'Complementary, analogous and triadic harmony swatches; click one to convert it',
@@ -40,7 +42,7 @@ export const COLOR_CONVERTER_META: ToolMeta = {
   status: 'stable',
   seo: {
     title: 'Color Converter — HEX to RGB, HSL & Back with Live Preview',
-    description: 'Convert colors between HEX, RGB and HSL instantly with a live preview. Free, fast and fully client-side.',
+    description: 'Convert colors between HEX, RGB, HSL, HWB and OKLCH with live preview, contrast checks and tints. Free, fast and fully client-side.',
   },
   guide: {
     "steps": [
@@ -53,8 +55,8 @@ export const COLOR_CONVERTER_META: ToolMeta = {
         "text": "A swatch shows the color so you can confirm it is the one you meant."
       },
       {
-        "name": "Read all three formats",
-        "text": "The same color is shown as normalized HEX, RGB and HSL."
+        "name": "Read every format",
+        "text": "The same color is shown as HEX, RGB, HSL, HWB, OKLCH and the nearest CSS name, with contrast against white and black."
       },
       {
         "name": "Copy the format you need",
