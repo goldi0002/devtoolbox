@@ -944,6 +944,126 @@ Note that the second example puts the weekday check in the command rather than w
 - Know the scheduler's time zone and avoid the daylight saving window for critical jobs.
 - Stick to the five standard fields and check the computed run times before deploying.`,
   },
+  {
+    slug: 'how-long-should-a-password-be',
+    title: 'How Long Should a Password Be in 2026? Length, Entropy and Passphrases',
+    seoTitle: 'How Long Should a Password Be in 2026?',
+    seoDescription:
+      'How many characters a strong password needs: NIST SP 800-63B guidance, entropy math, random passwords versus passphrases, and what to use for each account.',
+    excerpt:
+      'Use 12 to 16 random characters for most accounts and more for the important ones. Here is the evidence, the entropy math, and when a passphrase is the better choice.',
+    date: '2026-12-05',
+    readingTime: '6 min read',
+    tags: ['Security', 'Passwords', 'Entropy', 'Passphrases'],
+    author: {
+      name: 'ToolBox4Devs Security Team',
+      role: 'Application Security',
+    },
+    featuredTool: {
+      toolName: 'Password Generator',
+      toolSlug: 'password-generator',
+      description: 'Generate strong random passwords in your browser with the Web Crypto API. Nothing is sent or stored.',
+      badgeText: 'Live Interactive Tool',
+    },
+    relatedToolSlugs: ['password-generator', 'password-strength-analyzer', 'bcrypt-generator'],
+    content: `For most accounts, a password should be at least 12 to 16 random characters, and 20 or more for the accounts that protect everything else: your email, your bank and your password manager. The more useful question is how the password is made. A short password chosen by a person is weak at any length that is easy to remember, while a long random one is strong whether or not it contains a symbol. This guide explains why, with the math.
+
+## The Short Answer
+
+| Account type | Suggested minimum | Notes |
+|---|---|---|
+| Everyday sites and apps | 14 to 16 random characters | Unique per site, stored in a password manager |
+| Email, banking, cloud and developer accounts | 20 or more random characters | Add two-factor authentication |
+| Password manager master password | Passphrase of 6 or more random words | The one secret you must remember |
+| Wi-Fi and shared secrets | 20 or more random characters | Rotate when someone leaves |
+
+These are practical recommendations, not a standard. What follows explains where they come from.
+
+## What the Official Guidance Says
+
+NIST SP 800-63B is the US guidance on authentication and password handling, and many security teams follow it. Its direction is clear:
+
+- Allow long passwords: verifiers should accept at least 64 characters.
+- Screen new passwords against lists of known-breached and commonly used passwords.
+- Do not force composition rules such as "must contain one symbol and one capital".
+- Do not force periodic password changes; require a change when there is evidence of compromise.
+
+The reasoning is practical. Composition rules push people toward predictable patterns like \`Password1!\`, and forced rotation pushes them toward small variations of the last password. Length and screening address the real risks, which are guessing and reuse.
+
+## Entropy in Plain Language
+
+Entropy measures how many guesses an attacker would need, in bits. Each additional bit doubles the number of possibilities. For a password where every character is chosen at random, the formula is:
+
+\`\`\`
+entropy (bits) = length x log2(pool size)
+\`\`\`
+
+The pool is the number of different characters each position could be. Lowercase letters alone give a pool of 26, letters and digits give 62, and the 94 printable ASCII characters give 94.
+
+Worked example: 16 random characters from 94 symbols give 16 x log2(94) = 16 x 6.55, which is about 105 bits. That means roughly 2^105 equally likely passwords. Compare a few cases:
+
+| Password | Pool | Approx. entropy |
+|---|---|---|
+| 8 random characters, letters and digits | 62 | 48 bits |
+| 12 random characters, letters and digits | 62 | 71 bits |
+| 16 random characters, letters and digits | 62 | 95 bits |
+| 16 random characters, all printable ASCII | 94 | 105 bits |
+| 20 random characters, all printable ASCII | 94 | 131 bits |
+
+Two lessons stand out. First, length beats variety: going from 12 to 16 letters and digits adds 24 bits, while switching a 12-character password from letters and digits to full ASCII adds only about 7. Second, the formula only holds when characters are random. A human-chosen 16-character password, such as a favourite phrase with a few substitutions, has far less entropy than the formula suggests because attackers guess patterns, not every combination.
+
+## Online and Offline Attacks
+
+How much entropy is enough depends on how a password is attacked. An online attack tries guesses against a login form, and sites can slow it with rate limits and lockouts. An offline attack happens after a breach: the attacker holds the stored hashes and can guess as fast as their hardware allows, with no lockout. How slow the hash is matters a lot, which is why developers should store passwords with a slow, salted algorithm such as bcrypt rather than a fast hash. You can see the cost factor in action in the [Bcrypt Generator](/bcrypt-generator).
+
+Because you cannot know how well a site stores its hashes, plan for the worst case: a long random password gives you a margin that does not depend on the site's quality. Uniqueness covers the other risk. If a site is breached and your password is reused, attackers try it on your other accounts, which is called credential stuffing.
+
+## Passphrases: Strong and Memorable
+
+A passphrase is several words strung together. If the words are chosen at random from a list, the entropy is easy to compute: each word from a list of 7,776 words (the size used by the common dice-based method) adds log2(7776), about 12.9 bits.
+
+| Words | Approx. entropy |
+|---|---|
+| 4 | 52 bits |
+| 5 | 65 bits |
+| 6 | 78 bits |
+| 7 | 91 bits |
+
+So a 6-word random passphrase is comparable to a 12-character letters-and-digits password in strength, but much easier to type and remember. That makes passphrases a good fit for the few secrets you cannot store, like your password manager master password or a disk encryption passphrase.
+
+The word "random" is doing all the work. Words picked by dice or by software are strong. A phrase you invent, a song lyric, a quote or a sentence about your life is not, because attackers use dictionaries of phrases and common word combinations.
+
+## Random Password or Passphrase?
+
+- Use a **random character password** wherever a password manager fills it in. It packs the most entropy into the fewest characters and you never type it.
+- Use a **random-word passphrase** for secrets you must remember or type on a device without your manager.
+- Never use a memorable pattern for either.
+
+## A Practical Setup
+
+1. Install a reputable password manager and protect it with a long random passphrase and two-factor authentication.
+2. For each account, generate a unique password of 16 or more characters. The [Password Generator](/password-generator) runs in your browser with the Web Crypto API, so the password is never sent or stored by the page; copy it straight into your manager.
+3. If a site caps the length or rejects symbols, switch off those character types and use the maximum length allowed.
+4. Check an existing password with the [Password Strength Analyzer](/password-strength-analyzer) to see its entropy and estimated crack time, then replace anything weak or reused.
+5. Turn on two-factor authentication wherever it is offered, preferably with an authenticator app or a hardware key.
+6. Change a password when there is a reason: a breach notice, a shared device, or a lost phone. Not on a calendar.
+
+## Common Mistakes
+
+- **Reusing a password** across sites, even a strong one.
+- **Short but complex** passwords. Eight characters with symbols is weaker than sixteen plain random characters.
+- **Predictable substitutions** such as \`a\` to \`@\` or \`o\` to \`0\`. Cracking tools try them first.
+- **Personal details** like names, birthdays and pet names, which are easy to find.
+- **Sending passwords** in chat or email instead of using a manager's sharing feature.
+
+## Key Takeaways
+
+- Use 12 to 16 random characters at minimum, and 20 or more for important accounts.
+- Entropy equals length times log2 of the pool size, and it only counts when characters are random.
+- Length matters more than character variety; unique matters as much as long.
+- A passphrase of 5 to 6 random words is strong and memorable.
+- Let a password manager remember everything except one strong master passphrase, and add two-factor authentication.`,
+  },
 ]
 
 export function getPostBySlug(slug: string): BlogPost | undefined {

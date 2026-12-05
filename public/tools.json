@@ -1072,26 +1072,28 @@
       "name": "Password Generator",
       "category": "generate-tools",
       "url": "https://www.toolbox4devs.com/password-generator",
-      "description": "Generate strong, random passwords with customizable length and character sets.",
+      "description": "Generate strong random passwords with custom length, symbols and character types, using the Web Crypto API in your browser. Free, nothing sent or stored.",
       "complexity": "moderate",
       "keywords": [
-        "password",
-        "generate",
-        "random",
-        "secure",
-        "generator"
+        "password generator",
+        "random password generator",
+        "strong password generator",
+        "secure password generator",
+        "generate password",
+        "password maker"
       ],
       "features": [
-        "Cryptographically secure using crypto.getRandomValues — not Math.random",
-        "Customizable length from 4 to 64 characters",
-        "Toggle uppercase, lowercase, numbers, and symbols independently",
-        "Exclude ambiguous characters like 0, O, l, 1 to avoid confusion",
-        "Strength meter with entropy in bits and a rough crack-time estimate",
+        "Random values from crypto.getRandomValues, not Math.random",
+        "Length from 4 to 64 characters, with presets",
+        "Switch uppercase, lowercase, numbers and symbols on or off independently",
+        "Optionally exclude look-alike characters such as I, l, 1, O and 0",
         "Passphrase mode: 3 to 10 random words from a built-in list, with separator, capitalize and number options",
+        "Strength meter with entropy in bits and a rough crack-time estimate",
+        "Show or hide the result, with letters, digits and symbols colour-coded",
         "Batch of up to 100 passwords with per-row copy, Copy all and Download .txt",
-        "Show or hide the result, with letters, digits and symbols colour-coded"
+        "Runs locally: generated passwords are never transmitted or stored"
       ],
-      "tip": "A 16+ character password with all character types enabled has over 80 bits of entropy — effectively impossible to brute force with any current hardware."
+      "tip": "Pick the longest length the site allows and let a password manager remember it. Each extra random character multiplies the number of possibilities an attacker must search."
     },
     {
       "slug": "lorem-ipsum-generator",

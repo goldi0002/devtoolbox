@@ -11,6 +11,14 @@ export const BCRYPT_GENERATOR_META: ToolMeta = {
   status: 'stable',
   toolComponent: lazy(() => import('../../components/tools/BcryptGenerator')),
   guide: {
+    sections: [
+      {
+        heading: 'Where do the passwords come from?',
+        paragraphs: [
+          'Bcrypt protects stored passwords, but the password itself still has to be strong. Generate a long random one with the [Password Generator](/password-generator) and check it with the [Password Strength Analyzer](/password-strength-analyzer).',
+        ],
+      },
+    ],
     "steps": [
       {
         "name": "Set the cost factor",

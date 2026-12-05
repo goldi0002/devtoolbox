@@ -34,6 +34,8 @@ export interface ToolSEO {
     extraKeywords?: string[]
     /** Alias for extraKeywords */
     keywords?: string[]
+    /** schema.org applicationCategory for the WebApplication JSON-LD (default: DeveloperApplication) */
+    applicationCategory?: string
 }
 
 export interface ToolAbout {
@@ -69,7 +71,17 @@ export interface ToolGuideExample {
  * steps and most of the generic FAQs on the tool page, so each page carries
  * text that is true only of that tool.
  */
+export interface ToolGuideSection {
+    /** Rendered as an h2; question-style headings match how people search. */
+    heading: string
+    /** Inline markdown only (links, bold, code). Internal links must start with "/". */
+    paragraphs: string[]
+    table?: { head: string[]; rows: string[][] }
+}
+
 export interface ToolGuide {
+    /** Optional long-form sections rendered below the About block. */
+    sections?: ToolGuideSection[]
     steps?: ToolGuideStep[]
     faqs?: ToolGuideFaq[]
     example?: ToolGuideExample
