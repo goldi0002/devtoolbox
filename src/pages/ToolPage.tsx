@@ -12,6 +12,7 @@ import { useToolPreferences } from '../hooks/useToolPreferences'
 import { ShieldCheck, Zap, Lock, HelpCircle, CheckCircle2, ArrowRight, Star } from 'lucide-react'
 import { toolbarButton, toolbarButtonActive } from '../components/shell/toolbarStyles'
 import { dedupeKeywords } from '../utils/dedupeKeywords'
+import { parseInlineMarkdown } from '../lib/markdown'
 
 const ToolFallback = lazy(() => import('../components/ui/tools/ToolFallback'))
 const ToolComingSoon = lazy(() => import('../components/ui/tools/ToolComingSoon'))
@@ -151,6 +152,7 @@ export default function ToolPage() {
         features={meta.about?.features || []}
         steps={steps}
         toolName={meta.name}
+        applicationCategory={meta.seo?.applicationCategory}
       />
 
       {/* ── Toolbar content (pin); the breadcrumb shows the tool's name ───── */}
@@ -349,6 +351,48 @@ export default function ToolPage() {
           </div>
         </section>
       )}
+
+      {/* ── Long-form guide sections (optional, per tool) ───────────────── */}
+      {meta.guide?.sections?.map((section, si) => (
+        <section key={section.heading} aria-labelledby={`guide-section-${si}`} className="mt-14 pt-10 border-t border-border/70">
+          <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
+            <h2 id={`guide-section-${si}`} className="font-display text-xl text-bright leading-tight">
+              {section.heading}
+            </h2>
+            <div className="max-w-2xl space-y-3">
+              {section.paragraphs.map((text, pi) => (
+                <p
+                  key={pi}
+                  className="text-sm font-sans text-dim leading-relaxed [&_a]:text-accent [&_a]:underline [&_code]:font-mono [&_code]:text-xs"
+                  dangerouslySetInnerHTML={{ __html: parseInlineMarkdown(text) }}
+                />
+              ))}
+              {section.table && (
+                <div className="overflow-x-auto rounded-xl bg-surface shadow-soft">
+                  <table className="w-full text-left text-xs font-sans text-dim">
+                    <thead>
+                      <tr>
+                        {section.table.head.map(h => (
+                          <th key={h} scope="col" className="px-4 py-2.5 font-semibold text-bright">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row, ri) => (
+                        <tr key={ri} className="border-t border-border/70">
+                          {row.map((cell, ci) => (
+                            <td key={ci} className="px-4 py-2.5">{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      ))}
 
       {/* ── Privacy & Security Comparison Box ───────────────────────────── */}
       <section className="mt-14 pt-10 border-t border-border/70">

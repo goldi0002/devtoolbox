@@ -42,6 +42,8 @@ export interface SEOProps {
   authorName?: string
   itemList?: SEOListItem[]
   aggregateRating?: AggregateRatingInput
+  /** schema.org applicationCategory for software pages (default DeveloperApplication) */
+  applicationCategory?: string
 }
 
 export interface BuiltSEOConfig {
@@ -170,6 +172,7 @@ export function buildSEOConfig({
   authorName,
   itemList = [],
   aggregateRating,
+  applicationCategory,
 }: SEOProps = {}): BuiltSEOConfig {
   const fullTitle = title
     ? title.toLowerCase().includes(WEB_INFO.SITE_NAME.toLowerCase()) || title.length > 40
@@ -313,7 +316,7 @@ export function buildSEOConfig({
         description: desc,
         image: ogImage,
         screenshot: ogImage,
-        applicationCategory: 'DeveloperApplication',
+        applicationCategory: applicationCategory || 'DeveloperApplication',
         operatingSystem: 'All (Web Browser, Chrome, Firefox, Safari, Edge)',
         browserRequirements: 'Requires JavaScript enabled',
         isAccessibleForFree: true,

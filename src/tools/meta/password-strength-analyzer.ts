@@ -41,6 +41,14 @@ export const PASSWORD_STRENGTH_ANALYZER_META: ToolMeta = {
     tip: 'Length beats clever substitutions: a 16+ character passphrase with mixed character types reaches 80+ bits of entropy and takes centuries for even fast GPU brute-force attacks.',
   },
   guide: {
+    sections: [
+      {
+        heading: 'Need a stronger password?',
+        paragraphs: [
+          'If a result is weak, create a replacement with the [Password Generator](/password-generator), then read [How Long Should a Password Be?](/blog/how-long-should-a-password-be) for the length and entropy guidance behind the ratings.',
+        ],
+      },
+    ],
     "steps": [
       {
         "name": "Enter or pick a password",
