@@ -26,14 +26,17 @@ export const CIDR_CALCULATOR_META: ToolMeta = {
     features: [
       'Instant calculations for /0 through /32 CIDR prefixes',
       'Usable host counts and IP range boundaries',
-      'Binary representation for IP addresses and subnet masks',
+      'Binary view of the address and mask with network bits highlighted',
+      'Prefix slider and common-prefix chips (/8 to /32)',
+      'Subnet splitter that divides a block into equal smaller subnets',
+      'Copy buttons for every value and for the whole result set',
       'RFC 1918 Private, Loopback, Link-Local, and Multicast classification'
     ],
     notes: [
       '/31 subnets are treated as point-to-point links with 2 usable host addresses (RFC 3021)',
       '/32 represents a single host route'
     ],
-    tip: 'Click any of the quick presets to test standard subnet sizes such as /24, /16, or /12.'
+    tip: 'Drag the prefix slider or click a prefix chip to resize the block while keeping the address, then use Split into to carve it into smaller subnets.'
   },
   guide: {
     "steps": [
@@ -51,7 +54,11 @@ export const CIDR_CALCULATOR_META: ToolMeta = {
       },
       {
         "name": "Compare the masks",
-        "text": "Compare Subnet Mask and Wildcard Mask, then open the Binary Bit Breakdown to see each bit."
+        "text": "Compare Subnet Mask and Wildcard Mask, then check the Binary view, where network bits are highlighted."
+      },
+      {
+        "name": "Split the block",
+        "text": "Choose a longer prefix in Split into to list the equal subnets, up to the first 64 shown."
       }
     ],
     "faqs": [

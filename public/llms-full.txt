@@ -268,8 +268,8 @@ Total Tools: 103
 - Description: Calculate IPv4 CIDR blocks, usable host IP ranges, subnet masks, wildcard masks, and binary network breakdowns.
 - Summary: The CIDR & Subnet Calculator parses any IPv4 address and CIDR prefix length (e.g. 192.168.1.0/24 or 10.0.0.0/16) to compute complete network boundaries, broadcast addresses, usable host ranges, and binary bit masks.
 - Use Cases: Configuring VPC subnets in AWS, GCP, or Azure cloud environments; Designing on-premise local area networks and VLAN boundaries; Determining available host IP ranges and broadcast targets; Troubleshooting IP routing and netmask mismatches
-- Features: Instant calculations for /0 through /32 CIDR prefixes; Usable host counts and IP range boundaries; Binary representation for IP addresses and subnet masks; RFC 1918 Private, Loopback, Link-Local, and Multicast classification
-- Tip: Click any of the quick presets to test standard subnet sizes such as /24, /16, or /12.
+- Features: Instant calculations for /0 through /32 CIDR prefixes; Usable host counts and IP range boundaries; Binary view of the address and mask with network bits highlighted; Prefix slider and common-prefix chips (/8 to /32); Subnet splitter that divides a block into equal smaller subnets; Copy buttons for every value and for the whole result set; RFC 1918 Private, Loopback, Link-Local, and Multicast classification
+- Tip: Drag the prefix slider or click a prefix chip to resize the block while keeping the address, then use Split into to carve it into smaller subnets.
 
 ### 28. String Escape & Unescape
 - URL: https://www.toolbox4devs.com/string-escaper
