@@ -432,9 +432,9 @@ Total Tools: 103
 - Category: Text (text-tools)
 - Complexity: Simple
 - Description: Convert text between uppercase, lowercase, camelCase, snake_case, kebab-case and more.
-- Summary: Case Converter transforms plain text, slugs, and variable names into common formats used across apps and codebases. Switch between uppercase, lowercase, title case, sentence case, camelCase, PascalCase, snake_case, and kebab-case instantly in the browser.
+- Summary: Case Converter transforms plain text, slugs, and variable names into common formats used across apps and codebases. Switch between uppercase, lowercase, title case, sentence case, camelCase, PascalCase, snake_case, CONSTANT_CASE, kebab-case, dot.case, and path/case instantly in the browser, and see your text in every case at once.
 - Use Cases: Converting API field names into camelCase or snake_case; Turning headings into URL-friendly kebab-case slugs; Cleaning up copy for titles, labels, and sentence case; Refactoring variable names between frontend and backend naming styles
-- Features: Eight built-in case modes for writing, URLs, and code; Works with phrases, existing camelCase text, slugs, and underscored names; Live conversion as you type with one-click copy; Character and word counts for quick editing feedback
+- Features: Eleven case modes for writing, URLs, and code, with every conversion shown side by side; Works with phrases, existing camelCase text, slugs, and underscored names; Live conversion as you type with one-click copy for each result, line by line for multi-line input; Character, word and line counts for quick editing feedback
 - Tip: Paste an existing variable like userProfileURL or api_response_name — the converter will split common casing and separator patterns automatically.
 
 ### 45. Slug Generator

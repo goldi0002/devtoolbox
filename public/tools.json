@@ -1156,10 +1156,10 @@
         "text case formatter"
       ],
       "features": [
-        "Eight built-in case modes for writing, URLs, and code",
+        "Eleven case modes for writing, URLs, and code, with every conversion shown side by side",
         "Works with phrases, existing camelCase text, slugs, and underscored names",
-        "Live conversion as you type with one-click copy",
-        "Character and word counts for quick editing feedback"
+        "Live conversion as you type with one-click copy for each result, line by line for multi-line input",
+        "Character, word and line counts for quick editing feedback"
       ],
       "tip": "Paste an existing variable like userProfileURL or api_response_name — the converter will split common casing and separator patterns automatically."
     },
