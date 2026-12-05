@@ -45,7 +45,7 @@ export const toolboxTheme = EditorView.theme({
   '.cm-gutters': {
     backgroundColor: 'var(--color-bg)',
     borderRight:     '1px solid var(--color-border)',
-    color:           'var(--color-muted)',
+    color:           'var(--color-subtle)',
     padding:         '0 6px 0 8px',
     minWidth:        '40px',
   },
@@ -93,7 +93,7 @@ export const toolboxTheme = EditorView.theme({
 
   // ── Placeholder ─────────────────────────────────────────────────────
   '.cm-placeholder': {
-    color:      'var(--color-muted)',
+    color:      'var(--color-subtle)',
     fontFamily: '"JetBrains Mono", monospace',
   },
 

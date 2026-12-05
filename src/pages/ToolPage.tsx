@@ -328,7 +328,7 @@ export default function ToolPage() {
                   </div>
                   {meta.about.notes.map((note, i) => (
                     <div key={i} className="flex gap-3 px-4 py-3">
-                      <span className="text-[10px] font-mono text-muted flex-shrink-0 mt-px tabular-nums">
+                      <span className="text-[10px] font-mono text-subtle flex-shrink-0 mt-px tabular-nums">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <p className="text-xs font-sans text-subtle leading-relaxed">{note}</p>

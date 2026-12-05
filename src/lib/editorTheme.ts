@@ -11,7 +11,7 @@ const chrome = EditorView.theme({
   '.cm-content': { caretColor: 'rgb(var(--color-accent-rgb))', padding: '10px 0' },
   '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'rgb(var(--color-accent-rgb))' },
   '&.cm-focused': { outline: 'none' },
-  '.cm-gutters': { backgroundColor: 'transparent', color: 'rgb(var(--color-muted-rgb))', border: 'none' },
+  '.cm-gutters': { backgroundColor: 'transparent', color: 'rgb(var(--color-subtle-rgb))', border: 'none' },
   '.cm-lineNumbers .cm-gutterElement': { padding: '0 10px 0 14px' },
   '.cm-activeLine, .cm-activeLineGutter': { backgroundColor: 'rgb(var(--color-border-rgb) / 0.35)' },
   '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection': {

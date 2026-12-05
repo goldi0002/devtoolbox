@@ -8,16 +8,16 @@
     --color-border: rgb(var(--color-border-rgb));
     --color-muted-rgb: 209 209 214;
     --color-muted:  rgb(var(--color-muted-rgb));
-    --color-subtle-rgb: 110 110 115;
+    --color-subtle-rgb: 100 100 105;
     --color-subtle: rgb(var(--color-subtle-rgb));
-    --color-dim-rgb: 100 100 105;
+    --color-dim-rgb: 86 86 91;
     --color-dim:    rgb(var(--color-dim-rgb));
     --color-light-rgb: 60 60 67;
     --color-light:  rgb(var(--color-light-rgb));
     --color-bright-rgb: 29 29 31;
     --color-bright: rgb(var(--color-bright-rgb));
 
-    --color-accent-rgb: 0 108 224;
+    --color-accent-rgb: 0 90 190;
     --color-accent: rgb(var(--color-accent-rgb));
     --color-accent-fg-rgb: 255 255 255;
     --color-accent-fg: rgb(var(--color-accent-fg-rgb));

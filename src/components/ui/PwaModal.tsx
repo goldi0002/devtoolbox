@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { HardDrive, Wifi, WifiOff, RefreshCw, Trash2, CheckCircle2, Download, ShieldCheck, X } from 'lucide-react'
 import { usePWA } from '../../hooks/usePWA'
+import { useModalFocus } from '../../hooks/useModalFocus'
 
 interface PwaModalProps {
   isOpen: boolean
@@ -22,6 +23,17 @@ export default function PwaModal({ isOpen, onClose }: PwaModalProps) {
   } = usePWA()
 
   const [clearedSuccess, setClearedSuccess] = useState(false)
+  const panelRef = useRef<HTMLDivElement>(null)
+  useModalFocus(panelRef, isOpen)
+
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, onClose])
 
   if (!isOpen) return null
 
@@ -39,11 +51,18 @@ export default function PwaModal({ isOpen, onClose }: PwaModalProps) {
       <div
         className="fixed inset-0 z-50 bg-bg/80 backdrop-blur-sm animate-fade-in"
         onClick={onClose}
+        aria-hidden="true"
       />
 
       {/* Modal Card */}
       <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-lg mx-auto p-4 animate-scale-in">
-        <div className="rounded-xl border border-border bg-bg shadow-2xl overflow-hidden">
+        <div
+          ref={panelRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pwa-modal-title"
+          className="rounded-xl border border-border bg-bg shadow-2xl overflow-hidden"
+        >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-border px-5 py-4 bg-surface/50">
             <div className="flex items-center gap-2.5">
@@ -51,13 +70,13 @@ export default function PwaModal({ isOpen, onClose }: PwaModalProps) {
                 <HardDrive className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="font-display text-lg tracking-wider text-bright">PWA & Offline Storage</h3>
+                <h2 id="pwa-modal-title" className="font-display text-lg tracking-wider text-bright">PWA & Offline Storage</h2>
                 <p className="text-xs text-subtle font-mono">100% In-Browser Execution & Multi-Tier Caching</p>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-md text-muted hover:text-bright hover:bg-surface transition-colors"
+              className="p-1.5 rounded-md text-subtle hover:text-bright hover:bg-surface transition-colors"
               aria-label="Close dialog"
             >
               <X className="w-4 h-4" />
@@ -73,7 +92,7 @@ export default function PwaModal({ isOpen, onClose }: PwaModalProps) {
                   {isOnline ? <Wifi className="w-4 h-4" /> : <WifiOff className="w-4 h-4" />}
                 </div>
                 <div>
-                  <div className="text-[11px] font-mono text-muted uppercase tracking-wider">Network Status</div>
+                  <div className="text-[11px] font-mono text-subtle uppercase tracking-wider">Network Status</div>
                   <div className={`text-xs font-semibold ${isOnline ? 'text-emerald-400' : 'text-amber-400'}`}>
                     {isOnline ? 'Online (Ready)' : 'Offline (Local Only)'}
                   </div>
@@ -85,7 +104,7 @@ export default function PwaModal({ isOpen, onClose }: PwaModalProps) {
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[11px] font-mono text-muted uppercase tracking-wider">PWA Mode</div>
+                  <div className="text-[11px] font-mono text-subtle uppercase tracking-wider">PWA Mode</div>
                   <div className="text-xs font-semibold text-bright">
                     {isInstalled ? 'Installed App' : 'Browser Session'}
                   </div>
@@ -125,28 +144,28 @@ export default function PwaModal({ isOpen, onClose }: PwaModalProps) {
                   <div className="text-lg font-bold font-mono text-bright">
                     {cacheInfo?.totalEntries ?? 0}
                   </div>
-                  <div className="text-[10px] font-mono text-muted">Cached Files</div>
+                  <div className="text-[10px] font-mono text-subtle">Cached Files</div>
                 </div>
 
                 <div className="p-2 rounded bg-bg border border-border">
                   <div className="text-lg font-bold font-mono text-accent">
                     {cacheInfo?.usageFormatted ?? '0 B'}
                   </div>
-                  <div className="text-[10px] font-mono text-muted">Storage Used</div>
+                  <div className="text-[10px] font-mono text-subtle">Storage Used</div>
                 </div>
 
                 <div className="p-2 rounded bg-bg border border-border">
                   <div className="text-lg font-bold font-mono text-dim">
                     {cacheInfo?.keys.length ?? 0}
                   </div>
-                  <div className="text-[10px] font-mono text-muted">Cache Tiers</div>
+                  <div className="text-[10px] font-mono text-subtle">Cache Tiers</div>
                 </div>
               </div>
 
               {/* Cache Tiers List */}
               {cacheInfo && cacheInfo.keys.length > 0 && (
                 <div className="pt-2 border-t border-border/60">
-                  <div className="text-[11px] font-mono text-muted mb-1.5">Active Service Worker Caches:</div>
+                  <div className="text-[11px] font-mono text-subtle mb-1.5">Active Service Worker Caches:</div>
                   <div className="space-y-1">
                     {cacheInfo.keys.map((k) => (
                       <div key={k} className="flex items-center justify-between text-[11px] font-mono bg-bg/50 px-2.5 py-1 rounded border border-border/40 text-subtle">

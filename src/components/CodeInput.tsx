@@ -217,6 +217,7 @@ export default function CodeInput({
             extensions={[
               ...languageExtensions,
               ...appEditorTheme,
+              EditorView.contentAttributes.of({ 'aria-label': label || 'Code input' }),
               EditorView.updateListener.of(update => {
                 if (update.selectionSet) {
                   const sel = update.state.selection.main

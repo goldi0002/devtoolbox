@@ -223,7 +223,7 @@ export default function RegexTester() {
                             }`}
               >
                 <span className="font-bold">{f.key}</span>
-                <span className={flags.includes(f.key) ? 'opacity-70' : 'opacity-50'}>
+                <span className={flags.includes(f.key) ? 'opacity-80' : 'text-subtle'}>
                   {f.label}
                 </span>
               </button>

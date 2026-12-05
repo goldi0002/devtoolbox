@@ -256,7 +256,7 @@ export default function ToolsIndex() {
               <section key={cat}>
                 <div className="mb-3 flex items-baseline gap-2 px-1">
                   <h2 className="text-[13px] font-semibold text-subtle">{categoryLabels[cat as ToolMeta['category']]}</h2>
-                  <span className="text-xs text-muted tabular-nums">{catTools.length}</span>
+                  <span className="text-xs text-subtle tabular-nums">{catTools.length}</span>
                 </div>
                 <ToolGrid items={catTools} />
               </section>
