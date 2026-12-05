@@ -3,7 +3,7 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
 import { privacySeo } from '../data/pageSeo'
 import { WEB_INFO } from '../utils/webinfo'
-import { tools } from '../tools/registry'
+import { navTools as tools } from '../tools/navIndex'
 import { ShieldCheck, Lock, EyeOff, ServerOff, Terminal, CheckCircle2, ArrowRight } from 'lucide-react'
 
 const AUDIT_STEPS = [

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useParams, useLocation, Link, Navigate } from 'react-router-dom'
 import { getRecipeBySlug, DEV_RECIPES } from '../data/recipes'
-import { tools } from '../tools/registry'
+import { navTools as tools } from '../tools/navIndex'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO, HowToStep } from '../hooks/useSEO'
 import DevFlowStudio from '../components/pipeline/DevFlowStudio'

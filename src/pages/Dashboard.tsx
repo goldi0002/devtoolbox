@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { tools, categoryLabels } from '../tools/registry'
-import type { ToolMeta } from '../tools/tool-meta'
+import { navTools as tools } from '../tools/navIndex'
+import { categoryLabels } from '../tools/categories'
+import type { NavTool, ToolMeta } from '../tools/tool-meta'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
 import { useToolPreferences } from '../hooks/useToolPreferences'
@@ -38,11 +39,11 @@ export default function Dashboard() {
   const { favorites, recentTools, operationsCount, toggleFavorite } = useToolPreferences()
 
   const favoriteTools = useMemo(
-    () => favorites.map(slug => tools.find(t => t.slug === slug)).filter((t): t is ToolMeta => Boolean(t)),
+    () => favorites.map(slug => tools.find(t => t.slug === slug)).filter((t): t is NavTool => Boolean(t)),
     [favorites]
   )
   const recentToolCards = useMemo(
-    () => recentTools.map(slug => tools.find(t => t.slug === slug)).filter((t): t is ToolMeta => Boolean(t)),
+    () => recentTools.map(slug => tools.find(t => t.slug === slug)).filter((t): t is NavTool => Boolean(t)),
     [recentTools]
   )
 

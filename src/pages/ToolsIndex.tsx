@@ -1,7 +1,8 @@
 import { useState, useMemo, useEffect } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import type { ToolMeta } from '../tools/tool-meta'
-import { tools, categoryLabels } from '../tools/registry'
+import type { NavTool, ToolMeta } from '../tools/tool-meta'
+import { navTools as tools } from '../tools/navIndex'
+import { categoryLabels } from '../tools/categories'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
 import { categorySeo, toolsIndexSeo } from '../data/pageSeo'
@@ -84,8 +85,8 @@ export default function ToolsIndex() {
     })
   }, [search, activeCategory])
 
-  const favoriteTools = useMemo(() => favorites.map(slug => tools.find(tool => tool.slug === slug)).filter((tool): tool is ToolMeta => Boolean(tool)), [favorites])
-  const recentToolCards = useMemo(() => recentTools.map(slug => tools.find(tool => tool.slug === slug)).filter((tool): tool is ToolMeta => Boolean(tool)), [recentTools])
+  const favoriteTools = useMemo(() => favorites.map(slug => tools.find(tool => tool.slug === slug)).filter((tool): tool is NavTool => Boolean(tool)), [favorites])
+  const recentToolCards = useMemo(() => recentTools.map(slug => tools.find(tool => tool.slug === slug)).filter((tool): tool is NavTool => Boolean(tool)), [recentTools])
 
   const showingAll = filtered.length === tools.length
 
@@ -254,7 +255,7 @@ export default function ToolsIndex() {
 
 // ─── Grid ────────────────────────────────────────────────────────────────────
 
-function ToolGrid({ items }: { items: ToolMeta[] }) {
+function ToolGrid({ items }: { items: NavTool[] }) {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[2200px]:grid-cols-5">
       {items.map(tool =>
