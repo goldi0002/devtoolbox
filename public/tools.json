@@ -970,7 +970,7 @@
       "name": "UUID Generator",
       "category": "generate-tools",
       "url": "https://www.toolbox4devs.com/uuid",
-      "description": "Generate RFC 4122 v4 UUIDs one at a time or in bulk up to 100.",
+      "description": "Generate v4, v7, nil and max UUIDs one at a time or in bulk up to 1000, format them, and inspect any UUID.",
       "complexity": "simple",
       "keywords": [
         "uuid",
@@ -983,11 +983,12 @@
         "generate"
       ],
       "features": [
-        "Generates RFC 4122 compliant version 4 UUIDs",
-        "Bulk generation — up to 100 UUIDs at once",
+        "Generates version 4 (random), version 7 (time-ordered), nil and max UUIDs",
+        "Bulk generation — up to 1000 UUIDs at once, with a Ctrl+Enter shortcut",
         "Uses crypto.getRandomValues for cryptographic randomness",
-        "Copy individual UUIDs or the entire batch",
-        "Uppercase and lowercase format options"
+        "Copy the first UUID or the whole batch, or download it as a .txt file",
+        "Uppercase, hyphen, brace and quote options, plus comma, space and JSON array output",
+        "Inspect any pasted UUID for version, variant and embedded timestamp (v1, v6, v7)"
       ],
       "tip": "UUID v4 is randomly generated with no embedded timestamp or machine identity — making it safe to use in public-facing systems without leaking any server information."
     },
