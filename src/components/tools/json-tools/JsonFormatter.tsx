@@ -416,7 +416,7 @@ export default function JsonFormatter() {
         </button>
 
         <span
-          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${isValid ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}`}
+          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${isValid ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}`}
         >
           {isProcessing ? 'Working…' : isValid ? `✓ Valid${execTime > 0 ? ` · ${execTime} ms` : ''}` : 'Invalid JSON'}
         </span>
