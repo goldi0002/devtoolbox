@@ -43,7 +43,7 @@ export default function OutputPanel({
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    const ext = language === 'json' ? 'json' : language === 'html' ? 'html' : language === 'xml' ? 'xml' : 'txt'
+    const ext = language === 'json' ? 'json' : language === 'html' ? 'html' : language === 'xml' ? 'xml' : language === 'yaml' ? 'yaml' : 'txt'
     link.download = `output-${Date.now()}.${ext}`
     document.body.appendChild(link)
     link.click()
