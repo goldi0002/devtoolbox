@@ -503,8 +503,8 @@ Total Tools: 103
 - Description: Parse, explain, and calculate execution times for 5-part cron expressions.
 - Summary: The Cron Expression Parser converts crontab syntax into human-readable plain language and predicts the next upcoming execution timestamps.
 - Use Cases: Verifying background job and cron task execution schedules.; Translating complex cron expressions for non-technical team members.; Debugging unexpected trigger timings in scheduled cloud functions or server scripts.
-- Features: Explains minute, hour, day-of-month, month, and day-of-week fields in plain English.; Calculates the next 5 upcoming scheduled execution timestamps.; Includes quick-select presets for common scheduling patterns.
-- Tip: Click any of the preset buttons above to quickly test standard cron formats.
+- Features: Explains minute, hour, day-of-month, month, and day-of-week fields in plain English.; Lists the next 10 runs with weekday, date, time and relative time, in UTC or your local time zone.; Highlights the exact field that is invalid and explains why.; Includes quick-select presets for common scheduling patterns.
+- Tip: Click a preset chip to load a common schedule, then edit it and watch the five field boxes and the next runs update.
 
 ### 52. Query String Parser
 - URL: https://www.toolbox4devs.com/query-string-parser

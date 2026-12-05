@@ -206,7 +206,7 @@ test.describe('data-tools', () => {
     await input.fill('0 9 * * 1');
     await expect(workspace(page)).toContainText('Runs at minute 0, at hour 9');
     // Next runs are all Mondays at 09:00 UTC.
-    await expect(workspace(page).getByText(/^Mon, \d{2} \w{3} \d{4} 09:00:00 GMT$/)).toHaveCount(5);
+    await expect(workspace(page).getByTestId('cron-run').filter({ hasText: /^\d+Mon\d{4}-\d{2}-\d{2}09:00/ })).toHaveCount(10);
   });
 
   test('Cron Parser rejects an out-of-range minute', async ({ page }) => {
