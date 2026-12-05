@@ -22,7 +22,7 @@ export const JSON_TO_CSV_META: ToolMeta = {
       },
       {
         "name": "Set the delimiter and options",
-        "text": "Pick Comma (,), Semicolon (;), Tab (\\t) or Pipe (|). In CSV to JSON mode, Auto-Detect can pick the delimiter. Tick Include Header Row, Quote All Fields, Auto-Parse Numbers or Auto-Parse Booleans as needed."
+        "text": "Pick Comma (,), Semicolon (;), Tab (\\t) or Pipe (|). In CSV to JSON mode, choose Auto-detect to pick the delimiter from the first line. Tick Include header row, Quote all fields, Convert numbers or Convert booleans as needed."
       },
       {
         "name": "Check the preview and export",
@@ -40,7 +40,7 @@ export const JSON_TO_CSV_META: ToolMeta = {
       },
       {
         "question": "Are numbers and booleans kept?",
-        "answer": "With Auto-Parse Numbers and Auto-Parse Booleans on, CSV values such as 34 or true become a number or boolean in the JSON."
+        "answer": "With Convert numbers and Convert booleans on, CSV values such as 34 or true become a number or boolean in the JSON."
       },
       {
         "question": "Is my data uploaded?",
