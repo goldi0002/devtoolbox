@@ -1,3 +1,5 @@
+import { contrastRatio } from './contrast'
+
 /** Gradient kinds the generator can build. */
 export type GradientType = 'linear' | 'radial' | 'conic'
 
@@ -200,6 +202,116 @@ export function createStopBetween(stops: ColorStop[]): ColorStop {
     color: mixHexColors(from.color, to.color),
     position: (from.position + to.position) / 2,
   }
+}
+
+/** Quick angle presets shown as chips next to the angle control. */
+export const QUICK_ANGLES = [0, 45, 90, 135, 180, 270] as const
+
+const DIRECTION_KEYWORDS: Record<number, string> = {
+  0: 'to top',
+  45: 'to top right',
+  90: 'to right',
+  135: 'to bottom right',
+  180: 'to bottom',
+  225: 'to bottom left',
+  270: 'to left',
+  315: 'to top left',
+  360: 'to top',
+}
+
+/** The CSS direction keyword for a linear angle (for example 90 is "to right"), or null when it has none. */
+export function directionKeyword(angle: number): string | null {
+  return DIRECTION_KEYWORDS[Math.round(clampAngle(angle) * 100) / 100] ?? null
+}
+
+/**
+ * Tailwind arbitrary-value class for a gradient value: spaces become underscores
+ * and the space after each comma is dropped, as Tailwind requires.
+ */
+export function buildTailwindClass(value: string | null): string | null {
+  if (value === null) return null
+  return `bg-[${value.replace(/,\s+/g, ',').replace(/\s+/g, '_')}]`
+}
+
+/** The gradient as a CSS custom property plus the declaration that uses it. */
+export function buildCssVariable(value: string | null): string | null {
+  if (value === null) return null
+  return `--gradient: ${value};\nbackground: var(--gradient);`
+}
+
+/** Mirrors the stop positions (p becomes 100 - p) so the gradient runs the other way. */
+export function reverseStops<T extends ColorStop>(stops: T[]): T[] {
+  return sortStops(stops.map(stop => ({ ...stop, position: 100 - clampPercent(stop.position) })))
+}
+
+/** Spaces the stops evenly from 0% to 100% in their current position order. */
+export function distributeStops<T extends ColorStop>(stops: T[]): T[] {
+  const sorted = sortStops(stops)
+  if (sorted.length < 2) return sorted.map(stop => ({ ...stop, position: 0 }))
+  const last = sorted.length - 1
+  return sorted.map((stop, i) => ({ ...stop, position: Math.round((i / last) * 10000) / 100 }))
+}
+
+/** Moves a stop position by `delta` percentage points, kept within 0–100 and rounded to two decimals. */
+export function nudgePosition(position: number, delta: number): number {
+  return Math.round(clampPercent(clampPercent(position) + delta) * 100) / 100
+}
+
+function clampUnit(value: number): number {
+  if (!Number.isFinite(value)) return 0
+  return Math.min(0.999999, Math.max(0, value))
+}
+
+/** Turns a random number in [0, 1) into a saturated #rrggbb color. Pure: the caller supplies the randomness. */
+export function colorFromRandom(r: number): string {
+  const hue = Math.floor(clampUnit(r) * 360)
+  const s = 0.75
+  const l = 0.55
+  const a = s * Math.min(l, 1 - l)
+  const channel = (n: number) => {
+    const k = (n + hue / 30) % 12
+    const v = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))
+    return Math.round(v * 255).toString(16).padStart(2, '0')
+  }
+  return `#${channel(0)}${channel(8)}${channel(4)}`
+}
+
+/** Replaces every stop color with a random one, keeping positions. `random` returns numbers in [0, 1). */
+export function randomizeStopColors<T extends ColorStop>(stops: T[], random: () => number): T[] {
+  return stops.map(stop => ({ ...stop, color: colorFromRandom(random()) }))
+}
+
+function hexToRgb(hex: string): [number, number, number] {
+  return [1, 3, 5].map(start => parseInt(hex.slice(start, start + 2), 16)) as [number, number, number]
+}
+
+export interface GradientTextContrast {
+  /** Lowest contrast ratio of white text over any sampled point of the gradient. */
+  white: number
+  /** Lowest contrast ratio of black text over any sampled point of the gradient. */
+  black: number
+}
+
+/**
+ * Worst-case WCAG contrast of white and of black text over the gradient, sampled along the
+ * stops (eight steps per segment, blended in sRGB). Returns null with fewer than two valid stops.
+ */
+export function gradientTextContrast(stops: ColorStop[]): GradientTextContrast | null {
+  const usable = usableStops(stops)
+  if (usable.length < MIN_STOPS) return null
+  let white = Infinity
+  let black = Infinity
+  for (let i = 0; i < usable.length - 1; i += 1) {
+    const from = hexToRgb(usable[i].color)
+    const to = hexToRgb(usable[i + 1].color)
+    for (let step = 0; step <= 8; step += 1) {
+      const t = step / 8
+      const rgb = [0, 1, 2].map(c => from[c] + (to[c] - from[c]) * t) as [number, number, number]
+      white = Math.min(white, contrastRatio(rgb, [255, 255, 255]))
+      black = Math.min(black, contrastRatio(rgb, [0, 0, 0]))
+    }
+  }
+  return { white, black }
 }
 
 export const GRADIENT_PRESETS: GradientPreset[] = [

@@ -631,8 +631,8 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
   });
 
   test('CSS Gradient Generator switches types, edits stops and keeps two valid stops', async ({ page }) => {
-    const typeSelect = page.getByLabel('Gradient type', { exact: true });
-    await gotoHydrated(page, '/css-gradient-generator', typeSelect);
+    const typeGroup = page.getByRole('radiogroup', { name: 'Gradient type', exact: true });
+    await gotoHydrated(page, '/css-gradient-generator', typeGroup.getByRole('radio', { name: 'Linear', exact: true }));
 
     const output = page.getByTestId('gradient-css-output');
     await expect(output).toHaveText('background: linear-gradient(90deg, #6366f1 0%, #ec4899 100%);');
@@ -645,12 +645,12 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
     await page.keyboard.press('ArrowLeft');
     await expect(output).toContainText('linear-gradient(359deg,');
 
-    await typeSelect.selectOption('radial');
-    await page.getByLabel('Shape', { exact: true }).selectOption('ellipse');
+    await typeGroup.getByRole('radio', { name: 'Radial', exact: true }).click();
+    await page.getByRole('radiogroup', { name: 'Shape', exact: true }).getByRole('radio', { name: 'Ellipse', exact: true }).click();
     await page.getByLabel('Center X (%)', { exact: true }).fill('30');
     await expect(output).toContainText('radial-gradient(ellipse at 30% 50%,');
 
-    await typeSelect.selectOption('conic');
+    await typeGroup.getByRole('radio', { name: 'Conic', exact: true }).click();
     await expect(page.getByLabel('Angle (degrees)', { exact: true })).toBeVisible();
     await expect(output).toContainText('conic-gradient(from 359deg at 30% 50%,');
 
