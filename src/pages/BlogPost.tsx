@@ -22,6 +22,7 @@ import {
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
 import { getPostBySlug, getSortedPosts, type BlogPost } from '../data/blog'
+import { blogPostSeo } from '../data/pageSeo'
 import { getToolBySlug } from '../tools/registry'
 import {
   slugifyHeading,
@@ -599,8 +600,8 @@ export default function BlogPost() {
       <ReadingProgress />
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 animate-fade-in">
         <SEO
-          title={`${post.title} — ToolBox4Devs`}
-          description={post.excerpt}
+          title={blogPostSeo(post).title}
+          description={blogPostSeo(post).description}
           slug={`blog/${post.slug}`}
           keywords={post.tags}
           type="article"

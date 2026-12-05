@@ -18,6 +18,7 @@ import {
 import { useState, useCallback, useMemo } from 'react'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
+import { BLOG_INDEX_SEO } from '../data/pageSeo'
 import { getSortedPosts, type BlogPost } from '../data/blog'
 import { tools } from '../tools/registry'
 
@@ -339,8 +340,8 @@ export default function BlogIndex() {
   return (
     <main className="max-w-6xl 2xl:max-w-[1600px] min-[2200px]:max-w-[2000px] mx-auto px-4 sm:px-6 py-12 sm:py-20 animate-fade-in">
       <SEO
-        title="Developer Blog & Engineering Guides — ToolBox4Devs"
-        description="In-depth technical guides on client-side security, JWT verification, 1GB+ stream processing, regex optimization, and offline PWA developer tooling."
+        title={BLOG_INDEX_SEO.title}
+        description={BLOG_INDEX_SEO.description}
         slug="blog"
         keywords={[
           'developer blog',

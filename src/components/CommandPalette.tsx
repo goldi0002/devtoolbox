@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { categoryLabels, tools } from '../tools/registry'
+import { navTools as tools } from '../tools/navIndex'
+import { categoryLabels } from '../tools/categories'
 import { useToolPreferences } from '../hooks/useToolPreferences'
 import { useModalFocus } from '../hooks/useModalFocus'
 import { generateUlids, generateUuidV7s } from '../utils/sortableId'

@@ -1,4 +1,5 @@
 import { ToolMeta } from "./tool-meta"
+import { categoryLabels } from './categories'
 import { JSON_FORMATTER_META } from "./meta/json-formatter"
 import { JSON_DIFF_META } from "./meta/json-diff"
 import { JSON_FLATTEN_META } from "./meta/json-flatten"
@@ -209,17 +210,7 @@ export const tools: ToolMeta[] = [
   TOTP_AUTHENTICATOR_META,
 ]
 
-export const categoryLabels: Record<ToolMeta['category'], string> = {
-  'json-tools': 'JSON',
-  'encode-tools': 'Encode / Decode',
-  'text-tools': 'Text',
-  'generate-tools': 'Generators',
-  'auth-tools': 'Authentication',
-  'web-tools': 'Web',
-  'data-tools': 'Data',
-  'crypto-tools': 'Crypto',
-  'analyze-tools': 'Analyze',
-}
+export { categoryLabels }
 
 // Returns true if the tool is available for use (status is stable or beta, or no status set)
 export function isAvailable(tool: ToolMeta): boolean {

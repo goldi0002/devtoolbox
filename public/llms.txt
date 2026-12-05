@@ -12,7 +12,7 @@
 ## Tools Directory
 
 ### JSON Tools
-- [JSON Formatter & Validator](https://www.toolbox4devs.com/json-formatter): Format, validate, query, filter, repair, and inspect JSON in real time with non-blocking Web Worker performance. 100% client-side.
+- [JSON Formatter & Validator](https://www.toolbox4devs.com/json-formatter): Format, validate, query, filter, repair, and inspect JSON in real time, with line and column errors and warnings for duplicate keys and unsafe numbers. 100% client-side.
 - [JSON → Model](https://www.toolbox4devs.com/json-model): Convert JSON to C# classes or TypeScript interfaces with proper types.
 - [JSON to Zod Schema Generator](https://www.toolbox4devs.com/json-to-zod): Convert JSON payloads into strongly-typed Zod schemas and TypeScript types.
 - [JSON Schema Generator & Validator](https://www.toolbox4devs.com/json-schema-generator): Convert JSON payloads into Draft-07, Draft 2020-12, or OpenAPI JSON Schemas with live validation.
@@ -136,9 +136,9 @@
 - [Developer Workflow Recipes Hub](https://www.toolbox4devs.com/recipes): Multi-step preconfigured pipelines chaining formatters, encoders, token decoders, and filters client-side.
 - [Webhook Payload Inspector](https://www.toolbox4devs.com/recipes/webhook-payload-inspector): Extract, decode base64 bodies, and prettify webhook payloads from Stripe, GitHub, or Shopify entirely in browser memory.
 - [JWT Auth Token Inspector](https://www.toolbox4devs.com/recipes/jwt-auth-verifier): Extract claims from Bearer authentication tokens, validate expiration timestamps, and generate SHA-256 fingerprints in local browser memory.
-- [Base64 JSON Unpacker](https://www.toolbox4devs.com/recipes/base64-json-unpacker): Decode base64 and url-safe base64 strings directly into clean, syntax-highlighted, formatted JSON in a single step.
-- [Log Cleaner & Deduplicator](https://www.toolbox4devs.com/recipes/server-log-cleaner): Extract error lines, deduplicate stack trace signatures, and clean messy server log files in browser memory.
-- [SQL Identifier Sanitizer](https://www.toolbox4devs.com/recipes/sql-identifier-sanitizer): Batch transform frontend camelCase models and JSON keys into Postgres and MySQL compliant snake_case identifiers.
+- [Base64 JSON Unpacker](https://www.toolbox4devs.com/recipes/base64-json-unpacker): Decode base64 and url-safe base64 strings directly into clean, syntax-highlighted, formatted JSON in a single step, entirely in your browser.
+- [Log Cleaner & Deduplicator](https://www.toolbox4devs.com/recipes/server-log-cleaner): Extract error lines, deduplicate stack trace signatures, and clean messy server log files with regex filters, entirely in browser memory.
+- [SQL Identifier Sanitizer](https://www.toolbox4devs.com/recipes/sql-identifier-sanitizer): Batch transform frontend camelCase models and JSON keys into Postgres and MySQL compliant snake_case identifiers, privately in your browser.
 - [YAML Config Flattener](https://www.toolbox4devs.com/recipes/yaml-config-extractor): Parse nested Kubernetes, GitHub Actions, or Docker YAML configurations into flattened dot-notation JSON keys entirely in browser memory.
 
 ## Programmatic API / Agent Catalog

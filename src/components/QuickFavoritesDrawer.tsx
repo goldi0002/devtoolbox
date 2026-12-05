@@ -1,8 +1,8 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Star, Clock, X, Trash2, ArrowUpRight, Search, Sparkles } from 'lucide-react'
-import { tools } from '../tools/registry'
-import type { ToolMeta } from '../tools/tool-meta'
+import { navTools as tools } from '../tools/navIndex'
+import type { NavTool } from '../tools/tool-meta'
 import { useToolPreferences } from '../hooks/useToolPreferences'
 import { useModalFocus } from '../hooks/useModalFocus'
 import ToolIcon from './ui/ToolIcon'
@@ -12,7 +12,7 @@ interface QuickFavoritesDrawerProps {
   onClose: () => void
 }
 
-function filterTools(list: ToolMeta[], search: string): ToolMeta[] {
+function filterTools(list: NavTool[], search: string): NavTool[] {
   if (!search.trim()) return list
   const q = search.toLowerCase()
   return list.filter(t =>
@@ -54,13 +54,13 @@ export default function QuickFavoritesDrawer({ isOpen, onClose }: QuickFavorites
   const favoriteToolMetas = useMemo(() => {
     return favorites
       .map(slug => tools.find(t => t.slug === slug))
-      .filter((t): t is ToolMeta => Boolean(t))
+      .filter((t): t is NavTool => Boolean(t))
   }, [favorites])
 
   const recentToolMetas = useMemo(() => {
     return recentTools
       .map(slug => tools.find(t => t.slug === slug))
-      .filter((t): t is ToolMeta => Boolean(t))
+      .filter((t): t is NavTool => Boolean(t))
   }, [recentTools])
 
   const filteredFavorites = useMemo(
