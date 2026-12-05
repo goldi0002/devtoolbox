@@ -8,7 +8,11 @@ export interface BlogToolCallout {
 export interface BlogPost {
   slug: string
   title: string
+  /** Shorter title for <title>/og:title when the headline is too long (the " — ToolBox4Devs" suffix is added). */
+  seoTitle?: string
   excerpt: string
+  /** Meta description (120-160 chars) when the excerpt does not fit. */
+  seoDescription?: string
   date: string // ISO date (YYYY-MM-DD)
   readingTime: string
   tags: string[]
@@ -26,6 +30,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'mastering-large-csv-txt-streams',
     title: 'Handling 1GB+ Massive CSV and Data Files in Browser Memory Without UI Freezing',
+    seoTitle: 'Open 1GB+ CSV Files in the Browser Without Freezing',
+    seoDescription:
+      'How Web Streams, byte-offset indexing, and slice pagination let a browser inspect 1GB+ CSV files with 100+ columns without freezing the UI.',
     excerpt:
       'Explore how modern Web Streams, chunked byte indexing, and dynamic slice pagination allow browsers to inspect 1GB+ files and 100+ columns with zero memory freezing.',
     date: '2026-08-24',
@@ -114,6 +121,7 @@ To solve this, we employ:
   {
     slug: 'why-client-side-tools-matter',
     title: 'Why Client-Side Developer Tools Matter: Security, Privacy & Speed in 2026',
+    seoTitle: 'Why Client-Side Developer Tools Matter',
     excerpt:
       'Your JWTs, API keys, and code snippets should never leave your machine. Here is why browser-only tooling is the future of developer utilities.',
     date: '2026-08-18',
@@ -191,6 +199,8 @@ In 2026, modern browser APIs (Web Crypto API, Web Streams, Web Workers, IndexedD
   {
     slug: 'jwt-decoder-guide',
     title: 'A Practical Guide to Decoding and Verifying JWTs Safely',
+    seoDescription:
+      'JWTs carry identity claims in plain sight. Learn to inspect the header, payload, and signature without pasting a token into a third-party server.',
     excerpt:
       'JSON Web Tokens carry identity claims in plain sight. Learn how to inspect header, payload, and signature — without ever pasting a token into a third-party server.',
     date: '2026-08-10',
@@ -290,6 +300,7 @@ Decoding a JWT tells you what it **claims**. Verifying the cryptographic signatu
   {
     slug: 'regex-testing-workflow',
     title: 'Building a Bulletproof Regex Testing Workflow and Avoiding ReDoS',
+    seoTitle: 'Regex Testing Workflow and How to Avoid ReDoS',
     excerpt:
       'Regular expressions fail silently until they don\'t. A tight feedback loop with live match highlighting and ReDoS protection catches bugs before production.',
     date: '2026-07-29',
@@ -373,6 +384,7 @@ Here are five rigorously tested patterns for common developer tasks:
   {
     slug: 'understanding-base64-vs-hex-encoding',
     title: 'Base64 vs Hex: Which Encoding Should You Use for Binary Data?',
+    seoTitle: 'Base64 vs Hex: Which Encoding Should You Use?',
     excerpt:
       'Both encodings turn raw bytes into printable ASCII text, but they serve different purposes. Here is a technical comparison of overhead, charsets, and use cases.',
     date: '2026-07-15',
@@ -450,6 +462,7 @@ This distinction is crucial: **Base64 and Hex provide zero confidentiality or se
   {
     slug: 'pwa-offline-dev-environment',
     title: 'Turn Your Browser into an Offline Developer Powerhouse with PWAs',
+    seoTitle: 'Build an Offline Developer Toolbox with PWAs',
     excerpt:
       'PWAs turn the browser into an installable, cache-first runtime. Here is how to set up a developer toolbox that survives airplane mode and network outages.',
     date: '2026-06-30',

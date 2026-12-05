@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
+import { privacySeo } from '../data/pageSeo'
 import { WEB_INFO } from '../utils/webinfo'
 import { tools } from '../tools/registry'
 import { ShieldCheck, Lock, EyeOff, ServerOff, Terminal, CheckCircle2, ArrowRight } from 'lucide-react'
@@ -94,8 +95,8 @@ export default function Privacy() {
   return (
     <main className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24 animate-fade-in">
       <SEO
-        title="Privacy Policy — 100% Client-Side Privacy Guarantee"
-        description={`ToolBox4Devs collects zero user data. No tracking, no backend calls, no telemetry, no cookies. All ${tools.length}+ developer utilities run 100% in your browser memory.`}
+        title={privacySeo(tools.length).title}
+        description={privacySeo(tools.length).description}
         slug="privacy"
       />
 

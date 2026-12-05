@@ -6,6 +6,7 @@ import ErrorBoundary from '../components/ErrorBoundary'
 import { tools, categoryLabels } from '../tools/registry'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
+import { homeSeo } from '../data/pageSeo'
 import { useToolPreferences } from '../hooks/useToolPreferences'
 import { Search, ShieldCheck, Zap, Lock, Sparkles, ArrowRight, Workflow, Copy, Check, Hash, Terminal } from 'lucide-react'
 
@@ -136,8 +137,8 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-6xl 2xl:max-w-[1600px] min-[2200px]:max-w-[2000px] px-4 py-8 sm:px-8 sm:py-10">
       <SEO
-        title="ToolBox4Devs — Free Online Developer Tools & Client-Side Utilities"
-        description={`Access ${tools.length}+ fast, private client-side developer tools running 100% in your browser. JSON formatters, JWT decoders, Base64 encoders, UUID generators, and regex testers with zero tracking.`}
+        title={homeSeo(tools.length).title}
+        description={homeSeo(tools.length).description}
         keywords={[
           "developer tools",
           "online dev tools",
