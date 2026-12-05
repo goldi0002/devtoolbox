@@ -117,13 +117,8 @@ test.describe('generate-tools', () => {
     await ws.locator('input[type="range"]').first().fill('24');
     await ws.getByRole('button', { name: /^Generate/ }).click();
 
-    await expect(ws.getByText('10 passwords')).toBeVisible();
-    const text = await ws.innerText();
-    const batch = text
-      .split('10 passwords')[1]
-      .split('copy')
-      .map((t) => t.trim())
-      .filter(Boolean);
+    await expect(ws.getByTestId('batch-count')).toHaveText('10 passwords');
+    const batch = await ws.getByTestId('batch-item').allInnerTexts();
     expect(batch).toHaveLength(10);
     for (const password of batch) expect(password).toHaveLength(24);
     expect(new Set(batch).size).toBe(10);

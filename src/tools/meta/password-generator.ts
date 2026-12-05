@@ -10,7 +10,7 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
     toolComponent: lazy(() => import('../../components/tools/generate-tools/PasswordGenerator')),
     about: {
         summary:
-            'A strong password is long, random, and unique to one account. Length and randomness matter most: 16 or more random characters, or a passphrase of four to six random words, resists guessing and brute-force attacks, while reusing a password lets one breach unlock many accounts. A password manager makes that practical. This generator builds such passwords in your browser with the Web Crypto API, so nothing you generate is sent or stored.',
+            'A strong password is long, random, and unique to one account. Length and randomness matter most: 16 or more random characters, or a passphrase of several random words, resists guessing and brute-force attacks, while reusing a password lets one breach unlock many accounts. A password manager makes that practical. This generator builds such passwords in your browser with the Web Crypto API, so nothing you generate is sent or stored.',
         useCases: [
             'Creating a strong, unique password for a new account',
             'Replacing a weak or reused password after a breach notice',
@@ -19,12 +19,14 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
             'Producing a batch of passwords at once for provisioning accounts',
         ],
         features: [
-            'Random bytes from crypto.getRandomValues, not Math.random',
-            'Length from 4 to 64 characters',
+            'Random values from crypto.getRandomValues, not Math.random',
+            'Length from 4 to 64 characters, with presets',
             'Switch uppercase, lowercase, numbers and symbols on or off independently',
             'Optionally exclude look-alike characters such as I, l, 1, O and 0',
-            'Strength rating for each generated password',
-            'Batch generation of up to 50 passwords, each copyable',
+            'Passphrase mode: 3 to 10 random words from a built-in list, with separator, capitalize and number options',
+            'Strength meter with entropy in bits and a rough crack-time estimate',
+            'Show or hide the result, with letters, digits and symbols colour-coded',
+            'Batch of up to 100 passwords with per-row copy, Copy all and Download .txt',
             'Runs locally: generated passwords are never transmitted or stored',
         ],
         tip: 'Pick the longest length the site allows and let a password manager remember it. Each extra random character multiplies the number of possibilities an attacker must search.',
@@ -36,7 +38,7 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
     status: 'stable',
     seo: {
         title: 'Password Generator: Free, Secure, Runs in Your Browser',
-        description: 'Generate strong random passwords instantly: choose length, symbols and character types. 100% in your browser, nothing is sent or stored.',
+        description: 'Generate strong random passwords or passphrases instantly: choose length, symbols and types. 100% in your browser, nothing is sent or stored.',
         applicationCategory: 'SecurityApplication',
         extraKeywords: [
             'password generator',
@@ -77,6 +79,8 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
                         ['20 characters, all printable ASCII', '94', '131 bits'],
                         ['5 random words (7,776-word list)', '7,776', '65 bits'],
                         ['6 random words (7,776-word list)', '7,776', '78 bits'],
+                        ['8 random words (this tool, 323-word list)', '323', '67 bits'],
+                        ['10 random words (this tool, 323-word list)', '323', '83 bits'],
                     ],
                 },
             },
@@ -84,7 +88,7 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
                 heading: 'Passphrase or random password: which is better?',
                 paragraphs: [
                     'Both are strong if they are truly random. A random character password packs more entropy into fewer characters, so it suits anything a password manager fills in for you. A passphrase of 4 to 6 words chosen at random (for example with dice and a word list) is easier to type and remember, so it suits the few secrets you must know by heart, such as a password manager master password.',
-                    'The words must be picked randomly. A phrase you invent, such as a song lyric or quote, is far weaker than its length suggests. This page generates character passwords; to see how a passphrase scores, test it with the [Password Strength Analyzer](/password-strength-analyzer).',
+                    'The words must be picked randomly. A phrase you invent, such as a song lyric or quote, is far weaker than its length suggests. Passphrase mode here picks 3 to 10 words from a built-in list of 323 words, which is about 8.3 bits per word, so use 8 to 10 words (roughly 67 to 83 bits); a standard 7,776-word dice list gives 12.9 bits per word, so 5 to 6 words are enough there. To check any passphrase, use the [Password Strength Analyzer](/password-strength-analyzer).',
                 ],
             },
             {
@@ -116,7 +120,7 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
         "steps": [
             {
                 "name": "Set the length",
-                "text": "Choose a length between 4 and 64 characters. Use 16 or more for most accounts; longer is stronger."
+                "text": "Choose a length between 4 and 64 characters with the slider, the number box or a preset. Use 16 or more for most accounts; longer is stronger."
             },
             {
                 "name": "Choose character types",
@@ -128,7 +132,7 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
             },
             {
                 "name": "Generate and copy",
-                "text": "Check the strength rating, copy the password, or create a batch of up to 50 at once."
+                "text": "Check the strength rating and entropy, copy the password, or create a batch of up to 100 at once. Switch to Passphrase mode for random words instead."
             },
             {
                 "name": "Save it in a password manager",
@@ -138,7 +142,7 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
         "faqs": [
             {
                 "question": "What is a strong password?",
-                "answer": "A strong password is long, random and used for only one account. Aim for 16 or more random characters, or a passphrase of 4 to 6 random words. Avoid names, dates and patterns, because attackers try those first."
+                "answer": "A strong password is long, random and used for only one account. Aim for 16 or more random characters, or a passphrase of random words (5 to 6 from a 7,776-word list, more from a shorter one). Avoid names, dates and patterns, because attackers try those first."
             },
             {
                 "question": "How long should a password be?",
@@ -150,7 +154,7 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
             },
             {
                 "question": "Are the generated passwords truly random?",
-                "answer": "They are created with crypto.getRandomValues, the browser's cryptographically secure random source, rather than the predictable Math.random. Nothing is derived from your input or your device details."
+                "answer": "They are created with crypto.getRandomValues, the browser's cryptographically secure random source, rather than the predictable Math.random, and it avoids modulo bias by rejection sampling. Nothing is derived from your input or your device details."
             },
             {
                 "question": "Are my passwords stored or sent anywhere?",
@@ -158,7 +162,7 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
             },
             {
                 "question": "Should I use a passphrase or a random password?",
-                "answer": "Use a random password for anything a password manager fills in, and a passphrase of 4 to 6 randomly chosen words for secrets you must remember. A passphrase is only strong if the words are picked at random, not invented."
+                "answer": "Use a random password for anything a password manager fills in, and a passphrase of randomly chosen words for secrets you must remember. The words must be picked at random, not invented. This generator's Passphrase mode uses a 323-word list (about 8.3 bits per word), so choose 8 to 10 words."
             },
             {
                 "question": "Do symbols and numbers make a password stronger?",
@@ -171,6 +175,10 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
             {
                 "question": "Should I exclude ambiguous characters?",
                 "answer": "Only if you will read or type the password by hand. Excluding them slightly reduces the character pool, so add a character or two of length to compensate."
+            },
+            {
+                "question": "How do I make a password that meets a site's rules?",
+                "answer": "Set the length the site asks for, switch on the character types it requires, and turn on Require every selected type so each one appears at least once. If the site rejects symbols, switch them off and add length instead."
             }
         ],
         "example": {

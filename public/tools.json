@@ -1082,12 +1082,14 @@
         "password maker"
       ],
       "features": [
-        "Random bytes from crypto.getRandomValues, not Math.random",
-        "Length from 4 to 64 characters",
+        "Random values from crypto.getRandomValues, not Math.random",
+        "Length from 4 to 64 characters, with presets",
         "Switch uppercase, lowercase, numbers and symbols on or off independently",
         "Optionally exclude look-alike characters such as I, l, 1, O and 0",
-        "Strength rating for each generated password",
-        "Batch generation of up to 50 passwords, each copyable",
+        "Passphrase mode: 3 to 10 random words from a built-in list, with separator, capitalize and number options",
+        "Strength meter with entropy in bits and a rough crack-time estimate",
+        "Show or hide the result, with letters, digits and symbols colour-coded",
+        "Batch of up to 100 passwords with per-row copy, Copy all and Download .txt",
         "Runs locally: generated passwords are never transmitted or stored"
       ],
       "tip": "Pick the longest length the site allows and let a password manager remember it. Each extra random character multiplies the number of possibilities an attacker must search."
