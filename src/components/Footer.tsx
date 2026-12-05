@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { tools, categoryLabels } from '../tools/registry'
+import { navTools as tools } from '../tools/navIndex'
+import { categoryLabels } from '../tools/categories'
 
 const productLinks = [
   { label: 'All tools', path: '/tools' },

@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react'
 import type { RouteRecord } from 'vite-react-ssg'
 import { Layout } from './App'
-import { tools } from './tools/registry'
+import { navTools } from './tools/navIndex'
 
 // Each page is loaded on demand so a visitor only downloads the code for the
 // route they open. vite-react-ssg resolves the matched route's `lazy` before
@@ -13,7 +13,7 @@ const asRoute = (m: PageModule) => ({ Component: m.default })
 // Blog posts and recipes are served by their `:slug` routes; the list of
 // URLs to pre-render comes from `includedRoutes` in vite.config.ts.
 
-const toolSlugs = tools.map(t => t.slug)
+const toolSlugs = navTools.map(t => t.slug)
 
 // Define nested routes: Layout is the parent of all pages.
 export const routes: RouteRecord[] = [

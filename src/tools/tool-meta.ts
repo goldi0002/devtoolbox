@@ -95,3 +95,15 @@ export interface ToolMeta {
     updatedAt?: string, // ISO date string for when the tool was updated/improved
     toolComponent?: React.ComponentType,
 }
+
+/**
+ * The slim per-tool fields the app shell needs (sidebar, command palette,
+ * breadcrumb, favourites). Generated into src/tools/navIndex.ts by
+ * `npm run catalog`, so the shell never imports the full metas.
+ */
+export const NAV_TOOL_FIELDS = [
+    'slug', 'name', 'description', 'category', 'tag', 'keywords', 'icon',
+    'status', 'eta', 'complexity', 'featured', 'isNew', 'addedAt', 'updatedAt',
+] as const
+
+export type NavTool = Pick<ToolMeta, (typeof NAV_TOOL_FIELDS)[number]>
