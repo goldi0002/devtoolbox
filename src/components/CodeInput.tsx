@@ -27,6 +27,8 @@ interface CodeInputProps {
   sampleLabel?: string
   /** HTML rows attribute — accepted for compatibility but not used by CodeMirror */
   rows?: number
+  /** File types offered by the upload picker. Defaults to common code and text types. */
+  uploadAccept?: string
 }
 
 export default function CodeInput({
@@ -45,6 +47,7 @@ export default function CodeInput({
   sampleValue,
   sampleLabel = 'Load Sample',
   rows: _rows,
+  uploadAccept = UPLOAD_ACCEPT,
 }: CodeInputProps) {
   const [cursor, setCursor] = useState({ line: 1, col: 1 })
   const languageExtensions = useEditorLanguage(language)
@@ -123,7 +126,7 @@ export default function CodeInput({
             <FileDropzone
               variant="compact"
               label="Upload"
-              accept={UPLOAD_ACCEPT}
+              accept={uploadAccept}
               onFiles={files => {
                 setFileError('')
                 readFile(files[0])
