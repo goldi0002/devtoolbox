@@ -1355,7 +1355,7 @@
       "name": "Color Converter",
       "category": "web-tools",
       "url": "https://www.toolbox4devs.com/color-converter",
-      "description": "Convert HEX, RGB, and HSL values instantly with a live color preview. Free and fully client-side.",
+      "description": "Convert colors between HEX, RGB, HSL, HWB and OKLCH with a live preview, WCAG contrast checks and tint scales. Free and fully client-side.",
       "complexity": "simple",
       "keywords": [
         "color converter",
@@ -1366,8 +1366,10 @@
         "css color converter"
       ],
       "features": [
-        "Accepts HEX, RGB, and HSL input formats",
-        "Outputs normalized HEX, RGB, and HSL values",
+        "Accepts HEX (3, 4, 6 or 8 digits), rgb()/rgba(), hsl()/hsla(), hwb() and CSS color names",
+        "Outputs HEX, RGB, HSL, HWB, OKLCH and the nearest CSS name",
+        "WCAG contrast against white and black with AA and AAA pass or fail chips",
+        "Nine-step tint and shade scale; click a step to use it",
         "Live color preview for quick visual verification",
         "One-click copy for every format",
         "Complementary, analogous and triadic harmony swatches; click one to convert it"

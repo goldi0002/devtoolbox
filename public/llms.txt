@@ -76,7 +76,7 @@
 - [HTML Formatter](https://www.toolbox4devs.com/html-formatter): Format and minify HTML code for better readability or compactness.
 - [Markdown Preview](https://www.toolbox4devs.com/markdown-preview): Write Markdown on the left and see a live preview on the right.
 - [Query String Parser](https://www.toolbox4devs.com/query-string-parser): Parse URL query strings into readable key/value pairs and JSON entirely in your browser.
-- [Color Converter](https://www.toolbox4devs.com/color-converter): Convert HEX, RGB, and HSL values instantly with a live color preview. Free and fully client-side.
+- [Color Converter](https://www.toolbox4devs.com/color-converter): Convert colors between HEX, RGB, HSL, HWB and OKLCH with a live preview, WCAG contrast checks and tint scales. Free and fully client-side.
 - [HTTP Status Lookup](https://www.toolbox4devs.com/http-status-lookup): Search common HTTP response codes and their meanings while debugging APIs. Runs entirely in your browser.
 - [MIME Type Lookup](https://www.toolbox4devs.com/mime-type-lookup): Look up common file extensions, content types, and browser-facing MIME labels while working with uploads or headers.
 - [User Agent Parser](https://www.toolbox4devs.com/user-agent-parser): Parse raw browser user agent strings into browser, engine, operating system, and device hints.
