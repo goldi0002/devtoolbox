@@ -17,7 +17,7 @@ export const CASE_CONVERTER_META: ToolMeta = {
   ],
   toolComponent: lazy(() => import('../../components/tools/text-tools/CaseConverter')),
   about: {
-    summary: 'Case Converter transforms plain text, slugs, and variable names into common formats used across apps and codebases. Switch between uppercase, lowercase, title case, sentence case, camelCase, PascalCase, snake_case, and kebab-case instantly in the browser.',
+    summary: 'Case Converter transforms plain text, slugs, and variable names into common formats used across apps and codebases. Switch between uppercase, lowercase, title case, sentence case, camelCase, PascalCase, snake_case, CONSTANT_CASE, kebab-case, dot.case, and path/case instantly in the browser, and see your text in every case at once.',
     useCases: [
       'Converting API field names into camelCase or snake_case',
       'Turning headings into URL-friendly kebab-case slugs',
@@ -25,10 +25,10 @@ export const CASE_CONVERTER_META: ToolMeta = {
       'Refactoring variable names between frontend and backend naming styles',
     ],
     features: [
-      'Eight built-in case modes for writing, URLs, and code',
+      'Eleven case modes for writing, URLs, and code, with every conversion shown side by side',
       'Works with phrases, existing camelCase text, slugs, and underscored names',
-      'Live conversion as you type with one-click copy',
-      'Character and word counts for quick editing feedback',
+      'Live conversion as you type with one-click copy for each result, line by line for multi-line input',
+      'Character, word and line counts for quick editing feedback',
     ],
     tip: 'Paste an existing variable like userProfileURL or api_response_name — the converter will split common casing and separator patterns automatically.',
   },
@@ -55,11 +55,11 @@ export const CASE_CONVERTER_META: ToolMeta = {
       },
       {
         "name": "Pick a case",
-        "text": "Choose from UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case and kebab-case."
+        "text": "Choose from UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, CONSTANT_CASE, kebab-case, dot.case and path/case, or just pick a row from the All conversions list."
       },
       {
         "name": "Check the output",
-        "text": "The converted text updates as you type, with character and word counts."
+        "text": "The converted text updates as you type, with character, word and line counts."
       },
       {
         "name": "Copy the result",
