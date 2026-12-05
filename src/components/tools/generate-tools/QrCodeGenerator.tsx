@@ -3,6 +3,8 @@ import SectionPanel from '../../ui/SectionPanel'
 import TextInputField from '../../ui/TextInputField'
 import TextAreaField from '../../ui/TextAreaField'
 import CopyButton from '../../CopyButton'
+import QrScanHint from './QrScanHint'
+import { assessScanReliability } from '../../../utils/qrScanReliability'
 import {
   generateCustomSvg,
   generateEps,
@@ -35,7 +37,8 @@ import {
   Eye,
   CreditCard,
   MapPin,
-  Grid3x3
+  Grid3x3,
+  RotateCcw
 } from 'lucide-react'
 
 type InputType = 'url' | 'text' | 'wifi' | 'vcard' | 'email' | 'phone' | 'sms' | 'crypto' | 'geo'
@@ -110,6 +113,7 @@ export default function QrCodeGenerator() {
   const [epsOutput, setEpsOutput] = useState<string>('')
   const [renderError, setRenderError] = useState<string | null>(null)
   const [copiedFormat, setCopiedFormat] = useState<string | null>(null)
+  const [statusMessage, setStatusMessage] = useState('')
 
   const fileInputRef = useRef<HTMLInputElement | null>(null)
 
@@ -181,6 +185,34 @@ export default function QrCodeGenerator() {
   const safetyReport = useMemo(() => {
     return analyzePayloadSafety(computedPayload)
   }, [computedPayload])
+
+  // Scan-reliability heuristics from the current settings
+  const scanReliability = useMemo(
+    () =>
+      assessScanReliability({
+        fgColor,
+        bgColor,
+        transparentBg,
+        margin,
+        errorLevel: hasLogo ? 'H' : errorLevel,
+        hasLogo,
+        payloadLength: computedPayload.length
+      }),
+    [fgColor, bgColor, transparentBg, margin, hasLogo, errorLevel, computedPayload]
+  )
+
+  const resetStyle = () => {
+    setFgColor('#000000')
+    setBgColor('#ffffff')
+    setTransparentBg(false)
+    setErrorLevel('M')
+    setModuleShape('square')
+    setEyeShape('square')
+    setMargin(4)
+    setHasLogo(false)
+    setSelectedLogoPreset('globe')
+    setCustomLogoUrl('')
+  }
 
   // QR Vector Options
   const vectorOptions: QrVectorOptions = useMemo(() => {
@@ -261,6 +293,12 @@ export default function QrCodeGenerator() {
     reader.readAsDataURL(file)
   }
 
+  // Polite live-region message ("Copied", "Downloaded"), cleared after a moment
+  const announce = (message: string) => {
+    setStatusMessage(message)
+    setTimeout(() => setStatusMessage(''), 3000)
+  }
+
   // Master Download Action
   const handleDownload = async () => {
     if (!computedPayload) return
@@ -277,6 +315,7 @@ export default function QrCodeGenerator() {
       a.click()
       document.body.removeChild(a)
       URL.revokeObjectURL(url)
+      announce('Downloaded SVG file')
       return
     }
 
@@ -290,6 +329,7 @@ export default function QrCodeGenerator() {
       a.click()
       document.body.removeChild(a)
       URL.revokeObjectURL(url)
+      announce('Downloaded EPS file')
       return
     }
 
@@ -304,6 +344,7 @@ export default function QrCodeGenerator() {
       document.body.appendChild(a)
       a.click()
       document.body.removeChild(a)
+      announce(`Downloaded ${downloadFormat.toUpperCase()} image`)
     } catch (err) {
       console.error(err)
     }
@@ -314,6 +355,7 @@ export default function QrCodeGenerator() {
     if (!svgOutput) return
     navigator.clipboard.writeText(svgOutput)
     setCopiedFormat('svg')
+    announce('Copied SVG markup to clipboard')
     setTimeout(() => setCopiedFormat(null), 2000)
   }
 
@@ -321,6 +363,7 @@ export default function QrCodeGenerator() {
     if (!epsOutput) return
     navigator.clipboard.writeText(epsOutput)
     setCopiedFormat('eps')
+    announce('Copied EPS code to clipboard')
     setTimeout(() => setCopiedFormat(null), 2000)
   }
 
@@ -328,13 +371,14 @@ export default function QrCodeGenerator() {
     if (!pngPreviewUrl) return
     navigator.clipboard.writeText(pngPreviewUrl)
     setCopiedFormat('dataUrl')
+    announce('Copied PNG data URI to clipboard')
     setTimeout(() => setCopiedFormat(null), 2000)
   }
 
   const modeToggle = (
-    <div className="flex items-center gap-3 p-3 bg-surface border border-border rounded-xl">
-      <span className="text-xs font-medium text-subtle">Mode:</span>
-      <div className="flex gap-2">
+    <div className="flex items-center gap-3 rounded-xl bg-surface p-2.5 shadow-soft">
+      <span className="text-xs font-medium text-dim">Mode:</span>
+      <div className="flex gap-1.5">
         {([
           { id: 'single', label: 'Single QR', Icon: QrCodeIcon },
           { id: 'bulk', label: 'Bulk QR', Icon: Grid3x3 },
@@ -344,8 +388,8 @@ export default function QrCodeGenerator() {
             type="button"
             aria-pressed={mode === id}
             onClick={() => setMode(id)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
-              mode === id ? 'bg-accent text-accent-fg shadow-xs' : 'text-subtle hover:text-bright hover:bg-hover'
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              mode === id ? 'bg-accent text-accent-fg shadow-xs' : 'text-dim hover:text-bright hover:bg-hover'
             }`}
           >
             <Icon className="w-3.5 h-3.5" />
@@ -361,7 +405,7 @@ export default function QrCodeGenerator() {
     return (
       <div className="space-y-6">
         {modeToggle}
-        <Suspense fallback={<div className="text-center py-12 text-muted text-xs">Loading bulk generator...</div>}>
+        <Suspense fallback={<div className="text-center py-12 text-dim text-xs">Loading bulk generator...</div>}>
           <BulkQrGenerator />
         </Suspense>
       </div>
@@ -372,26 +416,24 @@ export default function QrCodeGenerator() {
     <div className="space-y-6">
       {modeToggle}
 
-      {/* ── Privacy & Safety Guarantee Banner ─────────────────────── */}
-      <div className="p-3.5 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-        <div className="flex items-center gap-2.5 text-emerald-300 font-medium">
-          <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
-          <div>
-            <span className="font-semibold text-emerald-200">100% Safe &amp; Static QR Generator:</span>
-            <span className="text-emerald-300/90 ml-1.5 hidden sm:inline">
-              Pure client-side ISO/IEC 18004. Never expires, zero redirect middleman, zero tracking.
-            </span>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 text-[11px] text-emerald-400/80 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
-          <span>Infinite Vector (SVG / EPS)</span>
-          <span>•</span>
-          <span>Transparent PNG</span>
-        </div>
+      {/* ── Privacy line ──────────────────────────────────────────── */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl bg-surface px-3.5 py-2.5 text-xs shadow-soft">
+        <ShieldCheck className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+        <p className="min-w-0 flex-1 basis-60 text-dim">
+          <span className="font-semibold text-bright">Static, private QR codes.</span> Generated in your browser, never expire, no redirects, no tracking.
+        </p>
+        <ul className="flex flex-wrap gap-1.5" aria-label="Export formats">
+          <li className="rounded-md bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-dim">SVG / EPS vector</li>
+          <li className="rounded-md bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-dim">Transparent PNG</li>
+        </ul>
       </div>
 
       {/* ── Input Type Selector Tabs ──────────────────────────────── */}
-      <div className="flex flex-wrap gap-1.5 p-1.5 bg-surface border border-border rounded-xl">
+      <div
+        role="group"
+        aria-label="QR code content type"
+        className="flex snap-x gap-1.5 overflow-x-auto rounded-xl bg-surface p-1.5 shadow-soft [scrollbar-width:thin]"
+      >
         {[
           { id: 'url', label: 'URL / Link', icon: Globe },
           { id: 'text', label: 'Plain Text', icon: QrCodeIcon },
@@ -408,11 +450,13 @@ export default function QrCodeGenerator() {
           return (
             <button
               key={item.id}
+              type="button"
+              aria-pressed={isActive}
               onClick={() => setInputType(item.id as InputType)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
+              className={`flex shrink-0 snap-start items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 isActive
                   ? 'bg-accent text-accent-fg shadow-xs font-semibold'
-                  : 'text-subtle hover:text-bright hover:bg-hover'
+                  : 'text-dim hover:text-bright hover:bg-hover'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -437,7 +481,7 @@ export default function QrCodeGenerator() {
                     onChange={setTextValue}
                     placeholder="https://example.com/page"
                   />
-                  <p className="text-[11px] text-muted mt-1.5">
+                  <p className="text-[11px] text-dim mt-1.5">
                     Include the protocol (<code>https://</code>) for instant browser navigation when scanned.
                   </p>
                 </div>
@@ -452,7 +496,7 @@ export default function QrCodeGenerator() {
                     placeholder="Enter any text, raw data, or JSON payload..."
                     rows={4}
                   />
-                  <div className="flex justify-between items-center text-[11px] text-muted mt-1.5">
+                  <div className="flex justify-between items-center text-[11px] text-dim mt-1.5">
                     <span>{textValue.length} characters</span>
                     <span>Supports UTF-8, emojis, and multiline text</span>
                   </div>
@@ -469,11 +513,12 @@ export default function QrCodeGenerator() {
                       placeholder="MyOfficeWiFi"
                     />
                     <div>
-                      <label className="block text-xs font-medium text-subtle mb-1.5">Security Type</label>
+                      <label htmlFor="qr-wifi-security" className="block text-xs font-medium text-dim mb-1.5">Security Type</label>
                       <select
+                        id="qr-wifi-security"
                         value={wifiEncryption}
                         onChange={e => setWifiEncryption(e.target.value as 'WPA' | 'WEP' | 'nopass')}
-                        className="w-full bg-surface border border-border text-bright rounded px-3 py-2 text-xs focus:outline-none focus:border-accent"
+                        className="w-full bg-surface border border-border text-bright rounded px-3 py-2 text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent"
                       >
                         <option value="WPA">WPA / WPA2 / WPA3 (Recommended)</option>
                         <option value="WEP">WEP (Legacy)</option>
@@ -492,7 +537,7 @@ export default function QrCodeGenerator() {
                     />
                   )}
 
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-subtle hover:text-bright select-none pt-1">
+                  <label className="flex items-center gap-2 cursor-pointer text-xs text-dim hover:text-bright select-none pt-1">
                     <input
                       type="checkbox"
                       checked={wifiHidden}
@@ -611,11 +656,12 @@ export default function QrCodeGenerator() {
                 <div className="space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-medium text-subtle mb-1.5">Cryptocurrency</label>
+                      <label htmlFor="qr-crypto-coin" className="block text-xs font-medium text-dim mb-1.5">Cryptocurrency</label>
                       <select
+                        id="qr-crypto-coin"
                         value={cryptoCoin}
                         onChange={e => setCryptoCoin(e.target.value as any)}
-                        className="w-full bg-surface border border-border text-bright rounded px-3 py-2 text-xs focus:outline-none focus:border-accent"
+                        className="w-full bg-surface border border-border text-bright rounded px-3 py-2 text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent"
                       >
                         <option value="bitcoin">Bitcoin (BTC)</option>
                         <option value="ethereum">Ethereum (ETH)</option>
@@ -657,12 +703,12 @@ export default function QrCodeGenerator() {
 
               {/* Safety Alerts */}
               {safetyReport.warnings.length > 0 && (
-                <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-xs font-mono text-amber-300 space-y-1">
-                  <div className="flex items-center gap-1.5 font-semibold text-amber-400">
+                <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-xs font-mono text-amber-900 dark:text-amber-200 space-y-1">
+                  <div className="flex items-center gap-1.5 font-semibold text-amber-900 dark:text-amber-300">
                     <AlertTriangle className="w-3.5 h-3.5" />
                     <span>Safety Notice</span>
                   </div>
-                  <ul className="list-disc list-inside space-y-0.5 text-[11px] text-amber-300/90">
+                  <ul className="list-disc list-inside space-y-0.5 text-[11px] text-amber-900 dark:text-amber-200">
                     {safetyReport.warnings.map((w, i) => (
                       <li key={i}>{w}</li>
                     ))}
@@ -673,7 +719,7 @@ export default function QrCodeGenerator() {
               {/* Encoded Payload Inspector */}
               <div className="pt-2 border-t border-border">
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-[11px] text-muted">Raw Encoded Payload:</span>
+                  <span className="text-xs font-medium text-dim">Raw Encoded Payload:</span>
                   <CopyButton text={computedPayload} label="Copy Payload" />
                 </div>
                 <div className="p-2 bg-surface-dark border border-border rounded font-mono text-xs text-dim break-all select-all max-h-24 overflow-y-auto">
@@ -684,321 +730,221 @@ export default function QrCodeGenerator() {
           </SectionPanel>
 
           {/* Section 2: Vector Customization & Styling */}
-          <SectionPanel title="2. Vector Shapes & Styling">
-            <div className="space-y-4">
-              {/* Module Shape & Corner Eyes */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-medium text-subtle mb-1.5">Module Shape</label>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {[
-                      { id: 'square', label: 'Square' },
-                      { id: 'dots', label: 'Dots' },
-                      { id: 'rounded', label: 'Rounded' },
-                      { id: 'squircle', label: 'Squircle' },
-                    ].map(s => (
-                      <button
-                        key={s.id}
-                        type="button"
-                        onClick={() => setModuleShape(s.id as ModuleShape)}
-                        className={`px-2 py-1.5 text-xs font-medium rounded border transition-all text-center ${
-                          moduleShape === s.id
-                            ? 'bg-accent/20 border-accent text-accent font-semibold'
-                            : 'bg-surface border-border text-subtle hover:text-bright hover:bg-hover'
-                        }`}
-                      >
-                        {s.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-subtle mb-1.5">Corner Eye Style</label>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {[
-                      { id: 'square', label: 'Square' },
-                      { id: 'rounded', label: 'Rounded' },
-                      { id: 'circle', label: 'Circle' },
-                    ].map(e => (
-                      <button
-                        key={e.id}
-                        type="button"
-                        onClick={() => setEyeShape(e.id as EyeShape)}
-                        className={`px-2 py-1.5 text-xs font-medium rounded border transition-all text-center ${
-                          eyeShape === e.id
-                            ? 'bg-accent/20 border-accent text-accent font-semibold'
-                            : 'bg-surface border-border text-subtle hover:text-bright hover:bg-hover'
-                        }`}
-                      >
-                        {e.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Color Customization */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                <div>
-                  <label className="block text-xs font-medium text-subtle mb-1.5">Pattern (Foreground)</label>
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="color"
-                      value={fgColor}
-                      onChange={e => setFgColor(e.target.value)}
-                      className="h-8 w-10 p-0.5 border border-border rounded cursor-pointer bg-surface"
-                    />
-                    <input
-                      type="text"
-                      value={fgColor}
-                      onChange={e => setFgColor(e.target.value)}
-                      className="input-base font-mono text-xs flex-1"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between items-center mb-1.5">
-                    <label className="block text-xs font-medium text-subtle">Background</label>
-                    <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-muted hover:text-bright select-none">
-                      <input
-                        type="checkbox"
-                        checked={transparentBg}
-                        onChange={e => setTransparentBg(e.target.checked)}
-                        className="rounded border-border text-accent focus:ring-accent"
-                      />
-                      <span className="font-semibold text-accent">Transparent BG</span>
-                    </label>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="color"
-                      value={bgColor}
-                      disabled={transparentBg}
-                      onChange={e => setBgColor(e.target.value)}
-                      className={`h-8 w-10 p-0.5 border border-border rounded cursor-pointer bg-surface ${
-                        transparentBg ? 'opacity-40 cursor-not-allowed' : ''
-                      }`}
-                    />
-                    <input
-                      type="text"
-                      value={transparentBg ? 'TRANSPARENT' : bgColor}
-                      disabled={transparentBg}
-                      onChange={e => setBgColor(e.target.value)}
-                      className={`input-base font-mono text-xs flex-1 ${
-                        transparentBg ? 'opacity-40 cursor-not-allowed text-accent font-semibold' : ''
-                      }`}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Error Correction & Margin */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <div className="flex justify-between items-center mb-1.5">
-                    <label className="block text-xs font-medium text-subtle">Error Correction</label>
-                    {hasLogo && (
-                      <span className="text-[10px] text-emerald-400 font-mono">Auto-Locked to H (30%)</span>
-                    )}
-                  </div>
-                  <select
-                    value={hasLogo ? 'H' : errorLevel}
-                    disabled={hasLogo}
-                    onChange={e => setErrorLevel(e.target.value as ErrorCorrectionLevel)}
-                    className="w-full bg-surface border border-border text-bright rounded px-3 py-2 text-xs focus:outline-none focus:border-accent disabled:opacity-60"
-                  >
-                    <option value="L">Level L (~7% redundancy - Highest density)</option>
-                    <option value="M">Level M (~15% redundancy - Standard)</option>
-                    <option value="Q">Level Q (~25% redundancy - High reliability)</option>
-                    <option value="H">Level H (~30% redundancy - Max resilience for print)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-subtle mb-1.5">
-                    Quiet Zone Margin ({margin} modules)
-                  </label>
-                  <input
-                    type="range"
-                    min="0"
-                    max="8"
-                    step="1"
-                    value={margin}
-                    onChange={e => setMargin(parseInt(e.target.value, 10))}
-                    className="w-full accent-accent mt-2 cursor-pointer"
-                  />
-                </div>
-              </div>
-
-              {/* Quick Themes */}
-              <div className="pt-2">
-                <span className="block text-xs font-medium text-subtle mb-2">Preset Color Themes:</span>
-                <div className="flex flex-wrap gap-2">
-                  {[
-                    { label: 'Classic Ink', fg: '#000000', bg: '#ffffff', trans: false },
-                    { label: 'Transparent Indigo', fg: '#4f46e5', bg: '#ffffff', trans: true },
-                    { label: 'Cyber Dark', fg: '#38bdf8', bg: '#090d16', trans: false },
-                    { label: 'Forest Green', fg: '#059669', bg: '#ecfdf5', trans: false },
-                    { label: 'Transparent Crimson', fg: '#e11d48', bg: '#ffffff', trans: true },
-                  ].map(preset => (
-                    <button
-                      key={preset.label}
-                      type="button"
-                      onClick={() => {
-                        setFgColor(preset.fg)
-                        setBgColor(preset.bg)
-                        setTransparentBg(preset.trans)
-                      }}
-                      className="px-2.5 py-1 text-[11px] font-medium rounded border border-border bg-surface hover:bg-hover text-subtle hover:text-bright transition-colors"
-                    >
-                      {preset.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </SectionPanel>
-        </div>
-
-        {/* Right Column: Live Vector Preview & Multi-Format Download (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
-          <SectionPanel title="Live Preview & Vector Export">
-            <div className="flex flex-col items-center justify-center p-6 bg-surface-dark border border-border rounded-xl">
-              {renderError ? (
-                <div className="py-12 text-center text-xs text-red-400 max-w-xs">
-                  <p className="font-semibold mb-1">Rendering Notice</p>
-                  <p className="text-muted">{renderError}</p>
-                </div>
-              ) : svgOutput ? (
-                <div className="relative group">
-                  <div
-                    className="p-4 rounded-xl shadow-lg border border-border flex items-center justify-center transition-transform duration-200"
-                    style={{
-                      backgroundColor: transparentBg ? 'transparent' : bgColor,
-                      backgroundImage: transparentBg
-                        ? 'linear-gradient(45deg, #1e1e24 25%, transparent 25%), linear-gradient(-45deg, #1e1e24 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1e1e24 75%), linear-gradient(-45deg, transparent 75%, #1e1e24 75%)'
-                        : undefined,
-                      backgroundSize: '16px 16px',
-                      backgroundPosition: '0 0, 0 8px, 8px -8px, -8px 0px'
-                    }}
-                  >
-                    {/* Render live SVG element */}
-                    <div
-                      className="w-56 h-56 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full"
-                      dangerouslySetInnerHTML={{ __html: svgOutput }}
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div className="py-16 text-center text-xs text-muted">
-                  Generating vector preview...
-                </div>
-              )}
-
-              {/* Status Metadata Badges */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] text-muted font-mono">
-                <span className="flex items-center gap-1 text-emerald-400">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span>ISO/IEC 18004</span>
-                </span>
-                <span>•</span>
-                <span>ECC: <strong>{hasLogo ? 'H (30%)' : errorLevel}</strong></span>
-                <span>•</span>
-                <span>{transparentBg ? 'Transparent' : 'Solid BG'}</span>
-              </div>
-            </div>
-
-            {/* Export & Resolution Settings */}
-            <div className="mt-5 space-y-3">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-subtle mb-1">Target Format</label>
-                  <select
-                    value={downloadFormat}
-                    onChange={e => setDownloadFormat(e.target.value as ExportFormat)}
-                    className="w-full bg-surface border border-border text-bright rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent"
-                  >
-                    <option value="svg">SVG (Infinite Vector)</option>
-                    <option value="eps">EPS (PostScript / Illustrator)</option>
-                    <option value="png">PNG (Lossless Raster)</option>
-                    <option value="jpeg">JPEG (Standard Image)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-subtle mb-1">Resolution (Raster)</label>
-                  <select
-                    value={exportSize}
-                    onChange={e => setExportSize(parseInt(e.target.value, 10))}
-                    disabled={downloadFormat === 'svg' || downloadFormat === 'eps'}
-                    className="w-full bg-surface border border-border text-bright rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent disabled:opacity-50"
-                  >
-                    <option value={512}>512 × 512 px (Standard)</option>
-                    <option value={1024}>1024 × 1024 px (HD Web)</option>
-                    <option value={2048}>2048 × 2048 px (2K Print)</option>
-                    <option value={4096}>4096 × 4096 px (4K Ultra Print)</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Primary Download Button */}
+          <SectionPanel
+            title="2. Vector Shapes & Styling"
+            action={
               <button
                 type="button"
-                onClick={handleDownload}
-                disabled={!svgOutput}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-accent hover:bg-accent/90 text-accent-fg text-xs font-semibold rounded-lg shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                onClick={resetStyle}
+                className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-dim transition-colors hover:bg-hover hover:text-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <Download className="w-4 h-4" />
-                <span>Download {downloadFormat.toUpperCase()} Vector / Image</span>
+                <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                <span>Reset style</span>
               </button>
+            }
+          >
+            <div className="space-y-5">
+              {/* Subsection: Shapes */}
+              <div role="group" aria-labelledby="qr-style-shapes" className="space-y-3">
+                <h3 id="qr-style-shapes" className="text-[11px] font-semibold uppercase tracking-wide text-dim">Shapes</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <span id="qr-module-shape-label" className="block text-xs font-medium text-dim mb-1.5">Module Shape</span>
+                    <div role="group" aria-labelledby="qr-module-shape-label" className="grid grid-cols-4 gap-1.5">
+                      {[
+                        { id: 'square', label: 'Square' },
+                        { id: 'dots', label: 'Dots' },
+                        { id: 'rounded', label: 'Rounded' },
+                        { id: 'squircle', label: 'Squircle' },
+                      ].map(s => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          aria-pressed={moduleShape === s.id}
+                          onClick={() => setModuleShape(s.id as ModuleShape)}
+                          className={`px-2 py-1.5 text-xs font-medium rounded border transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                            moduleShape === s.id
+                              ? 'bg-accent/20 border-accent text-bright font-semibold'
+                              : 'bg-surface border-border text-dim hover:text-bright hover:bg-hover'
+                          }`}
+                        >
+                          {s.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
-              {/* Quick Copy Buttons */}
-              <div className="grid grid-cols-3 gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={handleCopySvg}
-                  disabled={!svgOutput}
-                  className="flex items-center justify-center gap-1.5 px-2.5 py-2 bg-surface hover:bg-hover border border-border text-subtle hover:text-bright text-xs font-medium rounded-lg transition-colors disabled:opacity-40"
-                  title="Copy raw Scalable Vector Graphics markup"
-                >
-                  {copiedFormat === 'svg' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <FileCode className="w-3.5 h-3.5 text-sky-400" />}
-                  <span>{copiedFormat === 'svg' ? 'Copied SVG!' : 'Copy SVG'}</span>
-                </button>
+                  <div>
+                    <span id="qr-eye-shape-label" className="block text-xs font-medium text-dim mb-1.5">Corner Eye Style</span>
+                    <div role="group" aria-labelledby="qr-eye-shape-label" className="grid grid-cols-3 gap-1.5">
+                      {[
+                        { id: 'square', label: 'Square' },
+                        { id: 'rounded', label: 'Rounded' },
+                        { id: 'circle', label: 'Circle' },
+                      ].map(e => (
+                        <button
+                          key={e.id}
+                          type="button"
+                          aria-pressed={eyeShape === e.id}
+                          onClick={() => setEyeShape(e.id as EyeShape)}
+                          className={`px-2 py-1.5 text-xs font-medium rounded border transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                            eyeShape === e.id
+                              ? 'bg-accent/20 border-accent text-bright font-semibold'
+                              : 'bg-surface border-border text-dim hover:text-bright hover:bg-hover'
+                          }`}
+                        >
+                          {e.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-                <button
-                  type="button"
-                  onClick={handleCopyEps}
-                  disabled={!epsOutput}
-                  className="flex items-center justify-center gap-1.5 px-2.5 py-2 bg-surface hover:bg-hover border border-border text-subtle hover:text-bright text-xs font-medium rounded-lg transition-colors disabled:opacity-40"
-                  title="Copy Encapsulated PostScript EPS code"
-                >
-                  {copiedFormat === 'eps' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Layers className="w-3.5 h-3.5 text-amber-400" />}
-                  <span>{copiedFormat === 'eps' ? 'Copied EPS!' : 'Copy EPS'}</span>
-                </button>
+              {/* Subsection: Colours */}
+              <div role="group" aria-labelledby="qr-style-colors" className="space-y-3 border-t border-border/70 pt-4">
+                <h3 id="qr-style-colors" className="text-[11px] font-semibold uppercase tracking-wide text-dim">Colours</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="qr-fg-hex" className="block text-xs font-medium text-dim mb-1.5">Pattern (Foreground)</label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="color"
+                        aria-label="Pattern colour picker"
+                        value={fgColor}
+                        onChange={e => setFgColor(e.target.value)}
+                        className="h-8 w-10 p-0.5 border border-border rounded cursor-pointer bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      />
+                      <input
+                        id="qr-fg-hex"
+                        type="text"
+                        value={fgColor}
+                        onChange={e => setFgColor(e.target.value)}
+                        className="input-base font-mono text-xs flex-1 min-w-0"
+                      />
+                    </div>
+                  </div>
 
-                <button
-                  type="button"
-                  onClick={handleCopyPngDataUrl}
-                  disabled={!pngPreviewUrl}
-                  className="flex items-center justify-center gap-1.5 px-2.5 py-2 bg-surface hover:bg-hover border border-border text-subtle hover:text-bright text-xs font-medium rounded-lg transition-colors disabled:opacity-40"
-                  title="Copy Base64 Data URL"
-                >
-                  {copiedFormat === 'dataUrl' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedFormat === 'dataUrl' ? 'Copied URL!' : 'Copy URI'}</span>
-                </button>
+                  <div>
+                    <div className="flex justify-between items-center mb-1.5 gap-2">
+                      <label htmlFor="qr-bg-hex" className="block text-xs font-medium text-dim">Background</label>
+                      <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-dim hover:text-bright select-none">
+                        <input
+                          type="checkbox"
+                          checked={transparentBg}
+                          onChange={e => setTransparentBg(e.target.checked)}
+                          className="rounded border-border text-accent focus:ring-accent"
+                        />
+                        <span className="font-medium">Transparent BG</span>
+                      </label>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="color"
+                        aria-label="Background colour picker"
+                        value={bgColor}
+                        disabled={transparentBg}
+                        onChange={e => setBgColor(e.target.value)}
+                        className={`h-8 w-10 p-0.5 border border-border rounded cursor-pointer bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                          transparentBg ? 'opacity-40 cursor-not-allowed' : ''
+                        }`}
+                      />
+                      <input
+                        id="qr-bg-hex"
+                        type="text"
+                        value={transparentBg ? 'TRANSPARENT' : bgColor}
+                        disabled={transparentBg}
+                        onChange={e => setBgColor(e.target.value)}
+                        className={`input-base font-mono text-xs flex-1 min-w-0 ${
+                          transparentBg ? 'opacity-70 cursor-not-allowed font-semibold' : ''
+                        }`}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quick Themes */}
+                <div>
+                  <span className="block text-xs font-medium text-dim mb-2">Preset Color Themes</span>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { label: 'Classic Ink', fg: '#000000', bg: '#ffffff', trans: false },
+                      { label: 'Transparent Indigo', fg: '#4f46e5', bg: '#ffffff', trans: true },
+                      { label: 'Cyber Dark', fg: '#38bdf8', bg: '#090d16', trans: false },
+                      { label: 'Forest Green', fg: '#059669', bg: '#ecfdf5', trans: false },
+                      { label: 'Transparent Crimson', fg: '#e11d48', bg: '#ffffff', trans: true },
+                    ].map(preset => (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => {
+                          setFgColor(preset.fg)
+                          setBgColor(preset.bg)
+                          setTransparentBg(preset.trans)
+                        }}
+                        className="px-2.5 py-1 text-[11px] font-medium rounded border border-border bg-surface hover:bg-hover text-dim hover:text-bright transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Subsection: Scan reliability */}
+              <div role="group" aria-labelledby="qr-style-reliability" className="space-y-3 border-t border-border/70 pt-4">
+                <h3 id="qr-style-reliability" className="text-[11px] font-semibold uppercase tracking-wide text-dim">Error correction &amp; quiet zone</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <div className="flex justify-between items-center mb-1.5 gap-2">
+                      <label htmlFor="qr-ecc" className="block text-xs font-medium text-dim">Error Correction</label>
+                      {hasLogo && (
+                        <span className="text-[11px] text-dim font-mono">Auto-locked to H (30%)</span>
+                      )}
+                    </div>
+                    <select
+                      id="qr-ecc"
+                      value={hasLogo ? 'H' : errorLevel}
+                      disabled={hasLogo}
+                      onChange={e => setErrorLevel(e.target.value as ErrorCorrectionLevel)}
+                      className="w-full bg-surface border border-border text-bright rounded px-3 py-2 text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-70"
+                    >
+                      <option value="L">Level L (~7% redundancy - Highest density)</option>
+                      <option value="M">Level M (~15% redundancy - Standard)</option>
+                      <option value="Q">Level Q (~25% redundancy - High reliability)</option>
+                      <option value="H">Level H (~30% redundancy - Max resilience for print)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="qr-margin" className="block text-xs font-medium text-dim mb-1.5">
+                      Quiet Zone Margin ({margin} modules)
+                    </label>
+                    <input
+                      id="qr-margin"
+                      type="range"
+                      min="0"
+                      max="8"
+                      step="1"
+                      value={margin}
+                      aria-describedby="qr-margin-hint"
+                      onChange={e => setMargin(parseInt(e.target.value, 10))}
+                      className="w-full accent-accent mt-2 cursor-pointer"
+                    />
+                    <p id="qr-margin-hint" className="mt-1 text-[11px] text-dim">The QR standard recommends 4 modules of empty border.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </SectionPanel>
 
           {/* Quick FAQ / Vector Guide */}
-          <div className="p-4 bg-surface border border-border rounded-xl text-xs space-y-2.5 font-sans">
-            <h4 className="font-semibold text-bright flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-accent" />
+          <div className="p-4 bg-surface shadow-soft rounded-xl text-xs space-y-2.5 font-sans">
+            <h2 className="font-semibold text-bright flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
               <span>Why Use Vector (SVG / EPS)?</span>
-            </h4>
-            <ul className="text-muted space-y-1.5 list-disc list-inside text-[11px] leading-relaxed">
+            </h2>
+            <ul className="text-dim space-y-1.5 list-disc list-inside text-[11px] leading-relaxed">
               <li>
                 <strong>SVG &amp; EPS</strong> scale infinitely with zero pixelation or blurriness — essential for billboard signage, packaging, stickers, and t-shirts.
               </li>
@@ -1009,6 +955,155 @@ export default function QrCodeGenerator() {
                 <strong>Transparent Background</strong> allows placing QR codes seamlessly over gradients, custom flyer templates, and dark user interfaces.
               </li>
             </ul>
+          </div>
+        </div>
+
+        {/* Right Column: Live Vector Preview & Multi-Format Download (5 cols).
+            First on small screens so the code is visible right under the tabs; sticky on wide screens. */}
+        <div className="order-first lg:order-none lg:col-span-5 lg:self-stretch">
+          <div className="lg:sticky lg:top-16 lg:-mx-1 lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto lg:px-1 lg:pb-1">
+          <SectionPanel title="Live Preview & Vector Export">
+            <div className="flex flex-col items-center justify-center p-3 sm:p-4 bg-surface-dark border border-border rounded-xl">
+              {renderError ? (
+                <div className="py-8 text-center text-xs text-rose-700 dark:text-rose-400 max-w-xs">
+                  <p className="font-semibold mb-1">Rendering Notice</p>
+                  <p className="text-dim">{renderError}</p>
+                </div>
+              ) : svgOutput ? (
+                <div className="relative group">
+                  <div
+                    className="p-3 rounded-xl shadow-lg border border-border flex items-center justify-center transition-transform duration-200"
+                    style={{
+                      backgroundColor: transparentBg ? 'transparent' : bgColor,
+                      backgroundImage: transparentBg
+                        ? 'linear-gradient(45deg, #1e1e24 25%, transparent 25%), linear-gradient(-45deg, #1e1e24 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1e1e24 75%), linear-gradient(-45deg, transparent 75%, #1e1e24 75%)'
+                        : undefined,
+                      backgroundSize: '16px 16px',
+                      backgroundPosition: '0 0, 0 8px, 8px -8px, -8px 0px'
+                    }}
+                  >
+                    {/* Render live SVG element (capped by viewport height on wide screens so the card fits) */}
+                    <div
+                      role="img"
+                      aria-label="Live QR code preview"
+                      className="h-36 w-36 sm:h-52 sm:w-52 lg:h-[min(14rem,26vh)] lg:w-[min(14rem,26vh)] flex items-center justify-center [&>svg]:w-full [&>svg]:h-full"
+                      dangerouslySetInnerHTML={{ __html: svgOutput }}
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="py-12 text-center text-xs text-dim">
+                  Generating vector preview...
+                </div>
+              )}
+
+              {/* Status Metadata Badges */}
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-dim font-mono">
+                <span className="flex items-center gap-1">
+                  <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+                  <span>ISO/IEC 18004</span>
+                </span>
+                <span aria-hidden="true">•</span>
+                <span>ECC: <strong className="text-bright">{hasLogo ? 'H (30%)' : errorLevel}</strong></span>
+                <span aria-hidden="true">•</span>
+                <span>{transparentBg ? 'Transparent' : 'Solid BG'}</span>
+              </div>
+            </div>
+
+            <div className="mt-3">
+              <QrScanHint result={scanReliability} />
+            </div>
+
+            {/* Export & Resolution Settings */}
+            <div className="mt-3 space-y-3">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="qr-format" className="block text-xs font-medium text-dim mb-1">Target Format</label>
+                  <select
+                    id="qr-format"
+                    value={downloadFormat}
+                    onChange={e => setDownloadFormat(e.target.value as ExportFormat)}
+                    className="w-full bg-surface border border-border text-bright rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <option value="svg">SVG (Infinite Vector)</option>
+                    <option value="eps">EPS (PostScript / Illustrator)</option>
+                    <option value="png">PNG (Lossless Raster)</option>
+                    <option value="jpeg">JPEG (Standard Image)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="qr-resolution" className="block text-xs font-medium text-dim mb-1">Resolution (Raster)</label>
+                  <select
+                    id="qr-resolution"
+                    value={exportSize}
+                    onChange={e => setExportSize(parseInt(e.target.value, 10))}
+                    disabled={downloadFormat === 'svg' || downloadFormat === 'eps'}
+                    aria-describedby="qr-resolution-hint"
+                    className="w-full bg-surface border border-border text-bright rounded px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-70 disabled:cursor-not-allowed"
+                  >
+                    <option value={512}>512 × 512 px (Standard)</option>
+                    <option value={1024}>1024 × 1024 px (HD Web)</option>
+                    <option value={2048}>2048 × 2048 px (2K Print)</option>
+                    <option value={4096}>4096 × 4096 px (4K Ultra Print)</option>
+                  </select>
+                </div>
+              </div>
+              <p id="qr-resolution-hint" className="text-[11px] text-dim">
+                {downloadFormat === 'svg' || downloadFormat === 'eps'
+                  ? 'Raster size applies to PNG/JPEG; SVG and EPS are vector and scale to any size.'
+                  : 'Raster size applies to PNG/JPEG; SVG and EPS are vector.'}
+              </p>
+
+              {/* Primary Download Button */}
+              <button
+                type="button"
+                onClick={handleDownload}
+                disabled={!svgOutput}
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-accent hover:bg-accent/90 text-accent-fg text-xs font-semibold rounded-lg shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
+                <span>Download {downloadFormat.toUpperCase()} Vector / Image</span>
+              </button>
+
+              {/* Secondary Copy Buttons */}
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopySvg}
+                  disabled={!svgOutput}
+                  className="flex items-center justify-center gap-1.5 px-2 py-2 bg-surface hover:bg-hover border border-border text-bright text-xs font-medium rounded-lg transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  title="Copy raw Scalable Vector Graphics markup"
+                >
+                  {copiedFormat === 'svg' ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <FileCode className="w-3.5 h-3.5 text-dim" aria-hidden="true" />}
+                  <span>{copiedFormat === 'svg' ? 'Copied SVG!' : 'Copy SVG'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEps}
+                  disabled={!epsOutput}
+                  className="flex items-center justify-center gap-1.5 px-2 py-2 bg-surface hover:bg-hover border border-border text-bright text-xs font-medium rounded-lg transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  title="Copy Encapsulated PostScript EPS code"
+                >
+                  {copiedFormat === 'eps' ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Layers className="w-3.5 h-3.5 text-dim" aria-hidden="true" />}
+                  <span>{copiedFormat === 'eps' ? 'Copied EPS!' : 'Copy EPS'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCopyPngDataUrl}
+                  disabled={!pngPreviewUrl}
+                  className="flex items-center justify-center gap-1.5 px-2 py-2 bg-surface hover:bg-hover border border-border text-bright text-xs font-medium rounded-lg transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  title="Copy Base64 Data URL"
+                >
+                  {copiedFormat === 'dataUrl' ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5 text-dim" aria-hidden="true" />}
+                  <span>{copiedFormat === 'dataUrl' ? 'Copied URL!' : 'Copy URI'}</span>
+                </button>
+              </div>
+              <p role="status" aria-live="polite" className="sr-only">{statusMessage}</p>
+            </div>
+          </SectionPanel>
           </div>
         </div>
       </div>

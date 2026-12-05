@@ -251,21 +251,15 @@ export default function BulkQrGenerator() {
   return (
     <div className="space-y-6">
       {/* ── Privacy & Safety Banner ─────────────────────────── */}
-      <div className="p-3.5 bg-accent-soft border border-accent rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-        <div className="flex items-center gap-2.5 text-accent font-medium">
-          <Grid3x3 className="w-5 h-5 text-accent shrink-0" />
-          <div>
-            <span className="font-semibold text-accent">Bulk QR Generator:</span>
-            <span className="text-accent/90 ml-1.5 hidden sm:inline">
-              Generate hundreds of QR codes at once. Pure client-side, zero tracking.
-            </span>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 text-[11px] text-accent/80 bg-accent-soft px-2.5 py-1 rounded-md border border-accent">
-          <span>Batch Export (ZIP)</span>
-          <span>•</span>
-          <span>Up to 500 QR codes</span>
-        </div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl bg-surface px-3.5 py-2.5 text-xs shadow-soft">
+        <Grid3x3 className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+        <p className="min-w-0 flex-1 basis-60 text-dim">
+          <span className="font-semibold text-bright">Bulk QR generator.</span> Make hundreds of codes at once, in your browser, with no tracking.
+        </p>
+        <ul className="flex flex-wrap gap-1.5" aria-label="Bulk limits">
+          <li className="rounded-md bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-dim">Batch export (ZIP)</li>
+          <li className="rounded-md bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-dim">Up to 500 QR codes</li>
+        </ul>
       </div>
 
       {/* ── Main Content Grid ─────────────────────────────────── */}
@@ -277,7 +271,7 @@ export default function BulkQrGenerator() {
             <div className="space-y-4">
               {/* Input Mode Toggle */}
               <div className="flex items-center gap-3">
-                <span className="text-xs font-medium text-subtle">Input Mode:</span>
+                <span className="text-xs font-medium text-dim">Input Mode:</span>
                 <div className="flex gap-2">
                   <button
                     type="button"
@@ -285,7 +279,7 @@ export default function BulkQrGenerator() {
                     className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
                       inputMode === 'lines'
                         ? 'bg-accent text-accent-fg shadow-xs'
-                        : 'text-subtle hover:text-bright hover:bg-hover'
+                        : 'text-dim hover:text-bright hover:bg-hover'
                     }`}
                   >
                     <FileText className="w-3.5 h-3.5" />
@@ -297,7 +291,7 @@ export default function BulkQrGenerator() {
                     className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
                       inputMode === 'csv'
                         ? 'bg-accent text-accent-fg shadow-xs'
-                        : 'text-subtle hover:text-bright hover:bg-hover'
+                        : 'text-dim hover:text-bright hover:bg-hover'
                     }`}
                   >
                     <Upload className="w-3.5 h-3.5" />
@@ -319,7 +313,7 @@ export default function BulkQrGenerator() {
                   }
                   rows={6}
                 />
-                <div className="flex justify-between items-center text-[11px] text-muted mt-1.5">
+                <div className="flex justify-between items-center text-[11px] text-dim mt-1.5">
                   <span>
                     {parseInput(rawInput, inputMode).length} QR codes to generate
                   </span>
@@ -340,7 +334,7 @@ export default function BulkQrGenerator() {
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-dim hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Clear All</span>
@@ -375,7 +369,7 @@ export default function BulkQrGenerator() {
               {/* Module Shape & Corner Eyes */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-subtle mb-1.5">Module Shape</label>
+                  <label className="block text-xs font-medium text-dim mb-1.5">Module Shape</label>
                   <div className="grid grid-cols-4 gap-1.5">
                     {[
                       { id: 'square', label: 'Square' },
@@ -390,7 +384,7 @@ export default function BulkQrGenerator() {
                         className={`px-2 py-1.5 text-xs font-medium rounded border transition-all text-center ${
                           moduleShape === s.id
                             ? 'bg-accent/20 border-accent text-accent font-semibold'
-                            : 'bg-surface border-border text-subtle hover:text-bright hover:bg-hover'
+                            : 'bg-surface border-border text-dim hover:text-bright hover:bg-hover'
                         }`}
                       >
                         {s.label}
@@ -400,7 +394,7 @@ export default function BulkQrGenerator() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-subtle mb-1.5">Corner Eye Style</label>
+                  <label className="block text-xs font-medium text-dim mb-1.5">Corner Eye Style</label>
                   <div className="grid grid-cols-3 gap-1.5">
                     {[
                       { id: 'square', label: 'Square' },
@@ -414,7 +408,7 @@ export default function BulkQrGenerator() {
                         className={`px-2 py-1.5 text-xs font-medium rounded border transition-all text-center ${
                           eyeShape === e.id
                             ? 'bg-accent/20 border-accent text-accent font-semibold'
-                            : 'bg-surface border-border text-subtle hover:text-bright hover:bg-hover'
+                            : 'bg-surface border-border text-dim hover:text-bright hover:bg-hover'
                         }`}
                       >
                         {e.label}
@@ -427,7 +421,7 @@ export default function BulkQrGenerator() {
               {/* Color Customization */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <div>
-                  <label className="block text-xs font-medium text-subtle mb-1.5">Pattern (Foreground)</label>
+                  <label className="block text-xs font-medium text-dim mb-1.5">Pattern (Foreground)</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
@@ -446,15 +440,15 @@ export default function BulkQrGenerator() {
 
                 <div>
                   <div className="flex justify-between items-center mb-1.5">
-                    <label className="block text-xs font-medium text-subtle">Background</label>
-                    <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-muted hover:text-bright select-none">
+                    <label className="block text-xs font-medium text-dim">Background</label>
+                    <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-dim hover:text-bright select-none">
                       <input
                         type="checkbox"
                         checked={transparentBg}
                         onChange={e => setTransparentBg(e.target.checked)}
                         className="rounded border-border text-accent focus:ring-accent"
                       />
-                      <span className="font-semibold text-accent">Transparent BG</span>
+                      <span className="font-medium">Transparent BG</span>
                     </label>
                   </div>
                   <div className="flex items-center gap-2">
@@ -483,7 +477,7 @@ export default function BulkQrGenerator() {
               {/* Error Correction & Margin */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-subtle mb-1.5">Error Correction</label>
+                  <label className="block text-xs font-medium text-dim mb-1.5">Error Correction</label>
                   <select
                     value={errorLevel}
                     onChange={e => setErrorLevel(e.target.value as ErrorCorrectionLevel)}
@@ -497,7 +491,7 @@ export default function BulkQrGenerator() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-subtle mb-1.5">
+                  <label className="block text-xs font-medium text-dim mb-1.5">
                     Quiet Zone Margin ({margin} modules)
                   </label>
                   <input
@@ -522,7 +516,7 @@ export default function BulkQrGenerator() {
             <div className="space-y-4">
               {/* Export Format */}
               <div>
-                <label className="block text-xs font-medium text-subtle mb-1.5">Export Format</label>
+                <label className="block text-xs font-medium text-dim mb-1.5">Export Format</label>
                 <select
                   value={exportFormat}
                   onChange={e => setExportFormat(e.target.value as ExportFormat)}
@@ -539,7 +533,7 @@ export default function BulkQrGenerator() {
                 type="button"
                 onClick={handleDownloadAll}
                 disabled={items.length === 0 || isGenerating}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold rounded-lg shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Package className="w-4 h-4" />
                 <span>Download All as ZIP ({items.length} files)</span>
@@ -550,11 +544,11 @@ export default function BulkQrGenerator() {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-3 bg-surface-dark border border-border rounded-lg text-center">
                     <div className="text-lg font-bold text-bright">{items.length}</div>
-                    <div className="text-[11px] text-muted">QR Codes</div>
+                    <div className="text-[11px] text-dim">QR Codes</div>
                   </div>
                   <div className="p-3 bg-surface-dark border border-border rounded-lg text-center">
                     <div className="text-lg font-bold text-bright capitalize">{exportFormat}</div>
-                    <div className="text-[11px] text-muted">Format</div>
+                    <div className="text-[11px] text-dim">Format</div>
                   </div>
                 </div>
               )}
@@ -565,7 +559,7 @@ export default function BulkQrGenerator() {
           <SectionPanel title={`Preview (${generatedSvgs.size}/${items.length})`}>
             <div className="space-y-4">
               {items.length === 0 ? (
-                <div className="py-12 text-center text-xs text-muted">
+                <div className="py-12 text-center text-xs text-dim">
                   <Grid3x3 className="w-8 h-8 mx-auto mb-3 opacity-40" />
                   <p>Enter data and click Generate to preview QR codes</p>
                 </div>
@@ -598,10 +592,10 @@ export default function BulkQrGenerator() {
 
                           {/* Label & Actions */}
                           <div className="flex-1 min-w-0">
-                            <p className="text-xs font-mono text-subtle truncate" title={item.payload}>
+                            <p className="text-xs font-mono text-dim truncate" title={item.payload}>
                               {item.label}
                             </p>
-                            <p className="text-[10px] text-muted mt-0.5">
+                            <p className="text-[10px] text-dim mt-0.5">
                               {item.payload.length} chars
                             </p>
                             <div className="flex gap-1.5 mt-2">
@@ -609,7 +603,7 @@ export default function BulkQrGenerator() {
                                 type="button"
                                 onClick={() => handleCopySvg(item)}
                                 disabled={!svg}
-                                className="flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-subtle hover:text-bright hover:bg-hover border border-border rounded transition-colors disabled:opacity-40"
+                                className="flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-dim hover:text-bright hover:bg-hover border border-border rounded transition-colors disabled:opacity-40"
                               >
                                 {isCopied ? (
                                   <Check className="w-3 h-3 text-emerald-400" />
@@ -622,7 +616,7 @@ export default function BulkQrGenerator() {
                                 type="button"
                                 onClick={() => handleDownloadSingle(item)}
                                 disabled={!svg}
-                                className="flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-subtle hover:text-bright hover:bg-hover border border-border rounded transition-colors disabled:opacity-40"
+                                className="flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-dim hover:text-bright hover:bg-hover border border-border rounded transition-colors disabled:opacity-40"
                               >
                                 <Download className="w-3 h-3" />
                                 <span>Save</span>
@@ -631,7 +625,7 @@ export default function BulkQrGenerator() {
                           </div>
 
                           {/* Index Badge */}
-                          <span className="text-[10px] font-mono text-muted bg-surface px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] font-mono text-dim bg-surface px-1.5 py-0.5 rounded">
                             #{index + 1}
                           </span>
                         </div>
@@ -649,7 +643,7 @@ export default function BulkQrGenerator() {
               <Settings className="w-3.5 h-3.5 text-accent" />
               <span>Bulk Generation Tips</span>
             </h4>
-            <ul className="text-muted space-y-1.5 list-disc list-inside text-[11px] leading-relaxed">
+            <ul className="text-dim space-y-1.5 list-disc list-inside text-[11px] leading-relaxed">
               <li>
                 <strong>One per Line mode</strong> is best for lists of URLs or text entries.
               </li>
