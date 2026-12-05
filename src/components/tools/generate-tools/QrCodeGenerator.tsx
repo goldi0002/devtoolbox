@@ -345,7 +345,7 @@ export default function QrCodeGenerator() {
             aria-pressed={mode === id}
             onClick={() => setMode(id)}
             className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
-              mode === id ? 'bg-accent text-white shadow-xs' : 'text-subtle hover:text-bright hover:bg-hover'
+              mode === id ? 'bg-accent text-accent-fg shadow-xs' : 'text-subtle hover:text-bright hover:bg-hover'
             }`}
           >
             <Icon className="w-3.5 h-3.5" />
@@ -411,7 +411,7 @@ export default function QrCodeGenerator() {
               onClick={() => setInputType(item.id as InputType)}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
                 isActive
-                  ? 'bg-accent text-white shadow-xs font-semibold'
+                  ? 'bg-accent text-accent-fg shadow-xs font-semibold'
                   : 'text-subtle hover:text-bright hover:bg-hover'
               }`}
             >
@@ -948,7 +948,7 @@ export default function QrCodeGenerator() {
                 type="button"
                 onClick={handleDownload}
                 disabled={!svgOutput}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-accent hover:bg-accent/90 text-white text-xs font-semibold rounded-lg shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-accent hover:bg-accent/90 text-accent-fg text-xs font-semibold rounded-lg shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Download {downloadFormat.toUpperCase()} Vector / Image</span>

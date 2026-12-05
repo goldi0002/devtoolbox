@@ -407,7 +407,7 @@ export default function CurlConverter() {
                 onClick={() => setTargetLang(lang.id as TargetLanguage)}
                 className={`px-3 py-1.5 text-xs font-mono rounded-lg transition-all ${
                   targetLang === lang.id
-                    ? 'bg-accent text-white font-semibold shadow-xs'
+                    ? 'bg-accent text-accent-fg font-semibold shadow-xs'
                     : 'text-dim hover:text-bright hover:bg-muted/40'
                 }`}
               >

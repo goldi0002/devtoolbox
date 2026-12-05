@@ -792,7 +792,7 @@ export function ThreeJsPlayground() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 selectedCategory === cat.id
-                  ? "bg-accent text-white shadow-lg "
+                  ? "bg-accent text-accent-fg shadow-lg "
                   : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
               }`}
             >
@@ -829,7 +829,7 @@ export function ThreeJsPlayground() {
                 </button>
                 <button
                   onClick={handleRun}
-                  className="px-3 py-1.5 bg-accent hover:brightness-110 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 shadow-lg  transition-all"
+                  className="px-3 py-1.5 bg-accent hover:brightness-110 text-accent-fg rounded-lg text-xs font-medium flex items-center gap-1.5 shadow-lg  transition-all"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" /> Run Code
                 </button>

@@ -189,7 +189,7 @@ const signature = crypto
                   type="button"
                   onClick={() => setAlgo(a)}
                   className={`flex-1 py-1.5 text-xs font-mono rounded-lg transition-all ${
-                    algo === a ? 'bg-accent text-white font-medium shadow-xs' : 'text-dim hover:text-bright'
+                    algo === a ? 'bg-accent text-accent-fg font-medium shadow-xs' : 'text-dim hover:text-bright'
                   }`}
                 >
                   {a}
