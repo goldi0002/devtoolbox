@@ -464,7 +464,7 @@ Total Tools: 103
 - Description: Generate a SHA-256 hash from any input string instantly in your browser.
 - Summary: SHA-256 Hash Generator creates a unique, fixed-length 256-bit (32-byte) hash from any input string using the SHA-256 algorithm. It's widely used for data integrity checks, password hashing, and cryptographic applications. This tool generates the hash instantly in your browser without sending your data anywhere.
 - Use Cases: Generating a hash of a password or secret before storing it; Creating a checksum to verify file integrity; Hashing API keys or tokens for secure storage; Testing how different inputs produce different hashes; Learning about cryptographic hashing with live examples
-- Features: Generates SHA-256 hashes using the Web Crypto API; Instantly produces a 64-character hexadecimal hash string; Works entirely in the browser — no data is transmitted; Copy the generated hash with one click
+- Features: Shows SHA-1, SHA-256, SHA-384 and SHA-512 digests at once using the Web Crypto API, as hex, uppercase hex or Base64; Hashes text as you type, or a chosen file of up to 256 MB; Works entirely in the browser — no data is transmitted; Copy one digest or all of them, and compare against an expected checksum
 - Tip: SHA-256 is a one-way hashing algorithm — you can't reverse it back to the original input. It's designed for security and integrity, not encryption.
 
 ### 48. Word Counter
