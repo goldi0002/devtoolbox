@@ -361,10 +361,10 @@ Total Tools: 103
 - URL: https://www.toolbox4devs.com/uuid
 - Category: Generators (generate-tools)
 - Complexity: Simple
-- Description: Generate RFC 4122 v4 UUIDs one at a time or in bulk up to 100.
+- Description: Generate v4, v7, nil and max UUIDs one at a time or in bulk up to 1000, format them, and inspect any UUID.
 - Summary: UUID Generator creates version 4 UUIDs (Universally Unique Identifiers) using cryptographically secure random values. UUIDs are 128-bit identifiers used across databases, APIs, and distributed systems to uniquely identify records without a central coordination authority.
 - Use Cases: Generating primary keys for database records; Creating unique identifiers for API resources or events; Seeding test data with realistic-looking IDs; Generating correlation IDs for distributed tracing; Creating unique filenames, session tokens, or idempotency keys
-- Features: Generates RFC 4122 compliant version 4 UUIDs; Bulk generation — up to 100 UUIDs at once; Uses crypto.getRandomValues for cryptographic randomness; Copy individual UUIDs or the entire batch; Uppercase and lowercase format options
+- Features: Generates version 4 (random), version 7 (time-ordered), nil and max UUIDs; Bulk generation — up to 1000 UUIDs at once, with a Ctrl+Enter shortcut; Uses crypto.getRandomValues for cryptographic randomness; Copy the first UUID or the whole batch, or download it as a .txt file; Uppercase, hyphen, brace and quote options, plus comma, space and JSON array output; Inspect any pasted UUID for version, variant and embedded timestamp (v1, v6, v7)
 - Tip: UUID v4 is randomly generated with no embedded timestamp or machine identity — making it safe to use in public-facing systems without leaking any server information.
 
 ### 38. NanoID Generator

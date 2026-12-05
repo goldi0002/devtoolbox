@@ -162,7 +162,7 @@ ToolBox4Devs was built to solve the frustration of using ad-ridden, slow, and pr
 - **Hash Comparator (`/hash-comparator`)**: Timing-safe visual comparison between two cryptographic checksums.
 
 ### 7. 🎲 Generators (12 Tools)
-- **UUID / GUID Generator (`/uuid`)**: Generate bulk v4 UUIDs in lowercase, uppercase, with or without hyphens.
+- **UUID / GUID Generator (`/uuid`)**: Generate up to 1000 v4, v7, nil or max UUIDs with case, hyphen, wrapper and JSON/CSV output options, and inspect any UUID.
 - **ULID & UUID v7 Generator (`/ulid-uuidv7-generator`)**: Generate monotonic time-sortable ULID and RFC 9562 UUID v7 identifiers and decode embedded timestamps.
 - **NanoID Generator (`/nanoid-generator`)**: Short, URL-safe random IDs with custom length, preset or custom alphabets, and bulk output.
 - **Password Generator (`/password-generator`)**: Cryptographically secure random passwords, passphrases, and PINs.
