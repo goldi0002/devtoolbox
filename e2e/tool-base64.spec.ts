@@ -82,6 +82,45 @@ test.describe('Base64 tool', () => {
     expect(download.suggestedFilename()).toBe('decoded.png');
   });
 
+  test('word wrap toggle controls how long output wraps', async ({ page }) => {
+    const input = page.getByPlaceholder(ENCODE_PLACEHOLDER);
+    await gotoHydrated(page, '/base64', input);
+    await input.fill('a long line of text to encode '.repeat(20));
+    const output = page.getByTestId('base64-output').locator('pre');
+    const toggle = page.getByRole('button', { name: 'Word wrap' });
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(output).toHaveCSS('white-space', 'pre-wrap');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(output).toHaveCSS('white-space', 'pre');
+    await toggle.click();
+    await expect(output).toHaveCSS('white-space', 'pre-wrap');
+  });
+
+  test('Pipe to menu sends the output to another tool and is hidden for binary output', async ({ page }) => {
+    const input = page.getByPlaceholder(ENCODE_PLACEHOLDER);
+    await gotoHydrated(page, '/base64', input);
+    await expect(page.getByRole('button', { name: /Pipe to/ })).toHaveCount(0);
+    await input.fill('Hello, World!');
+    const pipe = page.getByRole('button', { name: /Pipe to/ });
+    await expect(pipe).toHaveAttribute('aria-expanded', 'false');
+    await pipe.click();
+    await expect(pipe).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('button', { name: 'Pipeline Studio' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Base64 Encoder' })).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Pipeline Studio' })).toHaveCount(0);
+    await pipe.click();
+    await page.getByRole('button', { name: 'Text Diff' }).click();
+    await expect(page).toHaveURL(/\/text-diff#.+/);
+
+    await gotoHydrated(page, '/base64', page.getByPlaceholder(ENCODE_PLACEHOLDER));
+    await page.getByRole('button', { name: 'Decode', exact: true }).click();
+    await page.getByPlaceholder(/Paste Base64 payload/).fill('iVBORw0KGgo=');
+    await expect(page.getByRole('button', { name: 'Download file' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Pipe to/ })).toHaveCount(0);
+  });
+
   test('rejects oversized files with a friendly message', async ({ page }) => {
     const input = page.getByPlaceholder(ENCODE_PLACEHOLDER);
     await gotoHydrated(page, '/base64', input);

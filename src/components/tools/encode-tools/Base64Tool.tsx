@@ -4,6 +4,7 @@ import CopyButton from '../../CopyButton'
 import FileDropzone from '../../ui/FileDropzone'
 import TextAreaField from '../../ui/TextAreaField'
 import StatCard from '../../ui/StatCard'
+import PipeToMenu from '../../ui/PipeToMenu'
 import ErrorBanner from '../../ui/ErrorBanner'
 import {
   MAX_FILE_BYTES,
@@ -13,7 +14,7 @@ import {
   looksLikeBase64,
   type Base64Mode,
 } from '../../../utils/base64Codec'
-import { AlertCircle, ArrowLeftRight, CheckCircle2, Download, FileText, Lightbulb, Sparkles, X } from 'lucide-react'
+import { AlertCircle, ArrowLeftRight, CheckCircle2, Download, FileText, Lightbulb, Sparkles, WrapText, X } from 'lucide-react'
 
 const MODES: ReadonlyArray<{ value: Base64Mode; label: string }> = [
   { value: 'encode', label: 'Encode' },
@@ -68,6 +69,7 @@ export default function Base64Tool() {
   const [dataUri, setDataUri] = useState(false)
   const [fileError, setFileError] = useState('')
   const [dragging, setDragging] = useState(false)
+  const [wordWrap, setWordWrap] = useState(true)
 
   const result = useMemo(
     () =>
@@ -338,6 +340,19 @@ export default function Base64Tool() {
                 <h2 className="text-xs font-semibold text-dim">{mode === 'encode' ? 'Base64 Result' : 'Decoded Text Result'}</h2>
               </div>
               <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setWordWrap(!wordWrap)}
+                  aria-pressed={wordWrap}
+                  aria-label="Word wrap"
+                  title={wordWrap ? 'Disable word wrap' : 'Enable word wrap'}
+                  className={`p-1.5 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    wordWrap ? 'bg-accent/20 text-accent' : 'text-dim hover:text-bright hover:bg-border/60'
+                  }`}
+                >
+                  <WrapText size={14} aria-hidden="true" />
+                </button>
+                {output && !binary && <PipeToMenu text={output} exclude={['base64']} />}
                 {output && (
                   <button
                     type="button"
@@ -362,7 +377,7 @@ export default function Base64Tool() {
                 </div>
               ) : output ? (
                 <>
-                  <pre className="text-bright whitespace-pre-wrap break-all">{shown}</pre>
+                  <pre className={`text-bright ${wordWrap ? 'whitespace-pre-wrap break-all' : 'whitespace-pre'}`}>{shown}</pre>
                   {truncated && (
                     <p className="mt-2 text-dim font-sans">
                       Showing the first {DISPLAY_LIMIT.toLocaleString('en-US')} of {output.length.toLocaleString('en-US')} characters. Copy or download for the full result.
