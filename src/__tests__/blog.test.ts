@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { blogPosts, blogSlugs, getPostBySlug, getSortedPosts } from '../data/blog'
 import { parseInlineMarkdown, parseMarkdownDocument } from '../lib/markdown'
+import { getAllAvailableTools } from '../tools/registry'
+import { recipeSlugs } from '../data/recipes'
 
 describe('blog data & helpers', () => {
   it('contains unique slugs for every post', () => {
@@ -42,6 +44,25 @@ describe('blog data & helpers', () => {
     expect(getPostBySlug('/why-client-side-tools-matter/')).toBeDefined()
     expect(getPostBySlug('WHY-CLIENT-SIDE-TOOLS-MATTER')).toBeDefined()
     expect(getPostBySlug('non-existent-slug')).toBeUndefined()
+  })
+
+  it('only links to tools and recipes that exist', () => {
+    const toolSlugs = new Set(getAllAvailableTools().map(t => t.slug))
+    const staticPaths = new Set(['', 'tools', 'blog', 'recipes', 'about', 'privacy'])
+    blogPosts.forEach((post) => {
+      post.relatedToolSlugs?.forEach(slug => expect(toolSlugs.has(slug), `${post.slug} -> ${slug}`).toBe(true))
+      if (post.featuredTool) {
+        expect(toolSlugs.has(post.featuredTool.toolSlug), `${post.slug} -> ${post.featuredTool.toolSlug}`).toBe(true)
+      }
+      for (const [, target] of post.content.matchAll(/\]\(\/([^)#?\s]*)\)/g)) {
+        const ok =
+          toolSlugs.has(target) ||
+          staticPaths.has(target) ||
+          (target.startsWith('recipes/') && recipeSlugs.includes(target.slice('recipes/'.length))) ||
+          (target.startsWith('blog/') && blogSlugs.includes(target.slice('blog/'.length)))
+        expect(ok, `${post.slug} links to /${target}`).toBe(true)
+      }
+    })
   })
 
   it('correctly sorts posts by date descending', () => {
