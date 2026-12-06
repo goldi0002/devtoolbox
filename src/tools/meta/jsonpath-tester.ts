@@ -29,7 +29,9 @@ export const JSONPATH_TESTER_META: ToolMeta = {
       'Supports $, .key, [\'key\'], [n] with negative indexes, [*], .*, .. recursive descent and [start:end:step] slices.',
       'Filters with ==, !=, <, <=, >, >=, && , ||, ! and existence tests like @.isbn.',
       'Each match shows its path, such as $.store.book[0].title, and its value.',
-      'Shows the match count and clear messages for invalid JSON or an invalid expression.',
+      'Shows the match count and clear messages for invalid JSON (with line and column, and a Jump to error button) or an invalid expression (with the failing position marked).',
+      'Switch between a list of matches and the matched values as one JSON array, with a copy button for each.',
+      'A syntax cheat sheet lists only what the evaluator supports; every example can be tried with one click.',
       'Copy the matched values as a JSON array, or the paths with their values.',
     ],
     tip: 'Start with $..key to find every place a field appears, then narrow it down with a path or a filter.',
@@ -53,11 +55,11 @@ export const JSONPATH_TESTER_META: ToolMeta = {
     steps: [
       {
         name: 'Paste your JSON',
-        text: 'Put the document in the JSON field. If it is not valid JSON, the error from the parser is shown and no query runs.',
+        text: 'Put the document in the JSON field. If it is not valid JSON, the parser error is shown with its line and column, Jump to error selects the spot, and no query runs. Load sample data fills in a bookstore document.',
       },
       {
         name: 'Type a JSONPath expression',
-        text: 'Start with $ for the root, then add .key, [\'key\'], [0], [*] or .. as needed. Results update as you type. The preset buttons fill in working examples.',
+        text: 'Start with $ for the root, then add .key, [\'key\'], [0], [*] or .. as needed. Results update as you type. The example chips and the syntax cheat sheet fill in working expressions.',
       },
       {
         name: 'Read the matches',
