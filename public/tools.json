@@ -2108,7 +2108,9 @@
         "Supports $, .key, ['key'], [n] with negative indexes, [*], .*, .. recursive descent and [start:end:step] slices.",
         "Filters with ==, !=, <, <=, >, >=, && , ||, ! and existence tests like @.isbn.",
         "Each match shows its path, such as $.store.book[0].title, and its value.",
-        "Shows the match count and clear messages for invalid JSON or an invalid expression.",
+        "Shows the match count and clear messages for invalid JSON (with line and column, and a Jump to error button) or an invalid expression (with the failing position marked).",
+        "Switch between a list of matches and the matched values as one JSON array, with a copy button for each.",
+        "A syntax cheat sheet lists only what the evaluator supports; every example can be tried with one click.",
         "Copy the matched values as a JSON array, or the paths with their values."
       ],
       "tip": "Start with $..key to find every place a field appears, then narrow it down with a path or a filter."

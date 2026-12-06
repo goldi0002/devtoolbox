@@ -576,3 +576,112 @@ export function queryJsonPathText(jsonText: string, expression: string): JsonPat
   }
   return queryJsonPath(data, expression)
 }
+
+// ---------------------------------------------------------------------------
+// Helpers for the tester UI (additive; the engine above is unchanged)
+// ---------------------------------------------------------------------------
+
+export type JsonInputCheck =
+  | { ok: true; value: JsonValue }
+  | { ok: false; message: string; line?: number; column?: number; offset?: number }
+
+/** Converts a 1-based line and column to a 0-based character offset, clamped to the text. */
+export function lineColumnToOffset(text: string, line: number, column: number): number {
+  let offset = 0
+  for (let l = 1; l < line; l++) {
+    const next = text.indexOf('\n', offset)
+    if (next === -1) return text.length
+    offset = next + 1
+  }
+  return Math.min(offset + Math.max(column - 1, 0), text.length)
+}
+
+/**
+ * Some engines only quote a snippet (`Unexpected token 'o', ..."b": oops\n}" is not valid JSON`)
+ * with no position. Best effort: find the snippet in the text and the first unexpected character
+ * outside a string literal. Returns undefined when it cannot be located.
+ */
+function offsetFromTokenMessage(text: string, raw: string): number | undefined {
+  const m = /^Unexpected token '(.)', (\.\.\.)?"([\s\S]*?)"(\.\.\.)? is not valid JSON$/.exec(raw)
+  if (!m) return undefined
+  const [, token, leading, snippet] = m
+  const at = text.indexOf(snippet)
+  if (at === -1) return undefined
+  if (leading) return Math.min(at + 10, text.length)
+  let inString = false
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (inString) {
+      if (c === '\\') i++
+      else if (c === '"') inString = false
+    } else if (c === token && i >= at) return i
+    else if (c === '"') inString = true
+  }
+  return undefined
+}
+
+/** Parses JSON text and, when it is invalid, reports where the parser gave up. */
+export function checkJsonInput(text: string): JsonInputCheck {
+  try {
+    return { ok: true, value: JSON.parse(text) as JsonValue }
+  } catch (err) {
+    const raw = err instanceof Error ? err.message : 'could not parse input'
+    const lineColumn = /line (\d+) column (\d+)/.exec(raw)
+    const position = /position (\d+)/.exec(raw)
+    let offset: number | undefined
+    if (lineColumn) offset = lineColumnToOffset(text, Number(lineColumn[1]), Number(lineColumn[2]))
+    else if (position) offset = Math.min(Number(position[1]), text.length)
+    else if (/end of JSON input/i.test(raw)) offset = text.length
+    else offset = offsetFromTokenMessage(text, raw)
+    if (offset === undefined) return { ok: false, message: raw }
+    const before = text.slice(0, offset)
+    const line = before.split('\n').length
+    const column = offset - (before.lastIndexOf('\n') + 1) + 1
+    return { ok: false, message: raw, line, column, offset }
+  }
+}
+
+/** Reads the character position out of an `Invalid JSONPath: ... (at position N)` message. */
+export function jsonPathErrorPosition(error: string): number | undefined {
+  const m = /\(at position (\d+)\)$/.exec(error)
+  return m ? Number(m[1]) : undefined
+}
+
+export interface CheatSheetEntry {
+  syntax: string
+  description: string
+  /** A working expression against {@link CHEAT_SHEET_DOCUMENT}. */
+  example: string
+  /** Number of matches `example` yields there; asserted by the unit tests. */
+  expectedMatches: number
+}
+
+/** The document every cheat-sheet example runs against (also the tool's sample data). */
+export const CHEAT_SHEET_DOCUMENT = `{
+  "store": {
+    "book": [
+      { "category": "reference", "author": "Nigel Rees", "title": "Sayings of the Century", "price": 8.95 },
+      { "category": "fiction", "author": "Evelyn Waugh", "title": "Sword of Honour", "price": 12.99 },
+      { "category": "fiction", "author": "Herman Melville", "title": "Moby Dick", "isbn": "0-553-21311-3", "price": 8.99 }
+    ],
+    "bicycle": { "color": "red", "price": 19.95 }
+  }
+}`
+
+/** Only syntax the engine really supports; each entry is evaluated in the unit tests. */
+export const JSONPATH_CHEAT_SHEET: CheatSheetEntry[] = [
+  { syntax: '$', description: 'The root of the document', example: '$', expectedMatches: 1 },
+  { syntax: '.key', description: 'Child by name', example: '$.store.bicycle.color', expectedMatches: 1 },
+  { syntax: "['key']", description: 'Child by quoted name (for spaces or symbols)', example: "$['store']['bicycle']", expectedMatches: 1 },
+  { syntax: '[n]', description: 'Array element by index', example: '$.store.book[0].title', expectedMatches: 1 },
+  { syntax: '[-n]', description: 'Array element counted from the end', example: '$.store.book[-1].title', expectedMatches: 1 },
+  { syntax: '[*] or .*', description: 'Every element or every value of an object', example: '$.store.book[*].author', expectedMatches: 3 },
+  { syntax: '..', description: 'Recursive descent: search at any depth', example: '$..price', expectedMatches: 4 },
+  { syntax: '[start:end]', description: 'Array slice, end excluded', example: '$.store.book[0:2].title', expectedMatches: 2 },
+  { syntax: '[start:end:step]', description: 'Slice with a step (negative reverses)', example: '$.store.book[::-1].title', expectedMatches: 3 },
+  { syntax: '[a,b]', description: 'Union of indexes or names', example: "$.store.bicycle['color','price']", expectedMatches: 2 },
+  { syntax: '[?(@.key)]', description: 'Filter: keep items that have the key', example: '$.store.book[?(@.isbn)].title', expectedMatches: 1 },
+  { syntax: '== != < <= > >=', description: 'Filter comparisons (numbers or strings, no type coercion)', example: '$.store.book[?(@.price < 10)].title', expectedMatches: 2 },
+  { syntax: '&& || !', description: 'Combine filter conditions, with ( ) for grouping', example: "$.store.book[?(@.category == 'fiction' && !@.isbn)].title", expectedMatches: 1 },
+  { syntax: '$ in a filter', description: 'Compare against a value elsewhere in the document', example: '$.store.book[?(@.price < $.store.bicycle.price)].title', expectedMatches: 3 },
+]
