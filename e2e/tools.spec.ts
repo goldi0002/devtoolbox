@@ -485,11 +485,15 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
     await gotoHydrated(page, '/image-to-base64', picker);
 
     await picker.setInputFiles({ name: 'hi.txt', mimeType: 'text/plain', buffer: Buffer.from('Hi') });
+    const formats = page.getByRole('group', { name: 'Output format' });
     await expect(page.getByLabel('Data URI output', { exact: true })).toHaveValue('data:text/plain;base64,SGk=');
+    await formats.getByRole('button', { name: 'Raw Base64', exact: true }).click();
     await expect(page.getByLabel('Raw Base64 output', { exact: true })).toHaveValue('SGk=');
+    await formats.getByRole('button', { name: 'CSS background-image', exact: true }).click();
     await expect(page.getByLabel('CSS background-image output', { exact: true })).toHaveValue('background-image: url("data:text/plain;base64,SGk=");');
+    await formats.getByRole('button', { name: 'HTML img tag', exact: true }).click();
     await expect(page.getByLabel('HTML img tag output', { exact: true })).toHaveValue('<img src="data:text/plain;base64,SGk=" alt="hi.txt">');
-    await expect(page.getByText('text/plain', { exact: true })).toBeVisible();
+    await expect(page.getByRole('group', { name: 'File details' }).getByText('text/plain', { exact: true })).toBeVisible();
     await expect(page.getByText(/Large file/)).toHaveCount(0);
 
     await page.getByRole('button', { name: 'Decode Data URI', exact: true }).click();

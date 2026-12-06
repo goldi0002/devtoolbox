@@ -124,3 +124,49 @@ function escapeAttribute(value: string): string {
 export function htmlImgTag(dataUri: string, alt = ''): string {
   return `<img src="${escapeAttribute(dataUri)}" alt="${escapeAttribute(alt)}">`
 }
+
+export function markdownImage(dataUri: string, alt = ''): string {
+  return `![${alt.replace(/[[\]\\]/g, '\\$&')}](${dataUri})`
+}
+
+/** Hard cap for encoding in the browser; bigger files make the page sluggish and the output unusable. */
+export const MAX_ENCODE_BYTES = 10 * 1024 * 1024
+
+export interface Base64Overhead {
+  /** Extra bytes the Base64 text takes compared with the original file. */
+  extraBytes: number
+  /** Growth as a whole percent (about 33 for large files). */
+  percent: number
+}
+
+export function base64Overhead(originalBytes: number, base64Chars: number): Base64Overhead {
+  if (!Number.isFinite(originalBytes) || originalBytes <= 0) return { extraBytes: 0, percent: 0 }
+  const extraBytes = Math.max(0, base64Chars - originalBytes)
+  return { extraBytes, percent: Math.round((extraBytes / originalBytes) * 100) }
+}
+
+/** Guesses an image/PDF MIME type from the first characters of Base64 text, or null when unknown. */
+export function sniffMimeFromBase64(base64: string): string | null {
+  const head = base64.slice(0, 16)
+  if (head.startsWith('iVBORw0KGgo')) return 'image/png'
+  if (head.startsWith('/9j/')) return 'image/jpeg'
+  if (head.startsWith('R0lGOD')) return 'image/gif'
+  if (head.startsWith('UklGR')) return 'image/webp'
+  if (head.startsWith('JVBERi')) return 'application/pdf'
+  if (head.startsWith('PHN2Zy') || head.startsWith('PD94bWwg')) return 'image/svg+xml'
+  return null
+}
+
+/**
+ * Like parseDataUri, but also accepts bare Base64 whose type can be recognised from its first bytes.
+ * Anything else falls through to parseDataUri so the error message stays the same.
+ */
+export function parseBase64OrDataUri(input: string): DataUriParse {
+  const text = input.trim()
+  if (text && !/^data:/i.test(text)) {
+    const compact = text.replace(/\s+/g, '')
+    const mime = compact.length >= 8 && BASE64_PATTERN.test(compact) ? sniffMimeFromBase64(compact) : null
+    if (mime && compact.length % 4 !== 1) return { ok: true, mime, base64: compact, dataUri: buildDataUri(mime, compact) }
+  }
+  return parseDataUri(input)
+}

@@ -13,7 +13,33 @@ import {
   isLargeFile,
   normalizeMime,
   parseDataUri,
+  base64Overhead,
+  markdownImage,
+  parseBase64OrDataUri,
+  sniffMimeFromBase64,
 } from '../utils/dataUri'
+
+describe('image-to-base64 additions', () => {
+  it('builds Markdown image syntax and escapes alt brackets', () => {
+    expect(markdownImage('data:image/png;base64,AA==', 'a[1]')).toBe('![a\\[1\\]](data:image/png;base64,AA==)')
+  })
+  it('computes Base64 overhead', () => {
+    expect(base64Overhead(3, 4)).toEqual({ extraBytes: 1, percent: 33 })
+    expect(base64Overhead(0, 0)).toEqual({ extraBytes: 0, percent: 0 })
+  })
+  it('sniffs MIME types from bare Base64', () => {
+    expect(sniffMimeFromBase64('iVBORw0KGgoAAAANSUhEUg')).toBe('image/png')
+    expect(sniffMimeFromBase64('/9j/4AAQSkZJRg')).toBe('image/jpeg')
+    expect(sniffMimeFromBase64('SGVsbG8gd29ybGQ=')).toBeNull()
+  })
+  it('accepts bare Base64 of a known image and still rejects other text', () => {
+    const ok = parseBase64OrDataUri('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=')
+    expect(ok.ok && ok.mime).toBe('image/png')
+    expect(ok.ok && ok.dataUri.startsWith('data:image/png;base64,')).toBe(true)
+    expect(parseBase64OrDataUri('hello world').ok).toBe(false)
+    expect(parseBase64OrDataUri('data:text/plain;base64,SGk=').ok).toBe(true)
+  })
+})
 
 describe('base64Length and decodedLength', () => {
   it('computes the padded Base64 length for each remainder', () => {

@@ -34,10 +34,12 @@ export const IMAGE_TO_BASE64_META: ToolMeta = {
     ],
     features: [
       'Accepts images and any other small file; the MIME type comes from the file.',
-      'Outputs raw Base64, a full Data URI, a CSS background-image rule and an HTML img tag, each with a copy button.',
-      'Shows the MIME type, original size and encoded Base64 size.',
-      'Warns when a file is over 256 KB, because Base64 grows the text by about a third.',
-      'Reverse mode previews base64 image Data URIs and downloads the decoded file.',
+      'Choose, drag in or paste a file or image (Ctrl/Cmd+V); the dropzone works from the keyboard.',
+      'Previews images with their dimensions, MIME type and file size.',
+      'Output tabs for a full Data URI, raw Base64, a CSS background-image rule, an HTML img tag and a Markdown image, with a copy button.',
+      'Shows the original size, the Base64 size and the overhead Base64 adds.',
+      'Warns when a file is over 256 KB and rejects files over 10 MB.',
+      'Reverse mode previews base64 Data URIs, or bare Base64 of a PNG, JPEG, GIF, WebP, SVG or PDF, and downloads the decoded file.',
     ],
     tip: 'Inline only small images. For anything over a few kilobytes, a separate file with caching is usually faster for the page than a Data URI.',
     notes: [
@@ -63,19 +65,19 @@ export const IMAGE_TO_BASE64_META: ToolMeta = {
     steps: [
       {
         name: 'Pick a file',
-        text: 'Choose Encode file, then drop a file onto the area or use the file picker. The file is read in your browser and nothing is uploaded.',
+        text: 'Choose Encode file, then drop a file onto the area, use the file picker, or paste an image from the clipboard. The file is read in your browser and nothing is uploaded.',
       },
       {
         name: 'Check the size and MIME type',
-        text: 'The panel shows the MIME type taken from the file, its original size and the size of the Base64 text. A warning appears above 256 KB.',
+        text: 'Images show a preview with their pixel dimensions. The stats show the original size, the Base64 size and the overhead. A warning appears above 256 KB and files over 10 MB are rejected.',
       },
       {
         name: 'Copy the output you need',
-        text: 'Use Raw Base64 for a bare string, Data URI for a full src value, CSS background-image for a stylesheet rule, or HTML img tag for markup. Each block has its own copy button.',
+        text: 'Pick a tab: Data URI for a full src value, Raw Base64 for a bare string, CSS background-image for a stylesheet rule, HTML img tag or Markdown for markup. Each tab has a copy button.',
       },
       {
         name: 'Decode a Data URI',
-        text: 'Switch to Decode Data URI and paste a base64 Data URI. Image types show a preview, and Download saves the decoded file using an extension that matches its MIME type.',
+        text: 'Switch to Decode Data URI and paste a base64 Data URI, or bare Base64 of a common image. Image types show a preview, and Download saves the decoded file using an extension that matches its MIME type.',
       },
     ],
     faqs: [
