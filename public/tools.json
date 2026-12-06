@@ -2238,7 +2238,8 @@
       ],
       "features": [
         "Shows original and optimized sizes in bytes with the percentage saved.",
-        "Toggles for removing comments, removing metadata, and minifying path data and numbers.",
+        "Toggles for removing comments, removing metadata, minifying path data and numbers, and removing scripts.",
+        "Load a sample or upload a .svg file; invalid SVG shows a clear error.",
         "Precision control for how many decimal places numbers keep.",
         "Side-by-side preview of both SVGs, rendered as images so scripts inside them never run.",
         "Copy the output or download it as a .min.svg file."

@@ -8,6 +8,8 @@ export interface SvgOptimizeOptions {
   removeMetadata: boolean
   /** Rewrite path data and numeric values into shorter forms, rounded to `precision` decimals. */
   minifyPaths: boolean
+  /** Remove <script> elements, on* event attributes and javascript: links (svgo removeScripts). */
+  removeScripts: boolean
   /** Decimal places kept for numbers when minifyPaths is on. */
   precision: number
 }
@@ -16,6 +18,7 @@ export const DEFAULT_SVG_OPTIONS: SvgOptimizeOptions = {
   removeComments: true,
   removeMetadata: true,
   minifyPaths: true,
+  removeScripts: false,
   precision: 3,
 }
 
@@ -42,7 +45,10 @@ export function buildSvgoConfig(options: SvgOptimizeOptions): Config {
   return {
     multipass: false,
     floatPrecision: clampPrecision(options.precision),
-    plugins: [{ name: 'preset-default', params: { overrides } }],
+    plugins: [
+      { name: 'preset-default', params: { overrides } },
+      ...(options.removeScripts ? [{ name: 'removeScripts' as const }] : []),
+    ],
   }
 }
 

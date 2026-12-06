@@ -30,7 +30,8 @@ export const SVG_OPTIMIZER_META: ToolMeta = {
     ],
     features: [
       'Shows original and optimized sizes in bytes with the percentage saved.',
-      'Toggles for removing comments, removing metadata, and minifying path data and numbers.',
+      'Toggles for removing comments, removing metadata, minifying path data and numbers, and removing scripts.',
+      'Load a sample or upload a .svg file; invalid SVG shows a clear error.',
       'Precision control for how many decimal places numbers keep.',
       'Side-by-side preview of both SVGs, rendered as images so scripts inside them never run.',
       'Copy the output or download it as a .min.svg file.',
@@ -60,7 +61,7 @@ export const SVG_OPTIMIZER_META: ToolMeta = {
       },
       {
         name: 'Choose what to remove and minify',
-        text: 'Tick Remove comments and Remove metadata to strip those blocks. Tick Minify paths and numbers to rewrite path data and round numbers to the Precision you set.',
+        text: 'Tick Remove comments and Remove metadata to strip those blocks. Tick Minify paths and numbers to rewrite path data and round numbers to the Precision you set. Tick Remove scripts to drop script elements, on* event attributes and javascript: links from the output (off by default).',
       },
       {
         name: 'Check the preview',
@@ -83,6 +84,10 @@ export const SVG_OPTIMIZER_META: ToolMeta = {
       {
         question: 'Does removing metadata delete anything I need?',
         answer: 'Metadata blocks hold editor and license information. They do not affect rendering, but remove them only if you do not need that information.',
+      },
+      {
+        question: 'Can a pasted SVG run scripts in the preview?',
+        answer: 'No. Both previews are rendered as images, where browsers do not run scripts or load external resources, and the markup is never inserted into the page. The output still contains any script from your input unless you tick Remove scripts.',
       },
       {
         question: 'Is my SVG uploaded anywhere?',
