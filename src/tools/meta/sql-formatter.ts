@@ -20,7 +20,7 @@ export const SQL_FORMATTER_META: ToolMeta = {
   ],
   about: {
     summary:
-      'SQL Formatter & Prettifier reorganizes messy, single-line, or minified SQL statements into structured, easy-to-read database queries. It supports automatic keyword uppercase transformations (SELECT, FROM, WHERE, JOIN), custom indentation spacing, and single-line query minification.',
+      'SQL Formatter & Prettifier reorganizes messy, single-line, or minified SQL statements into structured, easy-to-read database queries. It can uppercase, lowercase or keep keyword case, indent with 2 spaces, 4 spaces or tabs, break AND / OR conditions onto their own lines, and minify a query to one line. String literals, quoted names and comments are never altered.',
     useCases: [
       'Beautifying raw SQL logged by ORMs (Prisma, Drizzle, Hibernate, Sequelize)',
       'Formatting complex JOINs, subqueries, and window functions for code reviews',
@@ -28,9 +28,12 @@ export const SQL_FORMATTER_META: ToolMeta = {
       'Standardizing SQL style guidelines across a development team',
     ],
     features: [
-      'Uppercase SQL keywords option for SELECT, FROM, JOIN, WHERE, HAVING, etc.',
-      'Configurable indent sizes (2 spaces or 4 spaces)',
-      'Instant minification mode to compress queries into one line',
+      'Keyword case: UPPER, lower or keep as typed',
+      'Indent with 2 spaces, 4 spaces or tabs, with optional AND / OR line breaks',
+      'Subqueries, CTEs, CREATE TABLE columns and multiple statements laid out on separate lines',
+      'Minify mode that strips comments (optimizer hints are kept) and collapses whitespace',
+      'Side-by-side input and output, with copy, download as .sql and line, statement and size counts',
+      'Strings, quoted identifiers and comments are left exactly as written',
       'Real-time processing with zero latency and no server uploads',
       'Works with MySQL, PostgreSQL, SQLite, MS SQL Server, and Oracle queries',
     ],
@@ -60,29 +63,29 @@ export const SQL_FORMATTER_META: ToolMeta = {
       },
       {
         "name": "Choose the style",
-        "text": "Toggle UPPERCASE Keywords and pick a 2- or 4-space indent."
+        "text": "Pick the keyword case (UPPER, lower or Keep), a 2-space, 4-space or tab indent, and whether AND / OR start new lines."
       },
       {
         "name": "Copy the result",
-        "text": "Copy the prettified query, or the minified single-line version shown below it, which also strips comments."
+        "text": "Copy the result or download it as a .sql file. Switch Mode to Minify for a single-line version that also strips comments."
       }
     ],
     "faqs": [
       {
         "question": "Which clauses start a new line?",
-        "answer": "SELECT, FROM, WHERE, each JOIN (including LEFT, RIGHT, FULL, INNER, OUTER and CROSS joins), GROUP BY, ORDER BY, HAVING, LIMIT, OFFSET, UNION, VALUES and SET. Columns in a SELECT list go on their own lines."
+        "answer": "SELECT, FROM, WHERE, each JOIN (including LEFT, RIGHT, FULL, INNER, OUTER, NATURAL and CROSS joins), GROUP BY, ORDER BY, HAVING, LIMIT, OFFSET, UNION, INTERSECT, EXCEPT, VALUES, SET and RETURNING. Items of a SELECT list, SET list and multi-row VALUES go on their own lines, subqueries are indented, and AND / OR can start new lines."
       },
       {
         "question": "Does it validate my SQL?",
-        "answer": "No. It rearranges whitespace and keyword case only; it does not parse the query or check it against any database dialect."
+        "answer": "No. It rearranges whitespace and keyword case only; it does not parse the query or check it against any database dialect. It does warn about an unterminated string or comment and unbalanced parentheses."
       },
       {
         "question": "What does minify remove?",
-        "answer": "Line comments (--), block comments (/* */) and extra whitespace, leaving the query on one line."
+        "answer": "Line comments (--), block comments (/* */) and extra whitespace, leaving the query on one line. Optimizer hints (/*+ ... */) and MySQL conditional comments (/*! ... */) are kept because they change how the query runs."
       },
       {
         "question": "Are keywords inside strings changed?",
-        "answer": "They can be. The formatter does not track string literals, so a keyword inside quotes may be uppercased or start a new line."
+        "answer": "No. Single-quoted strings (including '' escapes, E'' and N'' strings), dollar-quoted bodies, \"quoted\" and `backtick` identifiers and [bracketed] names are copied exactly. Keywords are only recognised outside them."
       }
     ],
     "example": {

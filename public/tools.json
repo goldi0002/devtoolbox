@@ -486,9 +486,12 @@
         "sql syntax formatter"
       ],
       "features": [
-        "Uppercase SQL keywords option for SELECT, FROM, JOIN, WHERE, HAVING, etc.",
-        "Configurable indent sizes (2 spaces or 4 spaces)",
-        "Instant minification mode to compress queries into one line",
+        "Keyword case: UPPER, lower or keep as typed",
+        "Indent with 2 spaces, 4 spaces or tabs, with optional AND / OR line breaks",
+        "Subqueries, CTEs, CREATE TABLE columns and multiple statements laid out on separate lines",
+        "Minify mode that strips comments (optimizer hints are kept) and collapses whitespace",
+        "Side-by-side input and output, with copy, download as .sql and line, statement and size counts",
+        "Strings, quoted identifiers and comments are left exactly as written",
         "Real-time processing with zero latency and no server uploads",
         "Works with MySQL, PostgreSQL, SQLite, MS SQL Server, and Oracle queries"
       ],
