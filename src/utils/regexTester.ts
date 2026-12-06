@@ -151,3 +151,124 @@ export function applyReplace(
 export function matchesToText(matches: RegexMatch[]): string {
   return matches.map(m => m.value).join('\n')
 }
+
+/** How long matching may run before the worker is terminated. */
+export const MATCH_TIMEOUT_MS = 2000
+
+export const TIMEOUT_MESSAGE =
+  'Pattern took too long (over 2 seconds), possible catastrophic backtracking. Matching was stopped. Try a simpler pattern or a shorter test string.'
+
+export const NESTED_QUANTIFIER_WARNING =
+  'This pattern repeats a group that already contains a repeat, like (a+)+. On input that does not match it can backtrack catastrophically and run very slowly.'
+
+interface Quantifier {
+  unbounded: boolean
+  /** True when the atom can repeat more than once. */
+  repeats: boolean
+  next: number
+}
+
+function quantifierAt(pattern: string, i: number): Quantifier | null {
+  const c = pattern[i]
+  let next = i + 1
+  let unbounded = false
+  let repeats = false
+  if (c === '*' || c === '+') {
+    unbounded = true
+    repeats = true
+  } else if (c === '?') {
+    return { unbounded: false, repeats: false, next }
+  } else if (c === '{') {
+    const m = /^\{(\d+)(,(\d*))?\}/.exec(pattern.slice(i))
+    if (!m) return null
+    next = i + m[0].length
+    unbounded = m[2] !== undefined && m[3] === ''
+    repeats = unbounded || (m[2] !== undefined ? Number(m[3]) > 1 : Number(m[1]) > 1)
+  } else {
+    return null
+  }
+  if (pattern[next] === '?') next++
+  return { unbounded, repeats, next }
+}
+
+/**
+ * Cheap static check for nested quantifiers such as (a+)+, (a*)*, (a|b+){2,}.
+ * It flags a group that contains an unbounded repeat and is itself repeated more
+ * than once. It is a heuristic, not a proof of catastrophic backtracking.
+ */
+export function hasNestedQuantifier(pattern: string): boolean {
+  // Each stack frame records whether the enclosing group already holds an unbounded repeat.
+  const stack: boolean[] = []
+  let current = false
+  let i = 0
+  // Skip over a character-class body so its contents are not read as syntax.
+  const skipClass = (start: number): number => {
+    let j = start + 1
+    if (pattern[j] === '^') j++
+    if (pattern[j] === ']') j++
+    while (j < pattern.length && pattern[j] !== ']') j += pattern[j] === '\\' ? 2 : 1
+    return j + 1
+  }
+  while (i < pattern.length) {
+    const c = pattern[i]
+    if (c === '(') {
+      stack.push(current)
+      current = false
+      i++
+      continue
+    }
+    if (c === ')') {
+      const inner: boolean = current
+      current = stack.length ? (stack.pop() as boolean) : false
+      const q = quantifierAt(pattern, i + 1)
+      if (q) {
+        if (inner && q.repeats) return true
+        current = current || inner || q.unbounded
+        i = q.next
+      } else {
+        current = current || inner
+        i++
+      }
+      continue
+    }
+    let atomEnd: number
+    if (c === '\\') atomEnd = i + 2
+    else if (c === '[') atomEnd = skipClass(i)
+    else atomEnd = i + 1
+    const q = quantifierAt(pattern, atomEnd)
+    if (q) {
+      if (q.unbounded) current = true
+      i = q.next
+    } else {
+      i = atomEnd
+    }
+  }
+  return false
+}
+
+export interface RegexJob {
+  pattern: string
+  flags: string
+  text: string
+  /** Replacement string, or null when no replace preview is wanted. */
+  replacement: string | null
+}
+
+export interface RegexJobResult {
+  matches: RegexMatch[]
+  truncated: boolean
+  error: string
+  replaced: { output: string; error: string }
+  ms: number
+}
+
+/** Everything the tool computes from user input; runs inside the worker (or inline as a fallback). */
+export function runRegexJob(job: RegexJob): RegexJobResult {
+  const t0 = typeof performance !== 'undefined' ? performance.now() : 0
+  const { regex } = buildRegex(job.pattern, job.flags)
+  const found = findMatches(regex, job.text)
+  const replaced =
+    job.replacement === null ? { output: '', error: '' } : applyReplace(regex, job.text, job.replacement)
+  const ms = typeof performance !== 'undefined' ? performance.now() - t0 : 0
+  return { ...found, replaced, ms }
+}

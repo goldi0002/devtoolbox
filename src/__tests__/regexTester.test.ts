@@ -9,6 +9,8 @@ import {
   buildSegments,
   findMatches,
   friendlyRegexError,
+  hasNestedQuantifier,
+  runRegexJob,
   lineColumn,
   matchesToText,
   summarize,
@@ -99,5 +101,28 @@ describe('RegexTester markup', () => {
   it('renders the empty state with an example action', () => {
     expect(html).toContain('Try the email example')
     expect(html).toContain('Enter a pattern to see matches.')
+  })
+})
+
+describe('hasNestedQuantifier', () => {
+  it.each(['(a+)+$', '(a*)*', '(a|b+)+', '(\\w+\\s?)*', '((a+))+', '(a+){2,}', '(x+x+)+y', '([a-z]+)*$'])(
+    'flags %s',
+    p => expect(hasNestedQuantifier(p)).toBe(true)
+  )
+  it.each(['a+', '(ab)+', '(a+)', '(a+)?', '(a+){1}', '[(a+)+]', '\\(a+\\)+', '(?:foo|bar)+', '^\\d{3}-\\d{4}$', '(a+)b+', '', '('])(
+    'does not flag %s',
+    p => expect(hasNestedQuantifier(p)).toBe(false)
+  )
+})
+
+describe('runRegexJob', () => {
+  it('computes matches and an optional replacement', () => {
+    const r = runRegexJob({ pattern: '(\\d)', flags: 'g', text: 'a1b2', replacement: '<$1>' })
+    expect(r.matches.map(m => m.value)).toEqual(['1', '2'])
+    expect(r.replaced.output).toBe('a<1>b<2>')
+    expect(runRegexJob({ pattern: 'a', flags: 'g', text: 'a', replacement: null }).replaced.output).toBe('')
+  })
+  it('returns no matches for an invalid pattern', () => {
+    expect(runRegexJob({ pattern: '(', flags: 'g', text: 'x', replacement: null }).matches).toEqual([])
   })
 })

@@ -76,3 +76,43 @@ test.describe('Regex Tester', () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 });
+
+test.describe('Regex Tester catastrophic backtracking guard', () => {
+  test('stays responsive and reports a timeout for (a+)+$ on a long non-matching input', async ({ page }) => {
+    const pattern = page.getByLabel('Pattern', { exact: true });
+    await gotoHydrated(page, '/regex', pattern);
+    await page.getByRole('textbox', { name: 'Test string' }).fill('a'.repeat(40) + '!');
+    await pattern.fill('(a+)+$');
+
+    await expect(page.getByTestId('regex-nested-warning')).toBeVisible();
+
+    // The main thread is not blocked while matching runs.
+    const pong = await page.evaluate(() => new Promise<string>(r => setTimeout(() => r('ok'), 50)));
+    expect(pong).toBe('ok');
+
+    const status = page.getByRole('status');
+    await expect(status).toContainText('possible catastrophic backtracking', { timeout: 8000 });
+    await expect(status).toHaveAttribute('aria-live', 'polite');
+
+    // The tool recovers once the pattern is fixed.
+    await pattern.fill('a+');
+    await expect(status).toContainText('match');
+    await expect(page.getByTestId('regex-nested-warning')).toHaveCount(0);
+  });
+
+  test('timeout and warning states have no console errors or axe violations at 1440 and 390', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    const pattern = page.getByLabel('Pattern', { exact: true });
+    await gotoHydrated(page, '/regex', pattern);
+    await page.getByRole('textbox', { name: 'Test string' }).fill('a'.repeat(40) + '!');
+    await pattern.fill('(a+)+$');
+    await expect(page.getByRole('status')).toContainText('possible catastrophic backtracking', { timeout: 8000 });
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(results.violations, `axe at ${width}px`).toEqual([]);
+    }
+    expect(errors).toEqual([]);
+  });
+});

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect, useRef } from 'react'
 import { AlertTriangle, CheckCircle2, Search, Eraser, Sparkles } from 'lucide-react'
 import ToolLayout from '../../ToolLayout'
 import CopyButton from '../../CopyButton'
@@ -8,13 +8,18 @@ import { REGEX_EXAMPLES, type RegexExample } from '../../../utils/regexExamples'
 import {
   CHEAT_SHEET,
   REGEX_FLAGS,
-  applyReplace,
   buildRegex,
   buildSegments,
-  findMatches,
   lineColumn,
   matchesToText,
   summarize,
+  hasNestedQuantifier,
+  runRegexJob,
+  MATCH_TIMEOUT_MS,
+  NESTED_QUANTIFIER_WARNING,
+  TIMEOUT_MESSAGE,
+  type RegexJob,
+  type RegexJobResult,
 } from '../../../utils/regexTester'
 
 const SAMPLE_TEXT = `The quick brown fox jumps over the lazy dog.
@@ -26,8 +31,93 @@ const SHOWN_MATCHES = 100
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
 
-function nowMs(): number {
-  return typeof performance !== 'undefined' ? performance.now() : 0
+const EMPTY_RESULT: RegexJobResult = {
+  matches: [],
+  truncated: false,
+  error: '',
+  replaced: { output: '', error: '' },
+  ms: 0,
+}
+
+interface RunState {
+  result: RegexJobResult
+  timedOut: boolean
+  busy: boolean
+}
+
+/**
+ * Runs matching off the main thread. A runaway pattern is stopped by terminating the
+ * worker after MATCH_TIMEOUT_MS. The worker is only created inside effects (never during
+ * render, so SSG/hydration is unaffected); without Worker support it falls back to inline.
+ */
+function useRegexRunner(job: RegexJob | null): RunState {
+  const [state, setState] = useState<RunState>({ result: EMPTY_RESULT, timedOut: false, busy: false })
+  const workerRef = useRef<Worker | null>(null)
+  const seqRef = useRef(0)
+  const killTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const slowTimers = useRef<ReturnType<typeof setTimeout>[]>([])
+  const pattern = job?.pattern
+  const flags = job?.flags
+  const text = job?.text
+  const replacement = job?.replacement
+
+  const stopWorker = () => {
+    if (killTimer.current) clearTimeout(killTimer.current)
+    killTimer.current = null
+    slowTimers.current.forEach(clearTimeout)
+    slowTimers.current = []
+    workerRef.current?.terminate()
+    workerRef.current = null
+  }
+
+  useEffect(() => () => stopWorker(), [])
+
+  useEffect(() => {
+    const id = ++seqRef.current
+    // Supersede any in-flight run: a stuck worker would otherwise block the next request.
+    stopWorker()
+    if (pattern === undefined || flags === undefined || text === undefined || replacement === undefined) {
+      setState({ result: EMPTY_RESULT, timedOut: false, busy: false })
+      return
+    }
+    const request: RegexJob = { pattern, flags, text, replacement }
+    const runInline = () => setState({ result: runRegexJob(request), timedOut: false, busy: false })
+    if (typeof Worker === 'undefined') {
+      runInline()
+      return
+    }
+    let worker: Worker
+    try {
+      worker = new Worker(new URL('./regexTester.worker.ts', import.meta.url), { type: 'module' })
+    } catch {
+      runInline()
+      return
+    }
+    workerRef.current = worker
+    // Only announce "Matching…" if the run is slow, so fast typing does not spam the live region.
+    const slowTimer = setTimeout(() => {
+      if (id === seqRef.current) setState(prev => ({ ...prev, busy: true }))
+    }, 300)
+    slowTimers.current.push(slowTimer)
+    worker.onmessage = (e: MessageEvent<{ id: number; result: RegexJobResult }>) => {
+      if (id !== seqRef.current) return
+      stopWorker()
+      setState({ result: e.data.result, timedOut: false, busy: false })
+    }
+    worker.onerror = () => {
+      if (id !== seqRef.current) return
+      stopWorker()
+      runInline()
+    }
+    killTimer.current = setTimeout(() => {
+      if (id !== seqRef.current) return
+      stopWorker()
+      setState({ result: EMPTY_RESULT, timedOut: true, busy: false })
+    }, MATCH_TIMEOUT_MS)
+    worker.postMessage({ id, ...request })
+  }, [pattern, flags, text, replacement])
+
+  return state
 }
 
 export default function RegexTester() {
@@ -38,19 +128,18 @@ export default function RegexTester() {
   const [showReplace, setShowReplace] = useState(false)
 
   const { regex, error: patternError } = useMemo(() => buildRegex(pattern, flags), [pattern, flags])
-  const result = useMemo(() => {
-    const t0 = nowMs()
-    const r = findMatches(regex, testStr)
-    return { ...r, ms: nowMs() - t0 }
-  }, [regex, testStr])
+  const job = useMemo<RegexJob | null>(
+    () => (regex && testStr ? { pattern, flags, text: testStr, replacement: showReplace ? replacement : null } : null),
+    [regex, pattern, flags, testStr, showReplace, replacement]
+  )
+  const run = useRegexRunner(job)
+  const result = run.result
   const { matches, truncated, error: matchError } = result
-  const error = patternError || matchError
+  const error = patternError || matchError || (run.timedOut ? TIMEOUT_MESSAGE : '')
+  const nestedWarning = useMemo(() => hasNestedQuantifier(pattern), [pattern])
 
   const segments = useMemo(() => buildSegments(testStr, matches), [testStr, matches])
-  const replaced = useMemo(
-    () => (showReplace ? applyReplace(regex, testStr, replacement) : { output: '', error: '' }),
-    [showReplace, regex, testStr, replacement]
-  )
+  const replaced = result.replaced
 
   const groupCount = matches.reduce((n, m) => Math.max(n, m.captures.length), 0)
   const namedKeys = useMemo(() => {
@@ -74,6 +163,7 @@ export default function RegexTester() {
   if (!hasPattern) status = 'Enter a pattern to see matches.'
   else if (error) status = `Error: ${error}`
   else if (!testStr) status = 'Add a test string to match against.'
+  else if (run.busy) status = 'Matching…'
   else status = `${summarize(matches, truncated)} in ${result.ms < 1 ? '<1' : Math.round(result.ms)} ms`
 
   const columns = ['#', 'Match', 'Position', ...Array.from({ length: groupCount }, (_, i) => `$${i + 1}`)]
@@ -165,6 +255,13 @@ export default function RegexTester() {
           <p className="text-xs text-dim">
             {REGEX_FLAGS.filter(f => flags.includes(f.key)).map(f => f.desc).join(' · ') || 'No flags: only the first match is found.'}
           </p>
+
+          {nestedWarning && !error && (
+            <p id="regex-warning" className="flex items-start gap-2 text-xs text-dim" data-testid="regex-nested-warning">
+              <AlertTriangle size={14} className="mt-px shrink-0 text-amber-500" aria-hidden="true" />
+              <span>{NESTED_QUANTIFIER_WARNING}</span>
+            </p>
+          )}
 
           {/* Live status */}
           <div
@@ -267,7 +364,9 @@ export default function RegexTester() {
                 <div className="flex flex-col items-center gap-2 py-6 text-center">
                   <Sparkles size={20} className="text-accent" aria-hidden="true" />
                   <p className="text-sm text-dim max-w-xs">
-                    {error && hasPattern
+                    {run.timedOut
+                      ? 'Matching was stopped. Simplify the pattern or shorten the test string.'
+                      : error && hasPattern
                       ? 'Fix the pattern above to see matches here.'
                       : !hasPattern
                         ? 'Type a pattern, or start from a ready-made one.'
