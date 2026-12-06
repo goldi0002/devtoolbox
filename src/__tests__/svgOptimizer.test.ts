@@ -124,6 +124,29 @@ describe('optimizeSvg', () => {
   })
 })
 
+describe('removeScripts option', () => {
+  const EVIL =
+    '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><script>alert(2)</script><a href="javascript:alert(3)"><rect width="5" height="5" fill="red" onclick="alert(4)"/></a></svg>'
+
+  it('adds the removeScripts plugin only when enabled', () => {
+    expect(buildSvgoConfig(DEFAULT_SVG_OPTIONS).plugins).toHaveLength(1)
+    expect(buildSvgoConfig(withOptions({ removeScripts: true })).plugins).toContainEqual({ name: 'removeScripts' })
+  })
+
+  it('leaves scripts alone by default (they never run in the <img> preview)', async () => {
+    const result = await optimizeSvg(EVIL, DEFAULT_SVG_OPTIONS)
+    expect(result.ok && result.output).toContain('<script')
+  })
+
+  it('strips script elements, event handlers and javascript: links when enabled', async () => {
+    const result = await optimizeSvg(EVIL, withOptions({ removeScripts: true }))
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.output).not.toMatch(/<script|onload|onclick|javascript:/i)
+    expect(result.output).toContain('fill="red"')
+  })
+})
+
 describe('optimizedFileName', () => {
   it('adds .min before the extension', () => {
     expect(optimizedFileName('icon.svg')).toBe('icon.min.svg')
