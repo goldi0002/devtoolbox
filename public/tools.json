@@ -4,7 +4,7 @@
   "name": "ToolBox4Devs Catalog",
   "url": "https://www.toolbox4devs.com",
   "description": "Fast, private, 100% client-side developer utilities running directly in browser memory.",
-  "totalTools": 103,
+  "totalTools": 107,
   "privacyPolicy": "Zero outbound network requests during tool execution. 100% in-browser processing.",
   "categories": [
     {
@@ -290,6 +290,63 @@
         "100% private and client-side processing."
       ],
       "tip": "Customize the exported schema variable name using the input field above the editor."
+    },
+    {
+      "slug": "json-to-csharp",
+      "name": "JSON to C# Class Generator",
+      "category": "json-tools",
+      "url": "https://www.toolbox4devs.com/json-to-csharp",
+      "description": "Generate C# classes or records from JSON, with nullable reference types and System.Text.Json or Newtonsoft.Json attributes.",
+      "complexity": "moderate",
+      "keywords": [
+        "json to c#",
+        "json to csharp",
+        "c# class",
+        "c# record",
+        "poco",
+        "dto",
+        "system.text.json",
+        "newtonsoft",
+        "json.net",
+        ".net",
+        "nullable"
+      ],
+      "features": [
+        "Three output styles: class, record with init properties, or positional record.",
+        "System.Text.Json [JsonPropertyName] or Newtonsoft.Json [JsonProperty] attributes, or none.",
+        "Nullable reference types on or off: null values and keys missing from some array items become nullable.",
+        "Detects int, long, double, bool, Guid, DateTime and DateTimeOffset, merges the fields of every item in an array, and turns keys like \"first-name\" or \"class\" into valid C# names."
+      ],
+      "tip": "Paste a sample with several array items: keys missing from some items are marked nullable, so the model fits every item."
+    },
+    {
+      "slug": "appsettings-validator",
+      "name": "appsettings.json Validator & Formatter",
+      "category": "json-tools",
+      "url": "https://www.toolbox4devs.com/appsettings-validator",
+      "description": "Validate and format ASP.NET Core appsettings.json files: syntax, duplicate keys, log levels, Kestrel URLs and secrets, plus environment variable export.",
+      "complexity": "moderate",
+      "keywords": [
+        "appsettings.json",
+        "appsettings",
+        "asp.net core",
+        ".net",
+        "configuration",
+        "iconfiguration",
+        "validator",
+        "formatter",
+        "jsonc",
+        "environment variables",
+        "kestrel",
+        "logging"
+      ],
+      "features": [
+        "Accepts // and /* */ comments and trailing commas, and points to the line and column of a syntax error.",
+        "Finds keys that collide when flattened, including keys that differ only in case, which .NET rejects.",
+        "Checks Logging LogLevel values, Kestrel endpoint URLs and passwords, API keys or tokens stored in the file.",
+        "Outputs formatted JSON (2 or 4 spaces), environment variables with __ separators, or the flat list of configuration keys."
+      ],
+      "tip": "Configuration keys are case-insensitive: \"Logging\" and \"logging\" are the same section, so a duplicate setting under the second spelling is an error, not a separate value."
     },
     {
       "slug": "json-to-csv",
@@ -1904,6 +1961,61 @@
         "Colored field breakdown showing each part of the expression"
       ],
       "tip": "Pair this with the Cron Parser tool to both generate and validate cron expressions in a complete workflow."
+    },
+    {
+      "slug": "quartz-cron-builder",
+      "name": "Quartz.NET Cron Expression Builder",
+      "category": "data-tools",
+      "url": "https://www.toolbox4devs.com/quartz-cron-builder",
+      "description": "Build, validate and explain Quartz and Quartz.NET cron expressions with seconds, L, W and #, and preview the next 10 run times.",
+      "complexity": "moderate",
+      "keywords": [
+        "quartz",
+        "quartz.net",
+        "cron",
+        "cron trigger",
+        "cronschedule",
+        "seconds",
+        "scheduler",
+        "hangfire",
+        "spring",
+        "c#",
+        ".net"
+      ],
+      "features": [
+        "Validates all seven fields: seconds, minutes, hours, day of month, month, day of week and the optional year.",
+        "Supports the Quartz special characters ?, L, L-n, W, LW, nL and n#k, plus month and weekday names.",
+        "Explains the schedule in plain English and lists the next 10 runs in UTC or your local time zone.",
+        "Shows the matching 5-field Unix cron expression, or says why the schedule cannot be written in Unix cron."
+      ],
+      "tip": "Quartz requires ? in exactly one of the two day fields. If you set a day of week, put ? in day of month, and the other way round."
+    },
+    {
+      "slug": "cron-unix-quartz-converter",
+      "name": "Cron Unix ⇄ Quartz Converter",
+      "category": "data-tools",
+      "url": "https://www.toolbox4devs.com/cron-unix-quartz-converter",
+      "description": "Convert 5-field Unix cron expressions to Quartz and Quartz.NET format and back, with notes on what changed and the next runs compared side by side.",
+      "complexity": "simple",
+      "keywords": [
+        "cron",
+        "quartz",
+        "quartz.net",
+        "unix cron",
+        "crontab",
+        "convert",
+        "converter",
+        "cron to quartz",
+        "quartz to cron",
+        "scheduler"
+      ],
+      "features": [
+        "Detects Unix (5 fields or @daily-style macros) and Quartz (6 or 7 fields) automatically, or lets you pick the direction.",
+        "Adds or removes the seconds field, swaps * for ? in the right day field and writes weekdays as names to avoid the Sunday 0 vs 1 mix-up.",
+        "Splits a Unix schedule that sets both day of month and day of week into the two Quartz triggers it needs.",
+        "Explains why a Quartz schedule cannot be converted when it uses L, W, #, a year or more than one run per minute."
+      ],
+      "tip": "Compare the two run lists under the result: if they are identical, the conversion is exact."
     },
     {
       "slug": "password-strength-analyzer",
