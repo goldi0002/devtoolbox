@@ -19,6 +19,15 @@ export const MARKDOWN_TABLE_TO_JSON_META: ToolMeta = {
   isNew: true,
   complexity: 'simple',
   guide: {
+    sections: [
+      {
+        "heading": "What Markdown table syntax is supported?",
+        "paragraphs": [
+          "The tool reads GitHub Flavored Markdown tables: a header row, a separator row made of dashes, and the data rows, with cells separated by pipes. Outer pipes at the start and end of a row are optional, alignment colons in the separator (`:---`, `:---:`, `---:`) are accepted, and extra spaces around cell values are trimmed.",
+          "Each data row becomes one JSON object whose keys are the header cells, so give every column a unique name. To create a Markdown table from a spreadsheet instead, use [CSV to Markdown](/csv-to-markdown), and convert the JSON on to CSV with the [JSON to CSV Converter](/json-to-csv)."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Paste a Markdown table",

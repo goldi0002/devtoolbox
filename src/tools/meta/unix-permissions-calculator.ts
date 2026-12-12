@@ -24,6 +24,64 @@ export const UNIX_PERMISSIONS_CALCULATOR_META: ToolMeta = {
     tip: 'A common executable file mode is 755, which maps to rwxr-xr-x.',
   },
   guide: {
+    sections: [
+      {
+        "heading": "What are the most common chmod values?",
+        "paragraphs": [
+          "Each digit is the sum of read (4), write (2) and execute (1) for owner, group and others, in that order. `ls -l` shows the same nine characters after the file type letter, so a 644 file appears as `-rw-r--r--` and a 755 directory as `drwxr-xr-x`.",
+          "On a directory, read lets you list the names inside, and execute lets you enter it and open the files in it. That is why directories usually get 755 or 700 while files get 644 or 600."
+        ],
+        "table": {
+          "head": [
+            "Octal",
+            "Symbolic",
+            "Typical use"
+          ],
+          "rows": [
+            [
+              "755",
+              "rwxr-xr-x",
+              "Directories, scripts and programs everyone may run"
+            ],
+            [
+              "644",
+              "rw-r--r--",
+              "Regular files and web content"
+            ],
+            [
+              "700",
+              "rwx------",
+              "Private directories such as ~/.ssh"
+            ],
+            [
+              "600",
+              "rw-------",
+              "Private keys, .env files, ~/.ssh/authorized_keys"
+            ],
+            [
+              "750",
+              "rwxr-x---",
+              "Directories shared with one group"
+            ],
+            [
+              "640",
+              "rw-r-----",
+              "Config files a service group must read"
+            ],
+            [
+              "400",
+              "r--------",
+              "Read-only secrets, such as a cloud SSH .pem key"
+            ],
+            [
+              "777",
+              "rwxrwxrwx",
+              "Anyone can change it; avoid on servers"
+            ]
+          ]
+        }
+      }
+    ],
     "steps": [
       {
         "name": "Set the owner permissions",

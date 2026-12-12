@@ -29,6 +29,63 @@ export const JSON_MODEL_META: ToolMeta = {
         tip: 'Paste a real API response rather than a hand-crafted example — the generator picks up optional fields and mixed types more accurately from real data.',
     },
     guide: {
+      sections: [
+        {
+          "heading": "How are JSON types mapped to TypeScript and C#?",
+          "paragraphs": [
+            "Types are inferred from the values in your sample, so use a sample that has every field filled in. Nested objects become their own named interface or class, named after the key, and arrays take the type of their first element. A field that is null in the sample cannot reveal its real type, so it is marked optional in TypeScript and becomes `object?` in C#; replace it with the type you expect."
+          ],
+          "table": {
+            "head": [
+              "JSON value",
+              "TypeScript",
+              "C#"
+            ],
+            "rows": [
+              [
+                "\"Ada\"",
+                "string",
+                "string"
+              ],
+              [
+                "42",
+                "number",
+                "int"
+              ],
+              [
+                "9.99",
+                "number",
+                "double"
+              ],
+              [
+                "true",
+                "boolean",
+                "bool"
+              ],
+              [
+                "null",
+                "optional field (?: null)",
+                "object?"
+              ],
+              [
+                "[\"a\", \"b\"]",
+                "string[]",
+                "List<string>"
+              ],
+              [
+                "[]",
+                "unknown[]",
+                "List<object>"
+              ],
+              [
+                "{ \"city\": \"Oslo\" }",
+                "interface Address",
+                "class Address"
+              ]
+            ]
+          }
+        }
+      ],
       "steps": [
         {
           "name": "Name the model",

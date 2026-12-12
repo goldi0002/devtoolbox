@@ -48,6 +48,49 @@ export const TIMESTAMP_CONVERTER_META: ToolMeta = {
     ],
   },
   guide: {
+    sections: [
+      {
+        "heading": "Unix timestamps in seconds or milliseconds?",
+        "paragraphs": [
+          "A Unix timestamp counts the time since 1 January 1970 00:00:00 UTC, the Unix epoch. Most Unix tools, databases and JWT claims use seconds; JavaScript `Date.now()`, Java `System.currentTimeMillis()` and many JSON APIs use milliseconds. A current timestamp in seconds has 10 digits and one in milliseconds has 13, which is how this tool tells them apart: a whole number of up to 10 digits is read as seconds, and a longer one as milliseconds.",
+          "Timestamps have no time zone; the zone only matters when you display one as a date. Systems that store seconds in a signed 32-bit integer overflow after 2147483647, on 19 January 2038, the \"Year 2038 problem\"."
+        ],
+        "table": {
+          "head": [
+            "Timestamp",
+            "UTC date and time",
+            "Note"
+          ],
+          "rows": [
+            [
+              "0",
+              "1970-01-01 00:00:00",
+              "The Unix epoch"
+            ],
+            [
+              "1000000000",
+              "2001-09-09 01:46:40",
+              "First 10-digit timestamp"
+            ],
+            [
+              "1700000000",
+              "2023-11-14 22:13:20",
+              ""
+            ],
+            [
+              "2147483647",
+              "2038-01-19 03:14:07",
+              "Largest signed 32-bit value"
+            ],
+            [
+              "1700000000000",
+              "2023-11-14 22:13:20",
+              "The same instant in milliseconds"
+            ]
+          ]
+        }
+      }
+    ],
     "steps": [
       {
         "name": "Enter a timestamp or date",

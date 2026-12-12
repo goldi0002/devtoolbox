@@ -32,6 +32,49 @@ export const CRON_PARSER_META: ToolMeta = {
     description: 'Paste a cron expression to get a plain-English explanation and the next 10 run times in UTC or local time. Invalid fields are highlighted with the reason why.',
   },
   guide: {
+    sections: [
+      {
+        "heading": "Cron syntax: what do the five fields mean?",
+        "paragraphs": [
+          "A standard crontab line has five fields separated by spaces: minute, hour, day of month, month and day of week. Each field takes a number, a list (`1,15`), a range (`1-5`), a step (`*/10` or `0-30/5`) or `*` for every value. Months and weekdays also accept names such as `JAN` or `MON`, and the macros `@yearly`, `@monthly`, `@weekly`, `@daily` and `@hourly` are understood.",
+          "One rule surprises many people: when both day of month and day of week are restricted, the job runs when **either** matches. `0 9 1-7 * 1` runs at 09:00 on each of the first seven days and on every Monday, not only on the first Monday. Quartz extensions such as L, W and # are not part of standard cron and are reported as errors. To build an expression from choices instead, use the [Cron Expression Generator](/cron-generator)."
+        ],
+        "table": {
+          "head": [
+            "Field",
+            "Allowed values",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Minute",
+              "0–59",
+              "*/15 = every 15 minutes"
+            ],
+            [
+              "Hour",
+              "0–23",
+              "9-17 = 09:00 to 17:59"
+            ],
+            [
+              "Day of month",
+              "1–31",
+              "1 = the first of the month"
+            ],
+            [
+              "Month",
+              "1–12 or JAN–DEC",
+              "1,7 = January and July"
+            ],
+            [
+              "Day of week",
+              "0–7 or SUN–SAT (0 and 7 are Sunday)",
+              "1-5 = Monday to Friday"
+            ]
+          ]
+        }
+      }
+    ],
     "steps": [
       {
         "name": "Enter a cron expression",

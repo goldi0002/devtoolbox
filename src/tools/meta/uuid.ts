@@ -64,6 +64,44 @@ export const UUID_META: ToolMeta = {
         ],
     },
     guide: {
+        sections: [
+          {
+            "heading": "UUID v4 or v7: which one should I use?",
+            "paragraphs": [
+              "A UUID is a 128-bit identifier written as 32 hex digits in five groups, for example `550e8400-e29b-41d4-a716-446655440000`. The first digit of the third group is the version.",
+              "Version 4 is 122 random bits, which makes collisions practically impossible but scatters new rows across a database index. Version 7, defined in RFC 9562, starts with a 48-bit Unix timestamp in milliseconds followed by random bits, so IDs created later sort later. That keeps B-tree indexes compact and inserts fast, which is why v7 is a good default for database primary keys. Decode the timestamp in a v7 ID with the [ULID & UUID v7 tool](/ulid-uuidv7-generator)."
+            ],
+            "table": {
+              "head": [
+                "",
+                "UUID v4",
+                "UUID v7"
+              ],
+              "rows": [
+                [
+                  "Contents",
+                  "122 random bits",
+                  "48-bit millisecond timestamp + 74 random bits"
+                ],
+                [
+                  "Sort order",
+                  "Random",
+                  "By creation time"
+                ],
+                [
+                  "Reveals creation time",
+                  "No",
+                  "Yes, to the millisecond"
+                ],
+                [
+                  "Good for",
+                  "Tokens, public IDs, anything that should not leak time",
+                  "Database primary keys, logs, event IDs"
+                ]
+              ]
+            }
+          }
+        ],
         "steps": [
             {
                 "name": "Generate a single UUID",

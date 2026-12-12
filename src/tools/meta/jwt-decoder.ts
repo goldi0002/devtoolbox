@@ -46,6 +46,59 @@ export const JWT_DECODER_META: ToolMeta = {
         ],
     },
     guide: {
+        sections: [
+          {
+            "heading": "What is inside a JWT?",
+            "paragraphs": [
+              "A JSON Web Token is three Base64URL strings joined by dots: `header.payload.signature`. The header names the signing algorithm, such as HS256 or RS256. The payload holds the claims. The signature lets a server check that the header and payload were not changed. The first two parts are only encoded, not encrypted, so anyone holding a token can read them.",
+              "RFC 7519 defines a set of registered claim names. All are optional, and time claims are Unix timestamps in seconds; convert one with the [Timestamp Converter](/timestamp-converter)."
+            ],
+            "table": {
+              "head": [
+                "Claim",
+                "Name",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "iss",
+                  "Issuer",
+                  "Who created and signed the token"
+                ],
+                [
+                  "sub",
+                  "Subject",
+                  "Who the token is about, usually a user ID"
+                ],
+                [
+                  "aud",
+                  "Audience",
+                  "Which service the token is meant for"
+                ],
+                [
+                  "exp",
+                  "Expiration time",
+                  "The token must be rejected after this time"
+                ],
+                [
+                  "nbf",
+                  "Not before",
+                  "The token must be rejected before this time"
+                ],
+                [
+                  "iat",
+                  "Issued at",
+                  "When the token was created"
+                ],
+                [
+                  "jti",
+                  "JWT ID",
+                  "A unique ID, used to block replays"
+                ]
+              ]
+            }
+          }
+        ],
         "steps": [
             {
                 "name": "Paste your token",

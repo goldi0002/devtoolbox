@@ -190,64 +190,6 @@ export default function ToolPage() {
       </div>
 
       <div className="mx-auto max-w-6xl px-4 pb-8 sm:px-8">
-      {/* ── How to Use Guide (Optimized for HowTo Schema & SERP Guide) ───── */}
-      <section aria-labelledby="guide-heading" className="mt-14 pt-10 border-t border-border/70">
-        <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
-          <div>
-            <p className="eyebrow mb-1">Quick Guide</p>
-            <h2 id="guide-heading" className="font-display text-xl text-bright leading-tight mb-3">
-              How to use {meta.name}
-            </h2>
-            <p className="text-xs text-subtle">
-              {steps.length}-step workflow
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {steps.map((step, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-surface shadow-soft flex gap-3.5">
-                <span className="w-6 h-6 rounded-full bg-accent text-accent-fg text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
-                  {idx + 1}
-                </span>
-                <div>
-                  <h3 className="text-xs font-semibold font-sans text-bright mb-1">{step.name}</h3>
-                  <p className="text-xs font-sans text-dim leading-relaxed">{step.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Worked example ──────────────────────────────────────────────── */}
-      {meta.guide?.example && (
-        <section aria-labelledby="example-heading" className="mt-14 pt-10 border-t border-border/70">
-          <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
-            <div>
-              <p className="eyebrow mb-1">Example</p>
-              <h2 id="example-heading" className="font-display text-xl text-bright leading-tight mb-3">
-                {meta.name} example
-              </h2>
-              <p className="text-xs text-subtle font-sans leading-relaxed">{meta.guide.example.title}</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
-              {[
-                { label: meta.guide.example.inputLabel || 'Input', value: meta.guide.example.input },
-                { label: meta.guide.example.outputLabel || 'Output', value: meta.guide.example.output },
-              ].map(block => (
-                <div key={block.label} className="min-w-0">
-                  <p className="text-xs font-semibold text-subtle mb-2">{block.label}</p>
-                  <pre className="p-4 rounded-xl bg-surface shadow-soft text-xs font-mono text-dim leading-relaxed overflow-x-auto whitespace-pre-wrap break-words">
-                    {block.value}
-                  </pre>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ── About this tool & Specifications ────────────────────────────── */}
       {meta.about && (
         <section aria-labelledby="about-heading" className="mt-14 pt-10 border-t border-border/70">
@@ -350,6 +292,64 @@ export default function ToolPage() {
         </section>
       )}
 
+      {/* ── How to Use Guide (Optimized for HowTo Schema & SERP Guide) ───── */}
+      <section aria-labelledby="guide-heading" className="mt-14 pt-10 border-t border-border/70">
+        <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
+          <div>
+            <p className="eyebrow mb-1">Quick Guide</p>
+            <h2 id="guide-heading" className="font-display text-xl text-bright leading-tight mb-3">
+              How to use {meta.name}
+            </h2>
+            <p className="text-xs text-subtle">
+              {steps.length}-step workflow
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {steps.map((step, idx) => (
+              <div key={idx} className="p-4 rounded-xl bg-surface shadow-soft flex gap-3.5">
+                <span className="w-6 h-6 rounded-full bg-accent text-accent-fg text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
+                  {idx + 1}
+                </span>
+                <div>
+                  <h3 className="text-xs font-semibold font-sans text-bright mb-1">{step.name}</h3>
+                  <p className="text-xs font-sans text-dim leading-relaxed">{step.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Worked example ──────────────────────────────────────────────── */}
+      {meta.guide?.example && (
+        <section aria-labelledby="example-heading" className="mt-14 pt-10 border-t border-border/70">
+          <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
+            <div>
+              <p className="eyebrow mb-1">Example</p>
+              <h2 id="example-heading" className="font-display text-xl text-bright leading-tight mb-3">
+                {meta.name} example
+              </h2>
+              <p className="text-xs text-subtle font-sans leading-relaxed">{meta.guide.example.title}</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
+              {[
+                { label: meta.guide.example.inputLabel || 'Input', value: meta.guide.example.input },
+                { label: meta.guide.example.outputLabel || 'Output', value: meta.guide.example.output },
+              ].map(block => (
+                <div key={block.label} className="min-w-0">
+                  <p className="text-xs font-semibold text-subtle mb-2">{block.label}</p>
+                  <pre className="p-4 rounded-xl bg-surface shadow-soft text-xs font-mono text-dim leading-relaxed overflow-x-auto whitespace-pre-wrap break-words">
+                    {block.value}
+                  </pre>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ── Long-form guide sections (optional, per tool) ───────────────── */}
       {meta.guide?.sections?.map((section, si) => (
         <section key={section.heading} aria-labelledby={`guide-section-${si}`} className="mt-14 pt-10 border-t border-border/70">
@@ -366,7 +366,13 @@ export default function ToolPage() {
                 />
               ))}
               {section.table && (
-                <div className="overflow-x-auto rounded-xl bg-surface shadow-soft">
+                <div
+                  className="overflow-x-auto rounded-xl bg-surface shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  // Keyboard users must be able to scroll a table that is wider than the screen.
+                  tabIndex={0}
+                  role="region"
+                  aria-label={`${section.heading} (table)`}
+                >
                   <table className="w-full text-left text-xs font-sans text-dim">
                     <thead>
                       <tr>
@@ -392,38 +398,6 @@ export default function ToolPage() {
         </section>
       ))}
 
-      {/* ── Privacy & Security Comparison Box ───────────────────────────── */}
-      <section className="mt-14 pt-10 border-t border-border/70">
-        <div className="rounded-xl bg-surface shadow-soft p-6 sm:p-8">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-2 mb-2">
-              <ShieldCheck size={18} className="text-accent" />
-              <p className="eyebrow">Privacy & Security Guarantee</p>
-            </div>
-            <h2 className="font-display text-xl text-bright leading-tight mb-3">
-              Why in-browser processing matters
-            </h2>
-            <p className="text-xs sm:text-sm font-sans text-dim leading-relaxed mb-4">
-              Many online formatters and decoders send your code, JSON payloads, auth tokens, and database schemas to backend servers where they can be cached, logged, or intercepted. ToolBox4Devs guarantees that all processing for <strong>{meta.name}</strong> runs entirely in your browser's JavaScript V8 engine.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-subtle">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-emerald-400" />
-                <span>Zero Server Roundtrips</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-emerald-400" />
-                <span>Zero Telemetry Logs</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-emerald-400" />
-                <span>PWA Offline Compatible</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── FAQ & Answer Engine Optimization (AEO) Section ──────────────── */}
       <section aria-labelledby="faq-heading" className="mt-14 pt-10 border-t border-border/70">
         <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
@@ -441,6 +415,38 @@ export default function ToolPage() {
           </div>
 
           <FaqAccordion items={faqs} />
+        </div>
+      </section>
+
+      {/* ── Privacy & Security Comparison Box ───────────────────────────── */}
+      <section className="mt-14 pt-10 border-t border-border/70">
+        <div className="rounded-xl bg-surface shadow-soft p-6 sm:p-8">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-2 mb-2">
+              <ShieldCheck size={18} className="text-accent" />
+              <p className="eyebrow">Privacy & Security Guarantee</p>
+            </div>
+            <h2 className="font-display text-xl text-bright leading-tight mb-3">
+              Why in-browser processing matters
+            </h2>
+            <p className="text-xs sm:text-sm font-sans text-dim leading-relaxed mb-4">
+              Many online formatters and decoders send your code, JSON payloads, auth tokens, and database schemas to backend servers where they can be cached, logged, or intercepted. <strong>{meta.name}</strong> runs 100% in your browser: what you enter is processed on your device and never leaves it. You can check this in your browser's DevTools Network tab while you use the tool.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-subtle">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={14} className="text-emerald-400" />
+                <span>Zero Server Roundtrips</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={14} className="text-emerald-400" />
+                <span>Zero Telemetry Logs</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={14} className="text-emerald-400" />
+                <span>PWA Offline Compatible</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

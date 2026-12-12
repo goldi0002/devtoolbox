@@ -97,7 +97,7 @@ Total Tools: 103
 - URL: https://www.toolbox4devs.com/json-to-zod
 - Category: JSON (json-tools)
 - Description: Convert JSON payloads into strongly-typed Zod schemas and TypeScript types.
-- Summary: The JSON to Zod Schema Generator converts any raw JSON object or array into a valid Zod schema definition with inferred TypeScript types.
+- Summary: The JSON to Zod Schema Generator converts a JSON object or array into a Zod schema and the TypeScript type inferred from it. Paste a real API response or config sample and get code you can use to validate data at runtime, so a malformed response fails with a clear error instead of breaking your app later.
 - Use Cases: Building API request and response runtime validators.; Generating Zod schemas for forms from API payload samples.; Converting legacy JSON config objects to runtime validated schemas.
 - Features: Automatic type inference for strings, integers, floats, booleans, arrays, and objects.; Generates exported z.infer TypeScript interface declarations.; 100% private and client-side processing.
 - Tip: Customize the exported schema variable name using the input field above the editor.
@@ -472,7 +472,7 @@ Total Tools: 103
 - Category: Analyze (analyze-tools)
 - Complexity: Simple
 - Description: Count words, characters, sentences, paragraphs and reading time instantly.
-- Summary: Paste any text to instantly see word count, character count, sentence count, estimated reading time, and the most frequently used words.
+- Summary: Word Counter counts words, characters (with and without spaces), sentences, paragraphs and lines as you type, estimates reading time, and lists the words you use most. Use it to hit an essay or article length, keep within a meta description or social post limit, or spot repeated words in a draft.
 - Use Cases: Check essay or article word count; Estimate reading time for blog posts; Analyze word frequency in content; Count characters for social media limits
 - Features: Counts words, characters, sentences, paragraphs and lines.; Shows top word frequency with a visual bar chart.; Estimates reading time at 200 words per minute.
 - Tip: For the most accurate count, remove unnecessary leading/trailing spaces. The top words panel can help spot overused words in your writing.
@@ -620,7 +620,7 @@ Total Tools: 103
 - URL: https://www.toolbox4devs.com/csv-to-markdown
 - Category: Text (text-tools)
 - Description: Convert CSV or TSV data into a well-formatted Markdown table instantly.
-- Summary: Convert your comma-separated or tab-separated data into Markdown tables.
+- Summary: CSV to Markdown converts comma- or tab-separated data into a Markdown pipe table that renders on GitHub, GitLab, Notion, Obsidian and most documentation sites. Paste rows exported from Excel, Google Sheets or a database query, and get a table you can drop straight into a README, pull request, issue or wiki page.
 - Use Cases: Creating tables for GitHub READMEs; Formatting data for Markdown documentation
 - Features: Support for headers; Handles CSV and TSV formats
 
@@ -628,7 +628,7 @@ Total Tools: 103
 - URL: https://www.toolbox4devs.com/hex-converter
 - Category: Encode / Decode (encode-tools)
 - Description: Convert text to hexadecimal and hexadecimal back to text.
-- Summary: Convert regular text strings to hexadecimal representation and vice-versa.
+- Summary: Hex Converter turns text into hexadecimal and hexadecimal back into text. Each character is first encoded as UTF-8 bytes, and every byte is written as two hex digits from 00 to ff, the same form you see in hex dumps, packet captures, escaped strings and byte arrays in code.
 - Use Cases: Encoding payloads; Decoding hex strings from logs
 - Features: Text to Hex; Hex to Text; Client-side processing
 
@@ -655,7 +655,7 @@ Total Tools: 103
 - URL: https://www.toolbox4devs.com/rsa-key-generator
 - Category: Crypto (crypto-tools)
 - Description: Generate RSA public and private key pairs securely in your browser.
-- Summary: Generate secure RSA key pairs using the Web Crypto API without any server communication.
+- Summary: RSA Key Generator creates an RSA public and private key pair in your browser with the Web Crypto API and exports both as PEM text: the public key as SPKI (BEGIN PUBLIC KEY) and the private key as unencrypted PKCS#8 (BEGIN PRIVATE KEY). These are the standard formats that OpenSSL, Node.js, Java, Go and most JWT libraries read directly.
 - Use Cases: Generating keys for SSH; Testing asymmetric encryption algorithms; Creating JWT signing keys
 - Features: Selectable key size (1024, 2048, 4096 bits); Outputs SPKI and PKCS#8 PEM formats; 100% client-side Web Crypto API
 
@@ -663,7 +663,7 @@ Total Tools: 103
 - URL: https://www.toolbox4devs.com/svg-placeholder-generator
 - Category: Generators (generate-tools)
 - Description: Generate fast, customizable SVG placeholder images for your projects.
-- Summary: Quickly create SVG placeholder images with customizable dimensions, colors, and text.
+- Summary: SVG Placeholder Generator creates lightweight placeholder images as SVG markup: a coloured rectangle with a centred label, at the width and height you set. Use it in mockups, wireframes, CMS templates and tests where you need an image of the right size before the real artwork exists, without a request to a placeholder image service.
 - Use Cases: Mocking up UI layouts; Placeholder avatars and thumbnails
 - Features: Custom width and height; Customizable colors; Live preview; Copyable SVG code
 
@@ -671,7 +671,7 @@ Total Tools: 103
 - URL: https://www.toolbox4devs.com/url-parser
 - Category: Web (web-tools)
 - Description: Parse URLs into their component parts (protocol, host, path, parameters).
-- Summary: Break down any URL into its constituent components for easy inspection.
+- Summary: URL Parser breaks a URL into its parts: protocol, hostname, port, path, query string and fragment, with every query parameter decoded in a table. It uses the browser's own URL parser, the same one your front-end code relies on, so what you see here is exactly how the browser reads the link.
 - Use Cases: Debugging complex URLs; Extracting query parameters; Validating URL structure
 - Features: Extracts protocol, host, port, path; Parses query parameters into a table; Handles complex fragments and origins
 
@@ -679,7 +679,7 @@ Total Tools: 103
 - URL: https://www.toolbox4devs.com/xml-formatter
 - Category: Web (web-tools)
 - Description: Format, beautify or minify XML strings natively in your browser.
-- Summary: Format your messy XML files into highly readable, indented structures or minify them into a single line.
+- Summary: XML Formatter turns messy or single-line XML into readable, indented markup, or minifies it back to one line. It is handy for SOAP envelopes, RSS and Atom feeds, Maven and Android config files, SVG markup and API responses, and it points to the exact line and column of malformed XML instead of guessing.
 - Use Cases: Formatting API responses; Cleaning up SOAP envelopes; Minifying XML before transmission
 - Features: Adjustable indentation sizes; Minification mode; Syntax error catching
 

@@ -13,7 +13,7 @@ export const JSON_TO_ZOD_META: ToolMeta = {
   isNew: true,
   toolComponent: lazy(() => import('../../components/tools/json-tools/JsonToZod')),
   about: {
-    summary: 'The JSON to Zod Schema Generator converts any raw JSON object or array into a valid Zod schema definition with inferred TypeScript types.',
+    summary: 'The JSON to Zod Schema Generator converts a JSON object or array into a Zod schema and the TypeScript type inferred from it. Paste a real API response or config sample and get code you can use to validate data at runtime, so a malformed response fails with a clear error instead of breaking your app later.',
     useCases: [
       'Building API request and response runtime validators.',
       'Generating Zod schemas for forms from API payload samples.',
@@ -27,6 +27,15 @@ export const JSON_TO_ZOD_META: ToolMeta = {
     tip: 'Customize the exported schema variable name using the input field above the editor.'
   },
   guide: {
+    sections: [
+      {
+        "heading": "Why validate JSON with Zod?",
+        "paragraphs": [
+          "TypeScript types disappear when your code is compiled, so they cannot check data that arrives at runtime from an API, a form or a file. A Zod schema does: `schema.parse(data)` returns typed data or throws an error that lists every field that is wrong, and `safeParse` returns the result without throwing. `z.infer<typeof schema>` gives you the matching TypeScript type, so the type and the runtime check never drift apart.",
+          "A generated schema is a starting point. Add rules your sample cannot show, such as `.email()`, `.min(1)` or `.optional()` for fields that are not always present. For plain interfaces without runtime checks, use [JSON to Model](/json-model); for a language-neutral contract, use the [JSON Schema Generator](/json-schema-generator)."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Paste JSON",

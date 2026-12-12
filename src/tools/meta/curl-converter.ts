@@ -43,6 +43,55 @@ export const CURL_CONVERTER_META: ToolMeta = {
     tip: 'In Chrome or Edge Network tab, right-click any request and select "Copy as cURL", then paste it here to get instant code!',
   },
   guide: {
+    sections: [
+      {
+        "heading": "How are cURL options converted to Axios, Python and fetch?",
+        "paragraphs": [
+          "Paste a cURL command, for example one copied with \"Copy as cURL\" from the browser DevTools Network tab, and pick a language. The options below are carried into the generated code. Line continuations with a trailing backslash are joined first, so multi-line commands work."
+        ],
+        "table": {
+          "head": [
+            "cURL option",
+            "What it means",
+            "In the generated code"
+          ],
+          "rows": [
+            [
+              "-X, --request",
+              "HTTP method",
+              "method: GET, POST, PUT, PATCH, DELETE…"
+            ],
+            [
+              "-H, --header",
+              "Request header",
+              "headers object (Axios, fetch) or headers dict (Python)"
+            ],
+            [
+              "-A, --user-agent",
+              "User-Agent string",
+              "A User-Agent header"
+            ],
+            [
+              "-u, --user",
+              "Basic auth user:password",
+              "Axios auth, requests auth=(user, password), fetch Authorization header"
+            ],
+            [
+              "-d, --data, --data-raw, --data-binary",
+              "Request body",
+              "data (Axios), json or data (Python), body (fetch); a JSON body is pretty-printed"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What is not converted yet?",
+        "paragraphs": [
+          "A body without -X turns the request into a POST, as cURL does. Multipart form uploads (-F), cookies (-b), -G and --data-urlencode are not converted, so add those by hand. The URL must start with http:// or https://.",
+          "Bearer tokens and other secrets in your command stay in your browser; nothing is sent to a server. To go the other way and inspect a token from a header, use the [JWT Decoder](/jwt)."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Paste a cURL command",

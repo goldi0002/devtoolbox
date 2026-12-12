@@ -35,6 +35,15 @@ export const NUMBER_TO_WORDS_META: ToolMeta = {
     tip: 'Decimal portions are spelled digit-by-digit (1.25 → "one point two five"), which is the standard for financial and technical contexts.',
   },
   guide: {
+    sections: [
+      {
+        "heading": "How are large numbers named in English?",
+        "paragraphs": [
+          "English groups digits in threes, and each group gets a scale word: thousand (10^3), million (10^6), billion (10^9) and trillion (10^12), the short scale used in the US, UK and most English-speaking countries today. So 1,234,567 is \"one million two hundred thirty-four thousand five hundred sixty-seven\".",
+          "Compound numbers from twenty-one to ninety-nine are hyphenated, as in \"thirty-four\". On cheques and contracts, amounts are often written with the cents as a fraction, such as \"one hundred twenty-five and 50/100 dollars\", so check which style your document needs. To convert between number bases instead, use the [Number Base Converter](/base-converter)."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Enter a number",

@@ -13,6 +13,67 @@ export const CRON_GENERATOR_META: ToolMeta = {
   isNew: true,
   complexity: 'simple',
   guide: {
+    sections: [
+      {
+        "heading": "Common cron expressions",
+        "paragraphs": [
+          "These are the schedules people look up most. Copy one into your crontab, CI configuration or scheduler, or load it into the generator above and adjust it. Cron uses the server's time zone unless your scheduler says otherwise; GitHub Actions schedules, for example, always run in UTC.",
+          "To see the next run times of any expression, paste it into the [Cron Expression Parser](/cron-parser)."
+        ],
+        "table": {
+          "head": [
+            "Schedule",
+            "Cron expression"
+          ],
+          "rows": [
+            [
+              "Every minute",
+              "* * * * *"
+            ],
+            [
+              "Every 5 minutes",
+              "*/5 * * * *"
+            ],
+            [
+              "Every 15 minutes",
+              "*/15 * * * *"
+            ],
+            [
+              "Every hour, on the hour",
+              "0 * * * *"
+            ],
+            [
+              "Every 6 hours",
+              "0 */6 * * *"
+            ],
+            [
+              "Every day at midnight",
+              "0 0 * * *"
+            ],
+            [
+              "Every day at 02:30",
+              "30 2 * * *"
+            ],
+            [
+              "Weekdays at 09:00",
+              "0 9 * * 1-5"
+            ],
+            [
+              "Every Sunday at 03:00",
+              "0 3 * * 0"
+            ],
+            [
+              "First day of every month at midnight",
+              "0 0 1 * *"
+            ],
+            [
+              "Every 1 January at midnight",
+              "0 0 1 1 *"
+            ]
+          ]
+        }
+      }
+    ],
     "steps": [
       {
         "name": "Start from a preset",

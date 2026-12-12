@@ -16,7 +16,7 @@ export const HEX_CONVERTER_META: ToolMeta = {
         'string to hex'
     ],
     about: {
-        summary: 'Convert regular text strings to hexadecimal representation and vice-versa.',
+        summary: 'Hex Converter turns text into hexadecimal and hexadecimal back into text. Each character is first encoded as UTF-8 bytes, and every byte is written as two hex digits from 00 to ff, the same form you see in hex dumps, packet captures, escaped strings and byte arrays in code.',
         useCases: ['Encoding payloads', 'Decoding hex strings from logs'],
         features: ['Text to Hex', 'Hex to Text', 'Client-side processing']
     },
@@ -27,6 +27,74 @@ export const HEX_CONVERTER_META: ToolMeta = {
         description: 'Hex converter for text: encode text to hexadecimal or decode hex back to readable UTF-8 text, with or without spaces. For hex to decimal, use base converter.',
     },
     guide: {
+      sections: [
+        {
+          "heading": "How do I convert hex to decimal or binary?",
+          "paragraphs": [
+            "Hexadecimal is base 16: the digits 0 to 9 stand for zero to nine and the letters a to f for ten to fifteen. One hex digit holds exactly four bits, so two digits hold one byte, which is why hex is the usual way to show raw bytes.",
+            "This tool converts **text**. To convert a single number, such as `ff` to decimal `255` or binary `11111111`, use the [Number Base Converter](/base-converter), which shows decimal, hex, binary and octal side by side. The table shows a few bytes in each notation."
+          ],
+          "table": {
+            "head": [
+              "Hex",
+              "Decimal",
+              "Binary",
+              "ASCII character"
+            ],
+            "rows": [
+              [
+                "20",
+                "32",
+                "00100000",
+                "space"
+              ],
+              [
+                "30",
+                "48",
+                "00110000",
+                "0 (the digit zero)"
+              ],
+              [
+                "41",
+                "65",
+                "01000001",
+                "A"
+              ],
+              [
+                "61",
+                "97",
+                "01100001",
+                "a"
+              ],
+              [
+                "0a",
+                "10",
+                "00001010",
+                "line feed (LF, \\n)"
+              ],
+              [
+                "7f",
+                "127",
+                "01111111",
+                "DEL (last ASCII code)"
+              ],
+              [
+                "ff",
+                "255",
+                "11111111",
+                "none (never valid in UTF-8)"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Why do some characters become several hex bytes?",
+          "paragraphs": [
+            "ASCII characters, code points below 128, take one byte in UTF-8, so `A` is `41`. Every other character takes two to four bytes: `é` is `c3 a9`, `€` is `e2 82 ac` and the emoji 😀 is `f0 9f 98 80`.",
+            "When decoding, the hex has to contain complete UTF-8 sequences. A sequence that is cut off, or bytes from a binary file such as an image, cannot be read as text and show up as the replacement character �. Look up single characters in the [ASCII table](/ascii-table)."
+          ]
+        }
+      ],
       "steps": [
         {
           "name": "Enter your input",

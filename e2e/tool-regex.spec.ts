@@ -9,7 +9,8 @@ test.describe('Regex Tester', () => {
     await cta.click();
     await expect(page.getByLabel('Pattern', { exact: true })).not.toHaveValue('');
     await expect(page.getByRole('status')).toContainText('2 matches');
-    await expect(page.getByRole('table')).toContainText('support@dev.io');
+    // Scope to the tool: the guide below it has a reference table of its own.
+    await expect(page.locator('[data-tool-tag]').getByRole('table')).toContainText('support@dev.io');
   });
 
   test('typing a pattern updates the summary, flags change results, errors are friendly', async ({ page }) => {

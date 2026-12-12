@@ -16,11 +16,20 @@ export const XML_FORMATTER_META: ToolMeta = {
         'format xml online'
     ],
     about: {
-        summary: 'Format your messy XML files into highly readable, indented structures or minify them into a single line.',
+        summary: 'XML Formatter turns messy or single-line XML into readable, indented markup, or minifies it back to one line. It is handy for SOAP envelopes, RSS and Atom feeds, Maven and Android config files, SVG markup and API responses, and it points to the exact line and column of malformed XML instead of guessing.',
         useCases: ['Formatting API responses', 'Cleaning up SOAP envelopes', 'Minifying XML before transmission'],
         features: ['Adjustable indentation sizes', 'Minification mode', 'Syntax error catching']
     },
     guide: {
+      sections: [
+        {
+          "heading": "What makes XML well-formed?",
+          "paragraphs": [
+            "Well-formed XML has exactly one root element, every opening tag has a matching closing tag (or is self-closing like `<br/>`), elements are closed in the reverse order they were opened, and attribute values are quoted. Names are case-sensitive, so `<Item>` cannot be closed with `</item>`. Characters such as `&` and `<` inside text must be written as `&amp;` and `&lt;`; encode them with the [HTML Entity Encoder](/html-entity).",
+            "Well-formed is not the same as valid: validity means the document also follows a schema (XSD) or DTD, which this formatter does not check. To work with the same data as JSON, try the [YAML ⇄ JSON Converter](/yaml-json-converter) or the [JSON Formatter](/json-formatter)."
+          ]
+        }
+      ],
       "steps": [
         {
           "name": "Paste XML",
