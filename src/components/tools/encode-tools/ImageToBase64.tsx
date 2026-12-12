@@ -106,7 +106,7 @@ function Segmented<T extends string>({
           type="button"
           aria-pressed={value === option.value}
           onClick={() => onChange(option.value)}
-          className={`${value === option.value ? 'btn-primary' : 'btn-ghost'} !px-3 !py-1.5 text-xs`}
+          className={`${value === option.value ? 'btn-primary' : 'btn-ghost'} !px-3 !py-1.5 text-xs !transition-none`}
         >
           {option.label}
         </button>

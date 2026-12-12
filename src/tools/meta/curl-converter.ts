@@ -79,7 +79,7 @@ export const CURL_CONVERTER_META: ToolMeta = {
             [
               "-d, --data, --data-raw, --data-binary",
               "Request body",
-              "data (Axios), json or data (Python), body (fetch); a JSON body is pretty-printed"
+              "data (Axios, pretty-printed); json=payload (Python), where JSON true, false and null become True, False and None; JSON.stringify(...) as body (fetch)"
             ]
           ]
         }

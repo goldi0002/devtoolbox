@@ -110,7 +110,7 @@ export default function JwtEncoder() {
         {/* Secret */}
         <div>
           <label className="block text-xs text-dim mb-1.5">Signing Secret Key</label>
-          <input
+          <input aria-label="Signing Secret Key"
             type="text"
             value={secret}
             onChange={e => setSecret(e.target.value)}

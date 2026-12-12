@@ -343,7 +343,7 @@ export default function PasswordGenerator() {
                   type="button"
                   disabled={!value}
                   onClick={() => void copyText(value, `Copied ${noun} to clipboard`)}
-                  className={`${actionButton} bg-accent text-accent-fg hover:brightness-110`}
+                  className={`${actionButton} bg-accent text-accent-fg accent-hover`}
                 >
                   <Copy size={14} aria-hidden="true" /> Copy
                 </button>

@@ -31,4 +31,7 @@ const highlight = HighlightStyle.define([
   { tag: [t.punctuation, t.bracket, t.separator, t.operator], color: 'rgb(var(--color-dim-rgb))' },
 ])
 
-export const appEditorTheme = [chrome, syntaxHighlighting(highlight)]
+/** Syntax colours alone, for editors that bring their own chrome. */
+export const appSyntaxHighlighting = syntaxHighlighting(highlight)
+
+export const appEditorTheme = [chrome, appSyntaxHighlighting]

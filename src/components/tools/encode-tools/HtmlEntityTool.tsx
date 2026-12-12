@@ -82,7 +82,7 @@ export default function HtmlEntityTool() {
               <label className="text-xs text-dim">Output</label>
               <CopyButton text={output} disabled={!output} />
             </div>
-            <textarea value={output} readOnly className="textarea-base h-56" spellCheck={false} />
+            <textarea aria-label="Output" value={output} readOnly className="textarea-base h-56" spellCheck={false} />
           </div>
         </div>
 

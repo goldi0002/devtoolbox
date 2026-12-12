@@ -163,7 +163,7 @@ export default function SemverCalculator() {
                   SemVer Version String
                 </label>
                 <div className="flex items-center gap-2">
-                  <input
+                  <input aria-label="SemVer Version String"
                     type="text"
                     value={versionInput}
                     onChange={(e) => setVersionInput(e.target.value)}
@@ -287,7 +287,7 @@ export default function SemverCalculator() {
                   SemVer Range Expression (NPM / Cargo / Pip format)
                 </label>
                 <div className="flex items-center gap-2">
-                  <input
+                  <input aria-label="SemVer Range Expression (NPM / Cargo / Pip format)"
                     type="text"
                     value={rangeInput}
                     onChange={(e) => setRangeInput(e.target.value)}
@@ -371,7 +371,7 @@ export default function SemverCalculator() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs text-dim mb-1 font-medium">Input Versions (One per line)</label>
-              <textarea
+              <textarea aria-label="Input Versions (One per line)"
                 value={batchInput}
                 onChange={(e) => setBatchInput(e.target.value)}
                 rows={6}
@@ -384,7 +384,7 @@ export default function SemverCalculator() {
                 <label className="block text-xs text-dim font-medium">Sorted Version List</label>
                 <CopyButton text={sortedBatch.map(s => s.raw).join('\n')} />
               </div>
-              <div className="p-3 bg-bg border border-border rounded-lg h-[138px] overflow-auto font-mono text-xs space-y-1">
+              <div tabIndex={0} role="region" aria-label="Matching versions" className="p-3 bg-bg border border-border rounded-lg h-[138px] overflow-auto font-mono text-xs space-y-1">
                 {sortedBatch.map((ver, idx) => (
                   <div key={idx} className="flex items-center justify-between py-0.5 border-b border-border/30 last:border-none">
                     <span className={ver.isValid ? (idx === 0 ? 'text-emerald-400 font-bold' : 'text-bright') : 'text-rose-400 line-through'}>

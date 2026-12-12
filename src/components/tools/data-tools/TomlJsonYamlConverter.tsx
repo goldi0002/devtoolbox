@@ -156,6 +156,7 @@ export default function TomlJsonYamlConverter() {
             </div>
 
             <pre
+              tabIndex={0}
               data-testid="convert-output"
               className="max-h-96 overflow-auto rounded border border-border bg-surface p-3 text-xs font-mono whitespace-pre-wrap break-all"
             >

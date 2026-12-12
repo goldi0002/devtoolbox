@@ -873,6 +873,7 @@ export default function CsvTxtViewer() {
             <div>
               <label className="text-xs text-dim block mb-1">Delimiter / Separator</label>
               <select
+                aria-label="Delimiter / Separator"
                 value={delimiter}
                 onChange={(e) => handleDelimiterChange(e.target.value)}
                 className="w-full text-xs font-mono bg-surface border border-border rounded px-3 py-2 text-bright focus:outline-none focus:border-accent"
@@ -890,6 +891,7 @@ export default function CsvTxtViewer() {
             <div>
               <label className="text-xs text-dim block mb-1">Page Batch Size</label>
               <select
+                aria-label="Page Batch Size"
                 value={rowsPerPage}
                 onChange={(e) => handleRowsPerPageChange(Number(e.target.value))}
                 className="w-full text-xs font-mono bg-surface border border-border rounded px-3 py-2 text-bright focus:outline-none focus:border-accent"

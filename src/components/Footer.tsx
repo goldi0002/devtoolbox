@@ -47,10 +47,10 @@ export default function Footer() {
 
         <nav aria-label="Popular Tools">
           <p className="eyebrow mb-3">Popular tools</p>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2 coarse:gap-y-0">
             {popularTools.map(tool => (
               <li key={tool.slug}>
-                <Link to={`/${tool.slug}`} className="text-[13px] text-dim transition-colors hover:text-accent">
+                <Link to={`/${tool.slug}`} className="inline-flex items-center text-[13px] text-dim transition-colors hover:text-accent coarse:min-h-11">
                   {tool.name}
                 </Link>
               </li>
@@ -60,12 +60,12 @@ export default function Footer() {
 
         <nav aria-label="Categories">
           <p className="eyebrow mb-3">Categories</p>
-          <ul className="space-y-2">
+          <ul className="space-y-2 coarse:space-y-0">
             {topCategories.map(([category, count]) => (
               <li key={category}>
                 <Link
                   to={`/tools/${category}`}
-                  className="flex items-center justify-between text-[13px] text-dim transition-colors hover:text-accent"
+                  className="flex items-center justify-between text-[13px] text-dim transition-colors hover:text-accent coarse:min-h-11"
                 >
                   <span>{categoryLabels[category as keyof typeof categoryLabels] ?? category}</span>
                   <span className="text-xs tabular-nums text-subtle">{count}</span>
@@ -79,7 +79,7 @@ export default function Footer() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl 2xl:max-w-[1600px] min-[2200px]:max-w-[2000px] flex-col items-start justify-between gap-3 px-4 py-4 text-xs text-subtle sm:flex-row sm:items-center sm:px-6">
           <p>Free, private developer utilities running 100% in your browser.</p>
-          <nav aria-label="Product" className="flex items-center gap-4">
+          <nav aria-label="Product" className="flex flex-wrap items-center gap-x-4">
             {productLinks.map(link =>
               link.external ? (
                 <a
@@ -87,12 +87,12 @@ export default function Footer() {
                   href={link.path}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-accent"
+                  className="inline-flex items-center justify-center transition-colors hover:text-accent coarse:min-h-11 coarse:min-w-11"
                 >
                   {link.label} ↗
                 </a>
               ) : (
-                <Link key={link.path} to={link.path} className="transition-colors hover:text-accent">
+                <Link key={link.path} to={link.path} className="inline-flex items-center justify-center transition-colors hover:text-accent coarse:min-h-11 coarse:min-w-11">
                   {link.label}
                 </Link>
               ),

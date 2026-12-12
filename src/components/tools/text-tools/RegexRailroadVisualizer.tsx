@@ -221,7 +221,7 @@ export default function RegexRailroadVisualizer() {
             </div>
           }
         >
-          <div className="overflow-auto rounded-lg border border-border bg-bg p-4 min-h-[120px] flex items-center">
+          <div tabIndex={0} role="region" aria-label="Railroad diagram" className="overflow-auto rounded-lg border border-border bg-bg p-4 min-h-[120px] flex items-center">
             <div
               style={{
                 transform: `scale(${zoom / 100})`,
@@ -243,7 +243,7 @@ export default function RegexRailroadVisualizer() {
                 Enter a pattern to view its token-by-token breakdown.
               </p>
             ) : (
-              <div className="max-h-80 overflow-y-auto divide-y divide-border/50">
+              <div tabIndex={0} role="region" aria-label="Pattern breakdown" className="max-h-80 overflow-y-auto divide-y divide-border/50">
                 {explanations.map((item, idx) => (
                   <div key={`${item.token}-${idx}`} className="py-2 flex items-start justify-between gap-3 text-xs">
                     <div className="flex items-center gap-2.5 min-w-0">

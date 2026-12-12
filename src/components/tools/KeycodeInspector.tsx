@@ -69,8 +69,8 @@ export default function KeycodeInspector() {
             <Keyboard size={15} />
             Live Keypress Detector
           </span>
-          <span className="px-2.5 py-1 rounded bg-accent-soft text-accent font-mono text-[11px] animate-pulse">
-            ● Press Any Key on Keyboard
+          <span className="px-2.5 py-1 rounded bg-accent-soft text-bright font-mono text-[11px]">
+            <span aria-hidden="true" className="text-accent animate-pulse">●</span> Press Any Key on Keyboard
           </span>
         </div>
 
@@ -167,7 +167,7 @@ export default function KeycodeInspector() {
           </div>
         </div>
 
-        <pre className="p-4 bg-muted/30 border border-border rounded-xl font-mono text-xs text-bright overflow-x-auto select-all">
+        <pre tabIndex={0} className="p-4 bg-muted/30 border border-border rounded-xl font-mono text-xs text-bright overflow-x-auto select-all">
           {snippets[snippetTab]}
         </pre>
       </div>
@@ -192,7 +192,7 @@ export default function KeycodeInspector() {
           </div>
         </div>
 
-        <div className="max-h-72 overflow-y-auto border border-border/70 rounded-lg">
+        <div tabIndex={0} role="region" aria-label="Key event log" className="max-h-72 overflow-y-auto border border-border/70 rounded-lg">
           <table className="w-full text-left text-xs font-mono border-collapse">
             <thead className="sticky top-0 bg-surface border-b border-border">
               <tr>

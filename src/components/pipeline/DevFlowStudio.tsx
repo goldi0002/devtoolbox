@@ -472,6 +472,7 @@ function DevFlowStudioInner({ initialRecipe, initialInput }: DevFlowStudioProps)
                         <div className="flex items-center gap-2">
                           <span className="text-muted">Target Case:</span>
                           <select
+                            aria-label="Target Case"
                             value={String(step.options.targetCase || 'snake')}
                             onChange={(e) => handleUpdateOption(step.id, 'targetCase', e.target.value)}
                             className="text-xs px-2 py-1 rounded border border-border bg-bg text-bright font-mono"
@@ -533,6 +534,7 @@ function DevFlowStudioInner({ initialRecipe, initialInput }: DevFlowStudioProps)
                         <div className="flex items-center gap-1.5">
                           <span className="text-muted">Indent:</span>
                           <select
+                            aria-label="Indent"
                             value={Number(step.options.indent) || 2}
                             onChange={(e) => handleUpdateOption(step.id, 'indent', Number(e.target.value))}
                             className="text-xs px-2 py-1 rounded border border-border bg-bg text-bright"

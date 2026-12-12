@@ -328,7 +328,7 @@ function FakerDataGeneratorInner() {
             {/* Count */}
             <div>
               <label className="block text-xs text-dim mb-1.5">Records (1–100)</label>
-              <input
+              <input aria-label="Records (1–100)"
                 type="number"
                 min={1}
                 max={100}

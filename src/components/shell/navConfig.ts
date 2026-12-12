@@ -85,6 +85,9 @@ export const CATEGORY_NAV: CategoryNavItem[] = (Object.keys(counts) as ToolMeta[
 const toolBySlug = new Map(tools.map(tool => [tool.slug, tool]))
 export const toolForSlug = (slug: string) => toolBySlug.get(slug)
 
+/** Suggested in the sidebar's pinned panel until the visitor pins tools of their own. */
+export const POPULAR_TOOL_SLUGS = ['json-formatter', 'jwt', 'regex', 'base64', 'uuid', 'cron-parser'] as const
+
 const PIPELINE_PATHS = ['/pipeline-studio', '/pipeline']
 
 /** Which sidebar entry a pathname belongs to. Tool pages belong to their category. */

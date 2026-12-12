@@ -169,7 +169,7 @@ export default function CodeInput({
               onClick={onRun}
               disabled={!value.trim() || disabled}
               className="flex items-center gap-1.5 text-[13px] px-3 py-1 rounded-md
-                bg-accent text-accent-fg font-medium hover:brightness-110 transition
+                bg-accent text-accent-fg font-medium accent-hover transition
                 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Play size={11} fill="currentColor" />

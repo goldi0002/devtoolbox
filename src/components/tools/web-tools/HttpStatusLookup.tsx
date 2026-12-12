@@ -274,7 +274,7 @@ export default function HttpStatusLookup() {
                 }`}
               >
                 {c.label}
-                <span className="font-mono opacity-90">{counts[c.id]}</span>
+                <span className="font-mono">{counts[c.id]}</span>
               </button>
             ))}
           </div>

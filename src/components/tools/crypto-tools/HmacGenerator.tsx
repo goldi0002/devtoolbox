@@ -142,7 +142,7 @@ const signature = crypto
         {/* Message Input */}
         <div>
           <label className="block text-xs text-subtle mb-1.5">Raw Payload / Message</label>
-          <textarea
+          <textarea aria-label="Raw Payload / Message"
             value={message}
             onChange={e => setMessage(e.target.value)}
             rows={4}
@@ -155,7 +155,7 @@ const signature = crypto
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs text-subtle mb-1.5">Secret Key</label>
-            <input
+            <input aria-label="Secret Key"
               type="text"
               value={secretKey}
               onChange={e => setSecretKey(e.target.value)}
@@ -167,6 +167,7 @@ const signature = crypto
           <div>
             <label className="block text-xs text-subtle mb-1.5">Key Encoding</label>
             <select
+              aria-label="Key Encoding"
               value={keyEncoding}
               onChange={e => setKeyEncoding(e.target.value as KeyEncoding)}
               className="w-full bg-bg border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-accent"
@@ -201,6 +202,7 @@ const signature = crypto
           <div>
             <label className="block text-xs text-subtle mb-1.5">Output Format</label>
             <select
+              aria-label="Output Format"
               value={outputEncoding}
               onChange={e => setOutputEncoding(e.target.value as OutputEncoding)}
               className="w-full bg-bg border border-border rounded-xl px-3 py-2 text-xs font-mono text-bright outline-none focus:border-accent"
@@ -237,7 +239,7 @@ const signature = crypto
             <span className="text-xs font-mono text-subtle">Node.js Verification Snippet</span>
             <CopyButton text={nodeSnippet} />
           </div>
-          <pre className="font-mono text-xs text-dim bg-bg p-3 rounded-lg border border-border/80 overflow-x-auto">
+          <pre tabIndex={0} className="font-mono text-xs text-dim bg-bg p-3 rounded-lg border border-border/80 overflow-x-auto">
             {nodeSnippet}
           </pre>
         </div>

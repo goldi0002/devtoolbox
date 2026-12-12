@@ -7,12 +7,18 @@ import {
   PRIMARY_NAV,
   SECONDARY_NAV,
   CATEGORY_NAV,
+  CATEGORY_STYLE,
+  POPULAR_TOOL_SLUGS,
   activeNavKey,
   toolForSlug,
   type NavItem,
 } from './navConfig'
 
 const MAX_PINNED = 6
+
+const popularTools = POPULAR_TOOL_SLUGS.map(slug => toolForSlug(slug)).filter(
+  (tool): tool is NonNullable<typeof tool> => Boolean(tool)
+)
 
 function Tile({ color, children }: { color: string; children: ReactNode }) {
   return (
@@ -48,7 +54,7 @@ function Row({
       to={to}
       onClick={onNavigate}
       aria-current={active ? 'page' : undefined}
-      className={`flex h-7 items-center gap-2 rounded-md px-2 text-[13px] transition-colors ${
+      className={`flex h-7 items-center gap-2 rounded-md px-2 text-[13px] transition-colors coarse:h-11 ${
         active ? 'bg-accent text-accent-fg' : 'text-bright hover:bg-border/60'
       }`}
     >
@@ -145,9 +151,9 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </div>
       </nav>
 
-      <section aria-label="Pinned tools">
-        <SectionLabel>Pinned</SectionLabel>
-        {pinned.length > 0 ? (
+      {pinned.length > 0 ? (
+        <section aria-label="Pinned tools">
+          <SectionLabel>Pinned</SectionLabel>
           <div className="space-y-0.5">
             {pinned.map(tool => (
               <Row
@@ -161,10 +167,31 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               />
             ))}
           </div>
-        ) : (
-          <p className="px-2 text-xs leading-relaxed text-dim">Star a tool to pin it here.</p>
-        )}
-      </section>
+        </section>
+      ) : (
+        // Until the visitor pins their own tools, suggest popular ones. This also
+        // renders in the pre-rendered HTML, so crawlers see the links too.
+        <section aria-label="Popular tools">
+          <SectionLabel>Popular</SectionLabel>
+          <div className="space-y-0.5">
+            {popularTools.map(tool => {
+              const Icon = CATEGORY_STYLE[tool.category].icon
+              return (
+                <Row
+                  key={tool.slug}
+                  to={`/${tool.slug}`}
+                  active={pathname === `/${tool.slug}`}
+                  color={CATEGORY_STYLE[tool.category].color}
+                  icon={<Icon size={11} strokeWidth={2.4} />}
+                  label={tool.name}
+                  onNavigate={onNavigate}
+                />
+              )
+            })}
+          </div>
+          <p className="px-2 pt-1.5 text-xs leading-relaxed text-dim">Star a tool to pin your own here.</p>
+        </section>
+      )}
 
       <div className="mt-auto pt-4">
         <nav aria-label="About" className="space-y-0.5">

@@ -328,7 +328,7 @@ export default function JsonCsvConverter() {
               <input type="checkbox" checked={flatten} onChange={(e) => setFlatten(e.target.checked)} className="accent-accent mt-0.5" />
               <span>
                 {flattenLabel}
-                <span className="block text-[11px] text-dim/90">{flattenHint}</span>
+                <span className="block text-[11px] text-dim">{flattenHint}</span>
               </span>
             </label>
             {isJsonMode ? (
@@ -337,14 +337,14 @@ export default function JsonCsvConverter() {
                   <input type="checkbox" checked={includeHeaders} onChange={(e) => setIncludeHeaders(e.target.checked)} className="accent-accent mt-0.5" />
                   <span>
                     Include header row
-                    <span className="block text-[11px] text-dim/90">First line lists the column names</span>
+                    <span className="block text-[11px] text-dim">First line lists the column names</span>
                   </span>
                 </label>
                 <label className={checkboxClass}>
                   <input type="checkbox" checked={quoteAll} onChange={(e) => setQuoteAll(e.target.checked)} className="accent-accent mt-0.5" />
                   <span>
                     Quote all fields
-                    <span className="block text-[11px] text-dim/90">Wrap every value in double quotes</span>
+                    <span className="block text-[11px] text-dim">Wrap every value in double quotes</span>
                   </span>
                 </label>
               </>
@@ -354,14 +354,14 @@ export default function JsonCsvConverter() {
                   <input type="checkbox" checked={parseNumbers} onChange={(e) => setParseNumbers(e.target.checked)} className="accent-accent mt-0.5" />
                   <span>
                     Convert numbers
-                    <span className="block text-[11px] text-dim/90">42 becomes a number, not "42"</span>
+                    <span className="block text-[11px] text-dim">42 becomes a number, not "42"</span>
                   </span>
                 </label>
                 <label className={checkboxClass}>
                   <input type="checkbox" checked={parseBooleans} onChange={(e) => setParseBooleans(e.target.checked)} className="accent-accent mt-0.5" />
                   <span>
                     Convert booleans
-                    <span className="block text-[11px] text-dim/90">true and false become booleans</span>
+                    <span className="block text-[11px] text-dim">true and false become booleans</span>
                   </span>
                 </label>
               </>

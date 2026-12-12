@@ -120,6 +120,7 @@ export default function GraphqlFormatter() {
           <div className="flex items-center gap-2 text-xs font-mono text-dim">
             <span className="text-subtle">Indent:</span>
             <select
+              aria-label="Indent"
               value={indentSize}
               onChange={e => setIndentSize(Number(e.target.value))}
               className="bg-surface border border-border text-bright rounded px-2 py-0.5 text-xs outline-none focus:border-accent"

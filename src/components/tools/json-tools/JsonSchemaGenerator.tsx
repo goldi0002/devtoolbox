@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import CodeMirror from '@uiw/react-codemirror'
 import { json } from '@codemirror/lang-json'
+import { EditorView } from '@codemirror/view'
 import { baseExtensions, baseSetup } from '../../../lib/editor-theme'
 import { Copy, Download, RefreshCw, CheckCircle2, AlertCircle, FileJson, Layers, ShieldCheck, Check } from 'lucide-react'
 import {
@@ -214,6 +215,7 @@ export default function JsonSchemaGenerator() {
           <div>
             <label className="block text-[11px] text-dim mb-1">Schema Draft</label>
             <select
+              aria-label="Schema Draft"
               value={draft}
               onChange={e => setDraft(e.target.value as SchemaDraft)}
               className="w-full bg-bg border border-border rounded px-2.5 py-1.5 text-bright focus:outline-none focus:border-accent"
@@ -227,6 +229,7 @@ export default function JsonSchemaGenerator() {
           <div>
             <label className="block text-[11px] text-dim mb-1">Required Fields</label>
             <select
+              aria-label="Required Fields"
               value={requiredMode}
               onChange={e => setRequiredMode(e.target.value as RequiredMode)}
               className="w-full bg-bg border border-border rounded px-2.5 py-1.5 text-bright focus:outline-none focus:border-accent"
@@ -290,7 +293,7 @@ export default function JsonSchemaGenerator() {
               height="420px"
               theme="none"
               basicSetup={baseSetup}
-              extensions={[...baseExtensions, json()]}
+              extensions={[...baseExtensions, json(), EditorView.contentAttributes.of({ 'aria-label': 'Sample JSON data', tabindex: '0' })]}
               onChange={val => setInputJson(val)}
               className="text-xs"
             />
@@ -370,7 +373,7 @@ export default function JsonSchemaGenerator() {
                   height="420px"
                   theme="none"
                   basicSetup={baseSetup}
-                  extensions={[...baseExtensions, json()]}
+                  extensions={[...baseExtensions, json(), EditorView.contentAttributes.of({ 'aria-label': 'Generated JSON Schema', tabindex: '0' })]}
                   editable={false}
                   className="text-xs"
                 />
@@ -393,7 +396,7 @@ export default function JsonSchemaGenerator() {
                   height="340px"
                   theme="none"
                   basicSetup={baseSetup}
-                  extensions={[...baseExtensions, json()]}
+                  extensions={[...baseExtensions, json(), EditorView.contentAttributes.of({ 'aria-label': 'Test payload', tabindex: '0' })]}
                   onChange={val => setTestPayload(val)}
                   className="text-xs"
                 />

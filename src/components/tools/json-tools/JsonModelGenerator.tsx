@@ -64,7 +64,7 @@ export default function JsonModelGenerator() {
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1">
             <label className="block text-xs text-dim mb-1.5">Model / Struct Name</label>
-            <input
+            <input aria-label="Model / Struct Name"
               value={className}
               onChange={e => setClassName(e.target.value)}
               className="input-base"

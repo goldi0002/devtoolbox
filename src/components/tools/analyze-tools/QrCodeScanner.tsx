@@ -947,6 +947,7 @@ export default function QrCodeScanner() {
                 cameraActive &&
                 devices.length > 1 && (
                   <select
+                    aria-label="Camera"
                     value={selectedDeviceId}
                     onChange={e => {
                       setSelectedDeviceId(e.target.value)
