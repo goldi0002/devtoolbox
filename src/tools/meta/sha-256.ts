@@ -32,8 +32,8 @@ export const SHA_256_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'SHA-256 Hash Generator — Create SHA-256 Hashes Online',
-        description: 'Generate a SHA-256 hash from any input string instantly in your browser. Free, runs entirely in your browser.',
+        title: 'SHA-256 Generator: Free Online SHA-256 Hash Calculator | ToolBox4Devs',
+        description: 'Generate SHA-256, SHA-1, SHA-384 and SHA-512 hashes of text or files up to 256 MB, as hex or Base64, and compare with a checksum. Hashed in your browser.',
         extraKeywords: [
             'sha256 hash generator',
             'generate sha256 hash online',

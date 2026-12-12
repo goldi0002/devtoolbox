@@ -42,8 +42,8 @@ export const META_TAG_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Open Graph & Meta Tag Generator — Social Previews',
-    description: 'Generate title, description, Open Graph and Twitter Card meta tags with escaping, length warnings and search, X and LinkedIn previews. Runs in your browser.',
+    title: 'Meta Tag Generator: Free Online Open Graph Tag Generator | ToolBox4Devs',
+    description: 'Generate title, meta description, canonical, Open Graph and Twitter Card tags with length warnings, and preview them as search, X and LinkedIn-style cards.',
     extraKeywords: [
       'open graph meta tag generator',
       'twitter card meta tag generator',

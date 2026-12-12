@@ -37,8 +37,8 @@ export const PASSWORD_GENERATOR_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'Password Generator: Free, Secure, Runs in Your Browser',
-        description: 'Generate strong random passwords or passphrases instantly: choose length, symbols and types. 100% in your browser, nothing is sent or stored.',
+        title: 'Password Generator: Free Online Strong Password Generator | ToolBox4Devs',
+        description: 'Generate strong random passwords or passphrases with your choice of length, symbols and numbers, and see the entropy. Uses secure browser randomness only.',
         applicationCategory: 'SecurityApplication',
         extraKeywords: [
             'password generator',

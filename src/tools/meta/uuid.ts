@@ -34,8 +34,8 @@ export const UUID_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'UUID4 Generator — Generate RFC 4122 UUID v4 Online',
-        description: 'Generate cryptographically random UUID v4 (UUID4) IDs one at a time or in bulk up to 1000, plus v7 and a UUID inspector. Free, 100% in your browser.',
+        title: 'UUID Generator: Free Online UUID v4 & v7 Generator | ToolBox4Devs',
+        description: 'Generate random UUID v4 or time-ordered UUID v7 values, one or up to 1,000 at once, with uppercase, braces and JSON output. Uses secure browser randomness.',
         extraKeywords: [
             'generate uuid4',
             'uuid4 generator',

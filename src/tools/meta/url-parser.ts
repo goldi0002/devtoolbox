@@ -23,8 +23,8 @@ export const URL_PARSER_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'URL Parser — Split a URL into Protocol, Host, Path & Query',
-        description: 'Break any URL into protocol, host, port, path, query parameters and fragment. Inspect and debug links instantly in your browser.',
+        title: 'URL Parser: Free Online URL & Query Parameter Parser | ToolBox4Devs',
+        description: 'Split a URL into protocol, host, port, path, query parameters and fragment, with every parameter decoded in a table. Useful for debugging links. In browser.',
     },
     guide: {
       "steps": [

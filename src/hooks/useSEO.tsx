@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { Head } from 'vite-react-ssg'
 import { WEB_INFO } from '../utils/webinfo'
-import { dedupeKeywords } from '../utils/dedupeKeywords'
 import {
   buildSEOConfig,
   type AggregateRatingInput,
@@ -31,7 +30,6 @@ function removeMetaTag(attrName: string, attrValue: string) {
 
 export function SEO(props: SEOProps = {}) {
   const { publishedTime, modifiedTime } = props
-  const keywords = dedupeKeywords(props.keywords)
   const config = buildSEOConfig(props)
   const {
     fullTitle,
@@ -51,11 +49,6 @@ export function SEO(props: SEOProps = {}) {
 
     document.title = fullTitle
     updateMetaTag('name', 'description', desc)
-    if (keywords.length > 0) {
-      updateMetaTag('name', 'keywords', keywords.join(', '))
-    } else {
-      removeMetaTag('name', 'keywords')
-    }
     updateMetaTag('name', 'author', 'ToolBox4Devs')
     updateMetaTag('name', 'robots', robotsContent)
     updateMetaTag('name', 'googlebot', botContent)
@@ -120,7 +113,6 @@ export function SEO(props: SEOProps = {}) {
     botContent,
     noindex,
     jsonLdString,
-    keywords,
     publishedTime,
     modifiedTime,
   ])
@@ -129,7 +121,6 @@ export function SEO(props: SEOProps = {}) {
     <Head>
       <title>{fullTitle}</title>
       <meta name="description" content={desc} />
-      {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
       <meta name="author" content="ToolBox4Devs" />
       <meta name="robots" content={robotsContent} />
       <meta name="googlebot" content={botContent} />

@@ -42,8 +42,8 @@ export const CSS_JS_MINIFIER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'CSS / JS Minifier — Shrink CSS and JavaScript Online',
-    description: 'Minify JavaScript (Terser) or CSS (csso) in your browser. See the size saved, copy or download the result. Your code never leaves your device.',
+    title: 'CSS & JS Minifier: Free Online JavaScript & CSS Minifier | ToolBox4Devs',
+    description: 'Minify JavaScript with Terser or CSS with csso, and see the bytes saved. Options to mangle names and drop console calls. Your code stays in your browser.',
     extraKeywords: [
       'minify css online',
       'minify javascript online',

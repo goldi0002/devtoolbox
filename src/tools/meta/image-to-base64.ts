@@ -51,8 +51,8 @@ export const IMAGE_TO_BASE64_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Image to Base64 & Data URI converter online — Free',
-    description: 'Convert an image to a Base64 string, Data URI, CSS background-image or HTML img tag, and decode Data URIs back to files. 100% client-side and private.',
+    title: 'Image to Base64: Free Online Image to Data URI Converter | ToolBox4Devs',
+    description: 'Convert an image to a Base64 string, data URI, CSS background-image, HTML img tag or Markdown image, and decode data URIs back to files. Runs in your browser.',
     extraKeywords: [
       'image to data uri',
       'base64 image generator',

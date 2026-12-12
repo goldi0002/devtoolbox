@@ -81,13 +81,13 @@ export const GRAPHQL_FORMATTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    description: 'Format, beautify, and minify GraphQL queries and mutations online. Validate syntax, clean selection sets, and minify for HTTP payloads. Free, 100% client-side.',
+    description: 'Format and beautify GraphQL queries, mutations and fragments with 2 or 4 space indents, or minify them to one line for HTTP requests. Runs in your browser.',
     extraKeywords: [
       'graphql query formatter online',
       'graphql prettifier free',
       'minify graphql query online',
       'format graphql query online',
     ],
-    title: 'GraphQL Query Formatter & Prettifier — ToolBox4Devs',
+    title: 'GraphQL Formatter: Free Online GraphQL Query Beautifier | ToolBox4Devs',
   }
 }

@@ -56,8 +56,8 @@ export const BASE_CONVERTER_META: ToolMeta = {
     }
   },
   seo: {
-    title: 'Number Base Converter — Decimal, Binary, Hex & Octal Tool',
-    description: 'Convert numbers between Decimal, Hexadecimal, Binary (with 4-bit nibbles), Octal, and custom bases (2 to 36) with two\'s complement binary representations.',
+    title: 'Number Base Converter: Free Online Hex to Decimal Converter | ToolBox4Devs',
+    description: 'Convert numbers between decimal, hex, binary and octal at once, or any base from 2 to 36. Shows 8, 16 and 32-bit two\'s complement for negatives. In browser.',
     extraKeywords: ['radix converter', 'hex converter', 'binary to decimal online', 'twos complement 8 16 32 bit', 'bigint base converter'],
   },
   about: {

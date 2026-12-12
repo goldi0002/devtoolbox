@@ -88,8 +88,8 @@ export const FAKER_DATA_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Faker Data Generator — Generate Realistic Mock Data Online',
-    description: 'Generate realistic fake names, emails, phones, and more for testing. Free, runs entirely in your browser with zero dependencies.',
+    title: 'Fake Data Generator: Free Online Mock Data for Testing | ToolBox4Devs',
+    description: 'Generate realistic fake names, emails, phone numbers, addresses, companies, dates and IPs for testing, up to 100 records as JSON, CSV or lines. In your browser.',
     extraKeywords: [
       'fake data generator online',
       'mock data generator',

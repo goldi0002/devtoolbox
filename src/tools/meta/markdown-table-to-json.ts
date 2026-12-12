@@ -80,7 +80,7 @@ export const MARKDOWN_TABLE_TO_JSON_META: ToolMeta = {
     tip: 'Numeric-looking values with leading zeroes, such as 0012, remain strings to preserve identifiers.',
   },
   seo: {
-    title: 'Markdown Table to JSON Converter — ToolBox4Devs',
-    description: 'Convert Markdown tables from READMEs and documentation into JSON objects. Handles escaped pipes and detects numbers, booleans, and null values.',
+    title: 'Markdown Table to JSON: Free Online Markdown Table Converter | ToolBox4Devs',
+    description: 'Convert a Markdown table from a README or docs into a JSON array of objects. Handles escaped pipes and loose spacing, and detects numbers, booleans and null.',
   },
 }

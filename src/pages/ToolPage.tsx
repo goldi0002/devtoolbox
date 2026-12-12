@@ -13,6 +13,8 @@ import { ShieldCheck, Zap, Lock, HelpCircle, CheckCircle2, ArrowRight, Star } fr
 import { toolbarButton, toolbarButtonActive } from '../components/shell/toolbarStyles'
 import { dedupeKeywords } from '../utils/dedupeKeywords'
 import { parseInlineMarkdown } from '../lib/markdown'
+import { getRelatedTools } from '../utils/relatedTools'
+import { toolTitle } from '../utils/toolSeo'
 
 const ToolFallback = lazy(() => import('../components/ui/tools/ToolFallback'))
 const ToolComingSoon = lazy(() => import('../components/ui/tools/ToolComingSoon'))
@@ -114,7 +116,7 @@ export default function ToolPage() {
     return (
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         <SEO
-          title={meta.seo?.title || `${meta.name} — Free Online Client-Side Tool`}
+          title={toolTitle(meta)}
           description={meta.seo?.description || meta.description}
           slug={meta.slug}
           category={meta.category}
@@ -133,16 +135,12 @@ export default function ToolPage() {
   const ToolComponent = meta.toolComponent
   if (!ToolComponent) return <Navigate to="/tools" replace />
 
-  // Same-category tools first, then fill with others — max 6
-  const others = [
-    ...tools.filter(t => t.slug !== slug && t.category === meta.category),
-    ...tools.filter(t => t.slug !== slug && t.category !== meta.category),
-  ].slice(0, 6)
+  const related = getRelatedTools(meta, tools)
 
   return (
     <main>
       <SEO
-        title={meta.seo?.title || `${meta.name} — Free Online Client-Side Tool`}
+        title={toolTitle(meta)}
         description={meta.seo?.description || meta.description}
         slug={meta.slug}
         category={meta.category}
@@ -156,7 +154,6 @@ export default function ToolPage() {
       />
 
       {/* ── Toolbar content (pin); the breadcrumb shows the tool's name ───── */}
-      <h1 className="sr-only">{meta.name}</h1>
       <ToolbarSlot id="toolbar-actions">
         <button
           type="button"
@@ -173,6 +170,7 @@ export default function ToolPage() {
 
       {/* ── Tool Interactive Workspace ──────────────────────────────────── */}
       <div className="flex min-h-[calc(100vh-52px)] flex-col px-4 pt-4 sm:px-5">
+        <h1 className="mb-2 font-display text-xl leading-tight text-bright sm:text-2xl">{meta.name}</h1>
         <div className="min-w-0 flex-1 overflow-x-clip">
         <ErrorBoundary key={slug} label={meta.name}>
           <Suspense fallback={<ToolFallback />}>
@@ -446,31 +444,37 @@ export default function ToolPage() {
         </div>
       </section>
 
-      {/* ── Other Related Tools ─────────────────────────────────────────── */}
-      {others.length > 0 && (
-        <section className="mt-16 pt-8 border-t border-border/70">
-          <div className="flex items-center justify-between mb-5">
-            <p className="eyebrow">Other Developer Utilities</p>
+      {/* ── Related tools (same category) ───────────────────────────────── */}
+      {related.length > 0 && (
+        <section aria-labelledby="related-heading" className="mt-16 pt-8 border-t border-border/70">
+          <div className="flex items-center justify-between gap-4 mb-5">
+            <h2 id="related-heading" className="font-display text-xl text-bright leading-tight">
+              Related tools
+            </h2>
             <Link
-              to="/tools"
-              className="text-xs text-accent hover:underline transition-colors flex items-center gap-1"
+              to={`/tools/${meta.category}`}
+              className="inline-flex min-h-11 items-center gap-1 text-xs text-accent hover:underline"
             >
-              View all {tools.length} <ArrowRight size={11} />
+              All tools in {categoryLabels[meta.category]} <ArrowRight size={11} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {others.map(tool => (
-              <Link
-                key={tool.slug}
-                to={`/${tool.slug}`}
-                className="group flex flex-col gap-2.5 rounded-xl bg-surface p-3.5 shadow-soft transition-shadow hover:shadow-lift"
-              >
-                <ToolTile slug={tool.slug} category={tool.category} icon={tool.icon} size="sm" />
-                <span className="text-[13px] font-semibold leading-tight text-bright">{tool.name}</span>
-              </Link>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {related.map(tool => (
+              <li key={tool.slug}>
+                <Link
+                  to={`/${tool.slug}`}
+                  className="group flex h-full gap-3 rounded-xl bg-surface p-3.5 shadow-soft transition-shadow hover:shadow-lift"
+                >
+                  <ToolTile slug={tool.slug} category={tool.category} icon={tool.icon} size="sm" />
+                  <span className="min-w-0">
+                    <h3 className="text-[13px] font-semibold leading-tight text-bright">{tool.name}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-dim">{tool.description}</p>
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
       </div>

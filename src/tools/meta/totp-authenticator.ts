@@ -42,8 +42,8 @@ export const TOTP_AUTHENTICATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'TOTP / 2FA Authenticator & otpauth QR Builder',
-    description: 'Generate RFC 6238 TOTP & HOTP codes, test 2FA Base32 secrets, and build scannable otpauth:// QR codes privately in your browser.',
+    title: 'TOTP Generator: Free Online 2FA Code Generator | ToolBox4Devs',
+    description: 'Generate TOTP and HOTP 2FA codes from a Base32 secret with SHA-1, SHA-256 or SHA-512 and 6 to 8 digits, and build otpauth:// URIs with QR codes. In browser.',
     extraKeywords: [
       'totp code generator online',
       '2fa qr code builder',

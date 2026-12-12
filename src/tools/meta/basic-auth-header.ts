@@ -74,7 +74,7 @@ export const BASIC_AUTH_HEADER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Basic Auth Header Generator & Decoder — HTTP Authorization',
-    description: 'Generate an HTTP Basic Authorization header from a username and password, or decode an existing one. Runs in your browser; credentials never leave it.',
+    title: 'Basic Auth Header: Free Online Basic Auth Generator | ToolBox4Devs',
+    description: 'Create an HTTP Basic Authorization header from a username and password, or decode an existing Basic header back to its credentials. Credentials stay in browser.',
   },
 }

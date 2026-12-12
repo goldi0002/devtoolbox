@@ -41,8 +41,8 @@ export const REGEX_RAILROAD_VISUALIZER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Regex Railroad Diagram Visualizer & Explainer — SVG Online',
-    description: 'Turn any JavaScript regular expression into an interactive SVG railroad diagram and plain-English token breakdown. 100% browser-side.',
+    title: 'Regex Visualizer: Free Online Regex Railroad Diagram | ToolBox4Devs',
+    description: 'Turn a JavaScript regular expression into an SVG railroad diagram with a plain-English breakdown of each token and a live match tester. Download the SVG.',
     extraKeywords: [
       'regex railroad svg',
       'regex diagram generator',

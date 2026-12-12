@@ -87,13 +87,13 @@ export const HMAC_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    description: 'Calculate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 online. Verify Stripe, GitHub, and Shopify webhook signatures. Free, 100% browser-based.',
+    description: 'Calculate HMAC-SHA256, SHA-384, SHA-512 or SHA-1 with a text, hex or Base64 key, and output hex or Base64. Presets for Stripe, GitHub and Shopify webhooks.',
     extraKeywords: [
       'hmac calculator online',
       'hmac sha256 calculator free',
       'webhook signature tool',
       'compute hmac online',
     ],
-    title: 'HMAC Generator & Calculator — ToolBox4Devs',
+    title: 'HMAC Generator: Free Online HMAC-SHA256 & SHA512 Calculator | ToolBox4Devs',
   }
 }

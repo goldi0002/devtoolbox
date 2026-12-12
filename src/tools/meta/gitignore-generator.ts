@@ -51,7 +51,11 @@ export const GITIGNORE_GENERATOR_META: ToolMeta = {
       "outputLabel": "Generated .gitignore"
     }
   },
-  seo: { title: 'Free .gitignore Generator — Build a Clean Git Ignore File', description: 'Create a tailored .gitignore file for Node.js, React, Python, VS Code, macOS, Docker, Terraform, and more. Private, instant, and browser-based.', extraKeywords: ['gitignore generator online', 'create .gitignore file', 'git ignore template generator'] },
+  seo: {
+    title: '.gitignore Generator: Free Online .gitignore File Builder | ToolBox4Devs',
+    description: 'Build a .gitignore file for Node.js, Python, Java, React, VS Code, JetBrains, macOS, Docker and Terraform. Removes duplicate rules; copy or download the file.',
+    extraKeywords: ['gitignore generator online', 'create .gitignore file', 'git ignore template generator'],
+  },
   about: {
     summary: 'The .gitignore Generator combines selected project templates into a clean, deduplicated ignore file. It runs entirely in your browser, so project names and custom ignore rules remain private.',
     useCases: ['Starting a new repository with the right ignores for its language and framework', 'Combining editor, operating system, and runtime-specific rules into one file', 'Adding custom rules for local configuration, generated assets, or private notes'],

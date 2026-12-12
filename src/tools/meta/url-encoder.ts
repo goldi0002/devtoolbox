@@ -33,8 +33,8 @@ export const URL_ENCODER_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'URL Encoder & Decoder — Percent-encode URLs & Queries',
-        description: 'Encode or decode URLs and query string parameters instantly in your browser. Free, runs entirely in your browser.',
+        title: 'URL Encoder & Decoder: Free Online Percent Encoding Tool | ToolBox4Devs',
+        description: 'Encode or decode URLs and query string values online. Choose encodeURIComponent for parameters or encodeURI for full URLs, and convert as you type. In browser.',
         extraKeywords: [
             'url encoder',
             'url decoder',

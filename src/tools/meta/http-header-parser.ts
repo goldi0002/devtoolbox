@@ -74,7 +74,7 @@ export const HTTP_HEADER_PARSER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'HTTP Header Parser — Convert Raw Headers to JSON',
-    description: 'Parse raw HTTP request or response headers into a structured table and JSON. Useful for debugging APIs, proxies and CORS, fully client-side.',
+    title: 'HTTP Header Parser: Free Online HTTP Headers to JSON | ToolBox4Devs',
+    description: 'Paste raw HTTP request or response headers and get a clean table and JSON object. Handy for debugging APIs, proxies, caching and CORS. Runs in your browser.',
   },
 }

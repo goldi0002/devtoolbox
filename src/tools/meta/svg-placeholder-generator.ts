@@ -68,7 +68,7 @@ export const SVG_PLACEHOLDER_GENERATOR_META: ToolMeta = {
       }
     },
     seo: {
-        title: 'SVG Placeholder Image Generator — Custom Size, Color & Text',
-        description: 'Generate lightweight SVG placeholder images with custom dimensions, colors and label text. Copy the SVG markup straight into your mockups.',
+        title: 'SVG Placeholder Generator: Free Online Placeholder Image | ToolBox4Devs',
+        description: 'Create lightweight SVG placeholder images with your own width, height, background color, text color and label, then copy the SVG markup. Runs in your browser.',
     },
 }

@@ -68,7 +68,7 @@ export const XML_FORMATTER_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'XML Formatter & Minifier — Beautify and Validate XML Online',
-        description: 'Format messy XML into readable, indented markup or minify it to one line, with syntax error detection. Runs entirely in your browser.',
+        title: 'XML Formatter: Free Online XML Beautifier & Validator | ToolBox4Devs',
+        description: 'Format messy XML into readable, indented markup with your choice of indent, or minify it to one line. Malformed XML is reported with an error. In your browser.',
     },
 }

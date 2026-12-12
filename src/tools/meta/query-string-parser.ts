@@ -84,8 +84,8 @@ export const QUERY_STRING_PARSER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Query String Parser — Parse URL parameters into JSON online',
-    description: 'Parse full URLs or raw query strings into decoded key/value pairs and JSON instantly in your browser.',
+    title: 'Query String Parser: Free Online URL Parameters to JSON | ToolBox4Devs',
+    description: 'Parse a URL or raw query string into decoded key-value pairs and JSON. Repeated keys are grouped into arrays and percent-encoding is decoded. In your browser.',
     extraKeywords: [
       'url params decoder',
       'query string to json',

@@ -83,8 +83,8 @@ export const JWT_ENCODER_META: ToolMeta = {
     tip: 'Pair this with the JWT Decoder tool to create and verify tokens in a full round-trip test without leaving your browser.',
   },
   seo: {
-    title: 'JWT Encoder & Token Generator — Create Signed JWTs Online',
-    description: 'Create and sign JSON Web Tokens (JWT) with HMAC algorithms (HS256/HS384/HS512) entirely in your browser. Free, private, no server calls.',
+    title: 'JWT Encoder: Free Online JWT Generator with HS256 Signing | ToolBox4Devs',
+    description: 'Create and sign JSON Web Tokens with HS256, HS384 or HS512. Edit the header and payload JSON, set a secret, and copy the signed token. Signed with Web Crypto.',
     extraKeywords: [
       'jwt encoder', 'create jwt', 'generate jwt', 'jwt generator', 'sign jwt online',
       'hs256 jwt', 'jwt token creator', 'build jwt', 'jwt maker', 'jwt signing tool',

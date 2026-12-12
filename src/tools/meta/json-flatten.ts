@@ -41,8 +41,8 @@ export const JSON_FLATTEN_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'JSON Flatten / Unflatten — Nested JSON to path keys',
-    description: 'Flatten nested JSON into path keys (a.b.0.c) and unflatten them back. Custom delimiter, dot or bracket arrays, safe escaping. 100% client-side and private.',
+    title: 'JSON Flatten: Free Online JSON Flatten & Unflatten Tool | ToolBox4Devs',
+    description: 'Flatten nested JSON into dot-path keys like user.address.city, or unflatten path keys back to nested JSON. Custom delimiters and bracket array notation.',
     extraKeywords: [
       'flatten json online',
       'unflatten json online',

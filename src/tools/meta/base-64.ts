@@ -46,8 +46,8 @@ export const BASE_64_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Base64 Encoder & Decoder — Convert text to Base64 and back',
-    description: 'Encode plain text to Base64 or decode Base64 strings back to text instantly. Free, runs entirely in your browser.',
+    title: 'Base64 Encoder & Decoder: Free Online Base64 Converter | ToolBox4Devs',
+    description: 'Encode text to Base64 or decode Base64 back to text online. UTF-8 safe, handles padding and URL-safe Base64, and converts as you type. Runs in your browser.',
     extraKeywords: [
       'base64 encoder',
       'base64 decoder',

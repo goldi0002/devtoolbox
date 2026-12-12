@@ -43,8 +43,8 @@ export const CUBIC_BEZIER_EDITOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Cubic-Bezier Easing Editor — CSS timing function generator',
-    description: 'Visually build a CSS cubic-bezier() easing curve with draggable handles, presets and a live motion preview. Copy the value. 100% client-side.',
+    title: 'Cubic Bezier Editor: Free Online CSS Easing Curve Generator | ToolBox4Devs',
+    description: 'Build a CSS cubic-bezier() easing curve by dragging handles or typing values, start from presets like ease-in-out, and preview the motion. Copy the CSS value.',
     extraKeywords: [
       'css cubic-bezier generator',
       'easing curve generator',

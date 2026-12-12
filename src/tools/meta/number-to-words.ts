@@ -84,8 +84,8 @@ export const NUMBER_TO_WORDS_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Number to Words Converter — Spell Numbers in English',
-    description: 'Convert any number into English words, including decimals and negatives, up to 999 trillion — instant, private, and 100% client-side.',
+    title: 'Number to Words: Free Online Number to Words Converter | ToolBox4Devs',
+    description: 'Convert numbers to English words, including negatives and decimals, up to 999 trillion: 1250 becomes one thousand two hundred fifty. Free, runs in your browser.',
     extraKeywords: [
       'number to english words',
       'spell number in words',

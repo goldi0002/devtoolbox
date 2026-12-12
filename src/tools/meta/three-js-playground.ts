@@ -87,8 +87,8 @@ export const THREE_JS_PLAYGROUND_META: ToolMeta = {
   isNew: true,
   status: "stable",
   seo: {
-    title: "Three.js 3D Scene Studio & Playground — Live WebGL Editor",
-    description: "Write and test Three.js 3D scene code in real time with 12+ procedural 3D templates, PBR studio lighting and live WebGL preview. 100% client-side.",
+    title: 'Three.js Playground: Free Online Three.js Editor | ToolBox4Devs',
+    description: 'Write and run Three.js code with a live WebGL preview, orbit controls, studio lighting and 12+ ready-made 3D scene templates. Free, no install, in your browser.',
     extraKeywords: [
       "three.js playground",
       "threejs code editor",

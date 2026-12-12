@@ -40,8 +40,8 @@ export const JSON_DIFF_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'JSON Diff — Compare two JSON documents by structure online',
-    description: 'Compare two JSON files and see every added, removed and changed value by JSON path. Ignores key order and formatting. 100% client-side and private.',
+    title: 'JSON Diff: Free Online JSON Compare Tool | ToolBox4Devs',
+    description: 'Compare two JSON documents and list every added, removed and changed value by JSON path. Key order and formatting are ignored, and array order can be too.',
     extraKeywords: [
       'json diff online',
       'compare two json objects',

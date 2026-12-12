@@ -40,8 +40,8 @@ export const JSON_KEY_SORTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'JSON Key Sorter — Sort JSON keys alphabetically online',
-    description: 'Sort JSON object keys A-Z or Z-A, recursively or top-level, with case and indent options. Keeps numbers and values exactly. 100% client-side and private.',
+    title: 'JSON Key Sorter: Free Online Sort JSON Keys Alphabetically | ToolBox4Devs',
+    description: 'Sort JSON object keys A to Z or Z to A, recursively or at the top level only, with case-insensitive and indent options. Numbers and values stay unchanged.',
     extraKeywords: [
       'sort json keys online',
       'alphabetize json keys',

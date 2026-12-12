@@ -28,8 +28,8 @@ export const CRON_PARSER_META: ToolMeta = {
     tip: 'Click a preset chip to load a common schedule, then edit it and watch the five field boxes and the next runs update.'
   },
   seo: {
-    title: 'Cron Expression Parser — Explain Schedules & Next Runs',
-    description: 'Paste a cron expression to get a plain-English explanation and the next run times. Supports standard 5-field crontab syntax, in your browser.',
+    title: 'Cron Expression Parser: Free Online Cron Explainer | ToolBox4Devs',
+    description: 'Paste a cron expression to get a plain-English explanation and the next 10 run times in UTC or local time. Invalid fields are highlighted with the reason why.',
   },
   guide: {
     "steps": [

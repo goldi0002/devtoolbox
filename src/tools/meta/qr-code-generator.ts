@@ -38,8 +38,8 @@ export const QR_CODE_GENERATOR_META: ToolMeta = {
   status: 'stable',
   toolComponent: lazy(() => import('../../components/tools/generate-tools/QrCodeGenerator')),
   seo: {
-    title: 'Vector QR Code Generator — Free SVG, EPS & Transparent PNG',
-    description: 'Create safe, static vector QR codes (SVG, EPS) and transparent PNGs up to 4096px. Zero tracking, never expires, 100% private in your browser.',
+    title: 'QR Code Generator: Free Online Vector QR Code (SVG, EPS) | ToolBox4Devs',
+    description: 'Free QR code generator with vector SVG and EPS export for print, plus transparent PNG up to 4096 px. Static codes never expire and nothing is tracked.',
     extraKeywords: [
       'safe qr code generator',
       'secure qr code generator',

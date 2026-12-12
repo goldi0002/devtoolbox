@@ -22,8 +22,8 @@ export const QR_CODE_SCANNER_META: ToolMeta = {
   isNew: true,
   toolComponent: lazy(() => import('../../components/tools/analyze-tools/QrCodeScanner')),
   seo: {
-    title: 'QR Code Scanner — Free, Private Camera & File QR Decoder',
-    description: 'Scan and decode QR codes instantly using your device camera or uploaded image files. 100% private, client-side decoding with zero tracking.',
+    title: 'QR Code Scanner: Free Online QR Code Reader | ToolBox4Devs',
+    description: 'Scan QR codes with your camera or read them from an uploaded image. Detects URLs, Wi-Fi logins, contacts and plain text. Decoding happens on your device.',
     extraKeywords: ['qr code reader online', 'webcam qr scanner', 'decode qr from image', 'private qr code scanner'],
   },
   about: {

@@ -93,7 +93,7 @@ export const JSON_MODEL_META: ToolMeta = {
             'json to code',
             'json type definitions',
         ],
-        title: 'JSON Model Generator — JSON to TypeScript & C# Classes',
-        description: 'Convert JSON to strongly-typed code. Paste any JSON object and get TypeScript interfaces or C# classes with correct type annotations. Runs in your browser.',
+        title: 'JSON to Model: Free Online JSON to TypeScript & C# Generator | ToolBox4Devs',
+        description: 'Paste JSON and generate TypeScript interfaces, C# classes, Python Pydantic models, Go structs or Rust serde structs, with nested types inferred. In browser.',
     }
 }

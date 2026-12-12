@@ -57,8 +57,8 @@ export const WCAG_CONTRAST_CHECKER_META: ToolMeta = {
     }
   },
   seo: {
-    title: 'WCAG 2.1 Color Contrast Checker & Accessibility Tester',
-    description: 'Verify WCAG 2.1 AA and AAA color contrast ratios for normal text, large text, and UI components with color blindness simulation in your browser.',
+    title: 'WCAG Contrast Checker: Free Online Color Contrast Ratio Tool | ToolBox4Devs',
+    description: 'Check the contrast ratio of two colors against WCAG 2.1 AA and AAA for normal text, large text and UI parts, with color blindness simulation. In your browser.',
     extraKeywords: ['wcag aa ratio', 'wcag aaa ratio', 'deuteranopia simulation', 'protanopia simulation', 'color a11y', 'accessible palette'],
   },
   about: {

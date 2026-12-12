@@ -81,8 +81,8 @@ export const HTML_ENTITY_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'HTML Entity Encoder — escape and decode HTML safely',
-    description: 'Encode special characters into HTML entities or decode entity strings back to plain text instantly in your browser.',
+    title: 'HTML Entity Encoder: Free Online HTML Escape & Unescape Tool | ToolBox4Devs',
+    description: 'Encode special characters like <, >, & and quotes as HTML entities, or decode named and numeric entities back to plain text. Instant, in your browser.',
     extraKeywords: ['html escape tool', 'html unescape tool', 'entity converter'],
   },
 }

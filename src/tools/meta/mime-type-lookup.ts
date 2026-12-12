@@ -81,8 +81,8 @@ export const MIME_TYPE_LOOKUP_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'MIME Type Lookup — common content types and extensions',
-    description: 'Search common MIME types and file extensions for uploads, HTTP headers, and static assets directly in your browser.',
+    title: 'MIME Type Lookup: Free Online MIME Type Finder | ToolBox4Devs',
+    description: 'Find the MIME type for a file extension, or the extension for a Content-Type: text, image, font, audio, archive and application formats. Instant search.',
     extraKeywords: ['content-type header tool', 'extension to mime', 'mime reference'],
   },
 }

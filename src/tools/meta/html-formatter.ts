@@ -79,8 +79,8 @@ export const HTML_FORMATTER_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'HTML Formatter & Minifier — Format and Minify HTML Online',
-        description: 'Format and minify HTML code for better readability or compactness. Free, runs entirely in your browser.',
+        title: 'HTML Formatter: Free Online HTML Beautifier & Minifier | ToolBox4Devs',
+        description: 'Format messy HTML with Prettier, including embedded style and script blocks, using 2 or 4 space indents, or minify HTML by removing comments and whitespace.',
         extraKeywords: [
             'html formatter online',
             'html minifier online',

@@ -74,7 +74,7 @@ export const USER_AGENT_PARSER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'User Agent Parser — Detect Browser, OS & Device',
-    description: 'Parse any user agent string into browser, rendering engine, operating system and device type. Free and fully client-side.',
+    title: 'User Agent Parser: Free Online User Agent String Decoder | ToolBox4Devs',
+    description: 'Parse a user agent string to find the browser and version, rendering engine, operating system and device type, with desktop and mobile samples. Runs in browser.',
   },
 }

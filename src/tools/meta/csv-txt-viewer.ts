@@ -14,8 +14,8 @@ export const CSV_TXT_VIEWER_META: ToolMeta = {
   addedAt: '2026-08-23',
   toolComponent: lazy(() => import('../../components/tools/data-tools/CsvTxtViewer')),
   seo: {
-    title: 'Large CSV & TXT Table Viewer (Up to 1GB) — 100% Client-Side',
-    description: 'Fast, secure in-browser viewer for massive CSV and text files up to 1GB. Supports pipe, comma, tab and semicolon delimiters with a paginated table view.',
+    title: 'Large CSV Viewer: Free Online CSV & TXT File Viewer | ToolBox4Devs',
+    description: 'Open large CSV, TSV and pipe-delimited text files up to 1 GB in a paginated table. Sort, filter and export a page as CSV, JSON or Markdown. Files stay local.',
     extraKeywords: ['large text file reader', 'split txt to columns', 'pipe separated values viewer', 'psv viewer', 'big data csv table', 'client side csv parser', '1gb csv reader']
   },
   about: {

@@ -46,8 +46,8 @@ export const REGEX_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Regex Tester — Live Regular Expression Match Highlighter',
-    description: 'Check regex online with live match highlighting and capture group inspection. Test regular expressions in real time. Free, 100% client-side tool.',
+    title: 'Regex Tester: Free Online Regular Expression Tester | ToolBox4Devs',
+    description: 'Test JavaScript regular expressions online with live match highlighting, capture groups, named groups and g, i, m, s, u flags. Your text stays in your browser.',
     extraKeywords: [
       'check regex online',
       'regex tester online',

@@ -64,8 +64,8 @@ export const BCRYPT_GENERATOR_META: ToolMeta = {
     }
   },
   seo: {
-    title: 'Bcrypt Hash Generator & Verifier — Password Hashing Tool',
-    description: 'Generate bcrypt password hashes, verify candidate strings, and inspect bcrypt format parameters (cost, salt, checksum) client-side in browser.',
+    title: 'Bcrypt Generator: Free Online Bcrypt Hash Generator | ToolBox4Devs',
+    description: 'Generate bcrypt password hashes with cost 4 to 14, check a password against a hash, and break a hash into cost, salt and checksum. Runs entirely in the browser.',
     extraKeywords: ['bcrypt online test', 'bcrypt compare password', 'bcrypt cost factor', '2a 2b bcrypt hash', 'secure password hashing'],
   },
   about: {

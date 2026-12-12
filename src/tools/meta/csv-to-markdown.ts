@@ -69,7 +69,7 @@ export const CSV_TO_MARKDOWN_META: ToolMeta = {
       }
     },
     seo: {
-        title: 'CSV to Markdown Table Converter — Online & Free',
-        description: 'Convert CSV or TSV data into a clean, aligned Markdown table for READMEs, GitHub issues and docs. Runs entirely in your browser.',
+        title: 'CSV to Markdown: Free Online CSV to Markdown Table Converter | ToolBox4Devs',
+        description: 'Convert CSV or TSV data into a clean, aligned Markdown table for GitHub READMEs, issues and docs, with the first row as the header. Free, runs in your browser.',
     },
 }

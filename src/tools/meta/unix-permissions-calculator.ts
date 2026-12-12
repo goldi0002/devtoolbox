@@ -78,8 +78,8 @@ export const UNIX_PERMISSIONS_CALCULATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Chmod Calculator — Unix File Permissions & Generator',
-    description: 'Calculate Linux and Unix chmod octal (755, 644) and symbolic (rwxr-xr-x) permissions interactively. Free chmod generator running in your browser.',
+    title: 'Chmod Calculator: Free Online Unix Permissions Calculator | ToolBox4Devs',
+    description: 'Calculate chmod permissions online: tick read, write and execute for owner, group and others to get the octal (755, 644) and symbolic (rwxr-xr-x) values.',
     extraKeywords: [
       'chmod calculator',
       'chmod generator',

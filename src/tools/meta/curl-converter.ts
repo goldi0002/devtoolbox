@@ -93,7 +93,7 @@ export const CURL_CONVERTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    description: 'Convert cURL commands to JavaScript Fetch, Axios, Python Requests, Go, Rust, or PHP in browser memory. Free cURL converter — tokens stay private.',
+    description: 'Convert cURL commands to Python requests, JavaScript fetch, Node.js Axios, Go, Rust or PHP. Keeps headers, auth and JSON bodies; tokens stay in your browser.',
     extraKeywords: [
       'curl convert',
       'convert curl online',
@@ -103,6 +103,6 @@ export const CURL_CONVERTER_META: ToolMeta = {
       'curl to axios online',
       'curl parser free',
     ],
-    title: 'cURL Converter: Python, JS Fetch & Axios — ToolBox4Devs',
+    title: 'cURL to Code: Free Online cURL to Python & Axios Converter | ToolBox4Devs',
   }
 }

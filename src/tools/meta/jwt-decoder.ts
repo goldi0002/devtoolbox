@@ -33,8 +33,8 @@ export const JWT_DECODER_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'JWT Decoder — Decode and inspect JSON Web Tokens online',
-        description: 'Decode and inspect JSON Web Tokens (JWTs) online. View header, payload, claims and expiry in a readable format. Free, runs entirely in your browser.',
+        title: 'JWT Decoder: Free Online JSON Web Token Decoder | ToolBox4Devs',
+        description: 'Decode a JWT to see its header, payload and claims, with exp and iat shown as readable dates and expired tokens flagged. Your token is never sent to a server.',
         extraKeywords: [
             'jwt decoder',
             'json web token decoder',

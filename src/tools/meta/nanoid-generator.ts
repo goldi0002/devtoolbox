@@ -43,8 +43,8 @@ export const NANOID_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'NanoID Generator — Short, URL-safe random IDs online',
-    description: 'Generate NanoID-style random IDs with custom length and alphabet using secure browser randomness. Bulk generate up to 100. Free, 100% client-side.',
+    title: 'NanoID Generator: Free Online Short Unique ID Generator | ToolBox4Devs',
+    description: 'Generate NanoID-style short, URL-safe random IDs with your own length and alphabet. Shows the bits of randomness per ID; up to 100 at once. In your browser.',
     extraKeywords: ['nanoid generator', 'short id generator', 'url safe id generator'],
   },
   guide: {

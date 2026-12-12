@@ -72,7 +72,7 @@ export const JSON_TO_ZOD_META: ToolMeta = {
     }
   },
   seo: {
-    title: 'JSON to Zod Schema Generator — Zod & TypeScript Types',
-    description: 'Paste JSON and get a strongly-typed Zod schema with inferred TypeScript types. Handles nested objects and arrays, entirely in your browser.',
+    title: 'JSON to Zod: Free Online Zod Schema Generator | ToolBox4Devs',
+    description: 'Paste a JSON sample and get a Zod schema plus its z.infer TypeScript type. Nested objects, arrays, integers and floats are inferred for you. Runs in browser.',
   },
 }

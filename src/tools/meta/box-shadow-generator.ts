@@ -39,8 +39,8 @@ export const BOX_SHADOW_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Box Shadow Generator — Build CSS box-shadow online',
-    description: 'Create CSS box-shadow values with multiple layers, blur, spread, opacity and inset, and see a live preview. Copy the CSS. 100% client-side.',
+    title: 'Box Shadow Generator: Free Online CSS box-shadow Generator | ToolBox4Devs',
+    description: 'Build CSS box-shadow values with multiple layers, blur, spread, offset, opacity and inset, start from 7 presets, and copy the CSS from the live preview.',
     extraKeywords: [
       'css box shadow generator online',
       'multi layer box shadow',

@@ -44,8 +44,8 @@ export const CSS_GRADIENT_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'CSS Gradient Generator — Linear, radial and conic gradients',
-    description: 'Create linear, radial and conic CSS gradients with color stops, live preview and copy-ready CSS. Private, runs in your browser.',
+    title: 'CSS Gradient Generator: Free Online Gradient Maker | ToolBox4Devs',
+    description: 'Create linear, radial and conic CSS gradients with up to 8 color stops, angle and position controls, a live preview and copy-ready CSS. Runs in your browser.',
     extraKeywords: [
       'css gradient maker',
       'linear-gradient generator',

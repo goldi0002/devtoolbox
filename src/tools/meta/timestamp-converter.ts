@@ -38,8 +38,8 @@ export const TIMESTAMP_CONVERTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Timestamp Converter — Unix Timestamps and Dates Online',
-    description: 'Convert Unix timestamps, epoch milliseconds, ISO strings, and local date values instantly in your browser.',
+    title: 'Timestamp Converter: Free Online Unix Epoch Converter | ToolBox4Devs',
+    description: 'Convert Unix timestamps in seconds or milliseconds to a readable date in UTC and local time, and dates or ISO 8601 strings back to epoch time. In your browser.',
     extraKeywords: [
       'epoch time converter',
       'unix time to date',

@@ -77,8 +77,8 @@ export const LOREM_IPSUM_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Lorem Ipsum Generator — Create Placeholder Text Online',
-    description: 'Generate placeholder paragraphs for prototypes, wireframes, and layouts instantly. Free and fully client-side.',
+    title: 'Lorem Ipsum Generator: Free Online Placeholder Text | ToolBox4Devs',
+    description: 'Generate lorem ipsum placeholder text by paragraphs, sentences and words per sentence for mockups and layouts, with word and character counts. Runs in browser.',
     extraKeywords: ['filler text generator', 'prototype text generator', 'ui placeholder text'],
   },
 }

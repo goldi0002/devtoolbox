@@ -4,7 +4,7 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import sitemap from 'vite-plugin-sitemap'
 import { getAllAvailableTools, getToolCategories } from './src/tools/registry-node'
-import { blogSlugs } from './src/data/blog'
+import { blogPosts, blogSlugs } from './src/data/blog'
 import { recipeSlugs } from './src/data/recipes'
 
 const dynamicRoutes = [
@@ -60,11 +60,16 @@ for (const slug of recipeSlugs) {
   sitemapChangefreq[recipeRoute] = 'monthly'
 }
 
-for (const slug of blogSlugs) {
-  const blogRoute = `/blog/${slug}`
+// Blog posts carry their real publish date; other routes fall back to the build time.
+const sitemapLastmod: Record<string, Date> = {}
+
+for (const post of blogPosts) {
+  const blogRoute = `/blog/${post.slug}`
   sitemapPriority[blogRoute] = 0.75
   sitemapChangefreq[blogRoute] = 'monthly'
+  sitemapLastmod[blogRoute] = new Date(`${post.date}T00:00:00Z`)
 }
+sitemapLastmod['*'] = new Date()
 
 function stripDuplicateHeadTags(html: string): string {
   const headMatch = html.match(/<head>([\s\S]*?)<\/head>/i)
@@ -142,6 +147,7 @@ export default defineConfig(({ mode }) => {
         exclude: ['/404', '/pipeline', '/dashboard'],
         priority: sitemapPriority,
         changefreq: sitemapChangefreq,
+        lastmod: sitemapLastmod,
         generateRobotsTxt: false,
       }),
     ],

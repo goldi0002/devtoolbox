@@ -44,8 +44,8 @@ export const ULID_UUIDV7_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'ULID & UUID v7 Generator & Inspector — Sortable IDs',
-    description: 'Generate monotonic ULIDs and RFC 9562 UUID v7 identifiers, decode embedded millisecond timestamps, and convert ULID to UUID. Free and 100% client-side.',
+    title: 'ULID Generator: Free Online ULID & UUID v7 Generator | ToolBox4Devs',
+    description: 'Generate sortable ULIDs and RFC 9562 UUID v7 IDs in batches of up to 100, decode their timestamps, and convert a ULID to a UUID. Monotonic mode keeps order.',
     extraKeywords: [
       'ulid generator online',
       'uuidv7 generator online',

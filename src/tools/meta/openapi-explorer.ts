@@ -42,8 +42,8 @@ export const OPENAPI_EXPLORER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'OpenAPI & Swagger 3.0 Explorer — YAML/JSON API Viewer',
-    description: 'Explore OpenAPI 3.0/3.1 and Swagger 2.0 YAML or JSON specs privately in your browser. Resolve $ref schemas and generate cURL & fetch() snippets.',
+    title: 'OpenAPI Explorer: Free Online Swagger & OpenAPI Spec Viewer | ToolBox4Devs',
+    description: 'Browse OpenAPI 3.0, 3.1 and Swagger 2.0 specs in YAML or JSON, with $ref schemas resolved, endpoint search and cURL or fetch snippets. Specs stay in browser.',
     extraKeywords: [
       'openapi 3.0 viewer online',
       'swagger yaml to curl',

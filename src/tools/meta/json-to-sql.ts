@@ -12,8 +12,8 @@ export const JSON_TO_SQL_META: ToolMeta = {
   isNew: true,
   toolComponent: lazy(() => import('../../components/tools/data-tools/JsonToSql')),
   seo: {
-    title: 'JSON to SQL Schema & INSERT Query Generator',
-    description: 'Convert JSON data into clean SQL DDL and INSERT statements for PostgreSQL, MySQL, SQLite, SQL Server, and Oracle in your browser.',
+    title: 'JSON to SQL Converter: Free Online JSON to SQL INSERT Tool | ToolBox4Devs',
+    description: 'Convert JSON to SQL CREATE TABLE and INSERT statements for PostgreSQL, MySQL, SQLite, SQL Server and Oracle, with column types inferred from your data.',
     extraKeywords: ['json to ddl', 'sql insert generator', 'json to sql table', 'database schema from json', 'sql batch insert'],
   },
   about: {

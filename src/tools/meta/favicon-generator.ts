@@ -42,8 +42,8 @@ export const FAVICON_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Favicon Generator — favicon.ico, PNG Icons & Web Manifest',
-    description: 'Create favicon PNGs (16 to 512 px), favicon.ico, apple-touch-icon and site.webmanifest from one image. Private: processed in your browser.',
+    title: 'Favicon Generator: Free Online favicon.ico & PNG Icon Maker | ToolBox4Devs',
+    description: 'Create favicon.ico, PNG icons from 16 to 512 px, an apple-touch-icon and site.webmanifest from one image, with the link tags to paste. Made in your browser.',
     extraKeywords: [
       'favicon generator online',
       'create favicon from png',

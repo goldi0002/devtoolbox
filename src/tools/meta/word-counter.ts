@@ -15,8 +15,8 @@ export const WORD_COUNTER_META: ToolMeta = {
         'reading time', 'unique word count', 'sentence count', 'seo optimization',
     ],
     seo: {
-        title: 'Word Counter — Count Words & Analyze Text | ToolBox4Devs',
-        description: 'Free browser-based word counter. Instantly count words, characters, sentences and reading time. No data leaves your browser.',
+        title: 'Word Counter: Free Online Word & Character Count Tool | ToolBox4Devs',
+        description: 'Count words, characters, sentences, paragraphs and lines as you type, with an estimated reading time and your most frequent words. Text stays in your browser.',
         extraKeywords: ['text analysis', 'writing optimization', 'content analysis', 'word frequency'],
     },
 

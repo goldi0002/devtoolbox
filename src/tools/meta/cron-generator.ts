@@ -79,8 +79,8 @@ export const CRON_GENERATOR_META: ToolMeta = {
     tip: 'Pair this with the Cron Parser tool to both generate and validate cron expressions in a complete workflow.',
   },
   seo: {
-    title: 'Cron Expression Generator — Build Crontab Schedules Online',
-    description: 'Build cron scheduling expressions with interactive controls, presets, and human-readable descriptions. Free, runs in your browser.',
+    title: 'Cron Expression Generator: Free Online Crontab Builder | ToolBox4Devs',
+    description: 'Build a cron expression with simple controls for minutes, hours, days, months and weekdays, or start from 14+ presets, and read it back in plain English.',
     extraKeywords: [
       'cron generator', 'crontab builder', 'cron expression builder', 'create cron schedule',
       'cron job scheduler', 'build crontab', 'cron expression maker', 'task scheduler',

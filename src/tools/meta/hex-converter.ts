@@ -23,8 +23,8 @@ export const HEX_CONVERTER_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'Hex to Text Converter — Encode & Decode Hexadecimal Online',
-        description: 'Convert text to hexadecimal and hex back to readable text instantly. Free hex encoder and decoder that runs entirely in your browser.',
+        title: 'Hex Converter: Free Online Hex to Text & Text to Hex | ToolBox4Devs',
+        description: 'Hex converter for text: encode text to hexadecimal or decode hex back to readable UTF-8 text, with or without spaces. For hex to decimal, use base converter.',
     },
     guide: {
       "steps": [

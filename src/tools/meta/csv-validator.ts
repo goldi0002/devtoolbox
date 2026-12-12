@@ -71,8 +71,8 @@ export const CSV_VALIDATOR_META: ToolMeta = {
   addedAt: '2026-10-25',
   toolComponent: lazy(() => import('../../components/tools/data-tools/CsvValidator')),
   seo: {
-    title: 'CSV / TSV / TXT Data Validator — 100% Client-Side',
-    description: 'Verify CSV, TSV, and delimited TXT files against custom schema rules, required constraints, data types, and unique keys directly in your browser.',
+    title: 'CSV Validator: Free Online CSV, TSV & TXT Data Validator | ToolBox4Devs',
+    description: 'Validate CSV, TSV and delimited files against rules: required fields, data types, email, UUID, ranges, regex and unique keys, with row-level errors. In browser.',
     extraKeywords: [
       'tabular data validator',
       'pipe delimited file verification',

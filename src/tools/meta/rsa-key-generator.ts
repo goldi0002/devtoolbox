@@ -68,7 +68,7 @@ export const RSA_KEY_GENERATOR_META: ToolMeta = {
       }
     },
     seo: {
-        title: 'RSA Key Generator — 2048 & 4096-bit PEM Key Pairs',
-        description: 'Generate RSA public and private key pairs in PEM format using the Web Crypto API. Keys are created in your browser and never sent anywhere.',
+        title: 'RSA Key Generator: Free Online RSA Public & Private Key Pair | ToolBox4Devs',
+        description: 'Generate an RSA key pair of 1024, 2048 or 4096 bits in PEM format (SPKI public key, PKCS#8 private key) with the Web Crypto API. Keys never leave your browser.',
     },
 }

@@ -57,8 +57,8 @@ export const AGE_CALCULATOR_META: ToolMeta = {
     }
   },
   seo: {
-    title: 'Age & Lifetime Milestone Calculator — Years to Seconds',
-    description: 'Calculate your exact chronological age in years, months, days, hours, minutes, and seconds with live ticking updates, birthday countdowns, and planetary orbits.',
+    title: 'Age Calculator: Free Online Exact Age Calculator | ToolBox4Devs',
+    description: 'Calculate your exact age in years, months, days, hours and seconds from your date of birth, with a live clock, a countdown to your next birthday and milestones.',
     extraKeywords: ['exact age in seconds', 'how many days old am i', 'total hours alive', 'next birthday countdown', 'milestone calculator'],
   },
   about: {

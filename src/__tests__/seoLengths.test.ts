@@ -16,17 +16,20 @@ import {
   blogPostSeo,
 } from '../data/pageSeo'
 
-// seo.title is rendered as-is when longer than 40 chars (see buildSEOConfig in src/utils/seo.ts),
-// so the raw string must already fit the 60-char search-result limit.
+// Tool titles follow "<Name>: Free Online <phrase> | ToolBox4Devs" (see toolSeo.test.ts).
+// Search results cut titles at about 60 chars, so the part before the brand suffix must fit
+// in 60: when a result is cut, only the brand is lost, never the tool name or phrase.
 const tools = getAllAvailableTools().filter(t => t.seo)
+const BRAND_SUFFIX = ' | ToolBox4Devs'
 
 describe('Tool SEO strings stay within search-result limits', () => {
   it.each(tools.map(t => [t.slug, t.seo!.title, t.seo!.description] as const))(
-    '%s title is 30-60 chars and description is 70-160 chars',
+    '%s title (without brand) is 30-60 chars and description is 150-160 chars',
     (_slug, title, description) => {
-      expect(title?.length ?? 0, `title: ${title}`).toBeGreaterThanOrEqual(30)
-      expect(title?.length ?? 0, `title: ${title}`).toBeLessThanOrEqual(60)
-      expect(description?.length ?? 0, `description: ${description}`).toBeGreaterThanOrEqual(70)
+      const visible = (title ?? '').replace(BRAND_SUFFIX, '')
+      expect(visible.length, `title: ${title}`).toBeGreaterThanOrEqual(30)
+      expect(visible.length, `title: ${title}`).toBeLessThanOrEqual(60)
+      expect(description?.length ?? 0, `description: ${description}`).toBeGreaterThanOrEqual(150)
       expect(description?.length ?? 0, `description: ${description}`).toBeLessThanOrEqual(160)
     },
   )

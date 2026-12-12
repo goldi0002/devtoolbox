@@ -45,7 +45,7 @@ export const SQL_FORMATTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    description: 'Format, beautify, and minify SQL queries online. Uppercase keywords, format JOINs and subqueries with custom indentation. Free, 100% browser-based.',
+    description: 'Format and beautify SQL queries online: uppercase keywords, indent JOINs, subqueries and CTEs, or minify to one line. Free, private, and runs in your browser.',
     extraKeywords: [
       'sql formatter free',
       'sql prettifier online',
@@ -53,7 +53,7 @@ export const SQL_FORMATTER_META: ToolMeta = {
       'beautify sql online',
       'minify sql online',
     ],
-    title: 'SQL Formatter & Prettifier — ToolBox4Devs',
+    title: 'SQL Formatter: Free Online SQL Beautifier & Minifier | ToolBox4Devs',
   },
   guide: {
     "steps": [

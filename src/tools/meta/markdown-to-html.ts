@@ -40,8 +40,8 @@ export const MARKDOWN_TO_HTML_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Markdown to HTML — Convert Markdown to clean HTML online',
-    description: 'Convert Markdown to clean HTML source with tables, code blocks and images. Optional inline styles and full document output. 100% client-side and private.',
+    title: 'Markdown to HTML: Free Online Markdown to HTML Converter | ToolBox4Devs',
+    description: 'Convert Markdown to clean HTML source with tables, fenced code blocks, lists and images. Raw HTML is escaped, and inline styles are optional. In your browser.',
     extraKeywords: [
       'markdown to html online',
       'md to html converter',

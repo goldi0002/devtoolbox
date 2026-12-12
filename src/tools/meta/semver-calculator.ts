@@ -12,8 +12,8 @@ export const SEMVER_CALCULATOR_META: ToolMeta = {
   isNew: true,
   toolComponent: lazy(() => import('../../components/tools/data-tools/SemverCalculator')),
   seo: {
-    title: 'SemVer Calculator & Semantic Version Range Tester',
-    description: 'Parse SemVer 2.0.0 version numbers, test compatibility ranges (^, ~, >=), calculate version bumps, and sort version tags in your browser.',
+    title: 'SemVer Calculator: Free Online SemVer Range Checker | ToolBox4Devs',
+    description: 'Parse SemVer 2.0.0 versions, test npm ranges like ^1.2.0 and ~1.2 with plain-English rules, bump major, minor or patch, and sort version lists. In your browser.',
     extraKeywords: ['semver parser', 'version comparator', 'semver diff', 'bump major minor patch', 'semver satisfaction'],
   },
   about: {
