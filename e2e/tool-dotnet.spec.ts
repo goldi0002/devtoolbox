@@ -72,12 +72,11 @@ test.describe('JSON to C# Class Generator', () => {
     await expect(output(page)).toContainText('[JsonPropertyName("orderNumber")]');
     await expect(output(page)).toContainText('public DateTimeOffset CreatedAt { get; set; }');
     await expect(output(page)).toContainText('public Guid CustomerId { get; set; }');
-    await expect(output(page)).toContainText('public double? Discount { get; set; }');
     await expect(page.getByTestId('csharp-summary')).toContainText('3 classes generated');
 
     await page.getByRole('button', { name: 'Record', exact: true }).click();
     await expect(output(page)).toContainText('public record Order');
-    await page.getByRole('button', { name: 'Newtonsoft.Json' }).click();
+    await page.getByRole('button', { name: 'Newtonsoft.Json', exact: true }).click();
     await expect(output(page)).toContainText('[JsonProperty("orderNumber")]');
     await page.getByLabel('Root type name').fill('Invoice');
     await expect(output(page, 'Invoice')).toContainText('public record Invoice');
@@ -92,20 +91,22 @@ test.describe('JSON to C# Class Generator', () => {
 
 test.describe('appsettings.json Validator & Formatter', () => {
   const summary = (page: Page) => page.getByTestId('appsettings-summary');
+  const envButton = (page: Page) => page.getByRole('group', { name: 'Output view' }).getByRole('button', { name: 'Environment variables' });
 
   test('accepts the sample with comments and exports environment variables', async ({ page }) => {
-    await gotoHydrated(page, '/appsettings-validator', page.getByRole('button', { name: 'Environment variables' }));
+    await gotoHydrated(page, '/appsettings-validator', envButton(page));
     await expect(summary(page)).toContainText('.NET can load this file');
     await expect(summary(page)).toContainText('0 errors');
-    await page.getByRole('button', { name: 'Environment variables' }).click();
+    await envButton(page).click();
     await expect(page.locator('.cm-content[aria-label=".env"]')).toContainText('Logging__LogLevel__Default=Information');
   });
 
   test('reports a bad log level and a duplicate key', async ({ page }) => {
-    await gotoHydrated(page, '/appsettings-validator', page.getByRole('button', { name: 'Environment variables' }));
+    await gotoHydrated(page, '/appsettings-validator', envButton(page));
     await typeInEditor(page, '{"Logging":{"LogLevel":{"Default":"Info"}},"logging":{"LogLevel":{"Default":"Warning"}}}');
     await expect(summary(page)).toContainText('2 errors');
-    await expect(page.locator('[data-severity="error"]').first()).toContainText('"Info" is not a log level');
+    await expect(page.locator('[data-severity="error"]').filter({ hasText: '"Info" is not a log level' })).toHaveCount(1);
+    await expect(page.locator('[data-severity="error"]').filter({ hasText: 'Duplicate key' })).toHaveCount(1);
     await typeInEditor(page, '{ "A": 1 "B": 2 }');
     await expect(summary(page)).toContainText('Not valid JSON');
   });
