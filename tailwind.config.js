@@ -6,6 +6,8 @@ export default {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
+    // Test files hold strings like "[-99:2]" that Tailwind would turn into invalid CSS.
+    "!./src/__tests__/**",
   ],
   theme: {
     extend: {

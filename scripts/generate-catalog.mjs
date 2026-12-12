@@ -32,6 +32,7 @@ try {
   const { DEV_RECIPES } = await vite.ssrLoadModule('/src/data/recipes.ts')
   const { blogPosts } = await vite.ssrLoadModule('/src/data/blog.ts')
   const catalog = await vite.ssrLoadModule('/src/tools/catalog-files.ts')
+  const { collectMetaFiles } = await vite.ssrLoadModule('/src/tools/metaFiles.ts')
 
   const tools = registry.getAllAvailableTools()
   const outputs = catalog.buildCatalogFiles({
@@ -40,6 +41,7 @@ try {
     recipes: DEV_RECIPES,
     allTools: registry.tools,
     blogPosts,
+    metaFiles: collectMetaFiles(),
   })
   for (const file of catalog.COUNT_FILES) {
     const current = fs.readFileSync(path.join(root, file), 'utf8')

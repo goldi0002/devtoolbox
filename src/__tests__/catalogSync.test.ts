@@ -10,11 +10,12 @@ import {
   GENERATED_FILES,
   syncToolCount,
 } from '../tools/catalog-files'
+import { collectMetaFiles } from '../tools/metaFiles'
 
 const root = path.resolve(__dirname, '../../')
 const read = (file: string) => fs.readFileSync(path.join(root, file), 'utf8')
 const tools = getAllAvailableTools()
-const outputs = buildCatalogFiles({ tools, categoryLabels, recipes: DEV_RECIPES, allTools, blogPosts })
+const outputs = buildCatalogFiles({ tools, categoryLabels, recipes: DEV_RECIPES, allTools, blogPosts, metaFiles: collectMetaFiles() })
 const STALE = 'is out of date with the tool registry — run `npm run catalog` and commit the result'
 
 describe('Tool catalog files are generated from the registry', () => {
@@ -57,10 +58,17 @@ describe('Tool catalog files are generated from the registry', () => {
     expect(nav).not.toMatch(/from '\.\/(registry|meta\/)/)
   })
 
-  it('loads the full registry only on tool pages', () => {
-    // Everything else reads src/tools/navIndex.ts so the full metadata (guides, FAQs, SEO text)
-    // stays out of the chunks for the shell, listing pages, guides and tool components.
-    const allowed = new Set(['src/pages/ToolPage.tsx'])
+  it('has a lazy meta loader for every registered tool', () => {
+    const loaders = outputs['src/tools/metaLoaders.ts']
+    const loaderSlugs = [...loaders.matchAll(/^ {2}"([a-z0-9-]+)": \(\) => import\('\.\/meta\//gm)].map(m => m[1])
+    expect(loaderSlugs).toEqual(allTools.map(t => t.slug))
+  })
+
+  it('never loads the full registry in the app', () => {
+    // Pages and components read src/tools/navIndex.ts, and a tool page loads only its own
+    // meta file through src/tools/metaLoaders.ts, so guides, FAQs and SEO text for every
+    // other tool stay out of the browser bundle.
+    const allowed = new Set<string>()
     const walk = (dir: string): string[] =>
       fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
         const p = path.join(dir, e.name)

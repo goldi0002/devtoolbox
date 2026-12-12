@@ -1,6 +1,8 @@
 import { Suspense, lazy, useEffect, useMemo } from 'react'
-import { Link, Navigate, useLocation } from 'react-router-dom'
-import { tools, categoryLabels } from '../tools/registry'
+import { Link, Navigate } from 'react-router-dom'
+import { categoryLabels } from '../tools/categories'
+import { navTools } from '../tools/navIndex'
+import type { ToolMeta } from '../tools/tool-meta'
 import ErrorBoundary from '../components/ErrorBoundary'
 import ToolIcon from '../components/ui/ToolIcon'
 import ToolTile from '../components/ui/ToolTile'
@@ -21,13 +23,7 @@ const ToolComingSoon = lazy(() => import('../components/ui/tools/ToolComingSoon'
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
-export default function ToolPage() {
-  const { pathname } = useLocation()
-  const slug = useMemo(() => {
-    const segments = pathname.split('/').filter(Boolean)
-    return segments.at(-1) ?? ''
-  }, [pathname])
-  const meta = tools.find(t => t.slug === slug || (slug === 'pipeline' && t.slug === 'pipeline-studio'))
+export default function ToolPage({ meta }: { meta?: ToolMeta }) {
   const { favoriteSet, recordRecentTool, toggleFavorite } = useToolPreferences()
   usePageTitle(meta?.name)
 
@@ -135,7 +131,7 @@ export default function ToolPage() {
   const ToolComponent = meta.toolComponent
   if (!ToolComponent) return <Navigate to="/tools" replace />
 
-  const related = getRelatedTools(meta, tools)
+  const related = getRelatedTools(meta, navTools)
 
   return (
     <main>
@@ -172,7 +168,7 @@ export default function ToolPage() {
       <div className="flex min-h-[calc(100vh-52px)] flex-col px-4 pt-4 sm:px-5">
         <h1 className="mb-2 font-display text-xl leading-tight text-bright sm:text-2xl">{meta.name}</h1>
         <div className="min-w-0 flex-1 overflow-x-clip">
-        <ErrorBoundary key={slug} label={meta.name}>
+        <ErrorBoundary key={meta.slug} label={meta.name}>
           <Suspense fallback={<ToolFallback />}>
             <ToolComponent />
           </Suspense>

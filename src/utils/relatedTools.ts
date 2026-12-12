@@ -16,7 +16,7 @@ function sharedKeywordCount(a: RelatableTool, b: RelatableTool): number {
  * category has fewer than `min` other tools is the list topped up with
  * keyword-related tools from other categories. Coming-soon tools are skipped.
  */
-export function getRelatedTools<T extends RelatableTool>(tool: T, all: readonly T[], max = 6, min = 3): T[] {
+export function getRelatedTools<T extends RelatableTool>(tool: RelatableTool, all: readonly T[], max = 6, min = 3): T[] {
   const candidates = all.filter(t => t.slug !== tool.slug && t.status !== 'coming-soon')
   const ranked = (list: T[]) =>
     list
