@@ -15,14 +15,14 @@ export const WORD_COUNTER_META: ToolMeta = {
         'reading time', 'unique word count', 'sentence count', 'seo optimization',
     ],
     seo: {
-        title: 'Word Counter — Count Words & Analyze Text | ToolBox4Devs',
-        description: 'Free browser-based word counter. Instantly count words, characters, sentences and reading time. No data leaves your browser.',
+        title: 'Word Counter: Free Online Word & Character Count Tool | ToolBox4Devs',
+        description: 'Count words, characters, sentences, paragraphs and lines as you type, with an estimated reading time and your most frequent words. Text stays in your browser.',
         extraKeywords: ['text analysis', 'writing optimization', 'content analysis', 'word frequency'],
     },
 
     // ── Content ───────────────────────────────────────────────────────────
     about: {
-        summary: 'Paste any text to instantly see word count, character count, sentence count, estimated reading time, and the most frequently used words.',
+        summary: 'Word Counter counts words, characters (with and without spaces), sentences, paragraphs and lines as you type, estimates reading time, and lists the words you use most. Use it to hit an essay or article length, keep within a meta description or social post limit, or spot repeated words in a draft.',
         useCases: [
             'Check essay or article word count',
             'Estimate reading time for blog posts',
@@ -47,6 +47,46 @@ export const WORD_COUNTER_META: ToolMeta = {
     featured: true,
     isNew: true,
     guide: {
+      sections: [
+        {
+          "heading": "Common word and character limits",
+          "paragraphs": [
+            "Many places limit length by characters rather than words. These limits change from time to time, so treat the numbers as a guide and check the platform when it matters. For a detailed count of every word and character, use the [Word Frequency Counter](/word-frequency)."
+          ],
+          "table": {
+            "head": [
+              "Where",
+              "Limit"
+            ],
+            "rows": [
+              [
+                "Post on X (Twitter), standard account",
+                "280 characters"
+              ],
+              [
+                "Meta description shown by Google",
+                "About 150–160 characters"
+              ],
+              [
+                "Page title shown by Google",
+                "About 50–60 characters"
+              ],
+              [
+                "SMS message (GSM-7)",
+                "160 characters per segment"
+              ],
+              [
+                "LinkedIn post",
+                "3,000 characters"
+              ],
+              [
+                "Common App personal essay",
+                "650 words"
+              ]
+            ]
+          }
+        }
+      ],
       "steps": [
         {
           "name": "Enter text",

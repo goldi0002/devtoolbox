@@ -43,7 +43,7 @@ function PreviewImage({ src, className }: { src: string; className: string }) {
   const [failed, setFailed] = useState(false)
   const trimmed = src.trim()
   const safeUrl = safePreviewUrl(src)
-  const placeholder = `${className} flex flex-col items-center justify-center gap-1 bg-muted p-2 text-center text-xs font-mono text-dim`
+  const placeholder = `${className} flex flex-col items-center justify-center gap-1 bg-muted p-2 text-center text-xs font-mono text-light`
   if (!trimmed) {
     return <div className={placeholder}>No image URL</div>
   }
@@ -84,7 +84,7 @@ function SearchPreview({ title, description, url }: { title: string; description
   return (
     <div data-testid="preview-search" className="space-y-1 max-w-xl break-words">
       <p className="text-xs font-mono text-subtle truncate">{displayHost(url) || 'yourdomain.com'}</p>
-      <p className="text-lg text-[var(--color-accent)] leading-snug">
+      <p className="text-lg text-accent leading-snug">
         {title.trim() || <span className="text-dim">Page title</span>}
       </p>
       <p className="text-sm text-subtle leading-relaxed">

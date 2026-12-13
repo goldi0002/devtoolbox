@@ -42,8 +42,8 @@ export const WORD_FREQUENCY_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Word & Character Frequency Analyzer — Count Words Online',
-    description: 'Count word and character frequency in any text. Sort by count, ignore case or stop words, and copy CSV. Handles accented and non-Latin text. Client-side only.',
+    title: 'Word Frequency Counter: Free Online Word Frequency Tool | ToolBox4Devs',
+    description: 'Count how often each word and character appears in a text, sorted by count, with ignore-case and stop-word options and CSV copy. Works with non-Latin text too.',
     extraKeywords: [
       'word frequency counter',
       'character frequency counter',

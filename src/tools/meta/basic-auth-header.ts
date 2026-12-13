@@ -24,6 +24,15 @@ export const BASIC_AUTH_HEADER_META: ToolMeta = {
     tip: 'Basic auth is transport-safe only when paired with HTTPS because the credentials are merely encoded, not encrypted.',
   },
   guide: {
+    sections: [
+      {
+        "heading": "How does HTTP Basic authentication work?",
+        "paragraphs": [
+          "Basic authentication, defined in RFC 7617, joins the username and password with a colon and Base64-encodes the result: `user:pass` becomes `dXNlcjpwYXNz`, sent as `Authorization: Basic dXNlcjpwYXNz`. A server that wants credentials replies `401 Unauthorized` with a `WWW-Authenticate: Basic` header.",
+          "The credentials travel with every request and are trivial to decode, so only use Basic auth over HTTPS, and prefer tokens for anything public. With cURL, `curl -u user:pass URL` builds the same header for you; [cURL to Code](/curl-converter) turns such a command into Python, Axios or fetch code. Decode other Base64 strings with the [Base64 tool](/base64)."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Enter credentials",
@@ -74,7 +83,7 @@ export const BASIC_AUTH_HEADER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Basic Auth Header Generator & Decoder — HTTP Authorization',
-    description: 'Generate an HTTP Basic Authorization header from a username and password, or decode an existing one. Runs in your browser; credentials never leave it.',
+    title: 'Basic Auth Header: Free Online Basic Auth Generator | ToolBox4Devs',
+    description: 'Create an HTTP Basic Authorization header from a username and password, or decode an existing Basic header back to its credentials. Credentials stay in browser.',
   },
 }

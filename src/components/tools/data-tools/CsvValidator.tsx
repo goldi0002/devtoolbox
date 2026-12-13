@@ -334,7 +334,7 @@ export default function CsvValidator() {
                 label="Upload CSV / TSV / TXT"
                 accept=".csv,.tsv,.txt,.psv,.tab"
                 onFiles={files => handleFile(files[0])}
-                className="gap-2 px-3.5 py-2 text-xs font-medium text-accent-fg bg-accent hover:brightness-110 rounded-lg transition-colors shadow-xs"
+                className="gap-2 px-3.5 py-2 text-xs font-medium text-accent-fg bg-accent accent-hover rounded-lg transition-colors shadow-xs"
               />
 
               <button
@@ -859,7 +859,7 @@ export default function CsvValidator() {
 
               <button
                 onClick={handleRunValidation}
-                className="inline-flex items-center gap-2 px-6 py-2.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl transition-all shadow-md active:scale-98"
+                className="inline-flex items-center gap-2 px-6 py-2.5 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl transition-all shadow-md active:scale-98"
               >
                 <CheckCircle2 size={16} />
                 Validate File Data
@@ -961,6 +961,7 @@ export default function CsvValidator() {
                     <Filter size={13} className="text-subtle" />
                     <span className="text-dim">Column:</span>
                     <select
+                      aria-label="Column"
                       value={filterColumn}
                       onChange={e => {
                         setFilterColumn(e.target.value)
@@ -980,6 +981,7 @@ export default function CsvValidator() {
                   <div className="flex items-center gap-2">
                     <span className="text-dim">Rule:</span>
                     <select
+                      aria-label="Rule"
                       value={filterRuleType}
                       onChange={e => {
                         setFilterRuleType(e.target.value)
@@ -1242,7 +1244,7 @@ export default function CsvValidator() {
                 </button>
                 <button
                   onClick={handleApplyJsonSchema}
-                  className="px-4 py-1.5 text-xs font-medium text-accent-fg bg-accent hover:brightness-110 rounded-lg shadow-xs"
+                  className="px-4 py-1.5 text-xs font-medium text-accent-fg bg-accent accent-hover rounded-lg shadow-xs"
                 >
                   Apply Rules
                 </button>

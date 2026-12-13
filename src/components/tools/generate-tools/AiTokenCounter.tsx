@@ -249,6 +249,7 @@ export default function AiTokenCounter() {
           <div className="md:col-span-4 space-y-1.5">
             <label className="text-xs text-dim tracking-wide">Select Encoder Model</label>
             <select
+              aria-label="Select Encoder Model"
               value={selectedModelId}
               onChange={e => setSelectedModelId(e.target.value)}
               className="select-base text-xs font-sans h-9"

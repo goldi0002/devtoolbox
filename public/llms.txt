@@ -1,6 +1,6 @@
 # ToolBox4Devs (toolbox4devs.com)
 
-> ToolBox4Devs is a suite of 103 fast, private, 100% browser-based developer utilities. Every tool runs client-side in the browser's JavaScript runtime with zero backend roundtrips, zero cookies, zero analytics trackers, and zero telemetry.
+> ToolBox4Devs is a suite of 107 fast, private, 100% browser-based developer utilities. Every tool runs client-side in the browser's JavaScript runtime with zero backend roundtrips, zero cookies, zero analytics trackers, and zero telemetry.
 
 <!-- Generated from src/tools/registry.ts by `npm run catalog`. Do not edit by hand. -->
 
@@ -15,6 +15,8 @@
 - [JSON Formatter & Validator](https://www.toolbox4devs.com/json-formatter): Format, validate, query, filter, repair, and inspect JSON in real time, with line and column errors and warnings for duplicate keys and unsafe numbers. 100% client-side.
 - [JSON → Model](https://www.toolbox4devs.com/json-model): Convert JSON to C# classes or TypeScript interfaces with proper types.
 - [JSON to Zod Schema Generator](https://www.toolbox4devs.com/json-to-zod): Convert JSON payloads into strongly-typed Zod schemas and TypeScript types.
+- [JSON to C# Class Generator](https://www.toolbox4devs.com/json-to-csharp): Generate C# classes or records from JSON, with nullable reference types and System.Text.Json or Newtonsoft.Json attributes.
+- [appsettings.json Validator & Formatter](https://www.toolbox4devs.com/appsettings-validator): Validate and format ASP.NET Core appsettings.json files: syntax, duplicate keys, log levels, Kestrel URLs and secrets, plus environment variable export.
 - [JSON Schema Generator & Validator](https://www.toolbox4devs.com/json-schema-generator): Convert JSON payloads into Draft-07, Draft 2020-12, or OpenAPI JSON Schemas with live validation.
 - [JSON Diff](https://www.toolbox4devs.com/json-diff): Compare two JSON documents by structure and list every added, removed and changed value by its JSON path.
 - [JSON Flatten / Unflatten](https://www.toolbox4devs.com/json-flatten): Flatten nested JSON into single-level path keys like a.b.0.c, or rebuild the nested structure from flat keys, with a custom delimiter and safe escaping.
@@ -112,6 +114,8 @@
 - [Unix Permissions Calculator](https://www.toolbox4devs.com/unix-permissions-calculator): Convert read, write, and execute bits into chmod octal and symbolic permission strings.
 - [Number to Words Converter](https://www.toolbox4devs.com/number-to-words): Convert numbers into English words — supports decimals, negative values, and magnitudes up to 999 trillion.
 - [Cron Expression Generator](https://www.toolbox4devs.com/cron-generator): Build cron scheduling expressions with interactive controls, presets, and human-readable descriptions.
+- [Quartz.NET Cron Expression Builder](https://www.toolbox4devs.com/quartz-cron-builder): Build, validate and explain Quartz and Quartz.NET cron expressions with seconds, L, W and #, and preview the next 10 run times.
+- [Cron Unix ⇄ Quartz Converter](https://www.toolbox4devs.com/cron-unix-quartz-converter): Convert 5-field Unix cron expressions to Quartz and Quartz.NET format and back, with notes on what changed and the next runs compared side by side.
 - [Time Zone Converter & Meeting Planner](https://www.toolbox4devs.com/time-zone-converter): Pick a date and time in one time zone and see it in other zones, with a 24-hour planner that highlights working hours. Daylight saving aware, all in your browser.
 - [TOML / JSON / YAML Converter](https://www.toolbox4devs.com/toml-json-yaml-converter): Convert between TOML, JSON and YAML in any direction. Parse errors show the line and column, and the result downloads with the right file extension. Runs in your browser.
 

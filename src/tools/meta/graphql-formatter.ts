@@ -35,6 +35,15 @@ export const GRAPHQL_FORMATTER_META: ToolMeta = {
     tip: 'Copy minified queries directly into cURL or Postman POST request bodies under the "query" string field!',
   },
   guide: {
+    sections: [
+      {
+        "heading": "When should I minify a GraphQL query?",
+        "paragraphs": [
+          "A GraphQL request over HTTP is usually a POST with a JSON body such as `{\"query\": \"...\", \"variables\": {...}}`. Whitespace and commas in a query carry no meaning, so a minified query works exactly like the formatted one while making request bodies and GET URLs shorter. Keep the formatted version in your code and tools, where people read it.",
+          "Pass changing values as variables (`query ($id: ID!) { user(id: $id) { name } }`) instead of pasting them into the query text. Format the JSON variables or a response with the [JSON Formatter](/json-formatter), and turn a captured request into code with [cURL to Code](/curl-converter)."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Paste a query",
@@ -81,13 +90,13 @@ export const GRAPHQL_FORMATTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    description: 'Format, beautify, and minify GraphQL queries and mutations online. Validate syntax, clean selection sets, and minify for HTTP payloads. Free, 100% client-side.',
+    description: 'Format and beautify GraphQL queries, mutations and fragments with 2 or 4 space indents, or minify them to one line for HTTP requests. Runs in your browser.',
     extraKeywords: [
       'graphql query formatter online',
       'graphql prettifier free',
       'minify graphql query online',
       'format graphql query online',
     ],
-    title: 'GraphQL Query Formatter & Prettifier — ToolBox4Devs',
+    title: 'GraphQL Formatter: Free Online GraphQL Query Beautifier | ToolBox4Devs',
   }
 }

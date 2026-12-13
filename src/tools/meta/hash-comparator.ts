@@ -75,7 +75,7 @@ export const HASH_COMPARATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Hash Comparator — Compare MD5, SHA-256 & File Checksums',
-    description: 'Check whether two hashes or checksums match, ignoring whitespace and letter case. Verify downloads and file integrity privately in your browser.',
+    title: 'Hash Comparator: Free Online Checksum & Hash Compare Tool | ToolBox4Devs',
+    description: 'Compare two hashes or checksums to verify a download. Ignores case, spaces and prefixes, matches hex with Base64, and guesses MD5, SHA-1 or SHA-256 by length.',
   },
 }

@@ -43,14 +43,14 @@ export const TOML_JSON_YAML_CONVERTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    description: 'Convert TOML to JSON, JSON to TOML, YAML to TOML and back. Line-numbered errors, copy and download. Free, private, 100% browser-based.',
+    description: 'Convert TOML to JSON or YAML and back in any direction, with line and column errors and clear messages for values TOML cannot hold. Copy or download the result.',
     extraKeywords: [
       'toml to json converter free',
       'json to toml converter',
       'toml validator online',
       'convert toml to yaml',
     ],
-    title: 'TOML / JSON / YAML Converter — ToolBox4Devs',
+    title: 'TOML Converter: Free Online TOML to JSON & YAML Converter | ToolBox4Devs',
   },
   guide: {
     steps: [

@@ -760,8 +760,12 @@ export function ThreeJsPlayground() {
 
   return (
     <SectionPanel title="Three.js 3D Scene Studio & Code Playground">
-      <div className="space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800 shadow-sm">
+      {/* The studio is designed for a dark canvas, so it keeps the dark theme in every site theme. */}
+      <div
+        data-theme="dark"
+        style={{ '--color-accent-rgb': '100 170 255' } as React.CSSProperties}
+        className="dark space-y-6 rounded-xl bg-bg p-3 text-bright sm:p-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 p-4 rounded-xl border border-slate-800 shadow-sm">
           <div>
             <h3 className="text-lg font-semibold text-white flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-accent" />
@@ -829,7 +833,7 @@ export function ThreeJsPlayground() {
                 </button>
                 <button
                   onClick={handleRun}
-                  className="px-3 py-1.5 bg-accent hover:brightness-110 text-accent-fg rounded-lg text-xs font-medium flex items-center gap-1.5 shadow-lg  transition-all"
+                  className="px-3 py-1.5 bg-accent accent-hover text-accent-fg rounded-lg text-xs font-medium flex items-center gap-1.5 shadow-lg  transition-all"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" /> Run Code
                 </button>

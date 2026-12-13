@@ -85,8 +85,8 @@ export const TEXT_REPEATER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Text Repeater — Replicate and repeat text 1000+ times',
-    description: 'Replicate and repeat any text, word, or character thousands of times. Fully customizable with newline, space, custom separators, and item numbering.',
+    title: 'Text Repeater: Free Online Repeat Text Generator | ToolBox4Devs',
+    description: 'Repeat a word, emoji or text up to 50,000 times with a newline, space, comma, tab or custom separator, and optional numbering. Copy the result. In your browser.',
     extraKeywords: [
       'online text repeater',
       'word repeater tool',

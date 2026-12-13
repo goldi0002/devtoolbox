@@ -89,8 +89,8 @@ export const CERTIFICATE_DECODER_META: ToolMeta = {
     tip: 'Paste certificates directly from your server configuration or click "Let\'s Encrypt TLS Cert" to test instantly.'
   },
   seo: {
-    title: 'X.509 Certificate Decoder — SSL/TLS PEM Inspector',
-    description: 'Decode and inspect PEM X.509 SSL/TLS certificates, SANs, validity windows, and fingerprints online. 100% client-side privacy.',
+    title: 'Certificate Decoder: Free Online X.509 SSL Decoder | ToolBox4Devs',
+    description: 'Decode a PEM X.509 SSL/TLS certificate to see subject, issuer, SANs, validity dates, key type and SHA-256 fingerprint. Decoded locally; nothing is uploaded.',
     extraKeywords: [
       'x509 decoder online',
       'ssl cert decoder',

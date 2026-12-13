@@ -1,9 +1,13 @@
+import plugin from 'tailwindcss/plugin.js'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
+    // Test files hold strings like "[-99:2]" that Tailwind would turn into invalid CSS.
+    "!./src/__tests__/**",
   ],
   theme: {
     extend: {
@@ -23,6 +27,18 @@ export default {
         bright:  'rgb(var(--color-bright-rgb) / <alpha-value>)',
         accent: {
           DEFAULT: 'rgb(var(--color-accent-rgb) / <alpha-value>)',
+          fg:      'rgb(var(--color-accent-fg-rgb) / <alpha-value>)',
+          soft:    'var(--color-accent-soft)',
+        },
+      },
+      // "muted" is a border/fill tone and is too light for text (about 1.5:1 on white).
+      // As a text colour it uses the "subtle" tone, which meets WCAG AA contrast in every theme.
+      textColor: {
+        muted: 'rgb(var(--color-subtle-rgb) / <alpha-value>)',
+        // Accent used as text: some themes need a lighter (or darker) shade than
+        // the button fill to reach 4.5:1 on their surfaces.
+        accent: {
+          DEFAULT: 'rgb(var(--color-accent-text-rgb, var(--color-accent-rgb)) / <alpha-value>)',
           fg:      'rgb(var(--color-accent-fg-rgb) / <alpha-value>)',
           soft:    'var(--color-accent-soft)',
         },
@@ -69,5 +85,8 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // coarse: applies on touch screens, where controls need 44px tap targets.
+    plugin(({ addVariant }) => addVariant('coarse', '@media (pointer: coarse)')),
+  ],
 }

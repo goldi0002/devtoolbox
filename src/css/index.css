@@ -71,8 +71,17 @@
 @layer components {
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 bg-accent text-accent-fg px-4 py-2 rounded-md
-           text-sm font-medium font-sans shadow-soft transition-all duration-150
-           hover:brightness-110 active:brightness-95;
+           text-sm font-medium font-sans shadow-soft transition-all duration-150;
+  }
+
+  .btn-primary:hover:not(:disabled),
+  .accent-hover:hover:not(:disabled) {
+    filter: var(--accent-hover-filter);
+  }
+
+  .btn-primary:active:not(:disabled),
+  .accent-hover:active:not(:disabled) {
+    filter: var(--accent-active-filter);
   }
 
   .btn-ghost {
@@ -116,7 +125,7 @@
   }
 
   .eyebrow {
-    @apply text-xs font-semibold text-subtle;
+    @apply text-xs font-semibold text-dim;
   }
 
   .no-scrollbar::-webkit-scrollbar {

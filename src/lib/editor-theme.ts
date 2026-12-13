@@ -1,4 +1,5 @@
 import { EditorView } from '@uiw/react-codemirror'
+import { appSyntaxHighlighting } from './editorTheme'
 
 /**
  * Shared CodeMirror theme for ToolBox4Devs.
@@ -118,6 +119,9 @@ export const toolboxTheme = EditorView.theme({
 export const baseExtensions = [
   EditorView.lineWrapping,
   toolboxTheme,
+  // Theme-aware syntax colours; without this CodeMirror falls back to its
+  // light-only default palette, which is unreadable in dark themes.
+  appSyntaxHighlighting,
 ]
 
 /**

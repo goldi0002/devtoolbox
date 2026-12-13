@@ -46,8 +46,8 @@ export const BASE_64_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Base64 Encoder & Decoder — Convert text to Base64 and back',
-    description: 'Encode plain text to Base64 or decode Base64 strings back to text instantly. Free, runs entirely in your browser.',
+    title: 'Base64 Encoder & Decoder: Free Online Base64 Converter | ToolBox4Devs',
+    description: 'Encode text to Base64 or decode Base64 back to text online. UTF-8 safe, handles padding and URL-safe Base64, and converts as you type. Runs in your browser.',
     extraKeywords: [
       'base64 encoder',
       'base64 decoder',
@@ -59,6 +59,37 @@ export const BASE_64_META: ToolMeta = {
     ],
   },
   guide: {
+    sections: [
+      {
+        "heading": "Why is Base64 output longer than the input?",
+        "paragraphs": [
+          "Base64 turns every 3 bytes into 4 characters chosen from 64 safe ASCII symbols (A–Z, a–z, 0–9, + and /). That makes the output about 33% larger than the input. When the input length is not a multiple of 3, one or two = signs pad the end, so `Hi` becomes `SGk=`.",
+          "Base64 is an encoding, not encryption: anyone can decode it. Use it to move binary data or arbitrary text through channels that expect plain text, such as JSON fields, HTTP headers, data URIs and email. To turn a file or image into a data URI, use [Image to Base64](/image-to-base64)."
+        ],
+        "table": {
+          "head": [
+            "Variant",
+            "Characters 62 and 63",
+            "Padding",
+            "Used in"
+          ],
+          "rows": [
+            [
+              "Standard (RFC 4648)",
+              "+ and /",
+              "= to a multiple of 4",
+              "Email (MIME), data URIs, Basic auth"
+            ],
+            [
+              "URL-safe (Base64URL)",
+              "- and _",
+              "Usually omitted",
+              "JWTs, URLs, file names"
+            ]
+          ]
+        }
+      }
+    ],
     "steps": [
       {
         "name": "Pick encode or decode",

@@ -423,7 +423,7 @@ export default function BulkQrGenerator() {
                 <div>
                   <label className="block text-xs font-medium text-dim mb-1.5">Pattern (Foreground)</label>
                   <div className="flex items-center gap-2">
-                    <input
+                    <input aria-label="Pattern (Foreground)"
                       type="color"
                       value={fgColor}
                       onChange={e => setFgColor(e.target.value)}
@@ -431,6 +431,7 @@ export default function BulkQrGenerator() {
                     />
                     <input
                       type="text"
+                      aria-label="Pattern (Foreground) hex"
                       value={fgColor}
                       onChange={e => setFgColor(e.target.value)}
                       className="input-base font-mono text-xs flex-1"
@@ -454,6 +455,7 @@ export default function BulkQrGenerator() {
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
+                      aria-label="Background"
                       value={bgColor}
                       disabled={transparentBg}
                       onChange={e => setBgColor(e.target.value)}
@@ -463,6 +465,7 @@ export default function BulkQrGenerator() {
                     />
                     <input
                       type="text"
+                      aria-label="Background hex"
                       value={transparentBg ? 'TRANSPARENT' : bgColor}
                       disabled={transparentBg}
                       onChange={e => setBgColor(e.target.value)}
@@ -479,6 +482,7 @@ export default function BulkQrGenerator() {
                 <div>
                   <label className="block text-xs font-medium text-dim mb-1.5">Error Correction</label>
                   <select
+                    aria-label="Error Correction"
                     value={errorLevel}
                     onChange={e => setErrorLevel(e.target.value as ErrorCorrectionLevel)}
                     className="w-full bg-surface border border-border text-bright rounded px-3 py-2 text-xs focus:outline-none focus:border-accent"
@@ -518,6 +522,7 @@ export default function BulkQrGenerator() {
               <div>
                 <label className="block text-xs font-medium text-dim mb-1.5">Export Format</label>
                 <select
+                  aria-label="Export Format"
                   value={exportFormat}
                   onChange={e => setExportFormat(e.target.value as ExportFormat)}
                   className="w-full bg-surface border border-border text-bright rounded px-3 py-2 text-xs focus:outline-none focus:border-accent"

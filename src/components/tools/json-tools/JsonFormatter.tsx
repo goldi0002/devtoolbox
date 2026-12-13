@@ -461,6 +461,7 @@ export default function JsonFormatter() {
               <div className="flex items-center gap-1.5">
                 <span>Key Case:</span>
                 <select
+                  aria-label="Key Case"
                   value={caseMode}
                   onChange={(e) => setCaseMode(e.target.value as CaseMode)}
                   className="bg-border/50 rounded-md px-2 py-1 text-bright text-xs focus:outline-none focus:ring-2 focus:ring-accent"
@@ -533,6 +534,7 @@ export default function JsonFormatter() {
 
             {/* Query Engine Type Selector */}
             <select
+              aria-label="Query engine"
               value={queryEngine}
               onChange={(e) => setQueryEngine(e.target.value as QueryEngine)}
               className="bg-border/50 rounded-md px-2 py-1 text-bright text-xs  focus:outline-none"

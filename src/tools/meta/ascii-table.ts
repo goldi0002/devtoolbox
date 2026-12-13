@@ -74,7 +74,7 @@ export const ASCII_TABLE_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'ASCII Table — Decimal, Hex, Binary & Character Code Chart',
-    description: 'Searchable ASCII table with decimal, hex and binary codes for every character, including control codes. Search and copy any value.',
+    title: 'ASCII Table: Free Online ASCII Code Chart with Hex & Binary | ToolBox4Devs',
+    description: 'Searchable ASCII table of all 128 codes with decimal, hex, binary and character values, including control codes like NUL, TAB and LF. Click to copy any value.',
   },
 }

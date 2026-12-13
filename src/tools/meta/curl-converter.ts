@@ -43,6 +43,55 @@ export const CURL_CONVERTER_META: ToolMeta = {
     tip: 'In Chrome or Edge Network tab, right-click any request and select "Copy as cURL", then paste it here to get instant code!',
   },
   guide: {
+    sections: [
+      {
+        "heading": "How are cURL options converted to Axios, Python and fetch?",
+        "paragraphs": [
+          "Paste a cURL command, for example one copied with \"Copy as cURL\" from the browser DevTools Network tab, and pick a language. The options below are carried into the generated code. Line continuations with a trailing backslash are joined first, so multi-line commands work."
+        ],
+        "table": {
+          "head": [
+            "cURL option",
+            "What it means",
+            "In the generated code"
+          ],
+          "rows": [
+            [
+              "-X, --request",
+              "HTTP method",
+              "method: GET, POST, PUT, PATCH, DELETE…"
+            ],
+            [
+              "-H, --header",
+              "Request header",
+              "headers object (Axios, fetch) or headers dict (Python)"
+            ],
+            [
+              "-A, --user-agent",
+              "User-Agent string",
+              "A User-Agent header"
+            ],
+            [
+              "-u, --user",
+              "Basic auth user:password",
+              "Axios auth, requests auth=(user, password), fetch Authorization header"
+            ],
+            [
+              "-d, --data, --data-raw, --data-binary",
+              "Request body",
+              "data (Axios, pretty-printed); json=payload (Python), where JSON true, false and null become True, False and None; JSON.stringify(...) as body (fetch)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What is not converted yet?",
+        "paragraphs": [
+          "A body without -X turns the request into a POST, as cURL does. Multipart form uploads (-F), cookies (-b), -G and --data-urlencode are not converted, so add those by hand. The URL must start with http:// or https://.",
+          "Bearer tokens and other secrets in your command stay in your browser; nothing is sent to a server. To go the other way and inspect a token from a header, use the [JWT Decoder](/jwt)."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Paste a cURL command",
@@ -93,7 +142,7 @@ export const CURL_CONVERTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    description: 'Convert cURL commands to JavaScript Fetch, Axios, Python Requests, Go, Rust, or PHP in browser memory. Free cURL converter — tokens stay private.',
+    description: 'Convert cURL commands to Python requests, JavaScript fetch, Node.js Axios, Go, Rust or PHP. Keeps headers, auth and JSON bodies; tokens stay in your browser.',
     extraKeywords: [
       'curl convert',
       'convert curl online',
@@ -103,6 +152,6 @@ export const CURL_CONVERTER_META: ToolMeta = {
       'curl to axios online',
       'curl parser free',
     ],
-    title: 'cURL Converter: Python, JS Fetch & Axios — ToolBox4Devs',
+    title: 'cURL to Code: Free Online cURL to Python & Axios Converter | ToolBox4Devs',
   }
 }

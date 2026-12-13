@@ -312,7 +312,7 @@ function AgeCalculatorInner() {
               <label className="block text-xs text-dim mb-1 font-medium">
                 Date of Birth (DOB)
               </label>
-              <input
+              <input aria-label="Date of Birth (DOB)"
                 type="date"
                 value={birthDate}
                 onChange={(e) => setBirthDate(e.target.value)}
@@ -324,7 +324,7 @@ function AgeCalculatorInner() {
               <label className="block text-xs text-dim mb-1 font-medium">
                 Time of Birth (Optional)
               </label>
-              <input
+              <input aria-label="Time of Birth (Optional)"
                 type="time"
                 value={birthTime}
                 onChange={(e) => setBirthTime(e.target.value)}
@@ -367,7 +367,7 @@ function AgeCalculatorInner() {
                 <label className="block text-xs text-dim mb-1 font-medium">
                   Custom Target Date
                 </label>
-                <input
+                <input aria-label="Custom Target Date"
                   type="date"
                   value={customCompareDate}
                   onChange={(e) => setCustomCompareDate(e.target.value)}
@@ -431,7 +431,7 @@ function AgeCalculatorInner() {
                   <span className="text-[11px] font-mono text-dim">Minutes</span>
                 </div>
                 <div className="p-3 bg-bg/80 border border-accent/40 rounded-xl text-center bg-accent/5">
-                  <span className="text-2xl sm:text-3xl font-mono font-bold text-accent block animate-pulse">
+                  <span className="text-2xl sm:text-3xl font-mono font-bold text-accent block">
                     {stats.seconds.toString().padStart(2, '0')}
                   </span>
                   <span className="text-[11px] font-mono text-accent">Seconds</span>

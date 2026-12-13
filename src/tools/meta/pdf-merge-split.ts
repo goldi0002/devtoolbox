@@ -40,8 +40,8 @@ export const PDF_MERGE_SPLIT_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'PDF Merge & Split — Combine and Extract PDF Pages',
-    description: 'Merge PDFs into one file or extract pages from a PDF. Private: your files are processed in your browser and never uploaded.',
+    title: 'PDF Merge & Split: Free Online Combine PDFs & Extract Pages | ToolBox4Devs',
+    description: 'Merge several PDFs into one file in the order you choose, or extract pages by range such as 1-3, 5, 8-. Your PDFs are processed in your browser, never uploaded.',
     extraKeywords: [
       'merge pdf online',
       'combine pdf files',

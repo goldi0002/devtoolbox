@@ -222,7 +222,7 @@ export default function DockerfileGenerator() {
           </div>
         </div>
 
-        <pre className="p-4 bg-muted/30 border border-border rounded-xl font-mono text-xs text-bright overflow-x-auto select-all leading-relaxed">
+        <pre tabIndex={0} className="p-4 bg-muted/30 border border-border rounded-xl font-mono text-xs text-bright overflow-x-auto select-all leading-relaxed">
           {activeContent}
         </pre>
       </div>
@@ -253,7 +253,7 @@ export default function DockerfileGenerator() {
               )}
               <div>
                 <span className="font-semibold block">{item.rule}</span>
-                <span className="opacity-90">{item.message}</span>
+                <span>{item.message}</span>
               </div>
             </div>
           ))}

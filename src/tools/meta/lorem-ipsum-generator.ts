@@ -31,6 +31,15 @@ export const LOREM_IPSUM_GENERATOR_META: ToolMeta = {
     tip: 'Use shorter sentence lengths when testing cards and dense dashboards, and longer paragraphs when reviewing article layouts.',
   },
   guide: {
+    sections: [
+      {
+        "heading": "Where does Lorem Ipsum come from?",
+        "paragraphs": [
+          "Lorem Ipsum is scrambled Latin taken from \"De finibus bonorum et malorum\", written by Cicero in 45 BC. Typesetters have used it as filler since at least the 1500s, and it became standard in desktop publishing software in the 1980s. Because the words look like real text but carry no meaning, reviewers focus on the layout, typography and spacing rather than on the copy.",
+          "Placeholder text should roughly match the length of the real content, or a design that looks fine with two lines may break with ten. Check lengths with the [Word Counter](/word-counter), and use the [Fake Data Generator](/faker-data-generator) when you need realistic names, emails or addresses instead of prose."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Set the paragraphs",
@@ -77,8 +86,8 @@ export const LOREM_IPSUM_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Lorem Ipsum Generator — Create Placeholder Text Online',
-    description: 'Generate placeholder paragraphs for prototypes, wireframes, and layouts instantly. Free and fully client-side.',
+    title: 'Lorem Ipsum Generator: Free Online Placeholder Text | ToolBox4Devs',
+    description: 'Generate lorem ipsum placeholder text by paragraphs, sentences and words per sentence for mockups and layouts, with word and character counts. Runs in browser.',
     extraKeywords: ['filler text generator', 'prototype text generator', 'ui placeholder text'],
   },
 }

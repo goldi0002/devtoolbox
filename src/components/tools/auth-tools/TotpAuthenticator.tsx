@@ -362,6 +362,7 @@ export default function TotpAuthenticator() {
                 <div className="flex justify-center p-4 rounded-lg bg-white border border-border">
                   {qrSvg ? (
                     <div
+                      role="img"
                       aria-label="Provisioning QR Code"
                       dangerouslySetInnerHTML={{ __html: qrSvg }}
                     />

@@ -61,6 +61,7 @@ export default function MacAddressGenerator() {
           <div className="space-y-1.5">
             <label className="block text-xs font-medium text-subtle">Format</label>
             <select
+              aria-label="Format"
               value={format}
               onChange={(e) => setFormat(e.target.value)}
               className="input-base w-full"

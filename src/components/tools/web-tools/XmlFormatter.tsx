@@ -72,6 +72,7 @@ export default function XmlFormatter() {
           <div className="flex items-center gap-2 ml-auto">
             <label className="text-xs text-subtle">indent</label>
             <select
+              aria-label="Indent"
               value={indentSize}
               onChange={e => setIndentSize(Number(e.target.value))}
               className="input-base w-16 py-1 text-xs"

@@ -7,7 +7,7 @@ import { toolbarButton, toolbarButtonActive } from '../shell/toolbarStyles'
 type Theme = 'toolbox4devs' | 'light' | 'dark' | 'sepia' | 'nord' | 'terminal' | 'dracula' | 'solarized' | 'rose' | 'monokai'
 
 const THEMES: { id: Theme; label: string; icon: string }[] = [
-    { id: 'toolbox4devs', label: 'Toolbox4Devs', icon: '🧰' },
+    { id: 'toolbox4devs', label: 'ToolBox4Devs', icon: '🧰' },
     { id: 'light', label: 'Light', icon: '☀️' },
     { id: 'dark', label: 'Dark', icon: '🌙' },
     { id: 'sepia', label: 'Sepia', icon: '📜' },

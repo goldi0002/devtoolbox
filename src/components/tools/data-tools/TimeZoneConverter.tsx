@@ -131,7 +131,7 @@ export default function TimeZoneConverter() {
         <SectionPanel title="Conversion">
           <div className="space-y-4">
             {rows.length > 0 ? (
-              <div className="relative overflow-x-auto">
+              <div tabIndex={0} role="region" aria-label="Time zone table" className="relative overflow-x-auto">
                 <table data-testid="conversion-table" className="w-full text-xs font-mono">
                   <thead>
                     <tr className="text-left text-dim">
@@ -248,7 +248,7 @@ export default function TimeZoneConverter() {
             </div>
 
             {grid && (
-              <div className="relative overflow-x-auto">
+              <div tabIndex={0} role="region" aria-label="Meeting planner" className="relative overflow-x-auto">
                 <table data-testid="planner-grid" className="min-w-[760px] w-full text-[10px] font-mono border-separate border-spacing-px">
                   <thead>
                     <tr>
@@ -274,7 +274,7 @@ export default function TimeZoneConverter() {
                             key={index}
                             data-working={cell.working}
                             className={`px-0.5 py-1 text-center rounded-sm ${
-                              cell.working ? 'bg-emerald-500/25 text-emerald-200' : 'bg-muted text-dim'
+                              cell.working ? 'bg-emerald-500/25 text-emerald-200' : 'bg-muted text-light'
                             }`}
                           >
                             {cell.label}

@@ -491,6 +491,7 @@ export default function DockerRunToCompose() {
         <div className="flex items-center gap-2">
           <span className="text-xs font-mono text-subtle">Compose Spec:</span>
           <select
+            aria-label="Compose Spec"
             value={composeVersion}
             onChange={e => setComposeVersion(e.target.value as 'spec' | '3.8' | '2.4')}
             className="text-xs font-mono px-2.5 py-1 rounded-md border border-border bg-surface text-bright focus:outline-none focus:border-accent"

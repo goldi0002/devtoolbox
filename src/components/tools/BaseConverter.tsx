@@ -136,6 +136,7 @@ export default function BaseConverter() {
                   <span className="text-[10px] font-mono text-subtle">Custom Base:</span>
                   <input
                     type="number"
+                    aria-label="Custom base (2 to 36)"
                     min={2}
                     max={36}
                     value={customBase}

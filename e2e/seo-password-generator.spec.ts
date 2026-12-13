@@ -19,7 +19,8 @@ test.describe('Password Generator SEO and AEO', () => {
     // Title and description within limits
     const title = await page.title();
     expect(title.startsWith('Password Generator')).toBe(true);
-    expect(title.length).toBeLessThanOrEqual(60);
+    // Only the " | ToolBox4Devs" suffix may fall past the ~60 chars search results show.
+    expect(title.replace(' | ToolBox4Devs', '').length).toBeLessThanOrEqual(60);
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     expect(description).toBeTruthy();
     expect(description!.length).toBeGreaterThanOrEqual(120);

@@ -17,13 +17,22 @@ export const CSV_TO_MARKDOWN_META: ToolMeta = {
         'convert csv to markdown'
     ],
     about: {
-        summary: 'Convert your comma-separated or tab-separated data into Markdown tables.',
+        summary: 'CSV to Markdown converts comma- or tab-separated data into a Markdown pipe table that renders on GitHub, GitLab, Notion, Obsidian and most documentation sites. Paste rows exported from Excel, Google Sheets or a database query, and get a table you can drop straight into a README, pull request, issue or wiki page.',
         useCases: ['Creating tables for GitHub READMEs', 'Formatting data for Markdown documentation'],
         features: ['Support for headers', 'Handles CSV and TSV formats']
     },
     isNew: true,
     status: 'stable',
     guide: {
+      sections: [
+        {
+          "heading": "How does a Markdown table work?",
+          "paragraphs": [
+            "A Markdown table is a header row, a separator row of dashes, and one line per data row, with cells separated by pipes: `| name | age |`, then `| --- | --- |`, then the rows. Colons in the separator set the alignment: `:---` for left, `:---:` for centred and `---:` for right.",
+            "Markdown tables cannot merge cells or hold line breaks, and a pipe inside a cell has to be escaped as `\\|`. To go the other way, from a table in a README back to data, use [Markdown Table to JSON](/markdown-table-to-json); for big spreadsheets, open them in the [Large CSV Viewer](/csv-txt-viewer)."
+          ]
+        }
+      ],
       "steps": [
         {
           "name": "Paste CSV or TSV",
@@ -69,7 +78,7 @@ export const CSV_TO_MARKDOWN_META: ToolMeta = {
       }
     },
     seo: {
-        title: 'CSV to Markdown Table Converter — Online & Free',
-        description: 'Convert CSV or TSV data into a clean, aligned Markdown table for READMEs, GitHub issues and docs. Runs entirely in your browser.',
+        title: 'CSV to Markdown: Free Online CSV to Markdown Table Converter | ToolBox4Devs',
+        description: 'Convert CSV or TSV data into a clean, aligned Markdown table for GitHub READMEs, issues and docs, with the first row as the header. Free, runs in your browser.',
     },
 }

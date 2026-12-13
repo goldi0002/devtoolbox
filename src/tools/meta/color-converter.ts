@@ -41,8 +41,8 @@ export const COLOR_CONVERTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Color Converter — HEX to RGB, HSL & Back with Live Preview',
-    description: 'Convert colors between HEX, RGB, HSL, HWB and OKLCH with live preview, contrast checks and tints. Free, fast and fully client-side.',
+    title: 'Color Converter: Free Online HEX to RGB & HSL Converter | ToolBox4Devs',
+    description: 'Convert colors between HEX, RGB, HSL, HWB, OKLCH and CSS names with a live preview, WCAG contrast checks, tints, shades and harmony swatches. In your browser.',
   },
   guide: {
     "steps": [

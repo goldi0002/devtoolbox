@@ -11,8 +11,8 @@ export const KEYCODE_INSPECTOR_META: ToolMeta = {
   status: 'stable',
   toolComponent: lazy(() => import('../../components/tools/KeycodeInspector')),
   seo: {
-    title: 'Keycode & Keyboard Event Inspector — JS Event Code Tool',
-    description: 'Inspect JavaScript KeyboardEvent properties (event.key, event.code, which, keyCode, location) in real-time and generate React & JS event handler snippets.',
+    title: 'Keycode Inspector: Free Online JavaScript Key Code Finder | ToolBox4Devs',
+    description: 'Press any key to see its JavaScript event.key, event.code, keyCode, which and location, plus modifier states and a ready-made React or JS keydown handler.',
     extraKeywords: ['javascript keycode table', 'event key code lookup', 'react usekeydown hook', 'keyboard event listener generator', 'keycode lookup online'],
   },
   about: {

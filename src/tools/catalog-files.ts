@@ -14,6 +14,7 @@
  */
 import { NAV_TOOL_FIELDS, type ToolMeta } from './tool-meta'
 import type { DevRecipe } from '../data/recipes'
+import type { MetaFileEntry } from './metaFiles'
 
 export const SITE_URL = 'https://www.toolbox4devs.com'
 
@@ -21,6 +22,7 @@ export const SITE_URL = 'https://www.toolbox4devs.com'
 export const GENERATED_FILES = [
   'src/tools/registry-node.ts',
   'src/tools/navIndex.ts',
+  'src/tools/metaLoaders.ts',
   'public/tools.json',
   'public/llms.txt',
   'public/llms-full.txt',
@@ -41,6 +43,8 @@ export interface CatalogInput {
   allTools: ToolMeta[]
   /** Blog post slugs and titles, for shell breadcrumbs. */
   blogPosts: { slug: string; title: string }[]
+  /** Which meta file and export defines each tool (from src/tools/metaFiles.ts). */
+  metaFiles: MetaFileEntry[]
 }
 
 const GENERATED_NOTICE = 'Generated from src/tools/registry.ts by `npm run catalog`. Do not edit by hand.'
@@ -236,10 +240,32 @@ ${recipeLines.join('\n')}
 }
 
 /** Returns the full contents of every generated file. */
+/**
+ * One lazy import per tool, so a tool page downloads only its own metadata
+ * (guide, FAQs, SEO text) instead of the whole registry.
+ */
+function metaLoaders({ allTools, metaFiles }: CatalogInput): string {
+  const bySlug = new Map(metaFiles.map(e => [e.slug, e]))
+  const rows = allTools.map(t => {
+    const entry = bySlug.get(t.slug)
+    if (!entry) throw new Error(`No meta file exports the tool "${t.slug}"`)
+    return `  ${JSON.stringify(t.slug)}: () => import('${entry.file}').then(m => m.${entry.exportName}),`
+  })
+  return `// ${GENERATED_NOTICE}
+// One lazy import per tool: a tool page loads only its own metadata.
+import type { ToolMeta } from './tool-meta'
+
+export const metaLoaders: Record<string, () => Promise<ToolMeta>> = {
+${rows.join('\n')}
+}
+`
+}
+
 export function buildCatalogFiles(input: CatalogInput): Record<GeneratedFile, string> {
   return {
     'src/tools/registry-node.ts': registryNode(input),
     'src/tools/navIndex.ts': navIndex(input),
+    'src/tools/metaLoaders.ts': metaLoaders(input),
     'public/tools.json': toolsJson(input),
     'public/llms.txt': llmsTxt(input),
     'public/llms-full.txt': llmsFullTxt(input),

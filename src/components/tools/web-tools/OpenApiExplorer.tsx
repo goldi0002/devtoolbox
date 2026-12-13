@@ -185,7 +185,7 @@ export default function OpenApiExplorer() {
                         No endpoints match your filter.
                       </p>
                     ) : (
-                      <ul className="divide-y divide-border/60 max-h-[460px] overflow-y-auto -mx-1 px-1">
+                      <ul tabIndex={0} aria-label="Operations" className="divide-y divide-border/60 max-h-[460px] overflow-y-auto -mx-1 px-1">
                         {filteredEndpoints.map(ep => {
                           const active = selectedEndpoint?.id === ep.id
                           return (
@@ -390,7 +390,7 @@ export default function OpenApiExplorer() {
                                 {selectedEndpoint.responses[activeResponseIdx].description}
                               </p>
                               {selectedEndpoint.responses[activeResponseIdx].exampleJson && (
-                                <pre className="p-3 rounded border border-border bg-bg font-mono text-xs text-bright overflow-auto max-h-56">
+                                <pre tabIndex={0} className="p-3 rounded border border-border bg-bg font-mono text-xs text-bright overflow-auto max-h-56">
                                   {selectedEndpoint.responses[activeResponseIdx].exampleJson}
                                 </pre>
                               )}

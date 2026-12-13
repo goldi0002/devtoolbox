@@ -32,6 +32,15 @@ export const SLUG_GENERATOR_META: ToolMeta = {
     tip: 'For public-facing URLs, kebab-case is usually easier to read and more common than underscores.',
   },
   guide: {
+    sections: [
+      {
+        "heading": "What makes a good URL slug?",
+        "paragraphs": [
+          "A good slug is short, lowercase and readable, uses only letters, digits and hyphens, and describes the page: `/blog/cron-expression-examples` tells both people and search engines what to expect. Google recommends hyphens rather than underscores to separate words in URLs, because a hyphen is read as a word break.",
+          "Drop filler words when a title is long, avoid dates unless the content really expires, and do not change a published slug without a redirect, because links to the old URL will break. Use the [Case Converter](/case-converter) for snake_case or camelCase identifiers in code."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Paste your text",
@@ -82,8 +91,8 @@ export const SLUG_GENERATOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Slug Generator — Clean kebab-case & snake_case Slugs',
-    description: 'Generate clean slugs for URLs, blog posts, and labels in your browser. Supports kebab-case and snake_case output with live preview.',
+    title: 'Slug Generator: Free Online URL Slug Generator | ToolBox4Devs',
+    description: 'Turn titles into clean URL slugs in kebab-case or snake_case. Removes accents and punctuation, with an option to keep numbers. Live preview in your browser.',
     extraKeywords: ['slugify text', 'url slug creator', 'blog slug generator'],
   },
 }

@@ -1,6 +1,8 @@
 import { Suspense, lazy, useEffect, useMemo } from 'react'
-import { Link, Navigate, useLocation } from 'react-router-dom'
-import { tools, categoryLabels } from '../tools/registry'
+import { Link, Navigate } from 'react-router-dom'
+import { categoryLabels } from '../tools/categories'
+import { navTools } from '../tools/navIndex'
+import type { ToolMeta } from '../tools/tool-meta'
 import ErrorBoundary from '../components/ErrorBoundary'
 import ToolIcon from '../components/ui/ToolIcon'
 import ToolTile from '../components/ui/ToolTile'
@@ -13,19 +15,15 @@ import { ShieldCheck, Zap, Lock, HelpCircle, CheckCircle2, ArrowRight, Star } fr
 import { toolbarButton, toolbarButtonActive } from '../components/shell/toolbarStyles'
 import { dedupeKeywords } from '../utils/dedupeKeywords'
 import { parseInlineMarkdown } from '../lib/markdown'
+import { getRelatedTools } from '../utils/relatedTools'
+import { toolTitle } from '../utils/toolSeo'
 
 const ToolFallback = lazy(() => import('../components/ui/tools/ToolFallback'))
 const ToolComingSoon = lazy(() => import('../components/ui/tools/ToolComingSoon'))
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
-export default function ToolPage() {
-  const { pathname } = useLocation()
-  const slug = useMemo(() => {
-    const segments = pathname.split('/').filter(Boolean)
-    return segments.at(-1) ?? ''
-  }, [pathname])
-  const meta = tools.find(t => t.slug === slug || (slug === 'pipeline' && t.slug === 'pipeline-studio'))
+export default function ToolPage({ meta }: { meta?: ToolMeta }) {
   const { favoriteSet, recordRecentTool, toggleFavorite } = useToolPreferences()
   usePageTitle(meta?.name)
 
@@ -114,7 +112,7 @@ export default function ToolPage() {
     return (
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         <SEO
-          title={meta.seo?.title || `${meta.name} — Free Online Client-Side Tool`}
+          title={toolTitle(meta)}
           description={meta.seo?.description || meta.description}
           slug={meta.slug}
           category={meta.category}
@@ -133,16 +131,12 @@ export default function ToolPage() {
   const ToolComponent = meta.toolComponent
   if (!ToolComponent) return <Navigate to="/tools" replace />
 
-  // Same-category tools first, then fill with others — max 6
-  const others = [
-    ...tools.filter(t => t.slug !== slug && t.category === meta.category),
-    ...tools.filter(t => t.slug !== slug && t.category !== meta.category),
-  ].slice(0, 6)
+  const related = getRelatedTools(meta, navTools)
 
   return (
     <main>
       <SEO
-        title={meta.seo?.title || `${meta.name} — Free Online Client-Side Tool`}
+        title={toolTitle(meta)}
         description={meta.seo?.description || meta.description}
         slug={meta.slug}
         category={meta.category}
@@ -156,7 +150,6 @@ export default function ToolPage() {
       />
 
       {/* ── Toolbar content (pin); the breadcrumb shows the tool's name ───── */}
-      <h1 className="sr-only">{meta.name}</h1>
       <ToolbarSlot id="toolbar-actions">
         <button
           type="button"
@@ -173,8 +166,9 @@ export default function ToolPage() {
 
       {/* ── Tool Interactive Workspace ──────────────────────────────────── */}
       <div className="flex min-h-[calc(100vh-52px)] flex-col px-4 pt-4 sm:px-5">
+        <h1 className="mb-2 font-display text-xl leading-tight text-bright sm:text-2xl">{meta.name}</h1>
         <div className="min-w-0 flex-1 overflow-x-clip">
-        <ErrorBoundary key={slug} label={meta.name}>
+        <ErrorBoundary key={meta.slug} label={meta.name}>
           <Suspense fallback={<ToolFallback />}>
             <ToolComponent />
           </Suspense>
@@ -192,64 +186,6 @@ export default function ToolPage() {
       </div>
 
       <div className="mx-auto max-w-6xl px-4 pb-8 sm:px-8">
-      {/* ── How to Use Guide (Optimized for HowTo Schema & SERP Guide) ───── */}
-      <section aria-labelledby="guide-heading" className="mt-14 pt-10 border-t border-border/70">
-        <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
-          <div>
-            <p className="eyebrow mb-1">Quick Guide</p>
-            <h2 id="guide-heading" className="font-display text-xl text-bright leading-tight mb-3">
-              How to use {meta.name}
-            </h2>
-            <p className="text-xs text-subtle">
-              {steps.length}-step workflow
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {steps.map((step, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-surface shadow-soft flex gap-3.5">
-                <span className="w-6 h-6 rounded-full bg-accent text-accent-fg text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
-                  {idx + 1}
-                </span>
-                <div>
-                  <h3 className="text-xs font-semibold font-sans text-bright mb-1">{step.name}</h3>
-                  <p className="text-xs font-sans text-dim leading-relaxed">{step.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Worked example ──────────────────────────────────────────────── */}
-      {meta.guide?.example && (
-        <section aria-labelledby="example-heading" className="mt-14 pt-10 border-t border-border/70">
-          <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
-            <div>
-              <p className="eyebrow mb-1">Example</p>
-              <h2 id="example-heading" className="font-display text-xl text-bright leading-tight mb-3">
-                {meta.name} example
-              </h2>
-              <p className="text-xs text-subtle font-sans leading-relaxed">{meta.guide.example.title}</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
-              {[
-                { label: meta.guide.example.inputLabel || 'Input', value: meta.guide.example.input },
-                { label: meta.guide.example.outputLabel || 'Output', value: meta.guide.example.output },
-              ].map(block => (
-                <div key={block.label} className="min-w-0">
-                  <p className="text-xs font-semibold text-subtle mb-2">{block.label}</p>
-                  <pre className="p-4 rounded-xl bg-surface shadow-soft text-xs font-mono text-dim leading-relaxed overflow-x-auto whitespace-pre-wrap break-words">
-                    {block.value}
-                  </pre>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ── About this tool & Specifications ────────────────────────────── */}
       {meta.about && (
         <section aria-labelledby="about-heading" className="mt-14 pt-10 border-t border-border/70">
@@ -352,6 +288,64 @@ export default function ToolPage() {
         </section>
       )}
 
+      {/* ── How to Use Guide (Optimized for HowTo Schema & SERP Guide) ───── */}
+      <section aria-labelledby="guide-heading" className="mt-14 pt-10 border-t border-border/70">
+        <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
+          <div>
+            <p className="eyebrow mb-1">Quick Guide</p>
+            <h2 id="guide-heading" className="font-display text-xl text-bright leading-tight mb-3">
+              How to use {meta.name}
+            </h2>
+            <p className="text-xs text-subtle">
+              {steps.length}-step workflow
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {steps.map((step, idx) => (
+              <div key={idx} className="p-4 rounded-xl bg-surface shadow-soft flex gap-3.5">
+                <span className="w-6 h-6 rounded-full bg-accent text-accent-fg text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
+                  {idx + 1}
+                </span>
+                <div>
+                  <h3 className="text-xs font-semibold font-sans text-bright mb-1">{step.name}</h3>
+                  <p className="text-xs font-sans text-dim leading-relaxed">{step.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Worked example ──────────────────────────────────────────────── */}
+      {meta.guide?.example && (
+        <section aria-labelledby="example-heading" className="mt-14 pt-10 border-t border-border/70">
+          <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
+            <div>
+              <p className="eyebrow mb-1">Example</p>
+              <h2 id="example-heading" className="font-display text-xl text-bright leading-tight mb-3">
+                {meta.name} example
+              </h2>
+              <p className="text-xs text-subtle font-sans leading-relaxed">{meta.guide.example.title}</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
+              {[
+                { label: meta.guide.example.inputLabel || 'Input', value: meta.guide.example.input },
+                { label: meta.guide.example.outputLabel || 'Output', value: meta.guide.example.output },
+              ].map(block => (
+                <div key={block.label} className="min-w-0">
+                  <p className="text-xs font-semibold text-subtle mb-2">{block.label}</p>
+                  <pre className="p-4 rounded-xl bg-surface shadow-soft text-xs font-mono text-dim leading-relaxed overflow-x-auto whitespace-pre-wrap break-words">
+                    {block.value}
+                  </pre>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ── Long-form guide sections (optional, per tool) ───────────────── */}
       {meta.guide?.sections?.map((section, si) => (
         <section key={section.heading} aria-labelledby={`guide-section-${si}`} className="mt-14 pt-10 border-t border-border/70">
@@ -368,7 +362,13 @@ export default function ToolPage() {
                 />
               ))}
               {section.table && (
-                <div className="overflow-x-auto rounded-xl bg-surface shadow-soft">
+                <div
+                  className="overflow-x-auto rounded-xl bg-surface shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  // Keyboard users must be able to scroll a table that is wider than the screen.
+                  tabIndex={0}
+                  role="region"
+                  aria-label={`${section.heading} (table)`}
+                >
                   <table className="w-full text-left text-xs font-sans text-dim">
                     <thead>
                       <tr>
@@ -394,38 +394,6 @@ export default function ToolPage() {
         </section>
       ))}
 
-      {/* ── Privacy & Security Comparison Box ───────────────────────────── */}
-      <section className="mt-14 pt-10 border-t border-border/70">
-        <div className="rounded-xl bg-surface shadow-soft p-6 sm:p-8">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-2 mb-2">
-              <ShieldCheck size={18} className="text-accent" />
-              <p className="eyebrow">Privacy & Security Guarantee</p>
-            </div>
-            <h2 className="font-display text-xl text-bright leading-tight mb-3">
-              Why in-browser processing matters
-            </h2>
-            <p className="text-xs sm:text-sm font-sans text-dim leading-relaxed mb-4">
-              Many online formatters and decoders send your code, JSON payloads, auth tokens, and database schemas to backend servers where they can be cached, logged, or intercepted. ToolBox4Devs guarantees that all processing for <strong>{meta.name}</strong> runs entirely in your browser's JavaScript V8 engine.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-subtle">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-emerald-400" />
-                <span>Zero Server Roundtrips</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-emerald-400" />
-                <span>Zero Telemetry Logs</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-emerald-400" />
-                <span>PWA Offline Compatible</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── FAQ & Answer Engine Optimization (AEO) Section ──────────────── */}
       <section aria-labelledby="faq-heading" className="mt-14 pt-10 border-t border-border/70">
         <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10">
@@ -446,31 +414,69 @@ export default function ToolPage() {
         </div>
       </section>
 
-      {/* ── Other Related Tools ─────────────────────────────────────────── */}
-      {others.length > 0 && (
-        <section className="mt-16 pt-8 border-t border-border/70">
-          <div className="flex items-center justify-between mb-5">
-            <p className="eyebrow">Other Developer Utilities</p>
+      {/* ── Privacy & Security Comparison Box ───────────────────────────── */}
+      <section className="mt-14 pt-10 border-t border-border/70">
+        <div className="rounded-xl bg-surface shadow-soft p-6 sm:p-8">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-2 mb-2">
+              <ShieldCheck size={18} className="text-accent" />
+              <p className="eyebrow">Privacy & Security Guarantee</p>
+            </div>
+            <h2 className="font-display text-xl text-bright leading-tight mb-3">
+              Why in-browser processing matters
+            </h2>
+            <p className="text-xs sm:text-sm font-sans text-dim leading-relaxed mb-4">
+              Many online formatters and decoders send your code, JSON payloads, auth tokens, and database schemas to backend servers where they can be cached, logged, or intercepted. <strong>{meta.name}</strong> runs 100% in your browser: what you enter is processed on your device and never leaves it. You can check this in your browser's DevTools Network tab while you use the tool.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-subtle">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={14} className="text-emerald-400" />
+                <span>Zero Server Roundtrips</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={14} className="text-emerald-400" />
+                <span>Zero Telemetry Logs</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={14} className="text-emerald-400" />
+                <span>PWA Offline Compatible</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Related tools (same category) ───────────────────────────────── */}
+      {related.length > 0 && (
+        <section aria-labelledby="related-heading" className="mt-16 pt-8 border-t border-border/70">
+          <div className="flex items-center justify-between gap-4 mb-5">
+            <h2 id="related-heading" className="font-display text-xl text-bright leading-tight">
+              Related tools
+            </h2>
             <Link
-              to="/tools"
-              className="text-xs text-accent hover:underline transition-colors flex items-center gap-1"
+              to={`/tools/${meta.category}`}
+              className="inline-flex min-h-11 items-center gap-1 text-xs text-accent hover:underline"
             >
-              View all {tools.length} <ArrowRight size={11} />
+              All tools in {categoryLabels[meta.category]} <ArrowRight size={11} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {others.map(tool => (
-              <Link
-                key={tool.slug}
-                to={`/${tool.slug}`}
-                className="group flex flex-col gap-2.5 rounded-xl bg-surface p-3.5 shadow-soft transition-shadow hover:shadow-lift"
-              >
-                <ToolTile slug={tool.slug} category={tool.category} icon={tool.icon} size="sm" />
-                <span className="text-[13px] font-semibold leading-tight text-bright">{tool.name}</span>
-              </Link>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {related.map(tool => (
+              <li key={tool.slug}>
+                <Link
+                  to={`/${tool.slug}`}
+                  className="group flex h-full gap-3 rounded-xl bg-surface p-3.5 shadow-soft transition-shadow hover:shadow-lift"
+                >
+                  <ToolTile slug={tool.slug} category={tool.category} icon={tool.icon} size="sm" />
+                  <span className="min-w-0">
+                    <h3 className="text-[13px] font-semibold leading-tight text-bright">{tool.name}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-dim">{tool.description}</p>
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
       </div>

@@ -16,17 +16,26 @@ export const URL_PARSER_META: ToolMeta = {
         'uri parser'
     ],
     about: {
-        summary: 'Break down any URL into its constituent components for easy inspection.',
+        summary: 'URL Parser breaks a URL into its parts: protocol, hostname, port, path, query string and fragment, with every query parameter decoded in a table. It uses the browser\'s own URL parser, the same one your front-end code relies on, so what you see here is exactly how the browser reads the link.',
         useCases: ['Debugging complex URLs', 'Extracting query parameters', 'Validating URL structure'],
         features: ['Extracts protocol, host, port, path', 'Parses query parameters into a table', 'Handles complex fragments and origins']
     },
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'URL Parser — Split a URL into Protocol, Host, Path & Query',
-        description: 'Break any URL into protocol, host, port, path, query parameters and fragment. Inspect and debug links instantly in your browser.',
+        title: 'URL Parser: Free Online URL & Query Parameter Parser | ToolBox4Devs',
+        description: 'Split a URL into protocol, host, port, path, query parameters and fragment, with every parameter decoded in a table. Useful for debugging links. In browser.',
     },
     guide: {
+      sections: [
+        {
+          "heading": "What are the parts of a URL?",
+          "paragraphs": [
+            "In `https://api.example.com:8443/v1/users?page=2#top`, the protocol is `https:`, the hostname is `api.example.com`, the port is `8443`, the path is `/v1/users`, the query string is `?page=2` and the fragment is `#top`. The origin, which browsers use for CORS and cookies, is the protocol, hostname and port together.",
+            "The fragment is never sent to the server; it stays in the browser and is often used by single-page apps. Characters that are not allowed in a URL are percent-encoded, such as a space as `%20`. Encode or decode values with the [URL Encoder](/url-encoder), and turn a long query string into JSON with the [Query String Parser](/query-string-parser)."
+          ]
+        }
+      ],
       "steps": [
         {
           "name": "Paste a URL",

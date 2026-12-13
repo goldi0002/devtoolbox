@@ -45,6 +45,8 @@ import { BASIC_AUTH_HEADER_META } from "./meta/basic-auth-header"
 import { UNIX_PERMISSIONS_CALCULATOR_META } from "./meta/unix-permissions-calculator"
 import { LOCAL_AI_TEXT_ASSISTANT_META } from "./meta/local-ai-text-assistant"
 import { JSON_TO_ZOD_META } from "./meta/json-to-zod"
+import { JSON_TO_CSHARP_META } from "./meta/json-to-csharp"
+import { APPSETTINGS_VALIDATOR_META } from "./meta/appsettings-validator"
 import { CSS_GRADIENT_GENERATOR_META } from "./meta/css-gradient-generator"
 import { CRON_PARSER_META } from "./meta/cron-parser"
 import { CURL_CONVERTER_META } from "./meta/curl-converter"
@@ -84,6 +86,8 @@ import { TEXT_REPEATER_META } from "./meta/text-repeater"
 import { AI_TOKEN_COUNTER_META } from "./meta/ai-token-counter"
 import { JWT_ENCODER_META } from "./meta/jwt-encoder"
 import { CRON_GENERATOR_META } from "./meta/cron-generator"
+import { QUARTZ_CRON_BUILDER_META } from "./meta/quartz-cron-builder"
+import { CRON_UNIX_QUARTZ_CONVERTER_META } from "./meta/cron-unix-quartz-converter"
 import { PASSWORD_STRENGTH_ANALYZER_META } from "./meta/password-strength-analyzer"
 import { FAKER_DATA_GENERATOR_META } from "./meta/faker-data-generator"
 import { JSON_SCHEMA_GENERATOR_META } from "./meta/json-schema-generator"
@@ -114,6 +118,8 @@ export const tools: ToolMeta[] = [
   JSON_FORMATTER_META,
   JSON_MODEL_META,
   JSON_TO_ZOD_META,
+  JSON_TO_CSHARP_META,
+  APPSETTINGS_VALIDATOR_META,
   JSON_TO_CSV_META,
   JSON_TO_SQL_META,
   AGE_CALCULATOR_META,
@@ -181,6 +187,8 @@ export const tools: ToolMeta[] = [
   AI_TOKEN_COUNTER_META,
   JWT_ENCODER_META,
   CRON_GENERATOR_META,
+  QUARTZ_CRON_BUILDER_META,
+  CRON_UNIX_QUARTZ_CONVERTER_META,
   PASSWORD_STRENGTH_ANALYZER_META,
   FAKER_DATA_GENERATOR_META,
   JSON_SCHEMA_GENERATOR_META,

@@ -42,14 +42,14 @@ export const YAML_JSON_CONVERTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    description: 'Convert YAML to JSON and JSON to YAML online. Real-time validation, custom indentation, and key sorting. Free, private, 100% browser-based.',
+    description: 'Convert YAML to JSON and JSON to YAML online, with syntax errors shown by line, 2 or 4 space indents and optional key sorting. Private, in your browser.',
     extraKeywords: [
       'yaml to json converter free',
       'json to yaml converter free',
       'yaml validator online',
       'convert yaml online',
     ],
-    title: 'YAML <-> JSON Converter — ToolBox4Devs',
+    title: 'YAML to JSON Converter: Free Online YAML ⇄ JSON Converter | ToolBox4Devs',
   },
   guide: {
     "steps": [

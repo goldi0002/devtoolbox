@@ -39,8 +39,8 @@ export const LINE_SORTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Line Sorter & Deduplicator — Sort and Dedupe Text Lines',
-    description: 'Sort lines alphabetically, by length, or naturally and remove duplicates and empty lines — 100% client-side, instant, and private.',
+    title: 'Line Sorter: Free Online Sort Lines & Remove Duplicates Tool | ToolBox4Devs',
+    description: 'Sort lines A to Z, Z to A, by length or in natural number order, and remove duplicate and empty lines, case sensitive or not. Shows lines removed. In browser.',
     extraKeywords: [
       'sort text lines online',
       'remove duplicate lines online',

@@ -27,6 +27,15 @@ export const MARKDOWN_PREVIEW_META: ToolMeta = {
         tip: 'Use the preview to check how your Markdown will render on platforms like GitHub — especially for complex elements like tables or nested lists.',
     },
     guide: {
+      sections: [
+        {
+          "heading": "Markdown syntax at a glance",
+          "paragraphs": [
+            "Markdown is plain text with a few conventions that turn into HTML: `#` to `######` for headings, `**bold**` and `*italic*`, `-` or `1.` for lists, `[text](https://example.com)` for links, `![alt](image.png)` for images, `>` for quotes, backticks for inline code and three backticks for a code block. GitHub Flavored Markdown adds pipe tables, task lists and strikethrough.",
+            "Different sites render some details differently, so preview the text before you publish it. To get the HTML source rather than a preview, use [Markdown to HTML](/markdown-to-html); to build a table from spreadsheet data, use [CSV to Markdown](/csv-to-markdown)."
+          ]
+        }
+      ],
       "steps": [
         {
           "name": "Write Markdown",
@@ -77,8 +86,8 @@ export const MARKDOWN_PREVIEW_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'Markdown Preview — Write Markdown, See Live Preview',
-        description: 'Write Markdown on the left and see a live preview on the right. Supports standard Markdown syntax and GitHub Flavored Markdown. Free, runs in your browser.',
+        title: 'Markdown Preview: Free Online Markdown Editor & Viewer | ToolBox4Devs',
+        description: 'Write Markdown and see a live preview with GitHub Flavored Markdown tables, task lists and code blocks, then copy the rendered HTML. Free, runs in your browser.',
         extraKeywords: [
             'markdown preview',
             'markdown renderer',

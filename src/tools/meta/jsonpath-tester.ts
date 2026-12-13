@@ -41,8 +41,8 @@ export const JSONPATH_TESTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'JSONPath Tester — Evaluate JSONPath expressions online',
-    description: 'Test JSONPath expressions against JSON and see each match with its path and the match count. Supports filters, slices and recursive descent. 100% client-side.',
+    title: 'JSONPath Tester: Free Online JSONPath Expression Evaluator | ToolBox4Devs',
+    description: 'Test JSONPath expressions against your JSON and see each match with its path. Supports filters like ?(@.price < 10), slices and recursive descent. In browser.',
     extraKeywords: [
       'jsonpath online tester',
       'jsonpath expression tester',

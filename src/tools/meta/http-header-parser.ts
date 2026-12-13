@@ -24,6 +24,15 @@ export const HTTP_HEADER_PARSER_META: ToolMeta = {
     tip: 'If you paste a full request block, the first non-header line is shown separately as the request line.',
   },
   guide: {
+    sections: [
+      {
+        "heading": "Which HTTP headers matter most when debugging?",
+        "paragraphs": [
+          "Most API problems show up in a handful of headers. `Content-Type` says how the body is encoded, for example `application/json`. `Authorization` carries credentials such as a Bearer token or Basic auth. `Cache-Control`, `ETag` and `Last-Modified` explain why a response was or was not cached. `Access-Control-Allow-Origin` and the other `Access-Control-*` headers decide whether a browser lets a cross-origin request through (CORS).",
+          "Header names are case-insensitive in HTTP, and HTTP/2 sends them in lowercase. Look up the meaning of a status line with [HTTP Status Lookup](/http-status-lookup), decode a Bearer token with the [JWT Decoder](/jwt), and check a Basic header with the [Basic Auth Header tool](/basic-auth-header)."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Paste the header block",
@@ -74,7 +83,7 @@ export const HTTP_HEADER_PARSER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'HTTP Header Parser — Convert Raw Headers to JSON',
-    description: 'Parse raw HTTP request or response headers into a structured table and JSON. Useful for debugging APIs, proxies and CORS, fully client-side.',
+    title: 'HTTP Header Parser: Free Online HTTP Headers to JSON | ToolBox4Devs',
+    description: 'Paste raw HTTP request or response headers and get a clean table and JSON object. Handy for debugging APIs, proxies, caching and CORS. Runs in your browser.',
   },
 }

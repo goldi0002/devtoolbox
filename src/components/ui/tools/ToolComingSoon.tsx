@@ -94,7 +94,7 @@ export default function ToolComingSoon({
                 fontFamily: "var(--font-mono, ui-monospace, 'SF Mono', Menlo, monospace)",
                 fontSize: 10, letterSpacing: "0.28em", textTransform: "uppercase",
                 color: "rgba(255,255,255,0.22)",
-              }}>Toolbox4Devs / Tools</span>
+              }}>ToolBox4Devs / Tools</span>
             </div>
 
             {/* Status badge */}

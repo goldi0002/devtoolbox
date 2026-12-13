@@ -48,17 +48,17 @@ export default function LoremIpsumGenerator() {
           <div className="space-y-4">
             <div>
               <label className="block text-xs text-dim mb-1.5">Paragraphs</label>
-              <input type="range" min={1} max={10} value={paragraphs} onChange={e => setParagraphs(Number(e.target.value))} className="w-full" />
+              <input aria-label="Paragraphs" type="range" min={1} max={10} value={paragraphs} onChange={e => setParagraphs(Number(e.target.value))} className="w-full" />
               <div className="mt-1 text-[10px] font-mono text-subtle">{paragraphs} paragraph{paragraphs !== 1 ? 's' : ''}</div>
             </div>
             <div>
               <label className="block text-xs text-dim mb-1.5">Sentences per paragraph</label>
-              <input type="range" min={2} max={8} value={sentences} onChange={e => setSentences(Number(e.target.value))} className="w-full" />
+              <input aria-label="Sentences per paragraph" type="range" min={2} max={8} value={sentences} onChange={e => setSentences(Number(e.target.value))} className="w-full" />
               <div className="mt-1 text-[10px] font-mono text-subtle">{sentences} sentence{sentences !== 1 ? 's' : ''}</div>
             </div>
             <div>
               <label className="block text-xs text-dim mb-1.5">Words per sentence</label>
-              <input type="range" min={4} max={20} value={words} onChange={e => setWords(Number(e.target.value))} className="w-full" />
+              <input aria-label="Words per sentence" type="range" min={4} max={20} value={words} onChange={e => setWords(Number(e.target.value))} className="w-full" />
               <div className="mt-1 text-[10px] font-mono text-subtle">{words} word{words !== 1 ? 's' : ''}</div>
             </div>
 
@@ -73,7 +73,7 @@ export default function LoremIpsumGenerator() {
               <label className="text-xs text-dim">Generated copy</label>
               <CopyButton text={output} />
             </div>
-            <textarea
+            <textarea aria-label="Generated copy"
               value={output}
               readOnly
               className="textarea-base h-72"

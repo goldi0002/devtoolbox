@@ -31,6 +31,15 @@ export const HTML_ENTITY_META: ToolMeta = {
     tip: 'Named entities like &amp; are easier to read, while numeric entities can help when you need exact code points.',
   },
   guide: {
+    sections: [
+      {
+        "heading": "When do I need HTML entities?",
+        "paragraphs": [
+          "Five characters have special meaning in HTML: `<` and `>` start and end tags, `&` starts an entity, and `\"` and `'` end attribute values. To show them as text, write them as entities: `&lt;`, `&gt;`, `&amp;`, `&quot;` and `&#39;`. Escaping text before inserting it into a page is also the basic defence against cross-site scripting (XSS).",
+          "Named entities such as `&eacute;` and numeric ones such as `&#233;` or `&#xE9;` all mean the same character. Pages saved as UTF-8 can contain characters like é directly, so outside the five special characters, entities are mainly needed where the encoding is uncertain. For URLs use the [URL Encoder](/url-encoder), and for string literals in code the [String Escaper](/string-escaper)."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Choose a mode",
@@ -81,8 +90,8 @@ export const HTML_ENTITY_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'HTML Entity Encoder — escape and decode HTML safely',
-    description: 'Encode special characters into HTML entities or decode entity strings back to plain text instantly in your browser.',
+    title: 'HTML Entity Encoder: Free Online HTML Escape & Unescape Tool | ToolBox4Devs',
+    description: 'Encode special characters like <, >, & and quotes as HTML entities, or decode named and numeric entities back to plain text. Instant, in your browser.',
     extraKeywords: ['html escape tool', 'html unescape tool', 'entity converter'],
   },
 }

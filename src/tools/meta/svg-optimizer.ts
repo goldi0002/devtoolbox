@@ -43,8 +43,8 @@ export const SVG_OPTIMIZER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'SVG Optimizer — Minify and compress SVG files online',
-    description: 'Optimize SVG files online: remove comments and metadata, minify paths, and compare before and after previews. Shows size saved. 100% client-side and private.',
+    title: 'SVG Optimizer: Free Online SVG Minifier & Compressor | ToolBox4Devs',
+    description: 'Optimize SVG files: remove comments, metadata and scripts, minify path data and round numbers, then compare before and after previews and sizes. In browser.',
     extraKeywords: [
       'svg optimizer online',
       'svg minifier online',

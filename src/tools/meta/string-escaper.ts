@@ -11,8 +11,8 @@ export const STRING_ESCAPER_META: ToolMeta = {
   status: 'stable',
   toolComponent: lazy(() => import('../../components/tools/StringEscaper')),
   seo: {
-    title: 'String Escape & Unescape Tool — Multi-Language',
-    description: 'Escape and unescape strings across JSON, JavaScript, Python, Java, C#, SQL, CSV, and Shell with quote and newline options in your browser.',
+    title: 'String Escaper: Free Online String Escape & Unescape Tool | ToolBox4Devs',
+    description: 'Escape or unescape strings for JSON, JavaScript, Python, Java, C#, SQL, HTML, CSV and shell: quotes, newlines, backslashes and Unicode. Runs in your browser.',
     extraKeywords: ['json escape online', 'sql string escape', 'unescape json string', 'csv quote escape', 'shell argument escape'],
   },
   about: {

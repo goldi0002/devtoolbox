@@ -41,8 +41,8 @@ export const IMAGE_COMPRESSOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Image Compressor — Compress PNG, JPG, WebP & AVIF Online',
-    description: 'Compress and convert images to JPEG, WebP, PNG or AVIF with a quality slider and optional resize. Files are processed in your browser, never uploaded.',
+    title: 'Image Compressor: Free Online JPG, PNG & WebP Compressor | ToolBox4Devs',
+    description: 'Compress and convert images to JPEG, WebP, PNG or AVIF with a quality slider and optional resize, and see the size saved. Images stay in your browser.',
     extraKeywords: [
       'compress png online',
       'compress jpg online',

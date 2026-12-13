@@ -65,6 +65,5 @@ Allow: /
 # Full tool technical specs: /llms-full.txt
 # Programmatic JSON catalog: /tools.json
 
-# Sitemaps & Host
+# Sitemap
 Sitemap: https://www.toolbox4devs.com/sitemap.xml
-Host: https://www.toolbox4devs.com

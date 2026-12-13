@@ -63,6 +63,7 @@ export default function RsaKeyGenerator() {
           <div className="space-y-1.5 w-full max-w-[200px]">
             <label className="block text-xs font-medium text-subtle">Key Size (bits)</label>
             <select
+              aria-label="Key Size (bits)"
               value={keysize}
               onChange={(e) => setKeysize(Number(e.target.value))}
               className="input-base w-full"

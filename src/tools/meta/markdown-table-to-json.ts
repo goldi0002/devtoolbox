@@ -19,6 +19,15 @@ export const MARKDOWN_TABLE_TO_JSON_META: ToolMeta = {
   isNew: true,
   complexity: 'simple',
   guide: {
+    sections: [
+      {
+        "heading": "What Markdown table syntax is supported?",
+        "paragraphs": [
+          "The tool reads GitHub Flavored Markdown tables: a header row, a separator row made of dashes, and the data rows, with cells separated by pipes. Outer pipes at the start and end of a row are optional, alignment colons in the separator (`:---`, `:---:`, `---:`) are accepted, and extra spaces around cell values are trimmed.",
+          "Each data row becomes one JSON object whose keys are the header cells, so give every column a unique name. To create a Markdown table from a spreadsheet instead, use [CSV to Markdown](/csv-to-markdown), and convert the JSON on to CSV with the [JSON to CSV Converter](/json-to-csv)."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Paste a Markdown table",
@@ -80,7 +89,7 @@ export const MARKDOWN_TABLE_TO_JSON_META: ToolMeta = {
     tip: 'Numeric-looking values with leading zeroes, such as 0012, remain strings to preserve identifiers.',
   },
   seo: {
-    title: 'Markdown Table to JSON Converter — ToolBox4Devs',
-    description: 'Convert Markdown tables from READMEs and documentation into JSON objects. Handles escaped pipes and detects numbers, booleans, and null values.',
+    title: 'Markdown Table to JSON: Free Online Markdown Table Converter | ToolBox4Devs',
+    description: 'Convert a Markdown table from a README or docs into a JSON array of objects. Handles escaped pipes and loose spacing, and detects numbers, booleans and null.',
   },
 }

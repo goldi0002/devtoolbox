@@ -58,7 +58,7 @@ export const JSON_FORMATTER_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        description: 'Format, validate, filter, repair and minify JSON in your browser. Line and column errors, duplicate key and big number warnings, Tree and Table views, JSONPath.',
+        description: 'Format, validate and beautify JSON online. Shows the line and column of syntax errors, repairs broken JSON, minifies, and has tree and table views. In browser.',
         extraKeywords: [
             'json formatter online',
             'json validator online',
@@ -72,7 +72,7 @@ export const JSON_FORMATTER_META: ToolMeta = {
             'jsonpath filter online',
             'large json formatter',
         ],
-        title: 'JSON Formatter & Validator — ToolBox4Devs',
+        title: 'JSON Formatter: Free Online JSON Validator & Beautifier | ToolBox4Devs',
     },
     guide: {
         "steps": [

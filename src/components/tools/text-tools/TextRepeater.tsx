@@ -117,7 +117,7 @@ export default function TextRepeater() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-xs text-dim">Iterations (Max 50,000)</label>
-                  <input
+                  <input aria-label="Iterations (Max 50,000)"
                     type="number"
                     min={1}
                     max={50000}
@@ -128,6 +128,7 @@ export default function TextRepeater() {
                 </div>
                 <input
                   type="range"
+                  aria-label="Iterations slider"
                   min={1}
                   max={5000}
                   value={Math.min(iterations, 5000)}
@@ -194,6 +195,7 @@ export default function TextRepeater() {
                 <div>
                   <label className="block text-xs text-dim mb-1.5">Case Formatting</label>
                   <select
+                    aria-label="Case Formatting"
                     value={caseMode}
                     onChange={e => setCaseMode(e.target.value as any)}
                     className="input-base text-xs py-1"

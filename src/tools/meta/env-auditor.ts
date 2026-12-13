@@ -87,9 +87,9 @@ export const ENV_AUDITOR_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: '.env File Auditor & Secret Detector — ToolBox4Devs',
+    title: '.env Auditor: Free Online .env File Checker & Secret Scanner | ToolBox4Devs',
     description:
-      'Audit .env and .env.example files 100% client-side. Detect missing keys, duplicate variables, and leaked API secrets without uploading your config.',
+      'Compare .env with .env.example to find missing, empty and duplicate keys, and scan for leaked AWS, Stripe or GitHub secrets. Your config stays in the browser.',
     extraKeywords: [
       'dotenv checker online',
       'env secret detector',

@@ -114,7 +114,7 @@ export default function Toolbar() {
         >
           <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
         </button>
-        <Link to="/" className="flex items-center gap-2 lg:hidden" aria-label="ToolBox4Devs home">
+        <Link to="/" className="flex items-center gap-2 lg:hidden coarse:min-h-11 coarse:min-w-11" aria-label="ToolBox4Devs home">
           <LogoMark size={22} />
           <span className="hidden text-sm font-semibold tracking-tight text-bright min-[480px]:inline">ToolBox4Devs</span>
         </Link>

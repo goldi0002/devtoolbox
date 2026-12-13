@@ -273,7 +273,7 @@ export default function CronGenerator() {
         {/* Custom expression input */}
         <div>
           <label className="block text-xs text-dim mb-1.5">Or type a custom expression</label>
-          <input
+          <input aria-label="Or type a custom expression"
             type="text"
             value={customExpression}
             onChange={e => handleCustomChange(e.target.value)}

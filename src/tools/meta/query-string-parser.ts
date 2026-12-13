@@ -34,6 +34,15 @@ export const QUERY_STRING_PARSER_META: ToolMeta = {
     tip: 'If you paste a full URL, only the search portion is parsed. Hash fragments are ignored so you can focus on the query parameters.',
   },
   guide: {
+    sections: [
+      {
+        "heading": "How do repeated keys and arrays work in query strings?",
+        "paragraphs": [
+          "A query string is a list of key=value pairs joined by `&`. Nothing in the URL standard says how to send an array, so frameworks use different conventions: repeating the key (`tag=a&tag=b`), brackets (`tag[]=a&tag[]=b`) or a single comma-separated value (`tag=a,b`). This tool groups repeated keys into an array and keeps bracket names as written, so you can see exactly what was sent.",
+          "Values are percent-encoded, and a `+` means a space in form-encoded queries. To break a full URL into protocol, host and path as well, use the [URL Parser](/url-parser); to encode a value safely, use the [URL Encoder](/url-encoder)."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Paste a URL or query",
@@ -84,8 +93,8 @@ export const QUERY_STRING_PARSER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Query String Parser — Parse URL parameters into JSON online',
-    description: 'Parse full URLs or raw query strings into decoded key/value pairs and JSON instantly in your browser.',
+    title: 'Query String Parser: Free Online URL Parameters to JSON | ToolBox4Devs',
+    description: 'Parse a URL or raw query string into decoded key-value pairs and JSON. Repeated keys are grouped into arrays and percent-encoding is decoded. In your browser.',
     extraKeywords: [
       'url params decoder',
       'query string to json',

@@ -36,15 +36,15 @@ export default function SvgPlaceholderGenerator() {
               <div>
                 <label className="block text-xs font-medium text-subtle mb-1.5">Background Color</label>
                 <div className="flex gap-2">
-                  <input type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="h-9 w-12 p-0.5 border border-border rounded" />
-                  <input type="text" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="input-base flex-1" />
+                  <input aria-label="Background Color" type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="h-9 w-12 p-0.5 border border-border rounded" />
+                  <input type="text" aria-label="Background Color (hex)" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="input-base flex-1" />
                 </div>
               </div>
               <div>
                 <label className="block text-xs font-medium text-subtle mb-1.5">Text Color</label>
                 <div className="flex gap-2">
-                  <input type="color" value={textColor} onChange={(e) => setTextColor(e.target.value)} className="h-9 w-12 p-0.5 border border-border rounded" />
-                  <input type="text" value={textColor} onChange={(e) => setTextColor(e.target.value)} className="input-base flex-1" />
+                  <input aria-label="Text Color" type="color" value={textColor} onChange={(e) => setTextColor(e.target.value)} className="h-9 w-12 p-0.5 border border-border rounded" />
+                  <input type="text" aria-label="Text Color (hex)" value={textColor} onChange={(e) => setTextColor(e.target.value)} className="input-base flex-1" />
                 </div>
               </div>
             </div>

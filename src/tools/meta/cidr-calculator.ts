@@ -11,8 +11,8 @@ export const CIDR_CALCULATOR_META: ToolMeta = {
   status: 'stable',
   toolComponent: lazy(() => import('../../components/tools/CidrCalculator')),
   seo: {
-    title: 'CIDR & Subnet Calculator — IPv4 Network Addressing Tool',
-    description: 'Calculate network address, broadcast address, netmask, wildcard mask, and usable host IP ranges from any IPv4 CIDR prefix in your browser.',
+    title: 'CIDR Calculator: Free Online IPv4 Subnet Calculator | ToolBox4Devs',
+    description: 'Calculate the network, broadcast address, netmask, wildcard mask and usable host range of any IPv4 CIDR block, and split it into smaller subnets. In browser.',
     extraKeywords: ['cidr table', 'subnet mask calculator', 'usable ip range', 'rfc 1918 private ip', 'network host count'],
   },
   about: {

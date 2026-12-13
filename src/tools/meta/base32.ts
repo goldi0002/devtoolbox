@@ -44,8 +44,8 @@ export const BASE32_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Base32 Encoder & Decoder — RFC 4648 Base32 online',
-    description: 'Encode text to RFC 4648 Base32 or decode Base32 back to text. Optional padding, clear validation errors. Free and 100% in your browser.',
+    title: 'Base32 Encoder & Decoder: Free Online RFC 4648 Base32 Tool | ToolBox4Devs',
+    description: 'Encode text to RFC 4648 Base32 or decode Base32 back to text. Optional = padding, accepts lowercase and spaces, and explains invalid input. In your browser.',
     extraKeywords: ['base32 encoder', 'base32 decoder', 'rfc 4648 base32', 'base32 online'],
   },
   guide: {

@@ -46,8 +46,8 @@ export const REGEX_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Regex Tester — Live Regular Expression Match Highlighter',
-    description: 'Check regex online with live match highlighting and capture group inspection. Test regular expressions in real time. Free, 100% client-side tool.',
+    title: 'Regex Tester: Free Online Regular Expression Tester | ToolBox4Devs',
+    description: 'Test JavaScript regular expressions online with live match highlighting, capture groups, named groups and g, i, m, s, u flags. Your text stays in your browser.',
     extraKeywords: [
       'check regex online',
       'regex tester online',
@@ -61,6 +61,73 @@ export const REGEX_META: ToolMeta = {
     ],
   },
   guide: {
+    sections: [
+      {
+        "heading": "Common regex patterns you can copy",
+        "paragraphs": [
+          "These patterns are written for JavaScript and anchored with `^` and `$`, so they test a whole string, such as a form field. Paste one into the pattern box above with a few sample lines to see what it accepts. Drop the anchors to find matches inside longer text instead.",
+          "They are practical checks, not full specifications: the email pattern, for example, accepts what most sign-up forms need but not every address the email standard allows. Validate again on the server, and to understand a pattern piece by piece, open it in the [Regex Railroad Visualizer](/regex-railroad-visualizer)."
+        ],
+        "table": {
+          "head": [
+            "To match",
+            "Pattern",
+            "Matches",
+            "Does not match"
+          ],
+          "rows": [
+            [
+              "Email address (practical)",
+              "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "ada@example.com",
+              "ada@example"
+            ],
+            [
+              "http or https URL",
+              "^https?:\\/\\/[^\\s/$.?#][^\\s]*$",
+              "https://example.com/a?b=1",
+              "example.com"
+            ],
+            [
+              "IPv4 address",
+              "^(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}$",
+              "192.168.0.1",
+              "256.1.1.1"
+            ],
+            [
+              "ISO date (YYYY-MM-DD)",
+              "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+              "2026-12-31",
+              "2026-13-01"
+            ],
+            [
+              "Hex color",
+              "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "#1e90ff",
+              "#12345"
+            ],
+            [
+              "UUID (with the i flag)",
+              "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "550E8400-E29B-41D4-A716-446655440000",
+              "550e8400e29b41d4"
+            ],
+            [
+              "URL slug",
+              "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "cron-expression-examples",
+              "Cron--Examples"
+            ],
+            [
+              "Whole number",
+              "^-?\\d+$",
+              "-42",
+              "4.2"
+            ]
+          ]
+        }
+      }
+    ],
     "steps": [
       {
         "name": "Enter a pattern",

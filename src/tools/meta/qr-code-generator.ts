@@ -38,8 +38,8 @@ export const QR_CODE_GENERATOR_META: ToolMeta = {
   status: 'stable',
   toolComponent: lazy(() => import('../../components/tools/generate-tools/QrCodeGenerator')),
   seo: {
-    title: 'Vector QR Code Generator — Free SVG, EPS & Transparent PNG',
-    description: 'Create safe, static vector QR codes (SVG, EPS) and transparent PNGs up to 4096px. Zero tracking, never expires, 100% private in your browser.',
+    title: 'QR Code Generator: Free Online Vector QR Code (SVG, EPS) | ToolBox4Devs',
+    description: 'Free QR code generator with vector SVG and EPS export for print, plus transparent PNG up to 4096 px. Static codes never expire and nothing is tracked.',
     extraKeywords: [
       'safe qr code generator',
       'secure qr code generator',
@@ -89,6 +89,46 @@ export const QR_CODE_GENERATOR_META: ToolMeta = {
     tip: 'Choose SVG or EPS export when sending files to a print shop or professional designer. Vector formats can be scaled to billboard size with zero loss in sharpness.'
   },
   guide: {
+    sections: [
+      {
+        "heading": "SVG, EPS or PNG: which QR code format should I download?",
+        "paragraphs": [
+          "SVG and EPS are vector formats: the code is stored as shapes, so it stays perfectly sharp at any size, from a business card to a banner. PNG is a raster image made of pixels; it is the easiest to paste into documents, but enlarging it beyond its pixel size makes it blurry.",
+          "Most print shops and Adobe Illustrator, CorelDRAW and InDesign workflows ask for EPS. SVG suits websites, Figma, Inkscape and Illustrator. The QR code itself holds your text or URL directly, with no redirect service in between, so it never expires and scans are not tracked."
+        ],
+        "table": {
+          "head": [
+            "Format",
+            "Type",
+            "Best for"
+          ],
+          "rows": [
+            [
+              "SVG",
+              "Vector",
+              "Websites, Figma, Inkscape, Illustrator; any size"
+            ],
+            [
+              "EPS",
+              "Vector (PostScript)",
+              "Print shops, Illustrator, CorelDRAW, InDesign"
+            ],
+            [
+              "PNG",
+              "Raster, up to 4096 px, optional transparency",
+              "Word, PowerPoint, email, social images"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "How do I make a QR code that scans reliably in print?",
+        "paragraphs": [
+          "Keep the quiet zone, the blank margin around the code; it is 4 modules by default here, which is what the QR standard asks for. Keep strong contrast, ideally dark modules on a light background, because many scanners struggle with inverted codes.",
+          "Error correction lets a code survive damage: levels L, M, Q and H can restore about 7%, 15%, 25% and 30% of the code. M is the default; adding a centre logo switches to H automatically so the covered modules can be recovered. Longer content makes the code denser, so print a long URL larger, or shorten it first."
+        ]
+      }
+    ],
     "steps": [
       {
         "name": "Choose what to encode",

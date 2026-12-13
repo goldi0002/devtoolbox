@@ -158,6 +158,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
 
           {/* Page size selector */}
           <select
+            aria-label="Rows per page"
             value={pageSize}
             onChange={e => {
               setPageSize(Number(e.target.value))
@@ -297,7 +298,7 @@ export default function JsonTableView({ data }: JsonTableViewProps) {
                   navigator.clipboard.writeText(JSON.stringify(inspectRow, null, 2))
                   setInspectRow(null)
                 }}
-                className="px-3 py-1.5 bg-accent hover:brightness-110 text-white rounded text-xs font-mono font-medium transition-colors"
+                className="px-3 py-1.5 bg-accent accent-hover text-accent-fg rounded text-xs font-mono font-medium transition-colors"
               >
                 Copy Row JSON
               </button>

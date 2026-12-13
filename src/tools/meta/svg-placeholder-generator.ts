@@ -16,13 +16,22 @@ export const SVG_PLACEHOLDER_GENERATOR_META: ToolMeta = {
         'svg generator'
     ],
     about: {
-        summary: 'Quickly create SVG placeholder images with customizable dimensions, colors, and text.',
+        summary: 'SVG Placeholder Generator creates lightweight placeholder images as SVG markup: a coloured rectangle with a centred label, at the width and height you set. Use it in mockups, wireframes, CMS templates and tests where you need an image of the right size before the real artwork exists, without a request to a placeholder image service.',
         useCases: ['Mocking up UI layouts', 'Placeholder avatars and thumbnails'],
         features: ['Custom width and height', 'Customizable colors', 'Live preview', 'Copyable SVG code']
     },
     isNew: true,
     status: 'stable',
     guide: {
+      sections: [
+        {
+          "heading": "Why use an SVG placeholder instead of a placeholder image service?",
+          "paragraphs": [
+            "An SVG placeholder is a few hundred bytes of text, so it can live inside your HTML, JSX or test fixtures and loads without a network request. It scales to any size without blurring, keeps working offline, and does not depend on a third-party service that might be slow, blocked or shut down.",
+            "Set the `width` and `height` attributes to the size of the real image so the page layout does not shift when it arrives. To embed the SVG in CSS or an `img` tag, turn it into a data URI with [Image to Base64](/image-to-base64), and shrink hand-made SVGs with the [SVG Optimizer](/svg-optimizer)."
+          ]
+        }
+      ],
       "steps": [
         {
           "name": "Set the size",
@@ -68,7 +77,7 @@ export const SVG_PLACEHOLDER_GENERATOR_META: ToolMeta = {
       }
     },
     seo: {
-        title: 'SVG Placeholder Image Generator — Custom Size, Color & Text',
-        description: 'Generate lightweight SVG placeholder images with custom dimensions, colors and label text. Copy the SVG markup straight into your mockups.',
+        title: 'SVG Placeholder Generator: Free Online Placeholder Image | ToolBox4Devs',
+        description: 'Create lightweight SVG placeholder images with your own width, height, background color, text color and label, then copy the SVG markup. Runs in your browser.',
     },
 }

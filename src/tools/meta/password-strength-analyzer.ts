@@ -107,8 +107,8 @@ export const PASSWORD_STRENGTH_ANALYZER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Password Strength Checker & Crack Time Calculator — Free',
-    description: 'Test password strength, entropy, and brute-force cracking time online. Free password tester & complexity checker in your browser — nothing is ever sent.',
+    title: 'Password Strength Checker: Free Online Password Tester | ToolBox4Devs',
+    description: 'Test how strong a password is: entropy in bits, estimated crack time for online, offline and GPU attacks, and warnings for common patterns. Nothing is sent.',
     extraKeywords: [
       'password strength tester',
       'password strength checker',

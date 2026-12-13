@@ -38,8 +38,8 @@ export const CASE_CONVERTER_META: ToolMeta = {
   isNew: true,
   status: 'stable',
   seo: {
-    title: 'Case Converter — camelCase, snake_case, kebab-case & More',
-    description: 'Convert text between uppercase, lowercase, title case, camelCase, PascalCase, snake_case and kebab-case instantly in your browser.',
+    title: 'Case Converter: Free Online camelCase & snake_case Converter | ToolBox4Devs',
+    description: 'Convert text to camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case, UPPER or lower case, with every result shown at once. In your browser.',
     extraKeywords: [
       'title case converter',
       'sentence case converter',

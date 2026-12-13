@@ -34,8 +34,8 @@ export const UUID_META: ToolMeta = {
     isNew: true,
     status: 'stable',
     seo: {
-        title: 'UUID4 Generator — Generate RFC 4122 UUID v4 Online',
-        description: 'Generate cryptographically random UUID v4 (UUID4) IDs one at a time or in bulk up to 1000, plus v7 and a UUID inspector. Free, 100% in your browser.',
+        title: 'UUID Generator: Free Online UUID v4 & v7 Generator | ToolBox4Devs',
+        description: 'Generate random UUID v4 or time-ordered UUID v7 values, one or up to 1,000 at once, with uppercase, braces and JSON output. Uses secure browser randomness.',
         extraKeywords: [
             'generate uuid4',
             'uuid4 generator',
@@ -64,6 +64,44 @@ export const UUID_META: ToolMeta = {
         ],
     },
     guide: {
+        sections: [
+          {
+            "heading": "UUID v4 or v7: which one should I use?",
+            "paragraphs": [
+              "A UUID is a 128-bit identifier written as 32 hex digits in five groups, for example `550e8400-e29b-41d4-a716-446655440000`. The first digit of the third group is the version.",
+              "Version 4 is 122 random bits, which makes collisions practically impossible but scatters new rows across a database index. Version 7, defined in RFC 9562, starts with a 48-bit Unix timestamp in milliseconds followed by random bits, so IDs created later sort later. That keeps B-tree indexes compact and inserts fast, which is why v7 is a good default for database primary keys. Decode the timestamp in a v7 ID with the [ULID & UUID v7 tool](/ulid-uuidv7-generator)."
+            ],
+            "table": {
+              "head": [
+                "",
+                "UUID v4",
+                "UUID v7"
+              ],
+              "rows": [
+                [
+                  "Contents",
+                  "122 random bits",
+                  "48-bit millisecond timestamp + 74 random bits"
+                ],
+                [
+                  "Sort order",
+                  "Random",
+                  "By creation time"
+                ],
+                [
+                  "Reveals creation time",
+                  "No",
+                  "Yes, to the millisecond"
+                ],
+                [
+                  "Good for",
+                  "Tokens, public IDs, anything that should not leak time",
+                  "Database primary keys, logs, event IDs"
+                ]
+              ]
+            }
+          }
+        ],
         "steps": [
             {
                 "name": "Generate a single UUID",
