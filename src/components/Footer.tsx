@@ -4,6 +4,10 @@ import { categoryLabels } from '../tools/categories'
 
 const productLinks = [
   { label: 'All tools', path: '/tools' },
+  { label: 'Pipeline Studio', path: '/pipeline-studio' },
+  { label: 'Recipes', path: '/recipes' },
+  { label: 'Guides', path: '/blog' },
+  { label: 'Dashboard', path: '/dashboard' },
   { label: 'About', path: '/about' },
   { label: 'Privacy', path: '/privacy' },
   { label: 'GitHub Repo', path: 'https://github.com/goldi0002/devtoolbox', external: true },
@@ -31,7 +35,6 @@ const topCategories = Object.entries(
   }, {})
 )
   .sort((a, b) => b[1] - a[1])
-  .slice(0, 6)
 
 export default function Footer() {
   return (

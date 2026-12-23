@@ -4,7 +4,7 @@
   <br />
   <img src="public/images/favicon.svg" alt="ToolBox4Devs Logo" width="80" height="80" />
   <h3>The Premier Fast, Private, 100% Client-Side Developer Utility Suite</h3>
-  <p>107 essential developer utilities running entirely in your browser memory. Zero ads, zero tracking, zero server latency.</p>
+  <p>110 essential developer utilities running entirely in your browser memory. Zero ads, zero tracking, zero server latency.</p>
 
   <p>
     <a href="https://www.toolbox4devs.com">
@@ -54,7 +54,7 @@ ToolBox4Devs was built to solve the frustration of using ad-ridden, slow, and pr
 
 1. **🔒 100% Client-Side Processing**: Every single transformation, calculation, formatting pass, and cryptographic operation executes exclusively in browser memory. No data is ever transmitted to a backend.
 2. **🛡️ Absolute Privacy Guarantee**: Safe for sensitive tokens, passwords, production database dumps, and private certificates.
-3. **⚡ Static Site Generation (SSG)**: Built with `vite-react-ssg`, pre-rendering all 107 tool pages into static HTML for instant first-contentful paint and top-tier SEO rankings.
+3. **⚡ Static Site Generation (SSG)**: Built with `vite-react-ssg`, pre-rendering all 110 tool pages into static HTML for instant first-contentful paint and top-tier SEO rankings.
 4. **📴 Offline & Progressive Web App (PWA)**: Includes a full Service Worker cache so you can install and use the entire utility suite while disconnected on planes, trains, or offline field environments.
 5. **🔗 Compressed Stateless Sharing**: Uses `lz-string` URL hash compression (`#data=...`) to generate shareable links containing complete tool states without any server database storage.
 6. **🎨 10 Tailored Developer Themes**: Switch effortlessly between Dark, Nord, Dracula, Monokai, Terminal, Sepia, Rose, Solarized, and custom high-contrast palettes.
@@ -62,9 +62,9 @@ ToolBox4Devs was built to solve the frustration of using ad-ridden, slow, and pr
 
 ---
 
-## 🛠️ Complete Tool Catalog (107 Tools)
+## 🛠️ Complete Tool Catalog (110 Tools)
 
-### 1. 🗄️ Data & DevOps (21 Tools)
+### 1. 🗄️ Data & DevOps (23 Tools)
 - **Delimited File Data Validator (`/csv-validator`)**: Validate CSV, TSV, and delimited TXT files with an interactive visual rule builder, regex constraints, type checks, and row-level error auditing.
 - **CSV / TXT Large File Viewer (`/csv-txt-viewer`)**: Blazing-fast virtualized tabular spreadsheet viewer with search and column sorting.
 - **Pipeline Studio (`/pipeline-studio`)**: Visual multi-step developer flow canvas to chain transformations (e.g. cURL → JSON → Schema).
@@ -89,7 +89,7 @@ ToolBox4Devs was built to solve the frustration of using ad-ridden, slow, and pr
 - **Age & Lifetime Milestone Calculator (`/age-calculator`)**: Precise chronological age, heartbeat/breath estimates, and planetary ages.
 - **Time Zone Converter & Meeting Planner (`/time-zone-converter`)**: Convert a date and time across time zones with DST-aware offsets, a 24-hour planner that highlights working hours, zone search, and a copyable summary line.
 
-### 2. 📋 JSON Utilities (8 Tools)
+### 2. 📋 JSON Utilities (10 Tools)
 - **JSON Formatter & Validator (`/json-formatter`)**: Beautify, minify, repair syntax errors, and query with JSONPath. Includes Tree Explorer, Table Grid, and Schema & Stats views.
 - **JSON Schema Generator (`/json-schema-generator`)**: Auto-generate Draft-07 / 2020-12 JSON Schemas from raw payloads.
 - **JSON to Zod Schema (`/json-to-zod`)**: Convert JSON payloads directly into TypeScript Zod validation schemas.
@@ -101,19 +101,20 @@ ToolBox4Devs was built to solve the frustration of using ad-ridden, slow, and pr
 - **JSON Flatten / Unflatten (`/json-flatten`)**: Turn nested JSON into flat path keys (`a.b.0.c` or `a[0].b`) and back, with a custom delimiter, escaping for keys that contain it, and prototype-pollution protection.
 - **JSON Key Sorter (`/json-key-sorter`)**: Sort JSON keys A-Z or Z-A, recursively or top-level, with case and array options and indent control, keeping numbers and values exactly as written.
 
-### 3. 🔐 Security, Auth & Cryptography (10 Tools)
+### 3. 🔐 Security, Auth & Cryptography (11 Tools)
 - **JWT Decoder & Inspector (`/jwt`)**: Decode JWT headers, payload claims, expiration status, and time-to-live warnings.
 - **JWT Encoder & Signer (`/jwt-encoder`)**: Generate and sign tokens using HMAC-SHA256 client-side.
 - **Basic Auth Header Generator (`/basic-auth-header`)**: Create `Authorization: Basic <base64>` tokens from username/password pairs.
 - **TOTP / 2FA Authenticator & URI Builder (`/totp-authenticator`)**: Generate RFC 6238 TOTP & RFC 4226 HOTP 2FA codes, test Base32 secrets, and build or parse scannable `otpauth://` QR URIs.
 - **SHA-256 Hash Generator (`/sha256`)**: Hash text or files with SHA-256 using native Web Crypto, and verify against a known checksum.
+- **Multi-Hash & Checksum Generator (`/hash-generator`)**: Compute SHA-1, SHA-256, SHA-384, and SHA-512 hashes simultaneously for text or local files with checksum verification.
 - **HMAC Generator (`/hmac-generator`)**: Compute keyed hash message authentication codes with custom secrets.
 - **Webhook Signature Verifier (`/webhook-signature-verifier`)**: Verify or generate Stripe, GitHub, Slack, Shopify, and Standard Webhooks signatures with timestamp replay checks.
 - **RSA Keypair Generator (`/rsa-key-generator`)**: Generate PKCS#8 and SPKI RSA keypairs directly in browser memory.
 - **X.509 Certificate Decoder (`/certificate-decoder`)**: Inspect PEM/CRT certificates, validity dates, SANs, and issuer chains.
 - **Bcrypt Generator & Verifier (`/bcrypt-generator`)**: Compute and verify bcrypt salted hashes client-side.
 
-### 4. 🌐 Web & Frontend Utilities (29 Tools)
+### 4. 🌐 Web & Frontend Utilities (30 Tools)
 - **cURL Converter (`/curl-converter`)**: Transform cURL commands into JavaScript `fetch`, `axios`, Python `requests`, and Go code.
 - **WCAG 2.1 Contrast Checker (`/wcag-contrast-checker`)**: Check AA/AAA compliance with live preview and color blindness simulations.
 - **Cubic-Bezier Easing Editor (`/cubic-bezier-editor`)**: Shape a CSS `cubic-bezier()` timing function by dragging handles or typing values, with presets, paste support, a motion preview and copyable CSS.
@@ -141,6 +142,7 @@ ToolBox4Devs was built to solve the frustration of using ad-ridden, slow, and pr
 - **Favicon Generator (`/favicon-generator`)**: Turn one PNG, JPG or SVG into favicon PNGs, a multi-size `favicon.ico`, HTML link tags and a `site.webmanifest`, with a ZIP download. Runs in your browser.
 - **robots.txt & sitemap.xml Generator (`/robots-sitemap-generator`)**: Build robots.txt rules with allow, disallow, crawl-delay and AI-crawler presets, or sitemap.xml from a URL list with escaping and validation warnings.
 - **CSS Gradient Generator (`/css-gradient-generator`)**: Build linear, radial and conic gradients with editable color stops, a live preview and a copy-ready `background` declaration.
+- **CSS Grid Generator (`/css-grid-generator`)**: Build CSS Grid layouts visually with presets, custom gaps, and spanning areas, then copy clean CSS, HTML, or Tailwind markup.
 - **CSP Header Builder & Analyzer (`/csp-builder`)**: Build Content-Security-Policy headers visually, audit existing policies for XSS risks, and export HTTP, Nginx, Apache, Express, or `<meta>` configs.
 - **OpenAPI / Swagger 3.0 Explorer (`/openapi-explorer`)**: Parse OpenAPI 3.x and Swagger 2.0 YAML/JSON specs, resolve `$ref` schemas, and generate cURL and `fetch()` snippets locally.
 
@@ -165,11 +167,12 @@ ToolBox4Devs was built to solve the frustration of using ad-ridden, slow, and pr
 - **Base32 Encoder / Decoder (`/base32`)**: RFC 4648 Base32 for UTF-8 text with optional padding and input validation.
 - **Hash Comparator (`/hash-comparator`)**: Timing-safe visual comparison between two cryptographic checksums.
 
-### 7. 🎲 Generators (12 Tools)
+### 7. 🎲 Generators (13 Tools)
 - **UUID / GUID Generator (`/uuid`)**: Generate up to 1000 v4, v7, nil or max UUIDs with case, hyphen, wrapper and JSON/CSV output options, and inspect any UUID.
 - **ULID & UUID v7 Generator (`/ulid-uuidv7-generator`)**: Generate monotonic time-sortable ULID and RFC 9562 UUID v7 identifiers and decode embedded timestamps.
 - **NanoID Generator (`/nanoid-generator`)**: Short, URL-safe random IDs with custom length, preset or custom alphabets, and bulk output.
 - **Password Generator (`/password-generator`)**: Cryptographically secure random passwords, passphrases, and PINs.
+- **Secret & API Key Generator (`/api-secret-generator`)**: Generate CSPRNG JWT secrets, session tokens, prefixed API keys, and `.env` blocks locally.
 - **AI Token Counter (`/ai-token-counter`)**: Heuristic token estimation for GPT-4, Claude 3, and Gemini models.
 - **QR Code Generator (`/qr-code-generator`)**: Customizable SVG/PNG QR codes with colors, margin, and error correction, plus a bulk mode that exports batches as a ZIP file.
 - **Faker Data Generator (`/faker-data-generator`)**: Generate realistic mock user profiles, addresses, transactions, and company data.

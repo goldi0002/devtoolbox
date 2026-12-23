@@ -8,6 +8,7 @@ import ToolIcon from '../components/ui/ToolIcon'
 import ToolTile from '../components/ui/ToolTile'
 import ToolbarSlot from '../components/shell/ToolbarSlot'
 import FaqAccordion from '../components/ui/FaqAccordion'
+import CopyButton from '../components/CopyButton'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO, FAQItem, HowToStep } from '../hooks/useSEO'
 import { useToolPreferences } from '../hooks/useToolPreferences'
@@ -176,8 +177,9 @@ export default function ToolPage({ meta }: { meta?: ToolMeta }) {
         </div>
       {meta.slug !== 'json-formatter' && (
           <div className="-mx-4 mt-6 flex shrink-0 items-center justify-between border-t border-border/70 bg-bg px-4 py-1.5 text-xs text-dim sm:-mx-5 sm:px-5 lg:sticky lg:bottom-0 lg:z-20">
-            <span className="flex items-center gap-3">
-              <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Runs locally</span>
+            <span className="flex items-center gap-2">
+              <span>Runs locally</span>
+              <span aria-hidden="true">·</span>
               <span>No data leaves your browser</span>
             </span>
             <span>{categoryLabels[meta.category]}</span>
@@ -335,7 +337,10 @@ export default function ToolPage({ meta }: { meta?: ToolMeta }) {
                 { label: meta.guide.example.outputLabel || 'Output', value: meta.guide.example.output },
               ].map(block => (
                 <div key={block.label} className="min-w-0">
-                  <p className="text-xs font-semibold text-subtle mb-2">{block.label}</p>
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <p className="text-xs font-semibold text-subtle">{block.label}</p>
+                    <CopyButton text={block.value} size="sm" />
+                  </div>
                   <pre className="p-4 rounded-xl bg-surface shadow-soft text-xs font-mono text-dim leading-relaxed overflow-x-auto whitespace-pre-wrap break-words">
                     {block.value}
                   </pre>
@@ -405,9 +410,6 @@ export default function ToolPage({ meta }: { meta?: ToolMeta }) {
             <h2 id="faq-heading" className="font-display text-xl text-bright leading-tight">
               Questions & answers
             </h2>
-            <p className="text-xs text-subtle mt-3 font-mono">
-              Indexed for search engines and AI assistants
-            </p>
           </div>
 
           <FaqAccordion items={faqs} />

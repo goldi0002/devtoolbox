@@ -4,7 +4,7 @@
   "name": "ToolBox4Devs Catalog",
   "url": "https://www.toolbox4devs.com",
   "description": "Fast, private, 100% client-side developer utilities running directly in browser memory.",
-  "totalTools": 107,
+  "totalTools": 110,
   "privacyPolicy": "Zero outbound network requests during tool execution. 100% in-browser processing.",
   "categories": [
     {
@@ -2741,6 +2741,84 @@
         "Bidirectional otpauth:// URI parser/builder with instant SVG QR code preview"
       ],
       "tip": "Keep a dedicated test Base32 secret in your local .env.test and paste it here whenever you need valid 6-digit codes in integration tests."
+    },
+    {
+      "slug": "css-grid-generator",
+      "name": "CSS Grid Generator",
+      "category": "web-tools",
+      "url": "https://www.toolbox4devs.com/css-grid-generator",
+      "description": "Build CSS Grid layouts visually with presets, custom gaps, and spanning areas, then copy clean CSS, HTML, or Tailwind markup.",
+      "complexity": "moderate",
+      "keywords": [
+        "css grid generator",
+        "css grid layout builder",
+        "visual css grid",
+        "tailwind grid generator",
+        "holy grail layout css",
+        "bento grid generator",
+        "css grid template",
+        "grid column span generator"
+      ],
+      "features": [
+        "Five built-in presets: Holy Grail, Dashboard, Bento, Two-Column, and Card Gallery",
+        "Adjustable columns (1–12), rows (1–8), column gap, row gap, and minimum row height",
+        "Interactive preview canvas to select, add, remove, rename, and span grid areas",
+        "Automatic track clamping so areas stay inside the defined grid bounds",
+        "One-click copy for CSS + HTML, CSS only, or Tailwind CSS utility markup"
+      ],
+      "tip": "Use the Two-Column preset for classic 12-column editorial layouts (8/4 split), or click any area on the canvas to adjust col start, col span, row start, and row span."
+    },
+    {
+      "slug": "hash-generator",
+      "name": "Multi-Hash & Checksum Generator",
+      "category": "crypto-tools",
+      "url": "https://www.toolbox4devs.com/hash-generator",
+      "description": "Generate SHA-1, SHA-256, SHA-384, and SHA-512 hashes simultaneously for text or local files, with built-in checksum verification.",
+      "complexity": "simple",
+      "keywords": [
+        "hash generator",
+        "multi hash generator",
+        "sha512 hash generator",
+        "sha384 hash generator",
+        "sha1 hash generator",
+        "file checksum verifier",
+        "web crypto hash",
+        "verify sha256 checksum"
+      ],
+      "features": [
+        "Simultaneous SHA-1, SHA-256, SHA-384, and SHA-512 computation via crypto.subtle.digest",
+        "Supports both live UTF-8 text input and local file dropzone",
+        "Output format toggle: lowercase hex, uppercase HEX, or Base64",
+        "Built-in checksum verification matcher that strips common prefixes like sha256: and 0x",
+        "Copy individual digests or export all four algorithms in one click"
+      ],
+      "tip": "Paste a checksum with or without a prefix such as \"sha256:\" or \"0x\"—the verifier normalizes whitespace, casing, and prefixes automatically."
+    },
+    {
+      "slug": "api-secret-generator",
+      "name": "Secret & API Key Generator",
+      "category": "generate-tools",
+      "url": "https://www.toolbox4devs.com/api-secret-generator",
+      "description": "Generate CSPRNG JWT secrets, session tokens, prefixed API keys, and .env blocks locally with crypto.getRandomValues.",
+      "complexity": "simple",
+      "keywords": [
+        "jwt secret generator",
+        "api key generator",
+        "random secret generator",
+        "env secret generator",
+        "session key generator",
+        "base64url secret",
+        "hex secret generator",
+        "encryption key generator"
+      ],
+      "features": [
+        "Uses crypto.getRandomValues with rejection sampling for unbiased alphanumeric output",
+        "Five formats: Base64URL, Base64, Hex, Alphanumeric, and Prefixed API key",
+        "Entropy presets from 16 bytes (128-bit) up to 64 bytes (512-bit)",
+        "Batch list mode (1–50 keys) and .env block generator with editable variable names",
+        "One-click copy per key, copy all, or download as .env.secrets / .txt"
+      ],
+      "tip": "For HS256 JWT signing keys use at least 32 bytes (256 bits) of entropy; for HS512 use 64 bytes (512 bits)."
     }
   ]
 }

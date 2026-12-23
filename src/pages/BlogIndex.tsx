@@ -132,7 +132,7 @@ function FeaturedCard({ post, onSelectTag }: { post: BlogPost; onSelectTag?: (ta
 
         {/* Interactive Tool Callout Pill if available */}
         {post.featuredTool && (
-          <div className="mb-6 p-3 rounded-xl border border-border/80 bg-background/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="mb-6 p-3 rounded-xl border border-border/80 bg-bg/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <div className="p-2 rounded-lg bg-accent/10 border border-accent/20 text-accent">
                 <Wrench className="w-4 h-4" />
@@ -443,7 +443,7 @@ export default function BlogIndex() {
                 className={`px-3 py-1.5 rounded-lg border whitespace-nowrap transition-colors ${
                   selectedCategory === cat.id && !selectedTag
                     ? 'bg-accent/15 border-accent text-accent font-semibold'
-                    : 'bg-surface/50 border-border text-dim hover:text-bright hover:border-border-hover'
+                    : 'bg-surface/50 border-border text-dim hover:text-bright hover:border-accent/50'
                 }`}
               >
                 {cat.label}
@@ -464,7 +464,7 @@ export default function BlogIndex() {
               }}
               className={`px-2 py-0.5 rounded-md border text-[10px] transition-all ${
                 selectedTag === tag
-                  ? 'bg-accent text-background font-bold border-accent scale-105'
+                  ? 'bg-accent text-accent-fg font-bold border-accent scale-105'
                   : `${tagColor(tag)} hover:scale-105`
               }`}
             >

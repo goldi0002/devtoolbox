@@ -462,7 +462,7 @@ function RelatedTools({ toolSlugs }: { toolSlugs?: string[] }) {
           <Link
             key={tool.slug}
             to={`/${tool.slug}`}
-            className="group p-3 rounded-xl border border-border bg-background/60 hover:bg-surface/80 hover:border-accent/50 transition-all flex items-center justify-between gap-3"
+            className="group p-3 rounded-xl border border-border bg-bg/60 hover:bg-surface/80 hover:border-accent/50 transition-all flex items-center justify-between gap-3"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="p-2 rounded-lg bg-surface text-accent group-hover:text-bright shrink-0 transition-colors">
@@ -689,7 +689,7 @@ export default function BlogPost() {
             {post.featuredTool && (
               <div className="mb-10 p-5 rounded-xl border border-accent/30 bg-accent/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-accent text-background shrink-0">
+                  <div className="p-2.5 rounded-xl bg-accent text-accent-fg shrink-0">
                     <Wrench className="w-5 h-5" />
                   </div>
                   <div>

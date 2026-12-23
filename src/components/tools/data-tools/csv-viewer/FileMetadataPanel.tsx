@@ -88,7 +88,7 @@ export default function FileMetadataPanel({ details }: FileMetadataPanelProps) {
               <h4 className="text-sm font-semibold text-bright">
                 File Details & Data Profile
               </h4>
-              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-background text-accent border border-border">
+              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-bg text-accent border border-border">
                 {extension}
               </span>
             </div>
@@ -106,7 +106,7 @@ export default function FileMetadataPanel({ details }: FileMetadataPanelProps) {
 
       {/* Expanded Metadata Grid */}
       {isExpanded && (
-        <div className="p-4 sm:p-5 border-t border-border bg-background/50 space-y-4 text-xs font-mono">
+        <div className="p-4 sm:p-5 border-t border-border bg-bg/50 space-y-4 text-xs font-mono">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {/* File Name & Path */}
             <div className="bg-surface p-3 rounded-lg border border-border/80 space-y-1">
@@ -218,7 +218,7 @@ export default function FileMetadataPanel({ details }: FileMetadataPanelProps) {
 
             {/* Distribution Visual Progress Bar */}
             {details.totalColumns > 0 && (
-              <div className="w-full h-2 rounded-full bg-background overflow-hidden flex">
+              <div className="w-full h-2 rounded-full bg-bg overflow-hidden flex">
                 <div 
                   className="bg-emerald-400 h-full transition-all"
                   style={{ width: `${(details.columnTypeBreakdown.number / details.totalColumns) * 100}%` }}

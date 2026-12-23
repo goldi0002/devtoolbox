@@ -73,8 +73,7 @@ export default function Dashboard() {
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <section className="mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-in">
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="mb-2">
             <span className="text-xs text-subtle">Command Center</span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl text-bright tracking-tight">
@@ -125,15 +124,12 @@ export default function Dashboard() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0">
-              <Zap size={22} className="text-accent animate-pulse" />
+              <Zap size={22} className="text-accent" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-sm font-sans font-semibold text-bright">Usage & Productivity Metrics</h2>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-accent/10 text-accent font-medium">Live Telemetry</span>
-              </div>
+              <h2 className="text-sm font-sans font-semibold text-bright">Local Usage Summary</h2>
               <p className="text-xs font-sans text-dim mt-0.5">
-                Computed locally in-browser across your developer sessions with zero network latency.
+                Stored only in your browser&apos;s localStorage across sessions. Nothing is uploaded.
               </p>
             </div>
           </div>
@@ -143,19 +139,19 @@ export default function Dashboard() {
               <div className="font-display text-xl sm:text-2xl text-bright tabular-nums">
                 {recentTools.length}
               </div>
-              <div className="text-[11px] text-subtle mt-0.5">Tools Used Today</div>
+              <div className="text-[11px] text-subtle mt-0.5">Recent Tools</div>
             </div>
             <div>
               <div className="font-display text-xl sm:text-2xl text-accent tabular-nums">
-                ~{Math.max(15, operationsCount * 3)}m
+                {favorites.length}
               </div>
-              <div className="text-[11px] text-subtle mt-0.5">Time Saved</div>
+              <div className="text-[11px] text-subtle mt-0.5">Pinned</div>
             </div>
             <div>
               <div className="font-display text-xl sm:text-2xl text-emerald-400 tabular-nums">
                 {operationsCount}
               </div>
-              <div className="text-[11px] text-subtle mt-0.5">Operations</div>
+              <div className="text-[11px] text-subtle mt-0.5">Sessions</div>
             </div>
           </div>
         </div>
@@ -312,7 +308,7 @@ export default function Dashboard() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {categories.map(cat => {
             const meta = categoryMeta[cat] || { icon: '📦', color: 'text-dim', gradient: 'from-gray-500/20 to-gray-600/5' }
             const count = categoryCounts[cat] ?? 0
@@ -337,13 +333,13 @@ export default function Dashboard() {
       </section>
 
       {/* ── Footer Info Strip ─────────────────────────────────────────────── */}
-      <footer className="pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-subtle">
+      <div className="pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-subtle">
         <span>{tools.length} total utilities · {favorites.length} starred favorites</span>
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-emerald-400" /> 100% Client-Side</span>
           <span className="flex items-center gap-1.5"><Zap size={14} className="text-amber-400" /> Zero Latency</span>
         </div>
-      </footer>
+      </div>
     </main>
   )
 }

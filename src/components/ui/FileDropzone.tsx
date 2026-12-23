@@ -164,7 +164,7 @@ export default function FileDropzone({
         className={`flex flex-col items-center justify-center text-center gap-2 rounded-lg border-2 border-dashed px-4 py-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
           dragging
             ? 'border-accent bg-accent/5'
-            : 'border-border hover:border-border-hover bg-surface/50'
+            : 'border-border hover:border-accent/50 bg-surface/50'
         } ${disabledClass}${className ? ` ${className}` : ''}`}
       >
         <div className="p-2.5 rounded-full bg-surface border border-border text-accent" aria-hidden="true">

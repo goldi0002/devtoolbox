@@ -41,7 +41,7 @@ export default function ToolCard({ slug, title, description, tag, category, icon
             className={`-mr-1 -mt-0.5 shrink-0 rounded-md p-1 transition-all ${
               isFavorited
                 ? 'text-amber-400'
-                : 'text-subtle opacity-0 hover:text-amber-400 focus-visible:opacity-100 group-hover:opacity-100'
+                : 'text-subtle opacity-0 hover:text-amber-400 focus-visible:opacity-100 group-hover:opacity-100 coarse:opacity-70'
             }`}
             title={isFavorited ? 'Unpin tool' : 'Pin tool'}
             aria-label={`${isFavorited ? 'Unpin' : 'Pin'} ${title}`}
@@ -50,7 +50,7 @@ export default function ToolCard({ slug, title, description, tag, category, icon
           </button>
         </div>
         <p className="mt-0.5 line-clamp-2 flex-1 text-[12.5px] leading-relaxed text-dim">{description}</p>
-        <span className="mt-2.5 inline-flex w-fit items-center rounded-full bg-border/60 px-2 py-0.5 text-[11px] font-medium text-dim">
+        <span className="mt-2 text-[11px] font-medium text-subtle">
           {tag}
         </span>
       </div>

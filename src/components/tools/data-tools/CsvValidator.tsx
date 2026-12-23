@@ -339,7 +339,7 @@ export default function CsvValidator() {
 
               <button
                 onClick={handleLoadSample}
-                className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-dim hover:text-bright bg-surface border border-border hover:border-border-hover rounded-lg transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-dim hover:text-bright bg-surface border border-border hover:border-accent/50 rounded-lg transition-colors"
               >
                 <Sparkles size={14} className="text-amber-400" />
                 Load Sample Dataset
@@ -429,7 +429,7 @@ export default function CsvValidator() {
                 return (
                   <div
                     key={rule.columnName}
-                    className="p-3.5 bg-surface border border-border hover:border-border-hover rounded-xl transition-all shadow-xs flex flex-col justify-between"
+                    className="p-3.5 bg-surface border border-border hover:border-accent/50 rounded-xl transition-all shadow-xs flex flex-col justify-between"
                   >
                     <div>
                       {/* Column Header & Quick Badges */}

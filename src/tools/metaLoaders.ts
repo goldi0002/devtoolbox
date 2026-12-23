@@ -110,4 +110,7 @@ export const metaLoaders: Record<string, () => Promise<ToolMeta>> = {
   "openapi-explorer": () => import('./meta/openapi-explorer').then(m => m.OPENAPI_EXPLORER_META),
   "regex-railroad-visualizer": () => import('./meta/regex-railroad-visualizer').then(m => m.REGEX_RAILROAD_VISUALIZER_META),
   "totp-authenticator": () => import('./meta/totp-authenticator').then(m => m.TOTP_AUTHENTICATOR_META),
+  "css-grid-generator": () => import('./meta/css-grid-generator').then(m => m.CSS_GRID_GENERATOR_META),
+  "hash-generator": () => import('./meta/hash-generator').then(m => m.HASH_GENERATOR_META),
+  "api-secret-generator": () => import('./meta/api-secret-generator').then(m => m.API_SECRET_GENERATOR_META),
 }

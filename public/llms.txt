@@ -1,6 +1,6 @@
 # ToolBox4Devs (toolbox4devs.com)
 
-> ToolBox4Devs is a suite of 107 fast, private, 100% browser-based developer utilities. Every tool runs client-side in the browser's JavaScript runtime with zero backend roundtrips, zero cookies, zero analytics trackers, and zero telemetry.
+> ToolBox4Devs is a suite of 110 fast, private, 100% browser-based developer utilities. Every tool runs client-side in the browser's JavaScript runtime with zero backend roundtrips, zero cookies, zero analytics trackers, and zero telemetry.
 
 <!-- Generated from src/tools/registry.ts by `npm run catalog`. Do not edit by hand. -->
 
@@ -59,6 +59,7 @@
 - [Faker Data Generator](https://www.toolbox4devs.com/faker-data-generator): Generate realistic fake names, emails, phones, addresses, IPs, UUIDs, and sentences for testing — entirely in your browser.
 - [Box Shadow Generator](https://www.toolbox4devs.com/box-shadow-generator): Build CSS box-shadow values with multiple layers, offsets, blur, spread, colour opacity and inset, with a live preview.
 - [ULID & UUID v7 Generator](https://www.toolbox4devs.com/ulid-uuidv7-generator): Generate time-sortable ULID and RFC 9562 UUID v7 identifiers with monotonic ordering, and decode timestamps from any ULID or UUID.
+- [Secret & API Key Generator](https://www.toolbox4devs.com/api-secret-generator): Generate CSPRNG JWT secrets, session tokens, prefixed API keys, and .env blocks locally with crypto.getRandomValues.
 
 ### Authentication Tools
 - [JWT Decoder](https://www.toolbox4devs.com/jwt): Decode and inspect JSON Web Tokens — header, payload, expiry and more.
@@ -96,6 +97,7 @@
 - [Markdown to HTML](https://www.toolbox4devs.com/markdown-to-html): Convert Markdown into clean, copy-ready HTML source, with optional inline styles or a full HTML document. Runs entirely in your browser.
 - [CSP Header Builder & Analyzer](https://www.toolbox4devs.com/csp-builder): Build Content-Security-Policy headers visually, audit existing policies for XSS risks, and export HTTP, Nginx, Apache, Express, or meta tag configs.
 - [OpenAPI / Swagger 3.0 Explorer](https://www.toolbox4devs.com/openapi-explorer): Parse OpenAPI 3.x and Swagger 2.0 YAML/JSON specs, resolve $ref schemas, and generate cURL and fetch() snippets locally.
+- [CSS Grid Generator](https://www.toolbox4devs.com/css-grid-generator): Build CSS Grid layouts visually with presets, custom gaps, and spanning areas, then copy clean CSS, HTML, or Tailwind markup.
 
 ### Data Tools
 - [Delimited File Data Validator (CSV / TSV / TXT)](https://www.toolbox4devs.com/csv-validator): Validate CSV, TSV, and delimited TXT files against custom column schema rules, required fields, data types, regex, and unique checks with row-level error reporting.
@@ -126,6 +128,7 @@
 - [RSA Key Generator](https://www.toolbox4devs.com/rsa-key-generator): Generate RSA public and private key pairs securely in your browser.
 - [X.509 Certificate Decoder & Inspector](https://www.toolbox4devs.com/certificate-decoder): Decode and inspect PEM SSL/TLS X.509 certificates, SANs, validity dates, and fingerprints privately.
 - [Webhook Signature Verifier](https://www.toolbox4devs.com/webhook-signature-verifier): Verify or generate Stripe, GitHub, Slack, Shopify, and Standard Webhooks HMAC signatures with timestamp replay checks in your browser.
+- [Multi-Hash & Checksum Generator](https://www.toolbox4devs.com/hash-generator): Generate SHA-1, SHA-256, SHA-384, and SHA-512 hashes simultaneously for text or local files, with built-in checksum verification.
 
 ### Analyze Tools
 - [.env File Auditor & Secret Detector](https://www.toolbox4devs.com/env-auditor): Compare .env and .env.example files, detect missing or duplicate keys, catch leaked API secrets, and generate sanitized templates.

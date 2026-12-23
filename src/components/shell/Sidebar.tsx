@@ -199,8 +199,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             <NavRow key={item.path} item={item} active={active.secondary === item.path} onNavigate={onNavigate} />
           ))}
         </nav>
-        <p className="flex items-center gap-2 px-2 pt-3 text-xs text-dim">
-          <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-[#30d158]" aria-hidden="true" />
+        <p className="px-2 pt-3 text-xs text-dim">
           Everything runs on your device
         </p>
       </div>

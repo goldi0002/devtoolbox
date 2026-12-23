@@ -7,6 +7,7 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import { SEO } from '../hooks/useSEO'
 import { categorySeo, toolsIndexSeo } from '../data/pageSeo'
 import { useToolPreferences } from '../hooks/useToolPreferences'
+import { scoreToolQuery } from '../utils/toolSearch'
 import ToolTile from '../components/ui/ToolTile'
 import ToolCard from '../components/ToolCard'
 import { Search } from 'lucide-react'
@@ -73,16 +74,13 @@ export default function ToolsIndex() {
   }
 
   const filtered = useMemo(() => {
-    return tools.filter(tool => {
-      const matchesCategory = activeCategory === 'all' || tool.category === activeCategory
-      const q = search.toLowerCase()
-      const matchesSearch =
-        !q ||
-        tool.name.toLowerCase().includes(q) ||
-        tool.description.toLowerCase().includes(q) ||
-        tool.keywords.some(k => k.includes(q))
-      return matchesCategory && matchesSearch
-    })
+    const hasQuery = Boolean(search.trim())
+    return tools
+      .filter(tool => {
+        const matchesCategory = activeCategory === 'all' || tool.category === activeCategory
+        return matchesCategory && scoreToolQuery(tool, search) > 0
+      })
+      .sort((a, b) => (hasQuery ? scoreToolQuery(b, search) - scoreToolQuery(a, search) : 0))
   }, [search, activeCategory])
 
   const favoriteTools = useMemo(() => favorites.map(slug => tools.find(tool => tool.slug === slug)).filter((tool): tool is NavTool => Boolean(tool)), [favorites])
@@ -188,7 +186,7 @@ export default function ToolsIndex() {
             {categories.map(cat => {
               const count = cat === 'all' ? tools.length : tools.filter(t => t.category === cat).length
               const label = cat === 'all' ? 'All' : categoryLabels[cat as ToolMeta['category']]
-              const active = activeCategory === cat && !search
+              const active = activeCategory === cat
               return (
                 <button
                   key={cat}

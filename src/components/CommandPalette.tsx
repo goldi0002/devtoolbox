@@ -5,8 +5,9 @@ import { categoryLabels } from '../tools/categories'
 import { useToolPreferences } from '../hooks/useToolPreferences'
 import { useModalFocus } from '../hooks/useModalFocus'
 import { generateUlids, generateUuidV7s } from '../utils/sortableId'
+import { copyToClipboardSafe, scoreToolQuery } from '../utils/toolSearch'
 import ToolIcon from './ui/ToolIcon'
-import { Check, Clock, Copy, Hash, LayoutGrid, Workflow } from 'lucide-react'
+import { Check, Clock, Copy, Hash, LayoutGrid, Workflow, AlertCircle } from 'lucide-react'
 
 interface CommandPaletteProps {
   open: boolean
@@ -18,7 +19,7 @@ interface QuickActionItem {
   title: string
   subtitle: string
   keywords: string[]
-  run: () => string | void
+  run: () => Promise<boolean>
 }
 
 export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
@@ -28,14 +29,14 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
   useModalFocus(panelRef, open)
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
-  const [copiedActionId, setCopiedActionId] = useState<string | null>(null)
+  const [actionStatus, setActionStatus] = useState<{ id: string; ok: boolean } | null>(null)
   const { favoriteSet, recentTools } = useToolPreferences()
 
   useEffect(() => {
     if (!open) return
     setQuery('')
     setSelectedIndex(0)
-    setCopiedActionId(null)
+    setActionStatus(null)
     window.setTimeout(() => inputRef.current?.focus(), 0)
   }, [open])
 
@@ -46,44 +47,28 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
         title: 'Copy fresh UUID v4',
         subtitle: 'Generate cryptographic UUID v4 into clipboard',
         keywords: ['uuid', 'guid', 'random', 'id', 'copy'],
-        run: () => {
-          const val = crypto.randomUUID()
-          navigator.clipboard?.writeText(val)
-          return val
-        },
+        run: () => copyToClipboardSafe(crypto.randomUUID()),
       },
       {
         id: 'copy-ulid',
         title: 'Copy fresh ULID',
         subtitle: 'Generate time-sortable 26-char ULID into clipboard',
         keywords: ['ulid', 'sortable', 'id', 'copy'],
-        run: () => {
-          const val = generateUlids(1)[0]
-          navigator.clipboard?.writeText(val)
-          return val
-        },
+        run: () => copyToClipboardSafe(generateUlids(1)[0]),
       },
       {
         id: 'copy-uuid-v7',
         title: 'Copy fresh UUID v7',
         subtitle: 'Generate RFC 9562 time-ordered UUID v7 into clipboard',
         keywords: ['uuidv7', 'uuid', 'v7', 'rfc', 'copy'],
-        run: () => {
-          const val = generateUuidV7s(1)[0]
-          navigator.clipboard?.writeText(val)
-          return val
-        },
+        run: () => copyToClipboardSafe(generateUuidV7s(1)[0]),
       },
       {
         id: 'copy-timestamp',
         title: 'Copy Unix Timestamp (seconds)',
         subtitle: 'Copy current epoch seconds to clipboard',
         keywords: ['unix', 'epoch', 'timestamp', 'time', 'now', 'copy'],
-        run: () => {
-          const val = String(Math.floor(Date.now() / 1000))
-          navigator.clipboard?.writeText(val)
-          return val
-        },
+        run: () => copyToClipboardSafe(String(Math.floor(Date.now() / 1000))),
       },
     ],
     []
@@ -104,14 +89,13 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
     const q = query.trim().toLowerCase()
     return tools
       .map(tool => {
-        const searchable = [tool.name, tool.description, tool.tag, tool.category, ...tool.keywords].join(' ').toLowerCase()
-        const exactName = tool.name.toLowerCase().startsWith(q) ? 20 : 0
-        const favoriteBoost = favoriteSet.has(tool.slug) ? 4 : 0
-        const recentBoost = recentTools.includes(tool.slug) ? 3 : 0
-        const matches = !q || searchable.includes(q)
-        return { tool, score: exactName + favoriteBoost + recentBoost + (matches ? 1 : 0), matches }
+        const score = scoreToolQuery(tool, q, {
+          favorite: favoriteSet.has(tool.slug),
+          recent: recentTools.includes(tool.slug),
+        })
+        return { tool, score }
       })
-      .filter(item => item.matches)
+      .filter(item => item.score > 0)
       .sort((a, b) => b.score - a.score || a.tool.name.localeCompare(b.tool.name))
       .slice(0, 8)
   }, [favoriteSet, query, recentTools])
@@ -130,12 +114,12 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
     setSelectedIndex(0)
   }, [query])
 
-  const triggerQuickAction = (action: QuickActionItem) => {
-    action.run()
-    setCopiedActionId(action.id)
+  const triggerQuickAction = async (action: QuickActionItem) => {
+    const ok = await action.run()
+    setActionStatus({ id: action.id, ok })
     window.setTimeout(() => {
-      setCopiedActionId(prev => (prev === action.id ? null : prev))
-    }, 1400)
+      setActionStatus(prev => (prev?.id === action.id ? null : prev))
+    }, 1600)
   }
 
   useEffect(() => {
@@ -250,7 +234,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
               </div>
               {matchingQuickActions.map((action, idx) => {
                 const itemIdx = quickStartIdx + idx
-                const isCopied = copiedActionId === action.id
+                const status = actionStatus?.id === action.id ? actionStatus : null
                 return (
                   <button
                     key={action.id}
@@ -271,10 +255,15 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
                       </div>
                     </div>
                     <span className="ml-3 flex items-center gap-1 text-xs font-mono text-accent shrink-0">
-                      {isCopied ? (
+                      {status?.ok ? (
                         <>
                           <Check size={13} className="text-emerald-400" />
                           <span className="text-emerald-400">Copied</span>
+                        </>
+                      ) : status && !status.ok ? (
+                        <>
+                          <AlertCircle size={13} className="text-red-400" />
+                          <span className="text-red-400">Copy failed</span>
                         </>
                       ) : (
                         <>

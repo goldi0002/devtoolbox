@@ -4,13 +4,13 @@ Website: https://www.toolbox4devs.com
 Architecture: 100% Client-Side React SPA / Static SSG
 Data Transmission: 0 bytes outbound (all operations run in browser memory)
 Pricing: 100% Free Open Source & Ad-Free
-Total Tools: 107
+Total Tools: 110
 
 <!-- Generated from src/tools/registry.ts by `npm run catalog`. Do not edit by hand. -->
 
 ---
 
-## Tool Registry & Technical Specifications (All 107 Tools)
+## Tool Registry & Technical Specifications (All 110 Tools)
 
 ### 1. robots.txt & sitemap.xml Generator
 - URL: https://www.toolbox4devs.com/robots-sitemap-generator
@@ -1052,6 +1052,36 @@ Total Tools: 107
 - Use Cases: Testing 2FA / MFA login flows during local development without reaching for a phone; Verifying that backend TOTP libraries match RFC 6238 across SHA-1, SHA-256, and SHA-512; Building and previewing scannable otpauth:// QR codes for authenticator apps; Inspecting and validating existing otpauth://totp/ or otpauth://hotp/ provisioning URIs
 - Features: Real-time RFC 6238 TOTP generator with live countdown ring and next-window code preview; RFC 4226 HOTP counter-based mode with step increment control; Supports HMAC-SHA1, HMAC-SHA256, and HMAC-SHA512 with 6, 7, or 8 digit output; Cryptographically random 160-bit Base32 secret generator via crypto.getRandomValues(); Bidirectional otpauth:// URI parser/builder with instant SVG QR code preview
 - Tip: Keep a dedicated test Base32 secret in your local .env.test and paste it here whenever you need valid 6-digit codes in integration tests.
+
+### 108. CSS Grid Generator
+- URL: https://www.toolbox4devs.com/css-grid-generator
+- Category: Web (web-tools)
+- Complexity: Moderate
+- Description: Build CSS Grid layouts visually with presets, custom gaps, and spanning areas, then copy clean CSS, HTML, or Tailwind markup.
+- Summary: CSS Grid Generator lets you prototype responsive CSS Grid layouts visually without hand-counting track lines. Pick a starting preset such as Holy Grail, Dashboard, Bento, Two-Column, or Card Gallery, adjust columns, rows, gaps, and row height, click any area to rename or span it across tracks, and copy the generated CSS + HTML, CSS only, or Tailwind classes.
+- Use Cases: Scaffolding dashboard, holy grail, and bento showcase layouts quickly; Testing how column and row spans interact before writing stylesheet rules; Converting a layout sketch into copy-ready CSS Grid or Tailwind utility classes; Experimenting with uneven horizontal and vertical gaps in a live grid canvas
+- Features: Five built-in presets: Holy Grail, Dashboard, Bento, Two-Column, and Card Gallery; Adjustable columns (1–12), rows (1–8), column gap, row gap, and minimum row height; Interactive preview canvas to select, add, remove, rename, and span grid areas; Automatic track clamping so areas stay inside the defined grid bounds; One-click copy for CSS + HTML, CSS only, or Tailwind CSS utility markup
+- Tip: Use the Two-Column preset for classic 12-column editorial layouts (8/4 split), or click any area on the canvas to adjust col start, col span, row start, and row span.
+
+### 109. Multi-Hash & Checksum Generator
+- URL: https://www.toolbox4devs.com/hash-generator
+- Category: Crypto (crypto-tools)
+- Complexity: Simple
+- Description: Generate SHA-1, SHA-256, SHA-384, and SHA-512 hashes simultaneously for text or local files, with built-in checksum verification.
+- Summary: Multi-Hash & Checksum Generator computes SHA-1, SHA-256, SHA-384, and SHA-512 digests in parallel using your browser's native Web Crypto API. Switch between UTF-8 text and local files, toggle output encoding between lowercase hex, uppercase HEX, and Base64, and paste any expected checksum to verify which algorithm matches—all without uploading a single byte.
+- Use Cases: Verifying downloaded software installers and release archives against published checksums; Comparing SHA-1, SHA-256, SHA-384, and SHA-512 outputs for API testing; Generating Base64-encoded digests for Subresource Integrity or HTTP headers; Checking text payload integrity across environments without leaving your browser
+- Features: Simultaneous SHA-1, SHA-256, SHA-384, and SHA-512 computation via crypto.subtle.digest; Supports both live UTF-8 text input and local file dropzone; Output format toggle: lowercase hex, uppercase HEX, or Base64; Built-in checksum verification matcher that strips common prefixes like sha256: and 0x; Copy individual digests or export all four algorithms in one click
+- Tip: Paste a checksum with or without a prefix such as "sha256:" or "0x"—the verifier normalizes whitespace, casing, and prefixes automatically.
+
+### 110. Secret & API Key Generator
+- URL: https://www.toolbox4devs.com/api-secret-generator
+- Category: Generators (generate-tools)
+- Complexity: Simple
+- Description: Generate CSPRNG JWT secrets, session tokens, prefixed API keys, and .env blocks locally with crypto.getRandomValues.
+- Summary: Secret & API Key Generator creates cryptographically strong random secrets using the browser's Web Crypto CSPRNG (crypto.getRandomValues). Generate URL-safe Base64URL secrets for JWT signing, standard Base64 or hex tokens for sessions and encryption keys, unbiased alphanumeric strings, prefixed API keys (such as sk_live_), or full .env variable blocks ready to download.
+- Use Cases: Creating 256-bit or 512-bit JWT_SECRET and SESSION_SECRET values for backend services; Bootstrapping fresh local .env files with multiple unique secret variables; Generating prefixed API keys (for example sk_live_ or pk_test_) for test environments; Producing high-entropy random hex or Base64 keys for HMAC and encryption configs
+- Features: Uses crypto.getRandomValues with rejection sampling for unbiased alphanumeric output; Five formats: Base64URL, Base64, Hex, Alphanumeric, and Prefixed API key; Entropy presets from 16 bytes (128-bit) up to 64 bytes (512-bit); Batch list mode (1–50 keys) and .env block generator with editable variable names; One-click copy per key, copy all, or download as .env.secrets / .txt
+- Tip: For HS256 JWT signing keys use at least 32 bytes (256 bits) of entropy; for HS512 use 64 bytes (512 bits).
 
 ## Developer Workflow Recipes
 - Hub URL: https://www.toolbox4devs.com/recipes

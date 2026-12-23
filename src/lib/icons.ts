@@ -168,6 +168,7 @@ export const SLUG_ICON_MAP: Record<string, LucideIcon> = {
   'svg-placeholder-generator': Image,
   'lorem-ipsum-generator': Pilcrow,
   'ulid-uuidv7-generator': Hash,
+  'api-secret-generator': KeyRound,
 
   // Authentication & Security
   'jwt': KeyRound,
@@ -185,6 +186,7 @@ export const SLUG_ICON_MAP: Record<string, LucideIcon> = {
   'certificate-decoder': FileCheck2,
   'bcrypt-generator': Lock,
   'webhook-signature-verifier': ShieldCheck,
+  'hash-generator': Fingerprint,
 
   // Web Tools
   'curl-converter': Globe,
@@ -206,6 +208,7 @@ export const SLUG_ICON_MAP: Record<string, LucideIcon> = {
   'markdown-preview': Eye,
   'openapi-explorer': Globe,
   'csp-builder': ShieldAlert,
+  'css-grid-generator': Boxes,
 
   // Data & DevOps
   'csv-validator': FileCheck2,

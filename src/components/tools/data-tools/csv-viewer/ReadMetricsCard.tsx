@@ -75,7 +75,7 @@ export default function ReadMetricsCard({
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {/* Metric 1: Stream Indexing Time */}
-        <div className="bg-background/80 p-3 rounded-lg border border-border/70">
+        <div className="bg-bg/80 p-3 rounded-lg border border-border/70">
           <div className="flex items-center gap-1.5 text-subtle text-[11px] font-mono mb-1">
             <Clock className="w-3.5 h-3.5 text-accent" />
             <span>Total Index Duration</span>
@@ -89,7 +89,7 @@ export default function ReadMetricsCard({
         </div>
 
         {/* Metric 2: Stream Throughput Speed */}
-        <div className="bg-background/80 p-3 rounded-lg border border-border/70">
+        <div className="bg-bg/80 p-3 rounded-lg border border-border/70">
           <div className="flex items-center gap-1.5 text-subtle text-[11px] font-mono mb-1">
             <Gauge className="w-3.5 h-3.5 text-emerald-400" />
             <span>Read Throughput</span>
@@ -103,7 +103,7 @@ export default function ReadMetricsCard({
         </div>
 
         {/* Metric 3: Page Slice Fetch Latency */}
-        <div className="bg-background/80 p-3 rounded-lg border border-border/70">
+        <div className="bg-bg/80 p-3 rounded-lg border border-border/70">
           <div className="flex items-center gap-1.5 text-subtle text-[11px] font-mono mb-1">
             <Zap className="w-3.5 h-3.5 text-amber-400" />
             <span>Page {currentPage} Slice Time</span>
@@ -117,7 +117,7 @@ export default function ReadMetricsCard({
         </div>
 
         {/* Metric 4: Initial Pre-scan & Delimiter Inspect */}
-        <div className="bg-background/80 p-3 rounded-lg border border-border/70">
+        <div className="bg-bg/80 p-3 rounded-lg border border-border/70">
           <div className="flex items-center gap-1.5 text-subtle text-[11px] font-mono mb-1">
             <Layers className="w-3.5 h-3.5 text-sky-400" />
             <span>Header & Delim Detect</span>

@@ -109,6 +109,9 @@ const toolMeta = [
   { slug: 'openapi-explorer',            category: 'web-tools' },
   { slug: 'regex-railroad-visualizer',   category: 'text-tools' },
   { slug: 'totp-authenticator',          category: 'auth-tools' },
+  { slug: 'css-grid-generator',          category: 'web-tools' },
+  { slug: 'hash-generator',              category: 'crypto-tools' },
+  { slug: 'api-secret-generator',        category: 'generate-tools' },
 ] as const
 
 export function getAllAvailableTools() {

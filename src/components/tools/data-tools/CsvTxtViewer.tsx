@@ -819,7 +819,7 @@ export default function CsvTxtViewer() {
                     e.stopPropagation()
                     handleLoadSampleDataset('ecommerce')
                   }}
-                  className="px-2.5 py-1 rounded bg-background hover:bg-surface border border-border hover:border-accent text-dim hover:text-bright transition-colors"
+                  className="px-2.5 py-1 rounded bg-bg hover:bg-surface border border-border hover:border-accent text-dim hover:text-bright transition-colors"
                 >
                   500-Row E-Commerce CSV
                 </button>
@@ -829,7 +829,7 @@ export default function CsvTxtViewer() {
                     e.stopPropagation()
                     handleLoadSampleDataset('pipe_db')
                   }}
-                  className="px-2.5 py-1 rounded bg-background hover:bg-surface border border-border hover:border-accent text-dim hover:text-bright transition-colors"
+                  className="px-2.5 py-1 rounded bg-bg hover:bg-surface border border-border hover:border-accent text-dim hover:text-bright transition-colors"
                 >
                   600-Row Pipe (|) DB Dump
                 </button>
@@ -839,7 +839,7 @@ export default function CsvTxtViewer() {
                     e.stopPropagation()
                     handleLoadSampleDataset('logs')
                   }}
-                  className="px-2.5 py-1 rounded bg-background hover:bg-surface border border-border hover:border-accent text-dim hover:text-bright transition-colors"
+                  className="px-2.5 py-1 rounded bg-bg hover:bg-surface border border-border hover:border-accent text-dim hover:text-bright transition-colors"
                 >
                   750-Row Access TSV Log
                 </button>
@@ -1012,7 +1012,7 @@ export default function CsvTxtViewer() {
           </div>
 
           <div className="flex items-center flex-wrap gap-2">
-            <div className="flex items-center bg-background rounded-lg border border-border p-0.5">
+            <div className="flex items-center bg-bg rounded-lg border border-border p-0.5">
               <button
                 onClick={() => handleColumnRangePreset('all')}
                 className={`px-2.5 py-1 rounded font-mono text-[11px] transition-colors ${
@@ -1053,7 +1053,7 @@ export default function CsvTxtViewer() {
                 max={headers.length}
                 value={customRangeStart}
                 onChange={(e) => setCustomRangeStart(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                className="w-12 bg-background border border-border rounded px-1 py-0.5 text-center text-bright"
+                className="w-12 bg-bg border border-border rounded px-1 py-0.5 text-center text-bright"
               />
               <span>to</span>
               <input
@@ -1062,7 +1062,7 @@ export default function CsvTxtViewer() {
                 max={headers.length}
                 value={customRangeEnd}
                 onChange={(e) => setCustomRangeEnd(Math.min(headers.length, parseInt(e.target.value, 10) || headers.length))}
-                className="w-12 bg-background border border-border rounded px-1 py-0.5 text-center text-bright"
+                className="w-12 bg-bg border border-border rounded px-1 py-0.5 text-center text-bright"
               />
               <button
                 onClick={() => {
@@ -1102,7 +1102,7 @@ export default function CsvTxtViewer() {
               {/* Top Action Tools */}
               <div className="flex items-center flex-wrap gap-2">
                 {/* View Mode Toggle */}
-                <div className="flex items-center bg-background rounded-lg border border-border p-0.5 text-xs">
+                <div className="flex items-center bg-bg rounded-lg border border-border p-0.5 text-xs">
                   <button
                     onClick={() => setActiveTab('table')}
                     className={`px-2.5 py-1 rounded-md transition-colors flex items-center gap-1.5 font-medium ${
@@ -1170,7 +1170,7 @@ export default function CsvTxtViewer() {
                           placeholder="Search column names or index..."
                           value={columnSearchQuery}
                           onChange={(e) => setColumnSearchQuery(e.target.value)}
-                          className="w-full text-xs font-mono bg-background border border-border rounded-lg pl-7 pr-2 py-1 text-bright focus:outline-none focus:border-accent"
+                          className="w-full text-xs font-mono bg-bg border border-border rounded-lg pl-7 pr-2 py-1 text-bright focus:outline-none focus:border-accent"
                         />
                       </div>
 
@@ -1179,7 +1179,7 @@ export default function CsvTxtViewer() {
                         {filteredColumnsList.map(({ header, index }) => (
                           <label
                             key={index}
-                            className="flex items-center justify-between p-1.5 rounded hover:bg-background cursor-pointer text-xs group"
+                            className="flex items-center justify-between p-1.5 rounded hover:bg-bg cursor-pointer text-xs group"
                           >
                             <div className="flex items-center gap-2 truncate max-w-[200px]">
                               <span className="text-[10px] font-mono text-subtle w-6 shrink-0">
@@ -1193,7 +1193,7 @@ export default function CsvTxtViewer() {
                               type="checkbox"
                               checked={!hiddenCols[index]}
                               onChange={() => toggleColumnVisibility(index)}
-                              className="rounded border-border text-accent focus:ring-accent bg-background cursor-pointer"
+                              className="rounded border-border text-accent focus:ring-accent bg-bg cursor-pointer"
                             />
                           </label>
                         ))}
@@ -1203,7 +1203,7 @@ export default function CsvTxtViewer() {
                 </div>
 
                 {/* Density Selector */}
-                <div className="hidden sm:flex items-center bg-background rounded-lg border border-border p-0.5 text-xs">
+                <div className="hidden sm:flex items-center bg-bg rounded-lg border border-border p-0.5 text-xs">
                   {(['compact', 'comfortable', 'spacious'] as const).map(d => (
                     <button
                       key={d}
@@ -1232,14 +1232,14 @@ export default function CsvTxtViewer() {
                     <div className="absolute right-0 mt-2 w-56 bg-surface border border-border rounded-xl shadow-2xl p-1.5 z-30 space-y-1">
                       <button
                         onClick={handleExportCsv}
-                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-background text-xs font-mono text-bright flex items-center gap-2"
+                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-bg text-xs font-mono text-bright flex items-center gap-2"
                       >
                         <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
                         <span>Export as CSV</span>
                       </button>
                       <button
                         onClick={handleExportJson}
-                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-background text-xs font-mono text-bright flex items-center gap-2"
+                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-bg text-xs font-mono text-bright flex items-center gap-2"
                       >
                         <FileCode className="w-4 h-4 text-amber-400" />
                         <span>Export as JSON</span>
@@ -1249,7 +1249,7 @@ export default function CsvTxtViewer() {
                         type="button"
                         onClick={() => handleCopyTable('markdown')}
                         disabled={!processedRows.length}
-                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-background text-xs font-mono text-bright flex items-center gap-2 disabled:opacity-50"
+                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-bg text-xs font-mono text-bright flex items-center gap-2 disabled:opacity-50"
                       >
                         <Copy className="w-4 h-4 text-sky-400" />
                         <span>Copy Markdown table</span>
@@ -1258,7 +1258,7 @@ export default function CsvTxtViewer() {
                         type="button"
                         onClick={() => handleDownloadTable('markdown')}
                         disabled={!processedRows.length}
-                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-background text-xs font-mono text-bright flex items-center gap-2 disabled:opacity-50"
+                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-bg text-xs font-mono text-bright flex items-center gap-2 disabled:opacity-50"
                       >
                         <Download className="w-4 h-4 text-sky-400" />
                         <span>Download Markdown (.md)</span>
@@ -1267,7 +1267,7 @@ export default function CsvTxtViewer() {
                         type="button"
                         onClick={() => handleCopyTable('html')}
                         disabled={!processedRows.length}
-                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-background text-xs font-mono text-bright flex items-center gap-2 disabled:opacity-50"
+                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-bg text-xs font-mono text-bright flex items-center gap-2 disabled:opacity-50"
                       >
                         <Copy className="w-4 h-4 text-rose-400" />
                         <span>Copy HTML table</span>
@@ -1276,7 +1276,7 @@ export default function CsvTxtViewer() {
                         type="button"
                         onClick={() => handleDownloadTable('html')}
                         disabled={!processedRows.length}
-                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-background text-xs font-mono text-bright flex items-center gap-2 disabled:opacity-50"
+                        className="w-full text-left px-3 py-2 rounded-lg hover:bg-bg text-xs font-mono text-bright flex items-center gap-2 disabled:opacity-50"
                       >
                         <Download className="w-4 h-4 text-rose-400" />
                         <span>Download HTML (.html)</span>
@@ -1302,7 +1302,7 @@ export default function CsvTxtViewer() {
                   placeholder="Search across visible cells in loaded page..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full text-xs font-mono bg-background border border-border rounded-lg pl-9 pr-8 py-1.5 text-bright focus:outline-none focus:border-accent transition-colors"
+                  className="w-full text-xs font-mono bg-bg border border-border rounded-lg pl-9 pr-8 py-1.5 text-bright focus:outline-none focus:border-accent transition-colors"
                 />
                 {searchTerm && (
                   <button
@@ -1331,7 +1331,7 @@ export default function CsvTxtViewer() {
                   onClick={() => goToPage(1)}
                   aria-label="Go to first page"
                   disabled={currentPage === 1 || isLoadingPage}
-                  className="p-1.5 rounded-lg border border-border bg-background text-dim hover:text-bright disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                  className="p-1.5 rounded-lg border border-border bg-bg text-dim hover:text-bright disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   title="First Page"
                 >
                   <ChevronsLeft className="w-4 h-4" />
@@ -1340,7 +1340,7 @@ export default function CsvTxtViewer() {
                   onClick={() => goToPage(currentPage - 1)}
                   aria-label="Go to previous page"
                   disabled={currentPage === 1 || isLoadingPage}
-                  className="p-1.5 rounded-lg border border-border bg-background text-dim hover:text-bright disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                  className="p-1.5 rounded-lg border border-border bg-bg text-dim hover:text-bright disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   title="Previous Page"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -1357,7 +1357,7 @@ export default function CsvTxtViewer() {
                       const p = parseInt(e.target.value, 10)
                       if (!isNaN(p)) goToPage(p)
                     }}
-                    className="w-14 text-center bg-background border border-border rounded px-1.5 py-1 text-bright text-xs focus:outline-none focus:border-accent"
+                    className="w-14 text-center bg-bg border border-border rounded px-1.5 py-1 text-bright text-xs focus:outline-none focus:border-accent"
                   />
                   <span>of {totalPages}</span>
                 </div>
@@ -1366,7 +1366,7 @@ export default function CsvTxtViewer() {
                   onClick={() => goToPage(currentPage + 1)}
                   aria-label="Go to next page"
                   disabled={currentPage >= totalPages || isLoadingPage}
-                  className="p-1.5 rounded-lg border border-border bg-background text-dim hover:text-bright disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                  className="p-1.5 rounded-lg border border-border bg-bg text-dim hover:text-bright disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   title="Next Page"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -1375,7 +1375,7 @@ export default function CsvTxtViewer() {
                   onClick={() => goToPage(totalPages)}
                   aria-label="Go to last page"
                   disabled={currentPage >= totalPages || isLoadingPage}
-                  className="p-1.5 rounded-lg border border-border bg-background text-dim hover:text-bright disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                  className="p-1.5 rounded-lg border border-border bg-bg text-dim hover:text-bright disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   title="Last Page"
                 >
                   <ChevronsRight className="w-4 h-4" />
@@ -1384,9 +1384,9 @@ export default function CsvTxtViewer() {
             </div>
 
             {/* View Content (Table or JSON) */}
-            <div className="relative flex-1 overflow-hidden bg-background">
+            <div className="relative flex-1 overflow-hidden bg-bg">
               {isLoadingPage && (
-                <div className="absolute inset-0 bg-background/80 backdrop-blur-[2px] z-20 flex items-center justify-center">
+                <div className="absolute inset-0 bg-bg/80 backdrop-blur-[2px] z-20 flex items-center justify-center">
                   <div className="flex items-center gap-2.5 bg-surface px-5 py-3 rounded-xl border border-border shadow-2xl text-xs text-bright font-mono">
                     <Loader2 className="w-4 h-4 text-accent animate-spin" />
                     <span>Loading page {currentPage} from file stream...</span>
@@ -1421,7 +1421,7 @@ export default function CsvTxtViewer() {
                                   {header}
                                 </span>
                                 <div className="flex items-center gap-1.5 shrink-0">
-                                  <span className="text-[9px] font-normal px-1.5 py-0.5 rounded bg-background/80 text-subtle border border-border/50">
+                                  <span className="text-[9px] font-normal px-1.5 py-0.5 rounded bg-bg/80 text-subtle border border-border/50">
                                     {type}
                                   </span>
                                   <div className="text-dim group-hover:text-accent transition-colors">

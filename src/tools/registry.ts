@@ -107,6 +107,9 @@ import { ULID_UUIDV7_GENERATOR_META } from "./meta/ulid-uuidv7-generator"
 import { OPENAPI_EXPLORER_META } from "./meta/openapi-explorer"
 import { REGEX_RAILROAD_VISUALIZER_META } from "./meta/regex-railroad-visualizer"
 import { TOTP_AUTHENTICATOR_META } from "./meta/totp-authenticator"
+import { CSS_GRID_GENERATOR_META } from "./meta/css-grid-generator"
+import { HASH_GENERATOR_META } from "./meta/hash-generator"
+import { API_SECRET_GENERATOR_META } from "./meta/api-secret-generator"
 
 export const tools: ToolMeta[] = [
   ROBOTS_SITEMAP_GENERATOR_META,
@@ -216,6 +219,9 @@ export const tools: ToolMeta[] = [
   OPENAPI_EXPLORER_META,
   REGEX_RAILROAD_VISUALIZER_META,
   TOTP_AUTHENTICATOR_META,
+  CSS_GRID_GENERATOR_META,
+  HASH_GENERATOR_META,
+  API_SECRET_GENERATOR_META,
 ]
 
 export { categoryLabels }

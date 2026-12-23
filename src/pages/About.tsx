@@ -172,10 +172,9 @@ export default function About() {
         {/* Ambient glow */}
 
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-transparent bg-accent-soft text-accent text-[11px] font-medium mb-6 shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+          <p className="eyebrow text-accent mb-6">
             Manifesto & Architecture
-          </div>
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-12 items-end">
@@ -224,8 +223,7 @@ export default function About() {
               Unfortunately, the modern web is full of utility sites cluttered with invasive banner ads, slow server roundtrips, paywalls, or covert tracking scripts that upload your sensitive payloads to third-party backends.
             </p>
             <div className="p-6 rounded-xl border border-accent/30 bg-accent-soft/20 text-bright shadow-md backdrop-blur-sm">
-              <p className="text-xs leading-relaxed text-accent mb-2 font-bold flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
+              <p className="text-xs leading-relaxed text-accent mb-2 font-bold">
                 Our Uncompromising Guarantee
               </p>
               <p className="text-sm font-sans leading-relaxed text-bright/90">
@@ -375,8 +373,8 @@ export default function About() {
       <section className="border-t border-border pt-16 mb-20">
         <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-12">
           <div>
-            <p className="text-[10px] text-subtle uppercase mb-1">Live Telemetry</p>
-            <h2 className="font-display text-2xl text-bright leading-none">Github metrics</h2>
+            <p className="text-[10px] text-subtle uppercase mb-1">Repository Stats</p>
+            <h2 className="font-display text-2xl text-bright leading-none">GitHub metrics</h2>
           </div>
 
           <div>

@@ -90,6 +90,12 @@
            hover:bg-border/40 active:bg-border/70;
   }
 
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-surface text-bright border border-border
+           px-4 py-2 rounded-md text-sm font-medium font-sans transition-all duration-150
+           hover:border-accent/60 hover:bg-border/40 active:bg-border/70;
+  }
+
   .input-base {
     @apply bg-surface border border-border rounded-lg px-3 py-2 text-sm text-bright
            font-mono placeholder:text-subtle focus:outline-none focus:border-accent

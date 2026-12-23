@@ -20,9 +20,9 @@ const iconButton = `${toolbarButton} w-8`
 const SHORTCUTS = [
   { keys: ['?'], desc: 'Toggle this panel' },
   { keys: ['Shift', 'F'], desc: 'Favorites & recents drawer' },
+  { keys: ['Ctrl', 'B'], desc: 'Toggle favorites drawer' },
   { keys: ['/'], desc: 'Search tools' },
   { keys: ['Ctrl', 'K'], desc: 'Open command palette' },
-  { keys: ['F12'], desc: 'Open DevTools' },
 ]
 
 /** The top toolbar: search, favorites, offline status and appearance controls. */
