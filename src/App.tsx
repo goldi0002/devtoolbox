@@ -28,10 +28,11 @@ export function Layout() {
         Skip to content
       </a>
       <Sidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
+      {/* The bottom padding keeps the page's end, footer included, clear of the fixed TabBar. */}
+      <div className="flex min-w-0 flex-1 flex-col pb-16 lg:pb-0">
         <PwaStatusBanner />
         <Toolbar />
-        <div id="main-content" className="flex-1 pb-16 lg:pb-0">
+        <div id="main-content" className="flex-1">
           {/* Suspense is required for lazy loaded components in SSG */}
           <ErrorBoundary key={pathname}>
             <Suspense fallback={<PageLoader />}>
