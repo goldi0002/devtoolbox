@@ -635,6 +635,8 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
   });
 
   test('CSS Gradient Generator switches types, edits stops and keeps two valid stops', async ({ page }) => {
+    // The worked example under the tool has its own copy buttons.
+    const workspace = page.locator('main div.min-w-0.flex-1');
     const typeGroup = page.getByRole('radiogroup', { name: 'Gradient type', exact: true });
     await gotoHydrated(page, '/css-gradient-generator', typeGroup.getByRole('radio', { name: 'Linear', exact: true }));
 
@@ -667,11 +669,11 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
     await expect(page.getByLabel('Stop 1 hex color', { exact: true })).toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByText('Stop 1 is not a valid hex color. Use #rgb or #rrggbb.', { exact: true })).toBeVisible();
     await expect(output).toHaveText('Add at least two valid color stops to see the CSS.');
-    await expect(page.getByRole('button', { name: 'Copy to clipboard', exact: true })).toBeDisabled();
+    await expect(workspace.getByRole('button', { name: 'Copy to clipboard', exact: true })).toBeDisabled();
 
     await page.getByLabel('Stop 1 hex color', { exact: true }).fill('#F00');
     await expect(output).toContainText('conic-gradient(from 359deg at 30% 50%, #ff0000 0%, #ec4899 100%);');
-    await expect(page.getByRole('button', { name: 'Copy to clipboard', exact: true })).toBeEnabled();
+    await expect(workspace.getByRole('button', { name: 'Copy to clipboard', exact: true })).toBeEnabled();
 
     await page.getByRole('button', { name: 'Sunset', exact: true }).click();
     await expect(output).toHaveText('background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);');
@@ -969,7 +971,7 @@ test.describe('ToolBox4Devs Web Application & Tools E2E Suite', () => {
     const encoded = 'a%20b%26c%3Dd%2F%C3%A9';
     await expect(page.getByText(encoded, { exact: true })).toBeVisible();
 
-    const copy = page.getByRole('button', { name: 'Copy to clipboard' });
+    const copy = page.locator('main div.min-w-0.flex-1').getByRole('button', { name: 'Copy to clipboard' });
     await copy.click();
     await expect(page.getByRole('button', { name: 'Copied to clipboard' })).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(encoded);

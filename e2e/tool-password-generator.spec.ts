@@ -104,7 +104,9 @@ test.describe('Password Generator', () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(items[2]);
     await page.getByRole('button', { name: 'Copy all' }).click();
     await expect(page.getByTestId('password-status')).toHaveText(/Copied 12 passwords/);
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(items.join('\n'));
+    // The Windows clipboard hands newlines back as CRLF.
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied.replace(/\r\n/g, '\n')).toBe(items.join('\n'));
 
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Download .txt' }).click();

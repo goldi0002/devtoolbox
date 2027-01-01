@@ -14,7 +14,9 @@ async function typeInEditor(page: Page, text: string) {
   const editor = page.locator('.cm-content').first();
   await editor.click();
   await page.keyboard.press('ControlOrMeta+a');
-  await page.keyboard.insertText(text);
+  // Inserting an empty string does not replace the selection on every platform.
+  if (text) await page.keyboard.insertText(text);
+  else await page.keyboard.press('Backspace');
 }
 
 const output = (page: Page) => page.locator('.cm-content[aria-label$="SQL output"]');

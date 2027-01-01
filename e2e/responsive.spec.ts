@@ -101,9 +101,10 @@ test.describe('desktop (1440x900)', () => {
   test.use({ viewport: DESKTOP });
 
   test('sidebar and wide search are visible; hamburger and tab bar are not', async ({ page }) => {
-    await gotoHydrated(page, '/', page.getByRole('button', { name: 'Open command palette' }));
+    const search = page.locator('header').getByRole('button', { name: 'Open command palette' });
+    await gotoHydrated(page, '/', search);
     await expect(page.getByRole('complementary', { name: 'Sidebar' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Open command palette' })).toBeVisible();
+    await expect(search).toBeVisible();
     await expect(menuButton(page)).toBeHidden();
     await expect(quickNav(page)).toBeHidden();
   });

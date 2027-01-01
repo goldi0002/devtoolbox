@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Download, RefreshCw } from 'lucide-react'
 import ToolLayout from '../../ToolLayout'
 import CopyButton from '../../CopyButton'
@@ -30,6 +30,10 @@ export default function ApiSecretGenerator() {
   const [prefix, setPrefix] = useState<string>('sk_live_')
   const [envKeys, setEnvKeys] = useState<string>('JWT_SECRET\nSESSION_SECRET\nENCRYPTION_KEY\nAPI_KEY')
   const [seedTick, setSeedTick] = useState<number>(0)
+  // Secrets are random, so they are generated only in the browser: pre-rendered HTML
+  // would ship one fixed set to everyone and never match the first client render.
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
 
   const envFormat: Exclude<SecretFormat, 'api-key'> = format === 'api-key' ? 'base64url' : format
 
@@ -40,15 +44,15 @@ export default function ApiSecretGenerator() {
 
   const generatedList = useMemo(() => {
     void seedTick
-    if (mode !== 'list') return []
+    if (!mounted || mode !== 'list') return []
     return generateSecrets({ format, byteLength, prefix }, count)
-  }, [mode, format, byteLength, prefix, count, seedTick])
+  }, [mounted, mode, format, byteLength, prefix, count, seedTick])
 
   const envOutput = useMemo(() => {
     void seedTick
-    if (mode !== 'env') return ''
+    if (!mounted || mode !== 'env') return ''
     return generateEnvSecrets(envKeys, byteLength, envFormat)
-  }, [mode, envKeys, byteLength, envFormat, seedTick])
+  }, [mounted, mode, envKeys, byteLength, envFormat, seedTick])
 
   const copyAllText = mode === 'env' ? envOutput : generatedList.join('\n')
 

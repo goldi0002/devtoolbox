@@ -73,7 +73,7 @@ test.describe('axe: no serious or critical WCAG 2 A/AA violations', () => {
 test.describe('dialogs', () => {
   test('command palette traps focus, closes on Escape and returns focus', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    const opener = page.getByRole('button', { name: 'Open command palette' });
+    const opener = page.locator('header').getByRole('button', { name: 'Open command palette' });
     await gotoHydrated(page, '/', opener);
 
     await opener.focus();
@@ -101,7 +101,7 @@ test.describe('dialogs', () => {
   });
 
   test('command palette opens with Ctrl+K and has no axe violations', async ({ page }) => {
-    await gotoHydrated(page, '/', page.getByRole('button', { name: 'Open command palette' }));
+    await gotoHydrated(page, '/', page.locator('header').getByRole('button', { name: 'Open command palette' }));
     await page.keyboard.press('Control+k');
     const dialog = page.getByRole('dialog', { name: 'Command palette' });
     await expect(dialog).toBeVisible();
