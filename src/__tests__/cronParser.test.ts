@@ -59,7 +59,8 @@ describe('parseCronExpression validation', () => {
     const r = parseCronExpression('10-40/10 * * * *')
     expect(r.nextRuns.length).toBe(5)
     for (const run of r.nextRuns) {
-      expect([10, 20, 30, 40]).toContain(new Date(run).getUTCMinutes())
+      // The parser matches local time, and some zones are offset by a half hour.
+      expect([10, 20, 30, 40]).toContain(new Date(run).getMinutes())
     }
   })
 

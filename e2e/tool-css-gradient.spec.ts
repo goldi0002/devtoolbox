@@ -5,6 +5,8 @@ import { gotoHydrated } from './helpers';
 const PATH = '/css-gradient-generator';
 const typeGroup = (page: Page) => page.getByRole('radiogroup', { name: 'Gradient type', exact: true });
 const output = (page: Page) => page.getByTestId('gradient-css-output');
+// The worked example under the tool has its own copy buttons.
+const workspace = (page: Page) => page.locator('main div.min-w-0.flex-1');
 
 async function open(page: Page) {
   await gotoHydrated(page, PATH, typeGroup(page).getByRole('radio', { name: 'Linear', exact: true }));
@@ -80,7 +82,7 @@ test.describe('CSS Gradient Generator', () => {
     await page.getByRole('tab', { name: 'Tailwind', exact: true }).click();
     const tailwind = page.getByTestId('gradient-tailwind-output');
     await expect(tailwind).toHaveText('bg-[linear-gradient(135deg,#ff7e5f_0%,#feb47b_100%)]');
-    await page.getByRole('button', { name: 'Copy to clipboard', exact: true }).click();
+    await workspace(page).getByRole('button', { name: 'Copy to clipboard', exact: true }).click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('bg-[linear-gradient(135deg,#ff7e5f_0%,#feb47b_100%)]');
     await expect(page.getByRole('button', { name: 'Copied to clipboard', exact: true })).toBeVisible();
 
@@ -88,7 +90,7 @@ test.describe('CSS Gradient Generator', () => {
     await expect(page.getByTestId('gradient-variable-output')).toContainText('background: var(--gradient);');
 
     await page.getByRole('tab', { name: 'CSS', exact: true }).click();
-    await page.getByRole('button', { name: 'Copy to clipboard', exact: true }).click();
+    await workspace(page).getByRole('button', { name: 'Copy to clipboard', exact: true }).click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       'background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);',
     );
@@ -106,7 +108,7 @@ test.describe('CSS Gradient Generator', () => {
 
     await page.getByLabel('Stop 1 hex color', { exact: true }).fill('nope');
     await expect(output(page)).toHaveText('Add at least two valid color stops to see the CSS.');
-    await expect(page.getByRole('button', { name: 'Copy to clipboard', exact: true })).toBeDisabled();
+    await expect(workspace(page).getByRole('button', { name: 'Copy to clipboard', exact: true })).toBeDisabled();
     await expect(page.getByTestId('gradient-preview').getByText('Fix the stop colors to see the gradient.')).toBeVisible();
 
     await hex.fill('#abc');
