@@ -11,6 +11,7 @@ const productLinks = [
   { label: 'About', path: '/about' },
   { label: 'Privacy', path: '/privacy' },
   { label: 'GitHub Repo', path: 'https://github.com/goldi0002/devtoolbox', external: true },
+  { label: 'Ovi URL shortener', path: 'https://getovi.link/', external: true },
 ]
 
 const popularTools = [
